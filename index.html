@@ -85,6 +85,38 @@ input,textarea,select{font-family:inherit;color:inherit}
   color:rgba(246,238,223,.5);font-size:12px}
 #directorNote .x:hover{background:rgba(255,255,255,.08);color:#fff}
 
+/* talk ticker (실시간 오피스 토의 로그) */
+#talkWrap{position:absolute;left:330px;right:210px;bottom:54px;z-index:13;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+#talkFeed{display:flex;align-items:center;gap:9px;width:100%;padding:8px 12px;border-radius:14px;text-align:left;
+  background:rgba(255,252,244,.92);backdrop-filter:blur(14px);border:1px solid rgba(36,28,21,.10);box-shadow:var(--sh1);
+  transition:transform .25s,background .25s}
+#talkFeed:hover{background:#FFFDF8;transform:translateY(-1px)}
+#talkFeed .e{font-size:14px;flex:0 0 auto;filter:saturate(1.1)}
+#talkFeed .tx{min-width:0;flex:1 1 auto;display:flex;align-items:baseline;gap:7px;overflow:hidden}
+#talkFeed .tx b{flex:0 0 auto;font-size:10.5px;font-weight:900;letter-spacing:.01em;color:var(--walnut);white-space:nowrap;max-width:44%;overflow:hidden;text-overflow:ellipsis}
+#talkFeed .tx i{flex:1 1 auto;font-style:normal;font-size:11.8px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#talkFeed .ck{flex:0 0 auto;font-size:9.8px;font-weight:900;letter-spacing:.04em;color:#A08A72;padding:3px 7px;border-radius:8px;background:#F4EBDC}
+#talkFeed.pop{animation:talkpop .5s ease}
+@keyframes talkpop{0%{background:#FFF2DC}100%{background:rgba(255,252,244,.92)}}
+#talkLogList{display:none;max-height:168px;overflow-y:auto;padding:10px 12px;border-radius:14px;
+  background:rgba(35,39,44,.94);border:1px solid rgba(242,180,92,.22);box-shadow:0 12px 30px rgba(30,20,12,.26)}
+#talkWrap.on #talkLogList{display:block}
+#talkLogList .lg{display:flex;gap:7px;font-size:11px;line-height:1.5;color:#EFE4D2;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+#talkLogList .lg:last-child{border-bottom:0}
+#talkLogList .lg .p{flex:0 0 auto;font-weight:900;color:#FFD79B;font-size:10px}
+#talkLogList .lg .n{flex:0 0 auto;font-weight:900;color:#B9D8C2;font-size:10.5px}
+#talkLogList .lg .t{flex:1 1 auto;color:#F3EADA}
+#talkLogList .emp{font-size:10.5px;color:rgba(246,238,223,.55);text-align:center;padding:6px 0}
+@media (max-width:1180px){ #talkWrap{left:330px;right:196px} }
+@media (max-width:900px){
+  #talkWrap{left:10px;right:10px;bottom:126px;gap:6px}
+  #talkFeed{padding:7px 10px;border-radius:12px}
+  #talkFeed .tx b{max-width:38%}
+  #talkFeed .tx i{font-size:11px}
+  #talkFeed .ck{font-size:9px;padding:2px 6px}
+  #talkLogList{max-height:132px}
+}
+
 /* booth chips on stage (desktop) */
 #boothStrip{position:absolute;right:18px;bottom:18px;z-index:12;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .bstrip-t{font-size:10px;font-weight:900;letter-spacing:.12em;color:#8A7258;padding-right:4px}
@@ -426,6 +458,9 @@ input,textarea,select{font-family:inherit;color:inherit}
 .staffHero .tx .n{font-size:21px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
 .staffHero .tx .n em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);margin-left:6px;letter-spacing:.01em}
 .staffHero .tx .b{font-size:11px;color:var(--ink2);line-height:1.55;margin-top:5px}
+.liveNow{display:flex;align-items:center;gap:8px;margin-top:11px;padding:8px 11px;border-radius:11px;
+  background:linear-gradient(120deg,#F2FAF4,#FFFDF8);border:1px solid rgba(78,138,103,.22);font-size:11.2px;font-weight:800;color:#2C6047}
+.liveNow .d{width:7px;height:7px;border-radius:50%;background:#4E8A67;flex:0 0 auto;box-shadow:0 0 0 3px rgba(78,138,103,.16);animation:pulse 2s infinite}
 .todo{display:flex;gap:9px;padding:10px 11px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:7px}
 .todo .c{width:18px;height:18px;border-radius:6px;border:1.5px solid #D8C9B4;flex:0 0 auto;display:grid;place-items:center;font-size:10px;color:#fff;margin-top:1px}
 .todo.done .c{background:var(--green2);border-color:var(--green2)}
@@ -559,6 +594,14 @@ input,textarea,select{font-family:inherit;color:inherit}
       <div class="dn-h">👑 총괄 원장 지시</div>
       <div class="dn-b" id="dnBody"></div>
       <div class="dn-f" id="dnFoot"></div>
+    </div>
+    <div id="talkWrap">
+      <button id="talkFeed" type="button">
+        <span class="e">💬</span>
+        <span class="tx"><b id="talkWho">오피스 토의</b><i id="talkLine">직원들이 자리에서 일하고 있어요</i></span>
+        <span class="ck" id="talkCk">로그 ›</span>
+      </button>
+      <div id="talkLogList"></div>
     </div>
     <div id="boothStrip"></div>
     <div id="mQuick"></div>
@@ -1098,6 +1141,123 @@ var FOCUS_OPTIONS = [
   { id: 'daily', emoji: '☕', label: '일상 회화', tag: 'daily', boost: 1.3 },
   { id: 'business', emoji: '💼', label: '비즈니스 미팅', tag: 'business', boost: 1.55 },
   { id: 'phone', emoji: '📞', label: '전화 영어', tag: 'phone', boost: 1.4 }
+];
+
+/* ---------- 자율 이동 · 자유 토의 (직원 6인) ---------- */
+var STAFF_HOME = {
+  principal: [5.2, 4.4],   /* 원장실 책상 앞 */
+  scenario: [7.3, 23.0],   /* 분석실 대본 데스크 */
+  tutor: [18.8, 16.9],     /* 부스 앞 아트리움 통로 */
+  analyst: [3.4, 20.0],    /* 분석실 모니터 앞 */
+  phone: [30.8, 22.6],     /* 라운지 빈백 옆 */
+  concierge: [29.2, 5.6]   /* 접견실 티테이블 옆 */
+};
+
+/* 2~3명이 모여 마주 보고 릴레이로 주고받는 토의 */
+var TALK_GROUPS = [
+  {
+    id: 'sapporo-boost', place: '🌳 바이오필릭 아트리움',
+    ids: ['principal', 'scenario'],
+    spots: [[15.25, 10.3], [16.4, 10.4]],
+    lines: [
+      ['principal', '유진 씨, 다음 주 삿포로 여행이랑 공항 라운지 시나리오 비중 더 올려야겠어요!'],
+      ['scenario', '네 원장님, 이자카야 주문 편도 방금 추가해 뒀습니다 ㅎㅎ'],
+      ['principal', '좋아요. 라운지에서 조용한 자리 묻는 표현도 꼭 넣어 주세요.'],
+      ['scenario', '“Is there a quiet corner?”로 넣었어요. 밤 9시 전화 테스트랑도 맞춰 놨어요.'],
+      ['principal', '그럼 오늘 부스 3번에 바로 반영하죠. 이투니님은 반복이 약이니까요.']
+    ]
+  },
+  {
+    id: 'phone-nine', place: '☕ 프리토킹 라운지',
+    ids: ['tutor', 'phone'],
+    spots: [[27.7, 21.35], [29.1, 21.35]],
+    lines: [
+      ['tutor', '시우 님, 오늘 밤 9시 전화 테스트엔 “Is there a quiet corner?” 응용해 볼까요?'],
+      ['phone', '좋아요! 천천히 또박또박 10분 맞춰서 가시죠!'],
+      ['tutor', '답이 길어지면 제가 “In a word?” 하고 한 번 끊어 볼게요.'],
+      ['phone', 'ㅋㅋ 그거 좋네요. 통화 끝나고 피드백 카드 바로 돌릴게요.'],
+      ['tutor', '커피값은 제가 내죠. 대신 대본은 시우 님이 정리요.']
+    ]
+  },
+  {
+    id: 'level-b2', place: '🗣️ 커리큘럼·분석실',
+    ids: ['analyst', 'concierge'],
+    spots: [[3.7, 23.4], [4.95, 23.4]],
+    lines: [
+      ['analyst', '실장님, 이투니님 최근 테스트 B1+에서 B2- 턱밑까지 올라오셨어요!'],
+      ['concierge', '오, 이번 목요일 주간 상담 때 원장님께 바로 말씀드려야겠네요!'],
+      ['analyst', '성장 곡선 캡처해서 접견실로 보내 드릴게요.'],
+      ['concierge', '네, 상담 아젠다 맨 위로 올려 둘게요.']
+    ]
+  },
+  {
+    id: 'coffee-smalltalk', place: '☕ 프리토킹 라운지',
+    ids: ['scenario', 'tutor', 'phone'],
+    spots: [[28.0, 21.3], [29.2, 21.3], [30.4, 21.3]],
+    lines: [
+      ['phone', '커피 한 잔 하실래요? 오늘 원두 바뀌었어요.'],
+      ['tutor', '플랫화이트요. 아, 시우 님 목소리 톤은 전화에 딱이에요.'],
+      ['scenario', '저는 아이스 아메리카노. 대본 쓰다 보면 잠이 와서요 ㅋㅋ'],
+      ['phone', '그럼 통화 끝나고 여기서 5분 리뷰하죠.'],
+      ['tutor', '좋아요. “조용한 자리” 표현이 실제로 나오는지 체크해요.'],
+      ['scenario', '제가 실시간으로 받아 적을게요 ㅋㅋ']
+    ]
+  },
+  {
+    id: 'booth-check', place: '🌳 아트리움 · 부스 앞',
+    ids: ['tutor', 'scenario'],
+    spots: [[15.6, 17.2], [16.9, 17.2]],
+    lines: [
+      ['tutor', '부스 2번 마이크 게인이 좀 낮은 것 같아요.'],
+      ['scenario', '지난주에 제가 확인했는데… 다시 볼까요?'],
+      ['tutor', '네, 저녁 세션 전에 한 번만 봐 주세요.'],
+      ['scenario', '그리고 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
+    ]
+  },
+  {
+    id: 'weekly-agenda', place: '🤝 VIP 접견실',
+    ids: ['principal', 'concierge'],
+    spots: [[28.2, 5.75], [29.6, 5.75]],
+    lines: [
+      ['concierge', '원장님, 이번 주 상담 아젠다 정리했습니다.'],
+      ['principal', '고마워요. B2- 근처라는 얘기부터 보고 싶네요.'],
+      ['concierge', '첫 항목으로 올리고, 삿포로 케이스는 두 번째로 뒀습니다.'],
+      ['principal', '좋아요. 이투니님이 여행 전에 자신감을 갖는 게 목표니까요.']
+    ]
+  },
+  {
+    id: 'izakaya-v2', place: '🌳 바이오필릭 아트리움',
+    ids: ['scenario', 'tutor', 'analyst'],
+    spots: [[18.7, 10.2], [19.7, 11.0], [18.7, 11.7]],
+    lines: [
+      ['scenario', '삿포로 이자카야 대본 v2 다듬었는데, 한번 봐 주실래요?'],
+      ['tutor', '네. “What would you recommend with this sake?” 좋네요.'],
+      ['analyst', '이 표현 지난주 테스트에 두 번 나왔어요. 반영하면 좋겠네요.'],
+      ['scenario', '그럼 부스 1번에 먼저 넣을게요.'],
+      ['tutor', '좋아요, 그리고 “Two of us — counter seats?”도 같이요.']
+    ]
+  },
+  {
+    id: 'report-curve', place: '👑 VIP 원장실',
+    ids: ['principal', 'analyst'],
+    spots: [[4.5, 5.45], [5.9, 5.45]],
+    lines: [
+      ['principal', '도현 씨, 이번 주 곡선 한번 보여 줄래요?'],
+      ['analyst', '네, 최근 6일 평균 72점이고 상승폭은 +8점입니다.'],
+      ['principal', 'B2-까지 2점이네요. 다음 주 부스 난이도를 조금 올립시다.'],
+      ['analyst', '삿포로 케이스는 이미 B1+로 올려 뒀습니다.']
+    ]
+  }
+];
+
+/* 혼자 자리에서 일어나 오피스 곳곳을 도는 동선 */
+var SOLO_TRIPS = [
+  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: '음, WEEK 6은 난이도를 한 단계 올려야겠네.' },
+  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '이자카야 3번 줄, 너무 길었지. 자르자.' },
+  { id: 'tutor', spot: [23.0, 18.55], place: '🎙️ 부스 3번 앞', dur: 9, say: '마이크 게인 확인하고 올게요.' },
+  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '전치사 오류가 또 올라왔네. 패턴으로 묶자.' },
+  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '밤 9시, 또박또박. 열 번만 더 연습하자.' },
+  { id: 'concierge', spot: [15.4, 3.4], place: '🛎️ 입구 로비', dur: 9, say: '이투니님 오시면 바로 접견실로 모셔야지.' }
 ];
 
 /* ============================================================
@@ -2259,25 +2419,208 @@ var TVE = window.TVE || {};
     BOOTHS.forEach(function (b) { labelFor(b.id, b.x + b.w / 2, b.y + b.d + 0.5, 0.06, '🎙️ 부스 ' + b.n, '', '#7B4A22'); });
   }
 
-  var STAFF_POS = {
+  var STAFF_POS = (typeof STAFF_HOME !== 'undefined' && STAFF_HOME) ? STAFF_HOME : {
     principal: [5.2, 4.4], scenario: [7.3, 23.0], tutor: [18.8, 16.9],
     analyst: [3.4, 20.0], phone: [30.8, 22.6], concierge: [29.2, 5.6]
   };
   var userPos = { x: 17.0, y: 2.6, z: 0, moving: false, path: [], t: 0, face: 1, bob: 0 };
   var hover = null;
 
+  /* ============================================================
+     자율 이동 + 자유 토의 엔진
+     직원은 홈 좌석 → (A* 경로) → 모임 자리 → 릴레이 말풍선 → 복귀
+     ============================================================ */
+  var AGENT = {}, TALK = { active: [], idx: 0, cool: 3.2 };
+  var TALK_LOG = [];
+  var BUBBLE_BOXES = [];
+
+  function staffName(id) { for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === id) return STAFF[i].name || STAFF[i].en; return id; }
+  function staffColor(id) { for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === id) return STAFF[i].color; return '#8A5A2B'; }
+
+  function initAgents() {
+    AGENT = {};
+    STAFF.forEach(function (st) {
+      var h = (STAFF_HOME && STAFF_HOME[st.id]) || STAFF_POS[st.id] || [FLOOR.w / 2, FLOOR.d / 2];
+      AGENT[st.id] = {
+        id: st.id, x: h[0], y: h[1], home: [h[0], h[1]], path: [], walking: false,
+        speed: 2.0 + Math.random() * 0.55, bob: Math.random() * 6.283, face: 1,
+        group: null, solo: false, soloT: 0, soloCool: 5 + Math.random() * 16,
+        place: null, say: null, sayT: 0, sayDur: 3, onArrive: null
+      };
+    });
+  }
+  function staffPos(id) {
+    var a = AGENT[id];
+    return a ? [a.x, a.y] : (STAFF_POS[id] || null);
+  }
+
+  function stepAgent(a, dt) {
+    if (!a.path.length) return false;
+    var tgt = a.path[0], dx = tgt.x - a.x, dy = tgt.y - a.y;
+    var d = Math.hypot(dx, dy), sp = a.speed * dt;
+    a.bob += dt * 9.5;
+    if (d <= sp) {
+      a.x = tgt.x; a.y = tgt.y; a.path.shift();
+      if (!a.path.length) {
+        a.walking = false; a.bob = 0;
+        if (a.onArrive) { var cb = a.onArrive; a.onArrive = null; cb(a); }
+      }
+    } else {
+      a.x += dx / d * sp; a.y += dy / d * sp;
+      a.face = (dx - dy) >= 0 ? 1 : -1;
+    }
+    return true;
+  }
+  function staffWalk(a, tx, ty, cb) {
+    if (!a) return false;
+    var path = findPath(a.x, a.y, tx, ty);
+    if (!path || !path.length) { if (cb) cb(a); return false; }
+    a.path = path; a.walking = true; a.onArrive = cb || null;
+    return true;
+  }
+  function talkSpot(g, i) { return g.spots[Math.min(i, g.spots.length - 1)]; }
+  function faceSet(g) {
+    var cx = 0, cy = 0, n = 0;
+    g.ids.forEach(function (id) { var a = AGENT[id]; if (a) { cx += a.x; cy += a.y; n++; } });
+    if (!n) return;
+    cx /= n; cy /= n;
+    g.ids.forEach(function (id) {
+      var a = AGENT[id]; if (!a) return;
+      a.face = ((cx - a.x) - (cy - a.y)) >= 0 ? 1 : -1;
+    });
+  }
+
+  function pushLog(e) {
+    TALK_LOG.push(e);
+    if (TALK_LOG.length > 40) TALK_LOG.shift();
+    if (typeof TVE.onLog === 'function') { try { TVE.onLog(e); } catch (err) { } }
+  }
+  function sayLine(t, line) {
+    if (!line) return;
+    var a = AGENT[line[0]]; if (!a) return;
+    t.speaker = line[0]; t.text = line[1];
+    a.say = line[1]; a.sayT = 3.0; a.sayDur = 3.0;
+    pushLog({ id: line[0], who: staffName(line[0]), color: staffColor(line[0]), text: line[1], place: t.g.place });
+  }
+
+  function launchTalk(g) {
+    var t = { g: g, phase: 'walk', t: 0, dur: Math.max(9, g.lines.length * 3.0 + 1.8), line: -1, speaker: null, text: '' };
+    g.ids.forEach(function (id, i) {
+      var a = AGENT[id]; if (!a) return;
+      releaseSolo(a);
+      a.group = g.id; a.say = null; a.sayT = 0; a.place = g.place;
+      var sp = talkSpot(g, i);
+      staffWalk(a, sp[0], sp[1]);
+    });
+    TALK.active.push(t);
+  }
+  function tryStartTalk() {
+    if (TALK.active.length >= 2) { TALK.cool = 1.0; return; }
+    for (var tries = 0; tries < TALK_GROUPS.length; tries++) {
+      var g = TALK_GROUPS[(TALK.idx + tries) % TALK_GROUPS.length];
+      var ok = true;
+      g.ids.forEach(function (id) { var a = AGENT[id]; if (!a || a.group) ok = false; });
+      if (!ok) continue;
+      var clash = false;
+      TALK.active.forEach(function (t2) {
+        var p0 = talkSpot(t2.g, 0), p1 = talkSpot(g, 0);
+        if (Math.hypot(p0[0] - p1[0], p0[1] - p1[1]) < 4.2) clash = true;
+      });
+      if (clash) continue;
+      TALK.idx = (TALK.idx + tries + 1) % TALK_GROUPS.length;
+      launchTalk(g);
+      TALK.cool = 3.2 + Math.random() * 3.4;
+      return;
+    }
+    TALK.cool = 1.6;
+  }
+  function updateTalks(dt) {
+    for (var i = TALK.active.length - 1; i >= 0; i--) {
+      var t = TALK.active[i], g = t.g;
+      t.t += dt;
+      if (t.phase === 'walk') {
+        var arrived = true;
+        g.ids.forEach(function (id, k) {
+          var a = AGENT[id]; if (!a) return;
+          var sp = talkSpot(g, k);
+          if (a.path.length || Math.hypot(a.x - sp[0], a.y - sp[1]) > 0.55) arrived = false;
+        });
+        if (arrived || t.t > 15) { t.phase = 'talk'; t.t = 0; t.line = -1; faceSet(g); }
+      } else if (t.phase === 'talk') {
+        var li = Math.floor(t.t / 3.0);
+        if (li !== t.line && li < g.lines.length) { t.line = li; sayLine(t, g.lines[li]); }
+        if (t.t >= t.dur) {
+          t.phase = 'back'; t.t = 0;
+          g.ids.forEach(function (id) {
+            var a = AGENT[id]; if (!a) return;
+            a.group = null; a.say = null; a.sayT = 0;
+            var h = a.home;
+            staffWalk(a, h[0], h[1], function (ag) { ag.place = null; });
+          });
+        }
+      } else if (t.t > 9) {
+        TALK.active.splice(i, 1);
+        TALK.cool = Math.min(TALK.cool, 1.0 + Math.random() * 3.0);
+      }
+    }
+    TALK.cool -= dt;
+    if (TALK.cool <= 0) tryStartTalk();
+  }
+  function updateSolo(dt) {
+    SOLO_TRIPS.forEach(function (s) {
+      var a = AGENT[s.id]; if (!a || a.group) return;
+      if (a.solo) {
+        if (!a.path.length) {
+          a.soloT += dt;
+          if (a.soloT > (s.dur || 9)) { a.solo = false; a.place = null; staffWalk(a, a.home[0], a.home[1]); }
+        }
+        return;
+      }
+      a.soloCool -= dt;
+      if (a.soloCool > 0 || a.path.length) return;
+      a.solo = true; a.soloT = 0; a.place = s.place; a.soloCool = 32 + Math.random() * 34;
+      staffWalk(a, s.spot[0], s.spot[1], function (ag) { ag.say = s.say; ag.sayT = 4.6; ag.sayDur = 4.6; });
+    });
+  }
+  function releaseSolo(a) {
+    if (!a) return;
+    if (a.solo) { a.solo = false; a.place = null; a.path = []; a.walking = false; a.onArrive = null; }
+  }
+  function updateStaff(dt) {
+    var moved = false;
+    Object.keys(AGENT).forEach(function (id) {
+      var a = AGENT[id];
+      if (stepAgent(a, dt)) moved = true;
+      if (a.sayT > 0) a.sayT = Math.max(0, a.sayT - dt);
+    });
+    updateTalks(dt);
+    updateSolo(dt);
+    if (moved) rebuildHotspots();
+  }
+
   function drawStaffPin(st) {
-    var pos = STAFF_POS[st.id]; if (!pos) return;
+    var pos = staffPos(st.id); if (!pos) return;
+    var ag = AGENT[st.id] || { bob: 0, path: [], face: 1 };
     var p = P(pos[0], pos[1], 0);
     var s = cam.s;
     var baseR = Math.min(22, Math.max(13, 28 * s));
-    var topY = p.y - 2.3 * ZH * s - baseR * 0.4;
+    var walking = !!(ag.path && ag.path.length);
+    var step = walking ? Math.sin(ag.bob) : 0;
+    var bobY = walking ? Math.abs(step) * 2.8 * s : Math.sin(ag.bob * 0.45) * 0.9 * s;
+    var topY = p.y - 2.3 * ZH * s - baseR * 0.4 - bobY;
     /* shadow */
     ctx.save(); ctx.globalAlpha = .16;
     ctx.beginPath(); ctx.ellipse(p.x, p.y, baseR * .52, baseR * .26, 0, 0, Math.PI * 2);
     ctx.fillStyle = '#2B1B0E'; ctx.filter = 'blur(2px)'; ctx.fill(); ctx.filter = 'none'; ctx.restore();
+    /* 다리 (걸을 때만 보이는 짧은 스텝) */
+    if (walking) {
+      var legH = 8.5 * s, sw = step * 3.2 * s;
+      ctx.strokeStyle = '#3B4046'; ctx.lineWidth = Math.max(1.5, 2.4 * s); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(p.x - 2.1 * s, p.y - legH); ctx.lineTo(p.x - 2.1 * s + sw, p.y - 1); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(p.x + 2.1 * s, p.y - legH); ctx.lineTo(p.x + 2.1 * s - sw, p.y - 1); ctx.stroke();
+    }
     /* stem */
-    ctx.beginPath(); ctx.moveTo(p.x, p.y - 2); ctx.lineTo(p.x, topY + baseR * .8);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y - (walking ? 8 * s : 2)); ctx.lineTo(p.x, topY + baseR * .8);
     ctx.strokeStyle = 'rgba(40,30,20,.30)'; ctx.lineWidth = 1.4; ctx.stroke();
     /* ring */
     ctx.beginPath(); ctx.arc(p.x, topY, baseR + 2.6, 0, Math.PI * 2);
@@ -2285,14 +2628,15 @@ var TVE = window.TVE || {};
     ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     ctx.beginPath(); ctx.arc(p.x, topY, baseR + 2.6, 0, Math.PI * 2);
     ctx.strokeStyle = st.color; ctx.lineWidth = hover === st.id ? 3 : 2; ctx.stroke();
-    /* portrait */
+    /* portrait — 걸음에 맞춰 아주 살짝 기운다 */
     var img = PORTRAIT_IMGS[st.photo];
     ctx.save(); ctx.beginPath(); ctx.arc(p.x, topY, baseR, 0, Math.PI * 2); ctx.clip();
+    ctx.translate(p.x, topY); ctx.rotate(walking ? step * 0.045 * (ag.face || 1) : 0);
     if (img && img.complete && img.naturalWidth) {
       var sc = Math.max((baseR * 2) / img.naturalWidth, (baseR * 2) / img.naturalHeight) * 1.16;
       var dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
-      ctx.drawImage(img, p.x - dw / 2, topY - dh / 2 - dh * 0.02, dw, dh);
-    } else { ctx.fillStyle = '#EADFCB'; ctx.fillRect(p.x - baseR, topY - baseR, baseR * 2, baseR * 2); }
+      ctx.drawImage(img, -dw / 2, -dh / 2 - dh * 0.02, dw, dh);
+    } else { ctx.fillStyle = '#EADFCB'; ctx.fillRect(-baseR, -baseR, baseR * 2, baseR * 2); }
     ctx.restore();
     /* role dot */
     ctx.beginPath(); ctx.arc(p.x + baseR * .72, topY + baseR * .66, Math.max(4, baseR * .2), 0, Math.PI * 2);
@@ -2362,14 +2706,127 @@ var TVE = window.TVE || {};
     ctx.fillText(txt, p.x, ty + (fs + 8) / 2 + .5);
   }
 
+  /* ---------- 말풍선 (토의 릴레이 · 혼잣말) ---------- */
+  function wrapBubble(text, maxW, font) {
+    ctx.font = font;
+    var words = String(text).split(/\s+/), rows = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var cand = cur ? cur + ' ' + words[i] : words[i];
+      if (ctx.measureText(cand).width > maxW && cur) {
+        rows.push(cur);
+        cur = words[i];
+        if (rows.length === 2) {
+          var rest = words.slice(i).join(' ');
+          while (rest.length > 1 && ctx.measureText(rest + '…').width > maxW) rest = rest.slice(0, -1);
+          rows.push(rest.replace(/[\s,·]$/, '') + '…');
+          return rows;
+        }
+      } else cur = cand;
+    }
+    if (cur) rows.push(cur);
+    return rows;
+  }
+
+  function drawBubbles() {
+    BUBBLE_BOXES = [];
+    var taken = [];
+    LABEL_BOXES.forEach(function (b) { taken.push({ x: b.x - 3, y: b.y - 3, w: b.w + 6, h: b.h + 14 }); });
+    STAFF.forEach(function (st) { var a = AGENT[st.id]; if (a) taken.push(staffPinBox(a)); });
+    var up = P(userPos.x, userPos.y, 0);
+    taken.push({ x: up.x - 16, y: up.y - 46, w: 32, h: 48 });
+
+    var list = [];
+    TALK.active.forEach(function (t) {
+      if (t.phase !== 'talk' || !t.speaker) return;
+      var a = AGENT[t.speaker];
+      if (a && a.say && a.sayT > 0) list.push({ a: a, text: a.say, who: staffName(t.speaker), color: staffColor(t.speaker), pri: 2 });
+    });
+    Object.keys(AGENT).forEach(function (id) {
+      var a = AGENT[id];
+      if (a.group || !a.say || a.sayT <= 0) return;
+      list.push({ a: a, text: a.say, who: staffName(id), color: staffColor(id), pri: 1 });
+    });
+    list.sort(function (p, q) { return q.pri - p.pri; });
+    list.forEach(function (it) { drawOneBubble(it, taken); });
+  }
+
+  function drawOneBubble(item, taken) {
+    var a = item.a, s = cam.s;
+    var p = P(a.x, a.y, 0);
+    var baseR = Math.min(22, Math.max(13, 28 * s));
+    var pinTop = p.y - 2.3 * ZH * s - baseR * 0.4 - baseR + 2;
+    var maxW = isMobile ? Math.min(196, W * 0.66) : Math.min(232, W * 0.44);
+    var fs = Math.max(10.4, Math.min(12.4, 11.4 * s / 0.55));
+    var font = '800 ' + fs.toFixed(1) + 'px ' + FONT;
+    var rows = wrapBubble(item.text, maxW, font);
+    var lh = fs * 1.44;
+    var nameFs = Math.max(8.6, fs * 0.8);
+    ctx.font = font;
+    var tw = 0;
+    rows.forEach(function (r) { tw = Math.max(tw, ctx.measureText(r).width); });
+    ctx.font = '900 ' + nameFs.toFixed(1) + 'px ' + FONT;
+    tw = Math.max(tw, ctx.measureText(item.who).width + 6);
+    var padX = 11, padT = 7, padB = 9, gapN = 4;
+    var w = Math.min(maxW + padX * 2, tw + padX * 2);
+    var h = padT + nameFs + gapN + rows.length * lh + padB;
+    var alpha = Math.max(0, Math.min(1, Math.min((a.sayDur - a.sayT) * 4, a.sayT * 2.6)));
+    if (alpha <= 0.02) return;
+    var baseX = Math.max(6, Math.min(W - w - 6, p.x - w / 2));
+    var baseY = pinTop - h - 10;
+    var placed = null;
+    for (var k = 0; k < 5 && !placed; k++) {
+      var cand = { x: baseX, y: baseY - k * (h + 6), w: w, h: h };
+      if (cand.y < 6) break;
+      var bad = false;
+      for (var i = 0; i < taken.length && !bad; i++) if (rectsHit(cand, taken[i])) bad = true;
+      for (var j = 0; j < BUBBLE_BOXES.length && !bad; j++) if (rectsHit(cand, BUBBLE_BOXES[j])) bad = true;
+      if (!bad) placed = cand;
+    }
+    if (!placed) return;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = 'rgba(50,32,14,.22)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+    ctx.beginPath(); roundRect(placed.x, placed.y, placed.w, placed.h, 12);
+    ctx.fillStyle = 'rgba(255,252,244,.97)'; ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.globalAlpha = alpha * .75;
+    ctx.strokeStyle = item.color; ctx.lineWidth = 1.3; ctx.stroke();
+    ctx.globalAlpha = alpha;
+    /* tail */
+    var tx = Math.max(placed.x + 14, Math.min(placed.x + placed.w - 14, p.x));
+    ctx.beginPath();
+    ctx.moveTo(tx - 5, placed.y + placed.h - 1);
+    ctx.lineTo(tx + 5, placed.y + placed.h - 1);
+    ctx.lineTo(tx, placed.y + placed.h + 7);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255,252,244,.97)'; ctx.fill();
+    var gapY = placed.y + placed.h + 7;
+    if (gapY < pinTop - 6) {
+      ctx.beginPath(); ctx.moveTo(tx, gapY); ctx.lineTo(p.x, pinTop - 2);
+      ctx.strokeStyle = 'rgba(120,90,55,.34)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.font = '900 ' + nameFs.toFixed(1) + 'px ' + FONT;
+    ctx.fillStyle = item.color;
+    ctx.fillText(item.who, placed.x + padX, placed.y + padT);
+    ctx.font = font; ctx.fillStyle = '#33281C';
+    for (var r = 0; r < rows.length; r++) ctx.fillText(rows[r], placed.x + padX, placed.y + padT + nameFs + gapN + r * lh);
+    ctx.restore();
+    BUBBLE_BOXES.push({ x: placed.x, y: placed.y, w: placed.w, h: placed.h, id: a.id, text: item.text });
+  }
+
+  function staffPinBox(a) {
+    var p = P(a.x, a.y, 0);
+    var br = Math.min(22, Math.max(13, 28 * cam.s));
+    var topY = p.y - 2.3 * ZH * cam.s - br * 0.4;
+    return { x: p.x - br, y: topY - br, w: br * 2, h: br * 2 + 26 };
+  }
   function staffScreenBoxes() {
     var out = [];
     STAFF.forEach(function (st) {
-      var pos = STAFF_POS[st.id]; if (!pos) return;
-      var p = P(pos[0], pos[1], 0);
-      var br = Math.min(22, Math.max(13, 28 * cam.s));
-      var topY = p.y - 2.3 * ZH * cam.s - br * 0.4;
-      out.push({ x: p.x - br, y: topY - br, w: br * 2, h: br * 2 + 24 });
+      var a = AGENT[st.id]; if (!a) return;
+      out.push(staffPinBox(a));
     });
     return out;
   }
@@ -2438,10 +2895,10 @@ var TVE = window.TVE || {};
       HOT.push({ type: 'booth', id: b.id, x: p.x, y: p.y, r: Math.max(24, 52 * cam.s) });
     });
     STAFF.forEach(function (st) {
-      var pos = STAFF_POS[st.id]; if (!pos) return;
-      var p = P(pos[0], pos[1], 0);
+      var a = AGENT[st.id]; if (!a) return;
+      var p = P(a.x, a.y, 0);
       var baseR = Math.min(22, Math.max(13, 28 * cam.s));
-      HOT.push({ type: 'staff', id: st.id, x: p.x, y: p.y - 2.3 * ZH * cam.s - baseR * 0.4, r: baseR + 6 });
+      HOT.push({ type: 'staff', id: st.id, x: p.x, y: p.y - 2.3 * ZH * cam.s - baseR * 0.4, r: baseR + 7 });
     });
     LABELS.forEach(function (l) {
       var p = P(l.x, l.y, l.z);
@@ -2615,15 +3072,19 @@ var TVE = window.TVE || {};
   function loop(ts) {
     var dt = Math.min(0.05, (ts - last) / 1000 || 0.016); last = ts;
     updateUser(dt);
+    updateStaff(dt);
     if (sceneDirty) drawScene();
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(SC, 0, 0, W, H);
     drawLabels();
     /* staff sorted by depth */
-    STAFF.slice().sort(function (a, b) { return (STAFF_POS[a.id][0] + STAFF_POS[a.id][1]) - (STAFF_POS[b.id][0] + STAFF_POS[b.id][1]); })
-      .forEach(function (st) { drawStaffPin(st); });
+    STAFF.slice().sort(function (a, b) {
+      var pa = staffPos(a.id) || [0, 0], pb = staffPos(b.id) || [0, 0];
+      return (pa[0] + pa[1]) - (pb[0] + pb[1]);
+    }).forEach(function (st) { drawStaffPin(st); });
     drawUser();
+    drawBubbles();
     requestAnimationFrame(loop);
   }
 
@@ -2730,8 +3191,8 @@ var TVE = window.TVE || {};
     } else if (hit.type === 'staff') {
       var st = staffById(hit.id);
       if (st) {
-        var pos = STAFF_POS[st.id];
-        walkTo(pos[0], pos[1] + 0.9);
+        var pos = staffPos(st.id);
+        if (pos) walkTo(pos[0], pos[1] + 0.9);
         if (window.TVEOPEN) TVEOPEN.staff(hit.id);
       }
     } else if (hit.type === 'label') {
@@ -2783,11 +3244,9 @@ var TVE = window.TVE || {};
     var boxes = LABEL_BOXES.map(function (b) { return { id: b.id, x: b.x, y: b.y, w: b.w, h: b.h }; });
     var staffBoxes = [];
     STAFF.forEach(function (st) {
-      var pos = STAFF_POS[st.id]; if (!pos) return;
-      var p = P(pos[0], pos[1], 0);
-      var baseR = Math.min(22, Math.max(13, 28 * cam.s));
-      var topY = p.y - 2.3 * ZH * cam.s - baseR * 0.4;
-      staffBoxes.push({ id: st.id, x: p.x - baseR, y: topY - baseR, w: baseR * 2, h: baseR * 2 + 24 });
+      var a = AGENT[st.id]; if (!a) return;
+      var bb = staffPinBox(a);
+      staffBoxes.push({ id: st.id, x: bb.x, y: bb.y, w: bb.w, h: bb.h });
     });
     function hit(a, b) { return !(a.x + a.w < b.x || a.x > b.x + b.w || a.y + a.h < b.y || a.y > b.y + b.h); }
     var pairs = [], cross = [], outside = [];
@@ -2799,10 +3258,68 @@ var TVE = window.TVE || {};
     return { labels: boxes, staff: staffBoxes, labelOverlap: pairs, labelStaffOverlap: cross, outside: outside, w: W, h: H, s: cam.s };
   };
 
+  /* ---------- 검수용 진단 ---------- */
+  TVE.diag = function () {
+    function free(x, y) { var c = toCell(x, y); return walkable(c.gx, c.gy); }
+    var spots = [], bad = [];
+    TALK_GROUPS.forEach(function (g) {
+      g.spots.forEach(function (sp, i) {
+        var ok = free(sp[0], sp[1]);
+        spots.push({ g: g.id, i: i, x: sp[0], y: sp[1], ok: ok });
+        if (!ok) bad.push(g.id + '#' + i);
+      });
+    });
+    SOLO_TRIPS.forEach(function (s) {
+      var ok = free(s.spot[0], s.spot[1]);
+      spots.push({ solo: s.id, x: s.spot[0], y: s.spot[1], ok: ok });
+      if (!ok) bad.push('solo:' + s.id);
+    });
+    var homes = Object.keys(AGENT).map(function (id) {
+      var a = AGENT[id], ok = free(a.home[0], a.home[1]);
+      if (!ok) bad.push('home:' + id);
+      return { id: id, x: a.home[0], y: a.home[1], ok: ok };
+    });
+    var ag = Object.keys(AGENT).map(function (id) {
+      var a = AGENT[id];
+      return { id: id, x: +a.x.toFixed(2), y: +a.y.toFixed(2), walking: !!a.path.length, group: a.group, solo: a.solo, place: a.place };
+    });
+    var bubbles = BUBBLE_BOXES.map(function (b) { return { id: b.id, x: b.x, y: b.y, w: b.w, h: b.h, text: b.text }; });
+    var bOverlap = [], bLabel = [], bStaff = [];
+    function hit(a, b) { return !(a.x + a.w < b.x || a.x > b.x + b.w || a.y + a.h < b.y || a.y > b.y + b.h); }
+    for (var i = 0; i < bubbles.length; i++) {
+      for (var j = i + 1; j < bubbles.length; j++) if (hit(bubbles[i], bubbles[j])) bOverlap.push([bubbles[i].id, bubbles[j].id]);
+      for (var k = 0; k < LABEL_BOXES.length; k++) if (hit(bubbles[i], LABEL_BOXES[k])) bLabel.push([bubbles[i].id, LABEL_BOXES[k].id]);
+    }
+    var staffBoxes = STAFF.map(function (st) { var a = AGENT[st.id]; return a ? { id: st.id, box: staffPinBox(a) } : null; }).filter(Boolean);
+    for (var n = 0; n < bubbles.length; n++) for (var q = 0; q < staffBoxes.length; q++) if (hit(bubbles[n], staffBoxes[q].box)) bStaff.push([bubbles[n].id, staffBoxes[q].id]);
+    return {
+      badSpots: bad, spots: spots, homes: homes, agents: ag, bubbles: bubbles,
+      bubbleOverlap: bOverlap, bubbleLabelOverlap: bLabel, bubbleStaffOverlap: bStaff,
+      talks: TALK.active.map(function (t) { return { id: t.g.id, phase: t.phase, line: t.line, place: t.g.place }; }),
+      log: TALK_LOG.slice(-6).map(function (e) { return e.place + ' · ' + e.who + ': ' + e.text; })
+    };
+  };
+  TVE.staffPos = staffPos;
+  TVE.staffStatus = function (id) {
+    var a = AGENT[id]; if (!a) return null;
+    if (a.group) {
+      var g = null, ph = 'walk';
+      TALK.active.forEach(function (t) { if (t.g.id === a.group) { g = t.g; ph = t.phase; } });
+      var others = g ? g.ids.filter(function (x) { return x !== id; }).map(staffName) : [];
+      return { kind: ph === 'talk' ? 'talk' : 'gather', place: g ? g.place : a.place, others: others,
+        text: (g ? g.place : a.place) + '에서 ' + others.join(' · ') + (ph === 'talk' ? ' 님과 토의 중' : ' 님에게 가는 중') };
+    }
+    if (a.solo) return { kind: 'solo', place: a.place, text: (a.place || '오피스') + '에서 작업 중' };
+    if (a.path.length) return { kind: 'move', place: a.place, text: '좌석으로 이동 중' };
+    return { kind: 'home', text: '홈 좌석에서 작업 중' };
+  };
+  TVE.talkLog = function () { return TALK_LOG.slice(); };
+
   function boot() {
     preload();
     buildProps();
     buildLabels();
+    initAgents();
     resize();
     applyCam();
     rebuildHotspots();
@@ -3098,16 +3615,43 @@ var TVE = window.TVE || {};
   /* ============================================================
      STAFF
      ============================================================ */
+  var talkEntries = [];
+  function pushTalk(e) {
+    if (!e) return;
+    talkEntries.push(e);
+    if (talkEntries.length > 30) talkEntries.shift();
+    var who = $('talkWho'), line = $('talkLine');
+    if (who) who.textContent = e.place + ' · ' + e.who;
+    if (line) line.textContent = e.text;
+    var f = $('talkFeed');
+    if (f) { f.classList.remove('pop'); void f.offsetWidth; f.classList.add('pop'); }
+    if ($('talkWrap') && $('talkWrap').classList.contains('on')) renderTalkLog();
+  }
+  function renderTalkLog() {
+    var box = $('talkLogList'); if (!box) return;
+    if (!talkEntries.length) {
+      box.innerHTML = '<div class="emp">직원들이 아직 자리로 돌아가는 중입니다…</div>';
+      return;
+    }
+    box.innerHTML = talkEntries.slice(-24).reverse().map(function (e) {
+      return '<div class="lg"><span class="p">' + esc((e.place || '').replace(/^[^ ]+\s/, '')) + '</span>' +
+        '<span class="n">' + esc(e.who) + '</span><span class="t">' + esc(e.text) + '</span></div>';
+    }).join('');
+  }
+
   function openStaff(id) {
     var st = staffById(id); if (!st) return;
     var role = st.role;
+    var live = (window.TVE && TVE.staffStatus) ? TVE.staffStatus(id) : null;
+    var liveHtml = '<div class="liveNow"><span class="d"></span><span>' +
+      (live ? esc(live.text) : '홈 좌석에서 작업 중') + '</span></div>';
     show({
       view: 'staff', kicker: 'VIP SQUAD · ' + (st.enRole || '').toUpperCase(),
       title: st.emoji + ' ' + (st.name || st.en) + (st.name ? ' <em style="font-style:normal;font-size:12px;color:var(--muted)">' + st.en + '</em>' : ''),
       sub: role + ' · ' + st.tag,
       body: '<div class="staffHero"><img src="' + PORTRAITS[st.photo] + '" alt="">' +
         '<div class="tx"><div class="r">' + st.role + '</div><div class="n">' + (st.name || st.en) + '<em>' + st.en + '</em></div>' +
-        '<div class="b">' + st.bio + '</div></div></div>' +
+        '<div class="b">' + st.bio + '</div></div></div>' + liveHtml +
         '<div class="kv" style="margin-top:13px">' + st.stats.map(function (s) {
           return '<div class="c"><div class="l">' + s[0] + '</div><div class="v">' + s[1] + '</div></div>';
         }).join('') + '</div>' +
@@ -3779,6 +4323,16 @@ var TVE = window.TVE || {};
     renderSide();
     TVE.boot();
     window.TVEOPEN = { room: openRoom, booth: openBooth, staff: openStaff };
+    TVE.onLog = pushTalk;
+    if ($('talkFeed')) {
+      $('talkFeed').onclick = function () {
+        var wrap = $('talkWrap');
+        wrap.classList.toggle('on');
+        var on = wrap.classList.contains('on');
+        $('talkCk').textContent = on ? '접기 ⌃' : '로그 ›';
+        if (on) renderTalkLog();
+      };
+    }
 
     $('vipCard').onclick = openPlan;
     $('mMemberChip').onclick = openPlan;
