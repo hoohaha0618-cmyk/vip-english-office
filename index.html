@@ -1158,7 +1158,7 @@ var TALK_GROUPS = [
   {
     id: 'sapporo-boost', place: '🌳 바이오필릭 아트리움',
     ids: ['principal', 'scenario'],
-    spots: [[14.7, 9.85], [17.0, 10.5]],
+    spots: [[14.2, 9.6], [17.4, 10.8]],
     lines: [
       ['principal', '유진 씨, 다음 주 삿포로 여행이랑 공항 라운지 시나리오 비중 더 올려야겠어요!'],
       ['scenario', '네 원장님, 이자카야 주문 편도 방금 추가해 뒀습니다 ㅎㅎ'],
@@ -1170,7 +1170,7 @@ var TALK_GROUPS = [
   {
     id: 'phone-nine', place: '☕ 프리토킹 라운지',
     ids: ['tutor', 'phone'],
-    spots: [[27.6, 21.45], [30.1, 21.45]],
+    spots: [[27.3, 21.5], [30.4, 21.5]],
     lines: [
       ['tutor', '시우 님, 오늘 밤 9시 전화 테스트엔 “Is there a quiet corner?” 응용해 볼까요?'],
       ['phone', '좋아요! 천천히 또박또박 10분 맞춰서 가시죠!'],
@@ -1182,7 +1182,7 @@ var TALK_GROUPS = [
   {
     id: 'level-b2', place: '🗣️ 커리큘럼·분석실',
     ids: ['analyst', 'concierge'],
-    spots: [[3.4, 23.5], [6.1, 23.5]],
+    spots: [[3.2, 23.6], [6.4, 23.6]],
     lines: [
       ['analyst', '실장님, 이투니님 최근 테스트 B1+에서 B2- 턱밑까지 올라오셨어요!'],
       ['concierge', '오, 이번 목요일 주간 상담 때 원장님께 바로 말씀드려야겠네요!'],
@@ -1193,7 +1193,7 @@ var TALK_GROUPS = [
   {
     id: 'coffee-smalltalk', place: '☕ 프리토킹 라운지',
     ids: ['scenario', 'tutor', 'phone'],
-    spots: [[27.4, 22.7], [30.2, 22.7], [28.8, 23.9]],
+    spots: [[27.2, 22.6], [30.4, 22.7], [28.8, 24.0]],
     lines: [
       ['phone', '커피 한 잔 하실래요? 오늘 원두 바뀌었어요.'],
       ['tutor', '플랫화이트요. 아, 시우 님 목소리 톤은 전화에 딱이에요.'],
@@ -1206,7 +1206,7 @@ var TALK_GROUPS = [
   {
     id: 'booth-check', place: '🌳 아트리움 · 부스 앞',
     ids: ['tutor', 'scenario'],
-    spots: [[15.2, 17.25], [17.4, 17.25]],
+    spots: [[14.8, 17.3], [17.8, 17.3]],
     lines: [
       ['tutor', '부스 2번 마이크 게인이 좀 낮은 것 같아요.'],
       ['scenario', '지난주에 제가 확인했는데… 다시 볼까요?'],
@@ -1217,7 +1217,7 @@ var TALK_GROUPS = [
   {
     id: 'weekly-agenda', place: '🤝 VIP 접견실',
     ids: ['principal', 'concierge'],
-    spots: [[27.6, 5.8], [30.2, 5.8]],
+    spots: [[27.3, 5.9], [30.5, 5.9]],
     lines: [
       ['concierge', '원장님, 이번 주 상담 아젠다 정리했습니다.'],
       ['principal', '고마워요. B2- 근처라는 얘기부터 보고 싶네요.'],
@@ -1228,7 +1228,7 @@ var TALK_GROUPS = [
   {
     id: 'izakaya-v2', place: '🌳 바이오필릭 아트리움',
     ids: ['scenario', 'tutor', 'analyst'],
-    spots: [[19.1, 9.5], [20.6, 11.1], [18.8, 12.6]],
+    spots: [[19.0, 9.4], [20.9, 11.2], [18.6, 12.8]],
     lines: [
       ['scenario', '삿포로 이자카야 대본 v2 다듬었는데, 한번 봐 주실래요?'],
       ['tutor', '네. “What would you recommend with this sake?” 좋네요.'],
@@ -1240,7 +1240,7 @@ var TALK_GROUPS = [
   {
     id: 'report-curve', place: '👑 VIP 원장실',
     ids: ['principal', 'analyst'],
-    spots: [[4.0, 5.5], [6.4, 5.5]],
+    spots: [[4.2, 5.6], [7.0, 5.6]],
     lines: [
       ['principal', '도현 씨, 이번 주 곡선 한번 보여 줄래요?'],
       ['analyst', '네, 최근 6일 평균 72점이고 상승폭은 +8점입니다.'],
@@ -2729,11 +2729,12 @@ var TVE = window.TVE || {};
 
   function drawBubbles() {
     BUBBLE_BOXES = [];
-    var labelBoxes = [], pinBoxes = [];
-    LABEL_BOXES.forEach(function (b) { labelBoxes.push({ x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 8 }); });
-    STAFF.forEach(function (st) { var a = AGENT[st.id]; if (a) pinBoxes.push({ id: st.id, b: staffPinBox(a) }); });
+    var soft = [], hard = [];
+    LABEL_BOXES.forEach(function (b) { soft.push({ x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 8 }); });
+    var pins = [];
+    STAFF.forEach(function (st) { var a = AGENT[st.id]; if (a) pins.push({ id: st.id, b: staffPinBox(a) }); });
     var up = P(userPos.x, userPos.y, 0);
-    var userBox = { x: up.x - 16, y: up.y - 46, w: 32, h: 48 };
+    hard.push({ x: up.x - 16, y: up.y - 46, w: 32, h: 48 });
 
     var list = [];
     TALK.active.forEach(function (t) {
@@ -2748,14 +2749,13 @@ var TVE = window.TVE || {};
     });
     list.sort(function (p, q) { return q.pri - p.pri; });
     list.forEach(function (it) {
-      /* 말하는 사람 자기 핀은 장애물로 보지 않는다 (말꼬리가 가리키는 자리) */
-      var avoid = labelBoxes.concat([userBox]);
-      pinBoxes.forEach(function (pb) { if (pb.id !== it.a.id) avoid.push(pb.b); });
-      drawOneBubble(it, avoid);
+      var hb = [];
+      pins.forEach(function (pb) { if (pb.id !== it.a.id) hb.push(pb.b); });
+      drawOneBubble(it, hard.concat(hb), soft);
     });
   }
 
-  function drawOneBubble(item, taken) {
+  function drawOneBubble(item, hard, soft) {
     var a = item.a, s = cam.s;
     var p = P(a.x, a.y, 0);
     var baseR = Math.min(22, Math.max(13, 28 * s));
@@ -2778,20 +2778,24 @@ var TVE = window.TVE || {};
     if (alpha <= 0.02) return;
     var baseX = Math.max(6, Math.min(W - w - 6, p.x - w / 2));
     var baseY = pinTop - h - 10;
-    var cands = [{ x: baseX, y: baseY }, { x: baseX, y: baseY - (h + 6) }];
-    cands.push({ x: Math.max(6, Math.min(W - w - 6, baseX - w * 0.5)), y: baseY });
-    cands.push({ x: Math.max(6, Math.min(W - w - 6, baseX + w * 0.5)), y: baseY });
+    var cands = [{ x: baseX, y: baseY },
+      { x: Math.max(6, Math.min(W - w - 6, baseX - w * 0.5)), y: baseY },
+      { x: Math.max(6, Math.min(W - w - 6, baseX + w * 0.5)), y: baseY },
+      { x: baseX, y: baseY - (h + 6) }];
     for (var k2 = 2; k2 <= 4; k2++) cands.push({ x: baseX, y: baseY - k2 * (h + 6) });
     var placed = null;
-    for (var ci = 0; ci < cands.length && !placed; ci++) {
-      var cand = { x: cands[ci].x, y: cands[ci].y, w: w, h: h };
-      if (cand.y < 6) continue;
-      /* 모서리 살짝 겹치는 건 허용 (5px 여유) */
-      var test = { x: cand.x + 5, y: cand.y + 5, w: cand.w - 10, h: cand.h - 10 };
-      var bad = false;
-      for (var i = 0; i < taken.length && !bad; i++) if (rectsHit(test, taken[i])) bad = true;
-      for (var j = 0; j < BUBBLE_BOXES.length && !bad; j++) if (rectsHit(cand, BUBBLE_BOXES[j])) bad = true;
-      if (!bad) placed = cand;
+    /* 1차: 방 라벨까지 피한다 · 2차: 핀·유저·다른 말풍선만 피한다 (라벨은 잠시 가려도 좋다) */
+    for (var pass = 0; pass < 2 && !placed; pass++) {
+      for (var ci = 0; ci < cands.length && !placed; ci++) {
+        var cand = { x: cands[ci].x, y: cands[ci].y, w: w, h: h };
+        if (cand.y < 6) continue;
+        var test = { x: cand.x + 5, y: cand.y + 5, w: cand.w - 10, h: cand.h - 10 };
+        var bad = false;
+        for (var i = 0; i < hard.length && !bad; i++) if (rectsHit(test, hard[i])) bad = true;
+        if (!bad && pass === 0) for (var j = 0; j < soft.length && !bad; j++) if (rectsHit(test, soft[j])) bad = true;
+        for (var m = 0; m < BUBBLE_BOXES.length && !bad; m++) if (rectsHit(cand, BUBBLE_BOXES[m])) bad = true;
+        if (!bad) placed = cand;
+      }
     }
     if (!placed) return;
 
