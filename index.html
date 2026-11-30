@@ -1396,6 +1396,86 @@ var VIP_STROLL = [
   { place: '🛎️ 입구 로비', spot: [16.2, 3.6], say: '자, 오늘도 한 번 크게 말해 보자.' }
 ];
 
+/* ---------- 이투니님 자율 합류 대화 (전담 직원 6인) ----------
+   이투니님 아바타가 아트리움·아메리칸 커피바·프리토킹 라운지에서 직원과
+   마주 보고 커피를 마시며 스몰토크를 주고받는 장면.
+   ※ 실제 영어 부스 학습·레벨 테스트 진행은 여기서 건드리지 않는다(연출만).
+   lines: ['vip', 대사] 또는 [직원 id, 대사] */
+var VIP_SOCIAL = [
+  {
+    id: 'emma-coffee', place: '☕ 아메리칸 커피바', coffee: true, partner: 'tutor',
+    vipSpot: [29.2, 23.4], staffSpot: [29.2, 21.7],
+    lines: [
+      ['vip', 'Emma, 아이스 아메리카노 한 잔 마시고 공항 라운지 연습 가죠!'],
+      ['tutor', 'Perfect! 라운지에서 “Is there a quiet corner?”부터 시작해요.'],
+      ['vip', '좋아요. 막히면 한 문장만 천천히 말해 볼게요.'],
+      ['tutor', 'That’s the spirit. 커피 다 마시면 부스 1번에서 봬요.'],
+      ['vip', '커피값은 제가 낼게요 ㅎㅎ'],
+      ['tutor', 'Deal. 오늘 표현 하나만 확실히 가져가요.']
+    ]
+  },
+  {
+    id: 'claire-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'concierge',
+    vipSpot: [14.6, 10.0], staffSpot: [16.2, 10.0],
+    lines: [
+      ['vip', '이서연 실장님, 오늘 추천 부스 뭐예요?'],
+      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 2번, 역할극이에요.'],
+      ['vip', '삿포로 여행 전이라 이자카야 케이스가 좋겠네요.'],
+      ['concierge', '그럼 제가 부스 2번 대본을 이자카야로 바꿔 둘게요.'],
+      ['vip', '역시 실장님이 최고예요 ㅎㅎ'],
+      ['concierge', '1단계만 누르시면 나머지는 제가 옆에서 안내할게요.']
+    ]
+  },
+  {
+    id: 'james-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'principal',
+    vipSpot: [19.2, 9.4], staffSpot: [17.6, 10.2],
+    lines: [
+      ['vip', '원장님, 이번 주 상담 때 B2- 이야기 해 주세요.'],
+      ['principal', '물론이죠. 도현 씨 곡선 보니 2점만 더 오르면 B2-예요.'],
+      ['vip', '여행 가기 전에 그 얘기 들으면 자신감 생길 것 같아요.'],
+      ['principal', '그럼 이번 주는 라운지·호텔 케이스로만 갑시다.'],
+      ['vip', '좋아요. 무리하지 않고 매일 10분씩 할게요.'],
+      ['principal', '그게 제일 빠른 길입니다.']
+    ]
+  },
+  {
+    id: 'yuna-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'scenario',
+    vipSpot: [12.6, 10.6], staffSpot: [13.4, 12.0],
+    lines: [
+      ['vip', '유진 님, 삿포로 이자카야 케이스 잘 봤어요.'],
+      ['scenario', '감사해요! “What would you recommend with this sake?” 꼭 넣었어요.'],
+      ['vip', '이번 여행에서 진짜 써먹을 것 같아요 ㅎㅎ'],
+      ['scenario', '그럼 면세점·택시 케이스도 같은 난이도로 맞춰 둘게요.'],
+      ['vip', '좋아요, 욕심내지 말고 하루 한 케이스만요.'],
+      ['scenario', '그게 제일 오래 남더라고요.']
+    ]
+  },
+  {
+    id: 'daniel-coffee', place: '☕ 아메리칸 커피바', coffee: true, partner: 'analyst',
+    vipSpot: [30.4, 22.8], staffSpot: [30.4, 21.2],
+    lines: [
+      ['vip', '도현 님, 요즘 제 레벨 곡선 어때요?'],
+      ['analyst', '최근 6일 평균 72점, 상승폭 +8점입니다. B2-까지 2점이에요.'],
+      ['vip', '오, 커피 맛이 좋아서 그런가요 ㅋㅋ'],
+      ['analyst', 'ㅋㅋ 그럼 오늘도 한 잔 더 하시죠. 저는 숫자로 증명할게요.'],
+      ['vip', '전치사 실수만 줄이면 되죠?'],
+      ['analyst', '네, 그 패턴만 잡으면 바로 올라갑니다.']
+    ]
+  },
+  {
+    id: 'leo-coffee', place: '☕ 프리토킹 라운지', coffee: true, partner: 'phone',
+    vipSpot: [28.4, 23.4], staffSpot: [28.4, 21.8],
+    lines: [
+      ['vip', '시우 님, 오늘 밤 9시 전화 테스트 준비됐죠?'],
+      ['phone', '네! 오늘 주제는 이자카야예요. 천천히 또박또박 10분이면 돼요.'],
+      ['vip', '못 알아들으면 한국어로 풀어 달라고 해도 되죠?'],
+      ['phone', '물론이죠. 그 한마디가 오히려 실전에 도움이 돼요.'],
+      ['vip', '좋아요. 커피 한 잔 하고 저녁에 통화해요.'],
+      ['phone', '9시에 딱 걸게요!']
+    ]
+  }
+];
+
 /* ---------- 이서연 실장의 '오늘의 학습 순서' 3단계 ---------- */
 var GUIDE_STEPS = [
   { id: 'test', n: 1, emoji: '📊', title: '오늘의 레벨 체크', short: '레벨 체크', sub: '일일 레벨 테스트 · 3문제 약 3분' },
@@ -2702,11 +2782,13 @@ var TVE = window.TVE || {};
   }
   /* 사용자가 직접 방·부스·직원·바닥을 눌렀을 때는 잠시 자율 산책을 멈춘다 */
   function vipHold() {
+    if (vipSocial.phase) endVipSocial(true);      /* 사용자가 직접 조작하면 합류 대화는 정리 */
     vipAuto.cool = Math.max(vipAuto.cool, 11 + Math.random() * 5);
     vipAuto.wait = 0;
   }
   function updateVipStroll(dt) {
     if (userSay.t > 0) userSay.t = Math.max(0, userSay.t - dt);
+    if (vipSocial.phase) return;                             /* 직원과 합류 대화 중 */
     vipAuto.cool -= dt;
     if (userPos.moving && userPos.path.length) return;      /* 걷는 중 */
     if (uiBusy()) return;                                    /* 모달이 열려 있으면 쉼 */
@@ -2729,6 +2811,132 @@ var TVE = window.TVE || {};
   }
 
   /* ============================================================
+     이투니님 자율 합류 대화 — 아트리움·커피바·라운지에서
+     전담 직원 6인과 마주 보고 커피를 마시며 스몰토크를 주고받는다.
+     ※ 실제 부스 학습·레벨 테스트 진행 상태는 건드리지 않는다(일상 교류 연출만).
+     ============================================================ */
+  var vipSocial = {
+    cool: 7, phase: null, t: 0, cur: null, partner: null, line: -1, idx: 0,
+    sip: 0, sipT: 3.0, coffee: 0, met: {}, want: null, wantT: 0
+  };
+  function vipPairFace() {
+    var a = AGENT[vipSocial.partner]; if (!a) return;
+    a.face = (((userPos.x - a.x) - (userPos.y - a.y)) >= 0) ? 1 : -1;
+  }
+  function vipAtSpot(sp) {
+    return (!userPos.moving || !userPos.path || !userPos.path.length) &&
+      Math.hypot(userPos.x - sp[0], userPos.y - sp[1]) < 0.5;
+  }
+  function endVipSocial(aborted) {
+    var a = AGENT[vipSocial.partner];
+    if (a) {
+      a.social = false; a.say = null; a.sayT = 0;
+      staffWalk(a, a.home[0], a.home[1], function (ag) { ag.place = null; });
+    }
+    vipSocial.phase = null; vipSocial.cur = null; vipSocial.partner = null;
+    vipSocial.line = -1; vipSocial.coffee = 0; vipSocial.sip = 0;
+    vipSocial.t = 0;
+    vipSocial.cool = aborted ? 5 + Math.random() * 3 : 6 + Math.random() * 7;
+    vipAuto.cool = Math.max(vipAuto.cool, 3);
+    vipAuto.wait = 0;
+  }
+  /* 아직 만나지 않은 직원을 먼저 — 6인을 골고루 만난다 */
+  function vipMeetOrder() {
+    var order = VIP_SOCIAL.map(function (m, i) { return { m: m, i: i }; });
+    order.sort(function (a, b) {
+      var am = vipSocial.met[a.m.partner] ? 1 : 0, bm = vipSocial.met[b.m.partner] ? 1 : 0;
+      if (am !== bm) return am - bm;
+      var ad = (a.i - vipSocial.idx + VIP_SOCIAL.length) % VIP_SOCIAL.length;
+      var bd = (b.i - vipSocial.idx + VIP_SOCIAL.length) % VIP_SOCIAL.length;
+      return ad - bd;
+    });
+    return order;
+  }
+  /* 이투니님이 기다리는 직원은 다른 모임·작업에 부르지 않는다 */
+  function vipReserving(id) {
+    return !!(vipSocial.want === id && vipSocial.wantT > 0 && vipSocial.cool <= 0);
+  }
+  function startVipSocial() {
+    var order = vipMeetOrder();
+    if (!vipSocial.want || vipSocial.wantT <= 0) {
+      vipSocial.want = order[0].m.partner; vipSocial.wantT = 26;
+    }
+    for (var tries = 0; tries < order.length; tries++) {
+      var m = order[tries].m;
+      var a = AGENT[m.partner];
+      if (!a || a.group || a.guide || a.solo || a.social) continue;   /* 모임·안내·개인 작업 중이면 건너뜀 */
+      /* 자리로 돌아가는 중이어도 부를 수 있다(가던 길을 돌아 함께 커피) */
+      if (!vipAtSpot(m.vipSpot) && !walkTo(m.vipSpot[0], m.vipSpot[1])) continue;
+      if (Math.hypot(a.x - m.staffSpot[0], a.y - m.staffSpot[1]) > 0.5 &&
+          !staffWalk(a, m.staffSpot[0], m.staffSpot[1])) {
+        userPos.path = []; userPos.moving = false; userPos.cb = null;   /* 되돌리기 */
+        continue;
+      }
+      a.social = true; a.say = null; a.sayT = 0; a.place = m.place;
+      vipSocial.want = null; vipSocial.wantT = 0;
+      vipSocial.met[m.partner] = 1;
+      if (Object.keys(vipSocial.met).length >= STAFF.length) vipSocial.met = {};
+      vipSocial.idx = (order[tries].i + 1) % VIP_SOCIAL.length;
+      vipSocial.cur = m; vipSocial.partner = m.partner; vipSocial.phase = 'walk';
+      vipSocial.t = 0; vipSocial.line = -1; vipSocial.sip = 0; vipSocial.sipT = 3.2;
+      vipSocial.coffee = m.coffee ? 1 : 0;
+      vipAuto.wait = 0; vipAuto.cool = Math.max(vipAuto.cool, 4);
+      return true;
+    }
+    return false;
+  }
+  function updateVipSocial(dt) {
+    var s = vipSocial;
+    if (s.coffee && s.phase) {
+      s.sipT -= dt;
+      if (s.sipT <= 0) { s.sipT = 6 + Math.random() * 4; s.sip = 1.2; }
+      if (s.sip > 0) s.sip = Math.max(0, s.sip - dt);
+    }
+    if (!s.phase) {
+      if (s.wantT > 0) s.wantT -= dt;
+      if (s.cool > 0) { s.cool -= dt; return; }
+      if (uiBusy() || nudge.phase) return;                   /* 모달·상담 안내 중엔 시작 안 함 */
+      if (userPos.moving && userPos.path.length) return;
+      if (vipAuto.wait > 0) return;
+      if (!startVipSocial()) s.cool = 3 + Math.random() * 2;
+      return;
+    }
+    var m = s.cur, a = AGENT[s.partner];
+    if (!m) { endVipSocial(true); return; }
+    s.t += dt;
+    if (s.phase === 'walk') {
+      var vOk = vipAtSpot(m.vipSpot);
+      var aOk = a && Math.hypot(a.x - m.staffSpot[0], a.y - m.staffSpot[1]) < 0.55 && !a.path.length;
+      if ((vOk && aOk) || s.t > 24) {
+        s.phase = 'chat'; s.t = 0; s.line = -1;
+        if (a) a.place = m.place;
+        vipPairFace();
+        s.sip = m.coffee ? 1.0 : 0;
+      }
+      return;
+    }
+    if (s.phase === 'chat') {
+      if (!a) { endVipSocial(true); return; }
+      var per = 3.6, li = Math.floor(s.t / per);
+      if (li !== s.line && li < m.lines.length) {
+        s.line = li;
+        var ln = m.lines[li];
+        if (ln[0] === 'vip') {
+          vipSay(ln[1], per + 0.9);
+          if (m.coffee) s.sip = 1.1;
+        } else {
+          a.say = ln[1]; a.sayT = per + 0.7; a.sayDur = per + 0.7;
+          pushLog({ id: ln[0], who: staffName(ln[0]), color: staffColor(ln[0]), text: ln[1], place: m.place, social: m.id });
+        }
+        vipPairFace();
+      }
+      if (s.t >= m.lines.length * per + 1.0) { s.phase = 'bye'; s.t = 0; }
+      return;
+    }
+    if (s.phase === 'bye' && s.t > 0.9) endVipSocial(false);
+  }
+
+  /* ============================================================
      자율 이동 + 자유 토의 엔진
      직원은 홈 좌석 → (A* 경로) → 모임 자리 → 릴레이 말풍선 → 복귀
      ============================================================ */
@@ -2748,7 +2956,7 @@ var TVE = window.TVE || {};
         id: st.id, x: h[0], y: h[1], home: [h[0], h[1]], path: [], walking: false,
         speed: 2.0 + Math.random() * 0.55, bob: Math.random() * 6.283, face: 1,
         group: null, solo: false, soloT: 0, soloCool: 5 + Math.random() * 16,
-        place: null, say: null, sayT: 0, sayDur: 3, onArrive: null, guide: false
+        place: null, say: null, sayT: 0, sayDur: 3, onArrive: null, guide: false, social: false
       };
     });
   }
@@ -2822,7 +3030,10 @@ var TVE = window.TVE || {};
     for (var tries = 0; tries < TALK_GROUPS.length; tries++) {
       var g = TALK_GROUPS[(TALK.idx + tries) % TALK_GROUPS.length];
       var ok = true;
-      g.ids.forEach(function (id) { var a = AGENT[id]; if (!a || a.group || a.guide) ok = false; });
+      g.ids.forEach(function (id) {
+        var a = AGENT[id];
+        if (!a || a.group || a.guide || a.social || vipReserving(id)) ok = false;
+      });
       if (!ok) continue;
       var clash = false;
       TALK.active.forEach(function (t2) {
@@ -2877,7 +3088,7 @@ var TVE = window.TVE || {};
   }
   function updateSolo(dt) {
     SOLO_TRIPS.forEach(function (s) {
-      var a = AGENT[s.id]; if (!a || a.group || a.guide) return;
+      var a = AGENT[s.id]; if (!a || a.group || a.guide || a.social || vipReserving(s.id)) return;
       if (a.solo) {
         if (!a.path.length) {
           a.soloT += dt;
@@ -2926,13 +3137,13 @@ var TVE = window.TVE || {};
       if (nudge.t <= 0) {
         nudge.phase = null; a.guide = false;
         staffWalk(a, a.home[0], a.home[1], function (ag) { ag.place = null; });
-        nudge.cool = 36 + Math.random() * 26;
+        nudge.cool = 50 + Math.random() * 30;
       }
       return;
     }
     nudge.cool -= dt;
-    if (nudge.cool > 0 || uiBusy()) return;
-    if (a.group || a.solo || a.path.length || a.sayT > 0) return;
+    if (nudge.cool > 0 || uiBusy() || vipSocial.phase || vipReserving('concierge')) return;
+    if (a.group || a.solo || a.social || a.path.length || a.sayT > 0) return;
     if (userPos.moving && userPos.path.length) return;
     var sp = nearSpotFor(userPos.x, userPos.y);
     if (!sp) { nudge.cool = 6; return; }
@@ -2968,6 +3179,11 @@ var TVE = window.TVE || {};
     var m = pad == null ? 3 : pad;
     return { x: g.p.x - g.r - m, y: g.topY - g.r - m, w: (g.r + m) * 2, h: (g.r + m) * 2 + 28 };
   }
+  /* 초상화 원(얼굴)만 감싸는 상자 — 이름표보다 훨씬 강하게 피한다 */
+  function pinCoreAt(x, y) {
+    var g = pinGeom(x, y), m = 9;      /* 얼굴 둘레 여유 */
+    return { x: g.p.x - g.r - m, y: g.topY - g.r - m, w: (g.r + m) * 2, h: (g.r + m) * 2 };
+  }
   function overlapArea(a, b) {
     var w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
     var h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
@@ -2995,6 +3211,47 @@ var TVE = window.TVE || {};
     HUD_RECTS = out;
   }
   function hudRects() { return HUD_RECTS; }
+
+  /* ---------- 커피 컵(합류 대화용 모션) ---------- */
+  function drawCoffeeCup(hx, hy, s, sip) {
+    var k = Math.max(0.72, Math.min(1.3, (s || 0.6) / 0.6));
+    var lift = sip > 0 ? Math.sin(Math.min(1, sip) * Math.PI) : 0;
+    var cx = hx, cy = hy - lift * 10 * k;
+    var w = 9 * k, h = 12 * k;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx - w * .5, cy - h * .5);
+    ctx.lineTo(cx + w * .5, cy - h * .5);
+    ctx.lineTo(cx + w * .36, cy + h * .5);
+    ctx.lineTo(cx - w * .36, cy + h * .5);
+    ctx.closePath();
+    ctx.fillStyle = '#FFFDF8'; ctx.fill();
+    ctx.strokeStyle = 'rgba(90,60,30,.38)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - w * .47, cy - h * .08);
+    ctx.lineTo(cx + w * .47, cy - h * .08);
+    ctx.lineTo(cx + w * .4, cy + h * .3);
+    ctx.lineTo(cx - w * .4, cy + h * .3);
+    ctx.closePath();
+    ctx.fillStyle = '#B07A46'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx, cy - h * .52, w * .54, h * .12, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#F1E6D4'; ctx.fill();
+    ctx.strokeStyle = 'rgba(90,60,30,.3)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + w * .08, cy - h * .58); ctx.lineTo(cx + w * .24, cy - h * 1.02);
+    ctx.strokeStyle = '#3E7A52'; ctx.lineWidth = Math.max(1.2, 1.6 * k); ctx.lineCap = 'round'; ctx.stroke();
+    if (lift < 0.15) {
+      var tt = (TVE._frames || 0) * 0.06;
+      ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = Math.max(1, 1.1 * k); ctx.lineCap = 'round';
+      for (var i = -1; i <= 1; i++) {
+        var sx = cx + i * w * .28, wob = Math.sin(tt + i) * 1.6 * k;
+        ctx.beginPath();
+        ctx.moveTo(sx, cy - h * .66);
+        ctx.quadraticCurveTo(sx + wob, cy - h * .96, sx, cy - h * 1.26);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
 
   function drawStaffPin(st) {
     var pos = staffPos(st.id); if (!pos) return;
@@ -3039,6 +3296,10 @@ var TVE = window.TVE || {};
     /* role dot */
     ctx.beginPath(); ctx.arc(p.x + baseR * .72, topY + baseR * .66, Math.max(4, baseR * .2), 0, Math.PI * 2);
     ctx.fillStyle = st.color; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.stroke();
+    /* 합류 대화 중 커피를 들고 있으면 종이컵 모션 */
+    if (ag.social && vipSocial.coffee && vipSocial.partner === st.id && vipSocial.phase === 'chat') {
+      drawCoffeeCup(p.x + baseR * 1.02, topY + baseR * .58, s, 0);
+    }
     /* name tag */
     var fs = Math.max(9, Math.min(12.5, 11 * s / .55));
     ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT;
@@ -3118,6 +3379,10 @@ var TVE = window.TVE || {};
     ctx.font = '900 ' + Math.max(7.5, baseR * .46).toFixed(1) + 'px ' + FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('👑', bx, by + .5);
+    /* 커피바·라운지 합류 대화 — 이투니님도 커피 한 잔(가끔 한 모금) */
+    if (vipSocial.coffee && vipSocial.phase === 'chat') {
+      drawCoffeeCup(p.x + baseR * 1.05, topY + baseR * .55, s, vipSocial.sip);
+    }
     /* name tag */
     var fs = Math.max(9, Math.min(12.5, 11.4 * s / .55));
     ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT;
@@ -3158,10 +3423,16 @@ var TVE = window.TVE || {};
     var soft = [], hard = [];
     LABEL_BOXES.forEach(function (b) { soft.push({ x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 8 }); });
     var pins = [];
-    STAFF.forEach(function (st) { var a = AGENT[st.id]; if (a) pins.push({ id: st.id, b: pinBoxAt(a.x, a.y) }); });
+    /* 핀: 얼굴(초상화)은 최우선 회피, 이름표는 약하게만 피한다 */
+    STAFF.forEach(function (st) {
+      var a = AGENT[st.id]; if (!a) return;
+      var fb = pinBoxAt(a.x, a.y, 8), cb = pinCoreAt(a.x, a.y);
+      pins.push({ id: st.id, b: fb, c: cb });
+    });
     /* 이투니님 핀 · HUD(배지·토크피드·뷰컨트롤)는 말풍선이 덮지 않도록 강하게 피한다 */
-    var userPin = pinBoxAt(userPos.x, userPos.y);
-    hudRects().forEach(function (r) { hard.push(r); });
+    var userPin = pinBoxAt(userPos.x, userPos.y, 8);
+    var userCore = pinCoreAt(userPos.x, userPos.y);
+    hudRects().forEach(function (r) { hard.push({ x: r.x, y: r.y, w: r.w, h: r.h, pen: 3400 }); });
 
     var list = [];
     TALK.active.forEach(function (t) {
@@ -3182,11 +3453,24 @@ var TVE = window.TVE || {};
       });
     }
     list.sort(function (p, q) { return q.pri - p.pri; });
+    /* 좁은 화면에서는 말풍선을 한 번에 2개까지만 — 겹침보다 읽힘이 우선 */
+    if (isMobile && list.length > 2) list = list.slice(0, 2);
     list.forEach(function (it) {
       var hb = [];
-      pins.forEach(function (pb) { if (pb.id !== it.a.id) hb.push(pb.b); });
+      pins.forEach(function (pb) {
+        if (pb.id === it.a.id) return;                    /* 자기 얼굴은 따로 처리 */
+        hb.push({ x: pb.b.x, y: pb.b.y, w: pb.b.w, h: pb.b.h, pen: 900 });
+        hb.push({ x: pb.c.x, y: pb.c.y, w: pb.c.w, h: pb.c.h, pen: 3200 });
+      });
+      /* 발화자 자기 핀도 얼굴은 피한다(이름표는 약하게) — 말풍선은 핀 바로 위에 앉는다 */
+      var selfB = pinBoxAt(it.a.x, it.a.y, 8), selfC = pinCoreAt(it.a.x, it.a.y);
+      hb.push({ x: selfB.x, y: selfB.y, w: selfB.w, h: selfB.h, pen: 700 });
+      hb.push({ x: selfC.x, y: selfC.y, w: selfC.w, h: selfC.h, pen: 3200 });
       var hardBoxes = hard.concat(hb);
-      if (it.self !== 'vip') hardBoxes.push(userPin);      /* 자기 핀은 피하지 않는다 */
+      if (it.self !== 'vip') {
+        hardBoxes.push({ x: userPin.x, y: userPin.y, w: userPin.w, h: userPin.h, pen: 900 });
+        hardBoxes.push({ x: userCore.x, y: userCore.y, w: userCore.w, h: userCore.h, pen: 3200 });
+      }
       drawOneBubble(it, hardBoxes, soft);
     });
   }
@@ -3198,7 +3482,7 @@ var TVE = window.TVE || {};
     var pinTop = g.topY - baseR;                 /* 핀 원의 맨 위 */
     /* 화면 밖 캐릭터의 말풍선은 가장자리로 끌어오지 않고 그리지 않는다 */
     if (p.x < -40 || p.x > W + 40 || p.y < -30 || p.y > H + 40) return;
-    var maxW = isMobile ? Math.min(186, W * 0.62) : Math.min(238, W * 0.42);
+    var maxW = isMobile ? Math.min(164, W * 0.58) : Math.min(238, W * 0.42);
     var fs = Math.max(10.4, Math.min(12.4, 11.4 * s / 0.55));
     var font = '800 ' + fs.toFixed(1) + 'px ' + FONT;
     var rows = wrapBubble(item.text, maxW, font);
@@ -3215,24 +3499,27 @@ var TVE = window.TVE || {};
     var alpha = Math.max(0, Math.min(1, Math.min((a.sayDur - a.sayT) * 4, a.sayT * 2.6)));
     if (alpha <= 0.02) return;
 
-    /* 후보: ① 캐릭터 바로 위(좌우 살짝 이동) ② 위로 한두 칸 ③ 옆 */
+    /* 후보: ① 캐릭터 바로 위 ② 위로 여러 칸 ③ 좌우 기둥 ④ 발밑 */
     var gap = 11, above = pinTop - h - gap;
     var cands = [];
-    [-0.62, -0.32, 0, 0.32, 0.62].forEach(function (kx) {
-      cands.push({ x: p.x + kx * w - w / 2, y: above });
+    for (var lv0 = 0; lv0 < (isMobile ? 5 : 3); lv0++) {
+      [-0.62, -0.32, 0, 0.32, 0.62].forEach(function (kx) {
+        cands.push({ x: p.x + kx * w - w / 2, y: above - lv0 * (h + 8) });
+      });
+    }
+    [-1, 1].forEach(function (side) {
+      for (var lv1 = 0; lv1 < 3; lv1++) {
+        cands.push({ x: p.x + side * (baseR + 12) + (side < 0 ? -w : 0), y: pinTop - h * 0.62 - lv1 * (h + 8) });
+      }
     });
-    /* 바로 위가 막히면 '옆'이 '위로 한 칸 더'보다 낫다 — 옆은 발화자와 붙어 있다 */
-    cands.push({ x: p.x + baseR + 12, y: pinTop - h * 0.62 });
-    cands.push({ x: p.x - baseR - 12 - w, y: pinTop - h * 0.62 });
-    cands.push({ x: p.x + baseR + 12, y: pinTop - h * 1.02 });
-    cands.push({ x: p.x - baseR - 12 - w, y: pinTop - h * 1.02 });
-    [1, 2].forEach(function (lv) {
+    [1, 2, 3, 4, 5].forEach(function (lv) {
       var yy = above - lv * (h + 9);
       [-0.95, -0.5, 0, 0.5, 0.95].forEach(function (kx) { cands.push({ x: p.x + kx * w - w / 2, y: yy }); });
     });
     cands.push({ x: p.x - w / 2, y: p.y - h - 18 });
+    cands.push({ x: p.x - w / 2, y: p.y + 16 });
 
-    var best = null, bestSc = 1e9;
+    var best = null, bestSc = 1e9, bestFree = null, bestFreeSc = 1e9, bestClean = null, bestCleanSc = 1e9;
     for (var ci = 0; ci < cands.length; ci++) {
       var rect = {
         x: Math.max(6, Math.min(W - w - 6, cands[ci].x)),
@@ -3240,21 +3527,32 @@ var TVE = window.TVE || {};
         w: w, h: h
       };
       var sc = Math.abs((rect.x + w / 2) - p.x) * 0.12 + Math.abs((rect.y + h) - (pinTop - gap)) * 0.85;
-      for (var i2 = 0; i2 < hard.length; i2++) { var oa = overlapArea(rect, hard[i2]); if (oa) sc += 1500 + oa * 0.9; }
-      for (var j2 = 0; j2 < soft.length; j2++) { var sa = overlapArea(rect, soft[j2]); if (sa) sc += 300 + sa * 0.3; }
-      for (var m2 = 0; m2 < BUBBLE_BOXES.length; m2++) { var ba = overlapArea(rect, BUBBLE_BOXES[m2]); if (ba) sc += 1300 + ba * 0.9; }
+      var faceHit = false, labelHit = false, bubbleHit = false;
+      for (var i2 = 0; i2 < hard.length; i2++) {
+        var oa = overlapArea(rect, hard[i2]);
+        if (oa) { var pen = hard[i2].pen || 1700; sc += pen + oa * 1.1; if (pen >= 3000) faceHit = true; }
+      }
+      for (var j2 = 0; j2 < soft.length; j2++) { var sa = overlapArea(rect, soft[j2]); if (sa) { sc += 900 + sa * 0.6; labelHit = true; } }
+      for (var m2 = 0; m2 < BUBBLE_BOXES.length; m2++) { var ba = overlapArea(rect, BUBBLE_BOXES[m2]); if (ba) { sc += 1300 + ba * 0.9; bubbleHit = true; } }
       if (cands[ci].y < 6) sc += 400;                       /* 위로 밀려 화면 밖으로 잘린 경우 */
       if (sc < bestSc) { bestSc = sc; best = rect; }
+      /* ① 무엇도 안 가리는 자리 ② 얼굴·HUD·말풍선은 안 가리는 자리 순으로 고른다 */
+      if (!faceHit && !labelHit && !bubbleHit && sc < bestCleanSc) { bestCleanSc = sc; bestClean = rect; }
+      if (!faceHit && !bubbleHit && sc < bestFreeSc) { bestFreeSc = sc; bestFree = rect; }
     }
+    if (bestFree) { best = bestFree; bestSc = bestFreeSc; }
+    if (bestClean) { best = bestClean; bestSc = bestCleanSc; }
+    TVE._lastBubble = { id: a.id, w: w, h: h, p: { x: p.x, y: p.y }, pinTop: pinTop,
+      cands: cands.length, faceFree: !!bestFree, best: best, hard: hard.length, soft: soft.length };
     if (!best) return;
-    var prevB = BUBBLE_LAST[a.id];
-    if (prevB && prevB.text === item.text) {
-      var pr = { x: prevB.x, y: prevB.y, w: w, h: h };
-      var psc = Math.abs((pr.x + w / 2) - p.x) * 0.20 + Math.abs((pr.y + h) - (pinTop - gap)) * 0.55;
-      for (var i3 = 0; i3 < hard.length; i3++) { var oa3 = overlapArea(pr, hard[i3]); if (oa3) psc += 1500 + oa3 * 0.9; }
-      for (var m3 = 0; m3 < BUBBLE_BOXES.length; m3++) { var ba3 = overlapArea(pr, BUBBLE_BOXES[m3]); psc += ba3 ? 1300 + ba3 * 0.9 : 0; }
-      if (psc <= bestSc + 160) best = pr;
+    /* 어떤 후보든 발화자 자기 핀(이름표 포함)을 덮으면, 핀 전체 위로 올린다 */
+    var selfB = pinBoxAt(a.x, a.y);
+    if (overlapArea(best, selfB)) {
+      best = { x: Math.max(6, Math.min(Math.max(6, W - w - 6), p.x - w / 2)),
+        y: Math.max(6, selfB.y - h - 4), w: w, h: h };
     }
+    /* 이전 프레임 자리 재사용은 하지 않는다 — 캐릭터가 움직이면 그 자리가
+       다른 사람의 얼굴을 덮을 수 있으므로, 매 프레임 같은 점수로 새로 고른다. */
     var placed = best;
     BUBBLE_LAST[a.id] = { x: placed.x, y: placed.y, text: item.text };
 
@@ -3307,73 +3605,37 @@ var TVE = window.TVE || {};
   function rectsHit(a, b) { return !(a.x + a.w < b.x || a.x > b.x + b.w || a.y + a.h < b.y || a.y > b.y + b.h); }
 
   function drawLabels() {
-    /* 라벨은 화면에서 충돌(다른 라벨·캐릭터 핀·HUD·말풍선)을 피해 가장 가까운 빈 자리에 놓는다.
-       화면 밖으로 나가도 잘라 버리지 않고, 안쪽으로 밀어 넣은 뒤 연결선을 긋는다. */
+    /* 방 라벨은 방의 '월드 좌표 고정 앵커'(l.x, l.y, l.z)에만 붙는다.
+       화면 좌표 보정·가장자리 클램프·충돌 밀어내기·히스테리시스는 쓰지 않는다:
+       팬/줌을 해도 바닥·벽·가구와 똑같이, 1px 어긋나지 않고 함께 움직인다.
+       라벨 꼬리 끝이 정확히 앵커의 투영점에 닿는다. */
     var boxes = [];
-    var pins = [];
-    STAFF.forEach(function (st) { var a = AGENT[st.id]; if (a) pins.push(pinBoxAt(a.x, a.y)); });
-    pins.push(pinBoxAt(userPos.x, userPos.y));
-    var hud = hudRects();
     /* 모바일은 좁아서 부스 라벨(간판 SPEAK·ROLE·PLAY·TALK 로 충분)은 생략 */
     var list = isMobile ? LABELS.filter(function (l) { return l.id.indexOf('booth') !== 0; }) : LABELS;
     list.forEach(function (l) {
       var p = P(l.x, l.y, l.z);
-      /* 화면 밖 방 라벨은 가장자리에 붙이지 않고 생략한다 */
-      if (p.x < -30 || p.x > W + 30 || p.y < -30 || p.y > H + 30) return;
       var fs = isMobile ? Math.max(8.4, Math.min(10.2, 9 * cam.s / .8)) : Math.max(9.8, Math.min(13, 11.6 * cam.s / .55));
       var active = hover === l.id;
       ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT;
-      var w1 = ctx.measureText(l.text).width;
-      var w = w1 + 22;
+      var w = ctx.measureText(l.text).width + 22;
       var h = fs + 14;
-      var offs = [[0, 0], [0, -h * 1.15], [0, h * 1.15], [-w * 0.55, 0], [w * 0.55, 0],
-                  [0, -h * 2.3], [0, h * 2.3], [-w * 0.55, -h * 1.15], [w * 0.55, -h * 1.15]];
-      var scoreRect = function (rect, offx, offy) {
-        var sc = Math.abs(offx) * 0.5 + Math.abs(offy) * 0.7;
-        for (var j = 0; j < boxes.length; j++) { var oa = overlapArea(rect, boxes[j]); if (oa) sc += 1600 + oa * 2; }
-        /* 캐릭터 핀·말풍선은 라벨을 밀지 않는다(라벨이 제자리에 고정되도록).
-           핀은 라벨 위에 그려지고, 말풍선 쪽이 라벨을 피해 배치된다. */
-        for (var m = 0; m < hud.length; m++) { var ha = overlapArea(rect, hud[m]); if (ha) sc += 1300 + ha * 2; }
-        return sc;
-      };
-      var best = null, bestSc = 1e9;
-      for (var i = 0; i < offs.length; i++) {
-        var bx = Math.max(5, Math.min(W - w - 5, p.x + offs[i][0] - w / 2));
-        var by = Math.max(5, Math.min(H - h - 5, p.y + offs[i][1] - h / 2));
-        var rect = { x: bx, y: by, w: w, h: h };
-        var sc = scoreRect(rect, offs[i][0], offs[i][1]);
-        if (sc < bestSc) { bestSc = sc; best = { x: bx, y: by, w: w, h: h }; }
-      }
-      if (!best) return;
-      /* 이전 프레임 자리에서 크게 나쁘지 않으면 그대로 둔다(라벨이 덜컹거리지 않도록) */
-      var prevL = LABEL_POS[l.id];
-      if (prevL && (Math.abs(prevL.x - best.x) > 2 || Math.abs(prevL.y - best.y) > 2)) {
-        var prevRect = { x: prevL.x, y: prevL.y, w: w, h: h };
-        if (scoreRect(prevRect, (prevL.x + w / 2) - p.x, (prevL.y + h / 2) - p.y) <= bestSc + 220) best = prevRect;
-      }
-      LABEL_POS[l.id] = { x: best.x, y: best.y };
-      /* 모바일: 다른 라벨과 크게 겹치면 이 라벨은 건너뛴다(겹친 라벨보다 정리가 우선) */
+      var TAIL = 6;                       /* 꼬리 끝 = 앵커 투영점 */
+      var box = { x: p.x - w / 2, y: p.y - TAIL - h, w: w, h: h };
+      /* 화면 가장자리에 걸린 라벨은 잘라 그리거나 안쪽으로 끌어오지 않고 생략한다.
+         (위치는 언제나 앵커 그대로 — 보이거나, 안 보이거나 둘 중 하나) */
+      if (box.x < -4 || box.x + box.w > W + 4 || box.y < -4 || box.y + box.h + TAIL > H + 4) return;
+      /* 모바일에서 방이 라벨보다 작아질 만큼 멀리 축소하면, 이미 그린 라벨과
+         크게 겹치는 라벨은 숨긴다(위치는 절대 보정하지 않는다). */
       if (isMobile) {
-        var skip = false;
-        for (var q = 0; q < boxes.length && !skip; q++) {
-          var ba2 = overlapArea(best, boxes[q]);
-          if (ba2 > best.w * best.h * 0.3) skip = true;
+        var squashed = false;
+        for (var q = 0; q < boxes.length && !squashed; q++) {
+          var oa = overlapArea(box, boxes[q]);
+          if (oa > Math.min(box.w * box.h, boxes[q].w * boxes[q].h) * 0.32) squashed = true;
         }
-        if (skip) return;
+        if (squashed) return;
       }
-      var box = best;
-      boxes.push({ x: box.x, y: box.y, w: box.w, h: box.h, id: l.id });
-      var dx = (box.x + box.w / 2) - p.x, dy = (box.y + box.h / 2) - p.y;
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-        /* 라벨을 밀어 넣었으면 원래 자리로 얇은 연결선 */
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(box.x + box.w / 2, box.y + box.h / 2);
-        ctx.lineTo(p.x, p.y);
-        ctx.strokeStyle = 'rgba(120,90,55,.28)'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]); ctx.stroke(); ctx.setLineDash([]);
-        ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fillStyle = 'rgba(120,90,55,.38)'; ctx.fill();
-        ctx.restore();
-      }
+      boxes.push({ x: box.x, y: box.y, w: box.w, h: box.h, id: l.id,
+        ax: l.x, ay: l.y, az: l.z, px: p.x, py: p.y });
       ctx.save();
       ctx.shadowColor = 'rgba(50,32,14,.18)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
       ctx.beginPath(); roundRect(box.x, box.y, box.w, box.h, box.h / 2);
@@ -3384,12 +3646,12 @@ var TVE = window.TVE || {};
       ctx.fillStyle = active ? '#FFE3B0' : '#3A2C1E';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT;
-      ctx.fillText(l.text, box.x + box.w / 2, box.y + box.h / 2 + .5);
-      /* pointer */
+      ctx.fillText(l.text, p.x, box.y + box.h / 2 + .5);
+      /* pointer — 꼬리 끝이 앵커 투영점에 정확히 닿는다 */
       ctx.beginPath();
-      ctx.moveTo(box.x + box.w / 2 - 4, box.y + box.h - 1);
-      ctx.lineTo(box.x + box.w / 2 + 4, box.y + box.h - 1);
-      ctx.lineTo(box.x + box.w / 2, box.y + box.h + 6);
+      ctx.moveTo(p.x - 4, box.y + box.h - 1);
+      ctx.lineTo(p.x + 4, box.y + box.h - 1);
+      ctx.lineTo(p.x, box.y + box.h + TAIL);
       ctx.closePath();
       ctx.fillStyle = active ? 'rgba(36,32,28,.94)' : 'rgba(255,253,248,.92)';
       ctx.fill();
@@ -3398,7 +3660,6 @@ var TVE = window.TVE || {};
     LABEL_BOXES = boxes;
   }
   var LABEL_BOXES = [];
-  var LABEL_POS = {};
 
   /* ---------- hotspots ---------- */
   var HOT = [];
@@ -3604,6 +3865,7 @@ var TVE = window.TVE || {};
   }
   function frame(dt) {
     updateUser(dt);
+    updateVipSocial(dt);
     updateVipStroll(dt);
     updateStaff(dt);
     hudTick += dt;
@@ -3775,9 +4037,43 @@ var TVE = window.TVE || {};
     applyCam(); rebuildHotspots(); sceneDirty = true;
   };
   TVE.walkTo = walkTo;
+  TVE.spotOk = function (x, y) { var c = toCell(x, y); return walkable(c.gx, c.gy); };
   TVE.hotspots = function () { return HOT; };
   TVE.labels = function () { return LABEL_BOXES; };
+  /* 라벨 고정 검증 — 라벨 박스와 앵커 투영점의 오차, 방 모서리 기준 월드 오프셋 */
+  TVE.labelDrift = function () {
+    return {
+      s: cam.s, zoom: cam.zoom, panX: cam.panX, panY: cam.panY, w: W, h: H,
+      labels: LABEL_BOXES.map(function (b) {
+        var p = P(b.ax, b.ay, b.az);
+        var cx = b.x + b.w / 2, tailY = b.y + b.h + 6;
+        var r = roomById(b.id), bo = boothById(b.id);
+        var rig = null;
+        if (r || bo) {
+          var wx = (r || bo).x, wy = (r || bo).y + (r || bo).d;
+          var c = P(wx, wy, 0);
+          rig = { corner: [wx, wy],
+            offX: +(((cx - c.x) / cam.s)).toFixed(4),
+            offY: +(((tailY - c.y) / cam.s)).toFixed(4) };
+        }
+        return { id: b.id, anchor: [b.ax, b.ay, b.az],
+          proj: [+p.x.toFixed(3), +p.y.toFixed(3)],
+          center: [+cx.toFixed(3), +tailY.toFixed(3)],
+          dx: +(cx - p.x).toFixed(4), dy: +(tailY - p.y).toFixed(4), rig: rig };
+      })
+    };
+  };
   TVE.cam = cam;
+  /* 검수용 카메라 지정(팬/줌 고정 검증) */
+  TVE.setCam = function (o) {
+    o = o || {};
+    if (o.panX != null) cam.panX = o.panX;
+    if (o.panY != null) cam.panY = o.panY;
+    if (o.zoom != null) cam.zoom = Math.max(0.8, Math.min(3.4, o.zoom));
+    if (o.fx != null) cam.fx = o.fx;
+    if (o.fy != null) cam.fy = o.fy;
+    applyCam(); rebuildHotspots(); sceneDirty = true;
+  };
   TVE.audit = function () {
     var boxes = LABEL_BOXES.map(function (b) { return { id: b.id, x: b.x, y: b.y, w: b.w, h: b.h }; });
     var staffBoxes = [];
@@ -3829,6 +4125,15 @@ var TVE = window.TVE || {};
       if (!ok) bad.push('stroll:' + i);
       return { i: i, place: s.place, x: s.spot[0], y: s.spot[1], ok: ok };
     });
+    var meetSpots = VIP_SOCIAL.map(function (m) {
+      var v = free(m.vipSpot[0], m.vipSpot[1]), p2 = free(m.staffSpot[0], m.staffSpot[1]);
+      var st = AGENT[m.partner];
+      if (!v) bad.push('meet:' + m.id + ':vip');
+      if (!p2) bad.push('meet:' + m.id + ':staff');
+      if (!st) bad.push('meet:' + m.id + ':partner');
+      return { id: m.id, partner: m.partner, vipOk: v, staffOk: p2,
+        dist: st ? +Math.hypot(st.home[0] - m.staffSpot[0], st.home[1] - m.staffSpot[1]).toFixed(2) : null };
+    });
     var homes = Object.keys(AGENT).map(function (id) {
       var a = AGENT[id], ok = free(a.home[0], a.home[1]);
       if (!ok) bad.push('home:' + id);
@@ -3857,6 +4162,13 @@ var TVE = window.TVE || {};
         guide: !!(AGENT['concierge'] && AGENT['concierge'].guide)
       },
       talks: TALK.active.map(function (t) { return { id: t.g.id, phase: t.phase, line: t.line, place: t.g.place }; }),
+      meetSpots: meetSpots,
+      social: vipSocial.phase ? {
+        phase: vipSocial.phase, meet: vipSocial.cur ? vipSocial.cur.id : null,
+        place: vipSocial.cur ? vipSocial.cur.place : null, partner: vipSocial.partner,
+        line: vipSocial.line, coffee: !!vipSocial.coffee, sip: +vipSocial.sip.toFixed(2)
+      } : null,
+      socialLog: TALK_LOG.filter(function (e) { return e.social; }).slice(-4).map(function (e) { return e.place + ' · ' + e.who + ': ' + e.text; }),
       log: TALK_LOG.slice(-6).map(function (e) { return e.place + ' · ' + e.who + ': ' + e.text; })
     };
   };
@@ -3869,6 +4181,11 @@ var TVE = window.TVE || {};
       var others = g ? g.ids.filter(function (x) { return x !== id; }).map(staffName) : [];
       return { kind: ph === 'talk' ? 'talk' : 'gather', place: g ? g.place : a.place, others: others,
         text: (g ? g.place : a.place) + '에서 ' + others.join(' · ') + (ph === 'talk' ? '와 토의 중' : '에게 가는 중') };
+    }
+    if (a.social) {
+      var mm = vipSocial.cur;
+      return { kind: 'social', place: a.place,
+        text: (a.place || '오피스') + '에서 이투니님과 ' + (mm && mm.coffee ? '커피·스몰토크' : '스몰토크') + ' 중' };
     }
     if (a.solo) return { kind: 'solo', place: a.place, text: (a.place || '오피스') + '에서 작업 중' };
     if (a.guide) return { kind: 'guide', place: a.place || '이투니님 옆', text: '이투니님께 오늘의 학습 순서 안내 중' };
