@@ -581,6 +581,47 @@ input,textarea,select{font-family:inherit;color:inherit}
   .micBtn.micSm{width:34px;height:34px}
 }
 
+/* ---- 커리큘럼 업그레이드 제안 배지 ---- */
+#proposalBadge{position:absolute;left:50%;top:14px;transform:translate(-50%,-14px);z-index:14;display:none;align-items:center;gap:9px;
+  padding:9px 14px 9px 12px;border-radius:999px;border:1px solid rgba(222,138,43,.42);
+  background:linear-gradient(120deg,#FFF6E4,#FFFDF8 55%,#FFF3DE);box-shadow:0 10px 28px rgba(120,80,20,.18),0 0 0 4px rgba(242,180,92,.10);
+  font-size:12px;font-weight:900;color:#5C3E29;white-space:nowrap;transition:opacity .35s,transform .35s}
+#proposalBadge.on{display:flex;opacity:1;transform:translate(-50%,0);animation:pbPulse 2.6s ease-in-out infinite}
+@keyframes pbPulse{0%,100%{box-shadow:0 10px 28px rgba(120,80,20,.18),0 0 0 4px rgba(242,180,92,.10)}50%{box-shadow:0 10px 30px rgba(120,80,20,.22),0 0 0 9px rgba(242,180,92,.16)}}
+#proposalBadge:hover{background:linear-gradient(120deg,#FFEFD2,#FFFDF8 55%,#FFEBC8)}
+#proposalBadge .e{font-size:15px}
+#proposalBadge .v{font-size:10.5px;font-weight:900;color:#fff;background:linear-gradient(150deg,#E29A3A,#C4761F);padding:2px 7px;border-radius:999px;letter-spacing:.02em}
+#proposalBadge .k{font-size:10px;font-weight:900;color:#A08A72;background:#F4EBDC;padding:3px 7px;border-radius:8px}
+@media (max-width:900px){
+  #proposalBadge{top:8px;font-size:11px;padding:7px 11px 7px 10px;gap:7px;max-width:calc(100vw - 20px)}
+  #proposalBadge .tx{overflow:hidden;text-overflow:ellipsis}
+}
+/* ---- 제안 시트 ---- */
+.prSummary{padding:13px 14px;border-radius:15px;background:linear-gradient(140deg,#FFF7E8,#FFFDF8);border:1px solid rgba(222,138,43,.24)}
+.prSummary.ok{background:linear-gradient(140deg,#F2FAF4,#FFFDF8);border-color:rgba(78,138,103,.26)}
+.prSummary .h{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#B5642A}
+.prSummary.ok .h{color:#2C6047}
+.prSummary .b{margin-top:6px;font-size:12.4px;line-height:1.6;color:#3A2C1E;font-weight:650}
+.prTalk{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.prTalk .row{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.prTalk .row img{width:30px;height:30px;border-radius:9px;object-fit:cover;object-position:50% 18%;flex:0 0 auto}
+.prTalk .row .e{font-size:10.5px;font-weight:900;color:#8A5A2B}
+.prTalk .row .k{font-size:11.4px;line-height:1.5;color:var(--ink2);margin-top:2px}
+.prOpts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.prOpt{text-align:left;padding:12px 13px;border-radius:15px;background:#fff;border:1.5px solid var(--line);transition:border-color .2s,box-shadow .2s,transform .15s}
+.prOpt:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(60,40,20,.08)}
+.prOpt.on{border-color:rgba(222,138,43,.7);box-shadow:0 0 0 3px rgba(222,138,43,.12);background:linear-gradient(160deg,#FFF9EE,#FFFDF8)}
+.prOpt .hd{display:flex;align-items:center;gap:7px}
+.prOpt .hd .e{font-size:17px}
+.prOpt .hd .n{font-size:12.4px;font-weight:900;color:#33281C;letter-spacing:-.01em;line-height:1.3}
+.prOpt .hd .rd{margin-left:auto;width:15px;height:15px;border-radius:50%;border:1.6px solid #D8C9B4;flex:0 0 auto}
+.prOpt.on .hd .rd{border-color:var(--amber);background:radial-gradient(circle,#DE8A2B 0 45%,#fff 46%)}
+.prOpt .d{margin-top:7px;font-size:11.2px;line-height:1.55;color:var(--ink2)}
+.prOpt .fk{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.prOpt .fk span{font-size:9.8px;font-weight:800;color:#6B5641;background:#F4EBDC;padding:3px 7px;border-radius:7px}
+.prOpt .ef{margin-top:8px;font-size:10.6px;font-weight:800;color:#8A5A2B}
+@media (max-width:900px){ .prOpts{grid-template-columns:1fr} }
+
 </style>
 </head>
 <body>
@@ -614,6 +655,12 @@ input,textarea,select{font-family:inherit;color:inherit}
       <div class="dn-b" id="dnBody"></div>
       <div class="dn-f" id="dnFoot"></div>
     </div>
+    <button id="proposalBadge" type="button">
+      <span class="e">✨</span>
+      <span class="tx">새 커리큘럼 제안 도착</span>
+      <span class="v" id="pbVer">v1.1</span>
+      <span class="k">결재 ›</span>
+    </button>
     <div id="talkWrap">
       <button id="talkFeed" type="button">
         <span class="e">💬</span>
@@ -641,7 +688,7 @@ input,textarea,select{font-family:inherit;color:inherit}
         <div class="lab"><span>VIP 커리큘럼 진도</span><span id="vcProgTxt">68%</span></div>
         <div class="tr"><div class="fl" id="vcProg" style="width:68%"></div></div>
       </div>
-      <div class="vc-foot"><span>💳 VIP 플래티넘 · 월 890,000원</span><span>·</span><span id="vcNext">다음 결제 12/01</span></div>
+      <div class="vc-foot"><span>💳 VIP 플래티넘 · 월 890,000원</span><span>·</span><span>커리큘럼 <b id="vcCur">v1.0</b></span><span>·</span><span id="vcNext">다음 결제 12/01</span></div>
     </div>
 
     <div class="sec">
@@ -1319,6 +1366,8 @@ var TVS = (function () {
       sessions: 41, msgCount: 268, xp: 1840,
       lastBoothDay: null,
       completedTestDate: null,
+      curriculum: { version: 'v1.0', applied: [], updatedAt: '2026-11-26' },
+      pendingProposal: null,
       lastReaction: { text: '삿포로 여행 · 식당 비중 상향 반영 완료 (+20%p)', at: '2026-11-27', by: '서정원 원장' }
     };
   }
@@ -1329,6 +1378,8 @@ var TVS = (function () {
     S = raw ? JSON.parse(raw) : seed();
   } catch (e) { S = seed(); }
   if (!S || !S.tests) S = seed();
+  if (!S.curriculum) S.curriculum = { version: 'v1.0', applied: [], updatedAt: '2026-11-26' };
+  if (S.pendingProposal === undefined) S.pendingProposal = null;
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
@@ -1477,6 +1528,65 @@ var TVS = (function () {
     return entry;
   }
 
+  /* ---------------- 커리큘럼 업그레이드 제안 (수시 · 원장실 결재) ---------------- */
+  var TAG_NAMES = { sapporo: '삿포로 여행', travel: '여행·공항', food: '식당·카페', daily: '일상 회화', realestate: '부동산', business: '비즈니스', phone: '전화 영어' };
+  function curVersion() { return (S.curriculum && S.curriculum.version) || 'v1.0'; }
+  function bumpVersion(v) {
+    var m = /^v(\d+)\.(\d+)$/.exec(v || 'v1.0');
+    return 'v' + (m ? m[1] : 1) + '.' + ((m ? +m[2] : 0) + 1);
+  }
+  function makeProposal(reason) {
+    var w = weekSummary();
+    var latest = latestTest();
+    var weak0 = (S.weak && S.weak[0]) || '전치사 구분';
+    var latestTag = latest ? (TAG_NAMES[latest.tag] || latest.tag) : '여행';
+    var ver = bumpVersion(curVersion());
+    var summary = '최근 테스트에서 ' + weak0 + '·공항 표현이 강해졌고, 여행 실전 수요가 높습니다. 지난 테스트(' + latestTag + ') 흐름과 이투니님 관심사(삿포로·부동산)를 함께 반영했습니다.';
+    var discussion = [
+      ['analyst', '최근 6일 평균 ' + w.avg + '점, 상승폭 ' + (w.delta >= 0 ? '+' : '') + w.delta + '점입니다. ' + weak0 + ' 쪽이 확실히 좋아졌어요.'],
+      ['tutor', '공항·라운지 표현은 이제 안정적입니다. 다음은 실제 밀도가 높은 상황으로 가죠.'],
+      ['scenario', '지난 테스트는 ' + latestTag + ' 케이스였고 반응이 좋았습니다. 삿포로 이자카야·택시 편이 아직 남았어요.'],
+      ['concierge', '비즈니스·부동산은 난이도가 높아서 지금 시작하면 B2 진입이 빨라집니다.'],
+      ['principal', '두 안으로 정리해 이투니님께 올립니다. 선택과 결재는 이투니님이 하십니다.']
+    ];
+    var options = [
+      { id: 'A', emoji: '❄️', name: '삿포로·공항 실전 집중 업그레이드', short: '삿포로·공항 실전',
+        desc: '12/25~29 삿포로 여행 전까지 공항 라운지·호텔·이자카야·택시 케이스를 매일 부스에 배치합니다.',
+        weights: { sapporo: 1.8, travel: 1.6, food: 1.5 },
+        focus: ['❄️ 삿포로 여행', '🛫 공항·라운지', '🍽️ 식당·이자카야'],
+        effect: '부스 추천이 여행·삿포로 중심으로 바뀝니다 (가중치 1.8)' },
+      { id: 'B', emoji: '💼', name: '비즈니스·부동산 심화 업그레이드', short: '비즈니스·부동산 심화',
+        desc: '미팅 스몰토크와 부동산 상담(B2) 케이스로 난이도를 끌어올려 B2 진입을 앞당깁니다.',
+        weights: { business: 1.75, realestate: 1.7, daily: 1.25 },
+        focus: ['💼 비즈니스 미팅', '🏠 부동산 상담'],
+        effect: '부스 추천이 비즈니스·부동산 중심으로 바뀝니다 (가중치 1.75)' }
+    ];
+    return { id: 'p' + new Date().getTime(), ver: ver, from: curVersion(), at: dstr(today()), reason: reason || 'office',
+      summary: summary, discussion: discussion, options: options, avg: w.avg, delta: w.delta, weak: weak0 };
+  }
+  function queueProposal(reason) {
+    if (S.pendingProposal) return S.pendingProposal;
+    S.pendingProposal = makeProposal(reason);
+    save();
+    return S.pendingProposal;
+  }
+  function applyProposal(optionId) {
+    var p = S.pendingProposal; if (!p) return null;
+    var opt = null;
+    for (var i = 0; i < p.options.length; i++) if (p.options[i].id === optionId) opt = p.options[i];
+    if (!opt) return null;
+    var w = {};
+    Object.keys(opt.weights).forEach(function (k) { w[k] = opt.weights[k]; });
+    S.weights = w;
+    S.curriculum.version = p.ver;
+    S.curriculum.updatedAt = dstr(today());
+    S.curriculum.applied = (S.curriculum.applied || []).concat([{ ver: p.ver, option: opt.id, name: opt.name, at: dstr(today()), reason: p.reason }]);
+    S.lastReaction = { text: '커리큘럼 ' + p.ver + ' 적용 · ' + opt.short, at: dstr(today()), by: '서정원 원장' };
+    S.pendingProposal = null;
+    touch(); save();
+    return { ver: p.ver, option: opt, from: p.from };
+  }
+
   function touch() {
     var d = dstr(today());
     if (S.lastActive !== d) {
@@ -1569,7 +1679,8 @@ var TVS = (function () {
     dayNo: dayNo, getBooths: getBooths, scenarioById: scenarioById, topFocus: topFocus, weightOf: weightOf,
     cefrOf: cefrOf, latestTest: latestTest, addTest: addTest, weekSummary: weekSummary,
     saveFeedback: saveFeedback, focusMeta: focusMeta, analyze: analyze, isRelevant: isRelevant,
-    stars: stars, sessionDone: sessionDone, touch: touch
+    stars: stars, sessionDone: sessionDone, touch: touch,
+    curVersion: curVersion, queueProposal: queueProposal, applyProposal: applyProposal, makeProposal: makeProposal
   };
 })();
 
@@ -2578,6 +2689,12 @@ var TVE = window.TVE || {};
         if (li !== t.line && li < g.lines.length) { t.line = li; sayLine(t, g.lines[li]); }
         if (t.t >= t.dur) {
           t.phase = 'back'; t.t = 0;
+          /* 원장이 낀 토의(원장실·아트리움) 또는 분석실 토의가 끝나면 커리큘럼 제안 이벤트 */
+          var relevant = g.ids.indexOf('principal') >= 0 ||
+            (g.ids.indexOf('analyst') >= 0 && g.ids.indexOf('concierge') >= 0);
+          if (relevant && typeof TVE.onProposal === 'function') {
+            try { TVE.onProposal({ group: g.id, place: g.place }); } catch (err) { }
+          }
           g.ids.forEach(function (id) {
             var a = AGENT[id]; if (!a) return;
             a.group = null; a.say = null; a.sayT = 0;
@@ -3594,6 +3711,8 @@ var TVE = window.TVE || {};
       if (mb) mb.onclick = openTest;
     }
     $('hintTxt').textContent = S.dayShift ? '테스트 날짜 +' + S.dayShift + '일 · 부스가 바뀌었습니다' : '부스는 매일 3곳이 자동 교체됩니다';
+    if ($('vcCur')) $('vcCur').textContent = TVS.curVersion();
+    renderProposalBadge();
     var todayStr = TVS.dstr(TVS.today());
     var doneCnt = 0;
     if (S.completedTestDate === todayStr) doneCnt++;
@@ -3636,8 +3755,13 @@ var TVE = window.TVE || {};
           '<div class="c"><div class="l">현재 레벨</div><div class="v">' + S.cefr + '</div><div class="d">최근 테스트 ' + S.score + '점</div></div></div>' +
           '<div class="miniH">👑 원장님 한마디</div><div class="pat" style="border-radius:14px"><div class="en">' +
           '“주 1회, 제가 직접 이투니님의 한 주를 돌아봅니다. 부탁하고 싶은 게 있으면 접견실에서 남겨 주세요.”</div>' +
-          '<div class="ko">커리큘럼 방향·목표는 접견실의 [주간 총괄 상담]에서 접수됩니다.</div></div>',
-        foot: '<button class="btn amber" data-go="consult" style="flex:1">🤝 주간 총괄 상담 열기</button>'
+          '<div class="ko">커리큘럼 방향·목표는 접견실의 [주간 총괄 상담]에서 접수됩니다.</div></div>' +
+        '<div class="miniH" style="margin-top:12px">✨ 커리큘럼 업그레이드</div>' +
+        '<div class="todo' + (S.pendingProposal ? '' : ' done') + '"><div class="c">✨</div><div class="tx">' +
+        '<div class="t">' + (S.pendingProposal ? '새 커리큘럼 제안 ' + S.pendingProposal.ver + ' 결재 대기' : '현재 커리큘럼 ' + TVS.curVersion()) + '</div>' +
+        '<div class="s">' + (S.pendingProposal ? '스쿼드 토론 요약 · A안/B안 중 선택' : '다음 제안은 직원 토론·일일 테스트 후 도착합니다') + '</div></div></div>',
+        foot: (S.pendingProposal ? '<button class="btn amber" style="flex:1" data-go="proposal">✨ 제안 결재 (' + S.pendingProposal.ver + ')</button>' : '') +
+          '<button class="btn amber" data-go="consult" style="flex:1">🤝 주간 총괄 상담 열기</button>'
       };
     }
     if (id === 'analyze') {
@@ -3693,6 +3817,7 @@ var TVE = window.TVE || {};
         if (g === 'consult') openConsult();
         else if (g === 'report') openReport();
         else if (g === 'test') openTest();
+        else if (g === 'proposal') openProposal();
         else if (g === 'freetalk') startChat('free', TVS.getBooths()[0].scenario.id, null);
       };
     });
@@ -4243,6 +4368,98 @@ var TVE = window.TVE || {};
   }
 
   /* ============================================================
+     CURRICULUM UPGRADE PROPOSAL · 이투니님 결재
+     ============================================================ */
+  var proposalPick = 'A', lastProposalAt = 0;
+  function renderProposalBadge() {
+    var b = $('proposalBadge'); if (!b) return;
+    var p = S.pendingProposal;
+    if (p) { $('pbVer').textContent = p.ver; b.classList.add('on'); }
+    else b.classList.remove('on');
+  }
+  function announceProposal(reason, msg) {
+    var p = S.pendingProposal || TVS.queueProposal(reason);
+    lastProposalAt = new Date().getTime();
+    renderProposalBadge();
+    if (msg) toast(msg, '✨');
+    return p;
+  }
+  function openProposal() {
+    var p = S.pendingProposal || TVS.queueProposal('manual');
+    renderProposalBadge();
+    proposalPick = p.options[0].id;
+    var w = TVS.weekSummary();
+    show({
+      view: 'proposal', cls: 'wide', kicker: 'CURRICULUM UPGRADE · 결재 요청',
+      title: '✨ 커리큘럼 업그레이드 제안 <em style="font-style:normal;font-size:13px;color:var(--amber)">' + p.ver + '</em>',
+      sub: '서정원 원장 · 전담 스쿼드 6인 토론 요약 · 이투니님 결재 대기',
+      body:
+        '<div class="prSummary"><div class="h">🗒️ 스쿼드 토론 요약</div><div class="b">' + esc(p.summary) + '</div></div>' +
+        '<div class="kv" style="margin-top:11px">' +
+        '<div class="c"><div class="l">주간 평균</div><div class="v">' + w.avg + '<small>점</small></div><div class="d">최근 6일</div></div>' +
+        '<div class="c"><div class="l">상승폭</div><div class="v">' + (w.delta >= 0 ? '+' : '') + w.delta + '<small>점</small></div><div class="d">' + (w.delta >= 0 ? '상승 중' : '조정 필요') + '</div></div>' +
+        '<div class="c"><div class="l">보완 포인트</div><div class="v" style="font-size:13px;letter-spacing:-.02em">' + esc(p.weak) + '</div><div class="d">분석실 추적 중</div></div>' +
+        '</div>' +
+        '<div class="miniH">💬 직원 토론</div>' +
+        '<div class="prTalk">' + p.discussion.map(function (d) {
+          var st = staffById(d[0]) || { name: d[0], photo: 'd_principal' };
+          return '<div class="row"><img src="' + PORTRAITS[st.photo] + '" alt=""><div class="tx"><div class="e">' + esc(st.name || d[0]) + '</div>' +
+            '<div class="k">' + esc(d[1]) + '</div></div></div>';
+        }).join('') + '</div>' +
+        '<div class="miniH">🎛️ 업그레이드 안 2개<span class="sp"></span><span class="x">1개 선택 후 승인</span></div>' +
+        '<div class="prOpts">' + p.options.map(function (o) {
+          return '<button class="prOpt' + (o.id === proposalPick ? ' on' : '') + '" data-opt="' + o.id + '">' +
+            '<div class="hd"><span class="e">' + o.emoji + '</span><span class="n">' + o.id + '안 · ' + esc(o.name) + '</span><span class="rd"></span></div>' +
+            '<div class="d">' + esc(o.desc) + '</div>' +
+            '<div class="fk">' + o.focus.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div>' +
+            '<div class="ef">→ ' + esc(o.effect) + '</div></button>';
+        }).join('') + '</div>' +
+        '<div class="note" style="margin-top:9px">승인하면 오늘의 부스 추천 가중치와 커리큘럼 버전이 <b>즉시</b> 바뀝니다. 언제든 주간 상담에서 다시 조정할 수 있습니다.</div>',
+      foot: '<button class="btn ghost" id="prLater">나중에</button><button class="btn amber" style="flex:1" id="prOk">✓ 선택한 안으로 승인</button>',
+      after: function () {
+        shBody.querySelectorAll('[data-opt]').forEach(function (el) {
+          el.onclick = function () {
+            proposalPick = el.getAttribute('data-opt');
+            shBody.querySelectorAll('[data-opt]').forEach(function (x) { x.classList.toggle('on', x === el); });
+          };
+        });
+        $('prLater').onclick = function () { close(); };
+        $('prOk').onclick = function () { approveProposal(); };
+      }
+    });
+  }
+  function approveProposal() {
+    var before = TVS.getBooths().map(function (b) { return b.scenario.id; });
+    var res = TVS.applyProposal(proposalPick);
+    if (!res) { toast('결재할 제안이 없습니다', '✨'); return; }
+    sfx('ok');
+    renderSide(); renderProposalBadge(); TVE.refresh();
+    toast('✨ 커리큘럼 ' + res.ver + ' 적용 완료 · ' + res.option.short, '✨');
+    var bl = TVS.getBooths();
+    var changed = bl.filter(function (b, i) { return before[i] !== b.scenario.id; }).length;
+    show({
+      view: 'proposal-done', cls: 'wide', kicker: 'CURRICULUM APPLIED',
+      title: '✅ 커리큘럼 ' + res.ver + ' 적용 완료',
+      sub: res.from + ' → ' + res.ver + ' · 선택한 안: ' + res.option.name,
+      body: '<div class="prSummary ok"><div class="h">👑 서정원 총괄 원장</div><div class="b">“' + esc(res.option.short) + ' 방향으로 바로 반영했습니다. 오늘 부스 추천을 다시 계산했으니, 아래에서 확인해 보세요.”</div></div>' +
+        '<div class="miniH" style="margin-top:13px">🎙️ 새로 바뀐 오늘의 부스<span class="sp"></span><span class="x">' + (changed ? changed + '곳 교체' : '구성 유지 · 추천 갱신') + '</span></div>' +
+        '<div class="qa">' + bl.map(function (b) {
+          return '<div class="row"><div class="av a">' + b.scenario.emoji + '</div><div class="tx"><div class="e">부스 ' + b.booth.n + ' · ' + b.scenario.ko +
+            (b.rec ? ' <span class="rec">원장 추천</span>' : '') + '</div><div class="k">' + b.scenario.en + ' · ' + b.scenario.level + ' · ' + b.scenario.minutes + '분</div></div></div>';
+        }).join('') + '</div>' +
+        '<div class="miniH">🎯 집중 방향</div><div class="focusChips">' + res.option.focus.map(function (f) {
+          return '<button class="fchip on">' + esc(f) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="note" style="margin-top:10px">커리큘럼 버전이 ' + res.ver + '(으)로 갱신되었습니다 · 다음 제안은 직원 토론이나 일일 테스트 이후에 도착합니다.</div>',
+      foot: '<button class="btn ghost" id="prClose">닫기</button><button class="btn amber" style="flex:1" id="prBooth">🎙️ 오늘의 부스로 연습</button>',
+      after: function () {
+        $('prClose').onclick = function () { close(); };
+        $('prBooth').onclick = function () { openBooth(bl[0].booth.id); };
+      }
+    });
+  }
+
+  /* ============================================================
      LEVEL TEST
      ============================================================ */
   function openTest() {
@@ -4307,6 +4524,10 @@ var TVE = window.TVE || {};
     total = Math.max(0, Math.min(100, total));
     TVS.addTest(total, TVS.getBooths()[0].scenario.tag);
     renderSide();
+    /* 테스트 결과를 반영한 새 커리큘럼 제안 */
+    TVS.queueProposal('level-test');
+    renderProposalBadge();
+    setTimeout(function () { toast('📊 테스트 결과를 반영한 새 커리큘럼 제안이 도착했습니다', '✨'); }, 1100);
     var cefr = TVS.cefrOf(total);
     var ring = 2 * Math.PI * 44, off = ring * (1 - total / 100);
     var msg = total >= 86 ? '원어민과 바로 대화해도 좋은 수준입니다.' : total >= 74 ? '여행·호텔 상황은 자신 있게 해내는 수준입니다.' : total >= 62 ? '기본기는 탄탄합니다. 정중한 요청 표현을 다듬어 봐요.' : '기초 문장을 조금 더 반복하면 빠르게 올라갑니다.';
@@ -4325,9 +4546,10 @@ var TVE = window.TVE || {};
           return '<div class="todo' + (d.ok ? ' done' : '') + '"><div class="c">' + (d.ok ? '✓' : '!') + '</div><div class="tx"><div class="t">Q' + (i + 1) + ' · ' + (d.ok ? '통과' : '보완 필요') + '</div><div class="s">' + d.q.why + '</div></div></div>';
         }).join('') +
         '<div class="miniH">🎯 다음 액션</div><div class="note">취약 표현은 <b>학습 리포트</b>에 쌓이고, 오늘 밤 9시 전화 테스트 주제에 반영됩니다.</div>',
-      foot: '<button class="btn amber" style="flex:1" id="goBooth">🎙️ 오늘의 부스로 연습</button><button class="btn ghost" id="goReport">📈 리포트</button>',
+      foot: '<button class="btn amber" style="flex:1" id="goBooth">🎙️ 부스로 연습</button><button class="btn ghost" id="goProposal">✨ 제안</button><button class="btn ghost" id="goReport">📈</button>',
       after: function () {
         $('goBooth').onclick = function () { openBooth(currentBoothId); };
+        $('goProposal').onclick = function () { openProposal(); };
         $('goReport').onclick = function () { openReport(); };
       }
     });
@@ -4468,6 +4690,13 @@ var TVE = window.TVE || {};
     TVE.boot();
     window.TVEOPEN = { room: openRoom, booth: openBooth, staff: openStaff };
     TVE.onLog = pushTalk;
+    TVE.onProposal = function (info) {
+      if (S.pendingProposal) { renderProposalBadge(); return; }
+      if (new Date().getTime() - lastProposalAt < 90000) return;
+      announceProposal('office:' + (info && info.group ? info.group : 'talk'), '✨ 직원들 토론에서 새 커리큘럼 제안이 도착했습니다');
+    };
+    if ($('proposalBadge')) $('proposalBadge').onclick = function () { openProposal(); };
+    renderProposalBadge();
     if ($('talkFeed')) {
       $('talkFeed').onclick = function () {
         var wrap = $('talkWrap');
