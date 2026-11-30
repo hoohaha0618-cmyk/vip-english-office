@@ -1649,8 +1649,16 @@ var TVE = window.TVE || {};
       line(P(x + w, y, gh), P(x + w, y + d, gh), '#2A2E33', 2);
       line(P(x + w, y + d, gh), P(x, y + d, gh), '#2A2E33', 2);
       line(P(x, y + d, gh), P(x, y, gh), '#2A2E33', 2);
+      /* roof frame + glass */
+      var roof = [P(x, y, gh), P(x + w, y, gh), P(x + w, y + d, gh), P(x, y + d, gh)];
+      poly(roof, 'rgba(214,236,232,.16)');
+      poly(roof, null, '#2A2E33', 1.6);
+      /* signboard above the roof */
+      var sb = [P(x + 0.3, y + 0.25, gh + 0.45), P(x + w - 0.3, y + 0.25, gh + 0.45), P(x + w - 0.3, y + 0.25, gh + 1.5), P(x + 0.3, y + 0.25, gh + 1.5)];
+      poly(sb, '#231F1A');
+      poly(sb, null, 'rgba(242,180,92,.35)', 1);
       /* neon sign above the booth */
-      var sc = P(cx, y + d - 0.15, gh + 1.55);
+      var sc = P(cx, y + 0.25, gh + 1.0);
       ctx.save();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       var fs = Math.max(9, 11.5 * s / 0.55);
@@ -2113,10 +2121,10 @@ var TVE = window.TVE || {};
     }
     ctx.restore();
     /* slab edge */
-    var e1 = P(0, FLOOR.d, 0), e2 = P(FLOOR.w, FLOOR.d, 0), e3 = P(FLOOR.w, FLOOR.d, -0.9), e4 = P(0, FLOOR.d, -0.9);
-    poly([e1, e2, e3, e4], 'rgba(60,38,20,.9)');
-    var f1 = P(FLOOR.w, 0, 0), f2 = P(FLOOR.w, FLOOR.d, 0), f3 = P(FLOOR.w, FLOOR.d, -0.9), f4 = P(FLOOR.w, 0, -0.9);
-    poly([f1, f2, f3, f4], 'rgba(46,30,16,.92)');
+    var e1 = P(0, FLOOR.d, 0), e2 = P(FLOOR.w, FLOOR.d, 0), e3 = P(FLOOR.w, FLOOR.d, -0.6), e4 = P(0, FLOOR.d, -0.6);
+    poly([e1, e2, e3, e4], 'rgba(74,48,26,.95)');
+    var f1 = P(FLOOR.w, 0, 0), f2 = P(FLOOR.w, FLOOR.d, 0), f3 = P(FLOOR.w, FLOOR.d, -0.6), f4 = P(FLOOR.w, 0, -0.6);
+    poly([f1, f2, f3, f4], 'rgba(58,38,20,.96)');
 
     /* zone floors */
     ROOMS.forEach(function (r) {
@@ -2192,15 +2200,15 @@ var TVE = window.TVE || {};
     LABELS = [];
     ROOMS.forEach(function (r) {
       var lx = r.x + r.w - 2.2, ly = r.y + r.d - 0.45;
-      if (r.id === 'atrium') { lx = 16.8; ly = 15.7; }
+      if (r.id === 'atrium') { lx = 14.0; ly = 15.0; }
       labelFor(r.id, lx, ly, 0.06, r.emoji + ' ' + r.name, r.en, r.color);
     });
     BOOTHS.forEach(function (b) { labelFor(b.id, b.x + b.w / 2, b.y + b.d + 0.5, 0.06, '🎙️ 부스 ' + b.n, '', '#7B4A22'); });
   }
 
   var STAFF_POS = {
-    principal: [5.0, 4.2], scenario: [6.3, 22.4], tutor: [17.0, 17.4],
-    analyst: [2.6, 22.5], phone: [29.0, 21.4], concierge: [29.0, 5.4]
+    principal: [5.2, 4.4], scenario: [7.3, 23.0], tutor: [19.4, 17.2],
+    analyst: [3.4, 20.0], phone: [30.8, 22.6], concierge: [29.2, 5.6]
   };
   var userPos = { x: 17.0, y: 2.6, z: 0, moving: false, path: [], t: 0, face: 1, bob: 0 };
   var hover = null;
