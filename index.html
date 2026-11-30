@@ -3071,6 +3071,17 @@ var TVE = window.TVE || {};
   var last = 0, hoverFromPointer = null;
   function loop(ts) {
     var dt = Math.min(0.05, (ts - last) / 1000 || 0.016); last = ts;
+    TVE._frames = (TVE._frames || 0) + 1;
+    TVE._dt = dt;
+    try {
+      frame(dt);
+    } catch (e) {
+      TVE._err = (e && e.message) + ' @ ' + (e && e.stack ? String(e.stack).split('\n')[1] : '');
+      if (window.console && console.error) console.error('[office]', e);
+    }
+    requestAnimationFrame(loop);
+  }
+  function frame(dt) {
     updateUser(dt);
     updateStaff(dt);
     if (sceneDirty) drawScene();
@@ -3085,7 +3096,6 @@ var TVE = window.TVE || {};
     }).forEach(function (st) { drawStaffPin(st); });
     drawUser();
     drawBubbles();
-    requestAnimationFrame(loop);
   }
 
   function updateUser(dt) {
@@ -3255,7 +3265,18 @@ var TVE = window.TVE || {};
       for (var j = i + 1; j < boxes.length; j++) if (hit(boxes[i], boxes[j])) pairs.push([boxes[i].id, boxes[j].id]);
       for (var k = 0; k < staffBoxes.length; k++) if (hit(boxes[i], staffBoxes[k])) cross.push([boxes[i].id, staffBoxes[k].id]);
     }
-    return { labels: boxes, staff: staffBoxes, labelOverlap: pairs, labelStaffOverlap: cross, outside: outside, w: W, h: H, s: cam.s };
+    var bubbleBoxes = BUBBLE_BOXES.map(function (b) { return { id: b.id, x: b.x, y: b.y, w: b.w, h: b.h }; });
+    var bubbleOverlap = [], bubbleLabel = [], bubbleStaff = [], bubbleOutside = [];
+    for (var bi = 0; bi < bubbleBoxes.length; bi++) {
+      var bb = bubbleBoxes[bi];
+      if (bb.x < 0 || bb.y < 0 || bb.x + bb.w > W || bb.y + bb.h > H) bubbleOutside.push(bb.id);
+      for (var bj = bi + 1; bj < bubbleBoxes.length; bj++) if (hit(bb, bubbleBoxes[bj])) bubbleOverlap.push([bb.id, bubbleBoxes[bj].id]);
+      for (var bk = 0; bk < boxes.length; bk++) if (hit(bb, boxes[bk])) bubbleLabel.push([bb.id, boxes[bk].id]);
+      for (var bm = 0; bm < staffBoxes.length; bm++) if (hit(bb, staffBoxes[bm])) bubbleStaff.push([bb.id, staffBoxes[bm].id]);
+    }
+    return { labels: boxes, staff: staffBoxes, bubbles: bubbleBoxes, labelOverlap: pairs, labelStaffOverlap: cross, outside: outside,
+      bubbleOverlap: bubbleOverlap, bubbleLabelOverlap: bubbleLabel, bubbleStaffOverlap: bubbleStaff, bubbleOutside: bubbleOutside,
+      w: W, h: H, s: cam.s };
   };
 
   /* ---------- 검수용 진단 ---------- */
@@ -3307,13 +3328,18 @@ var TVE = window.TVE || {};
       TALK.active.forEach(function (t) { if (t.g.id === a.group) { g = t.g; ph = t.phase; } });
       var others = g ? g.ids.filter(function (x) { return x !== id; }).map(staffName) : [];
       return { kind: ph === 'talk' ? 'talk' : 'gather', place: g ? g.place : a.place, others: others,
-        text: (g ? g.place : a.place) + '에서 ' + others.join(' · ') + (ph === 'talk' ? ' 님과 토의 중' : ' 님에게 가는 중') };
+        text: (g ? g.place : a.place) + '에서 ' + others.join(' · ') + (ph === 'talk' ? '와 토의 중' : '에게 가는 중') };
     }
     if (a.solo) return { kind: 'solo', place: a.place, text: (a.place || '오피스') + '에서 작업 중' };
     if (a.path.length) return { kind: 'move', place: a.place, text: '좌석으로 이동 중' };
     return { kind: 'home', text: '홈 좌석에서 작업 중' };
   };
   TVE.talkLog = function () { return TALK_LOG.slice(); };
+  TVE.debugTalks = function () {
+    return TALK.active.map(function (t) {
+      return { id: t.g.id, phase: t.phase, t: +t.t.toFixed(2), dur: +t.dur.toFixed(1), line: t.line, speaker: t.speaker };
+    });
+  };
 
   function boot() {
     preload();
