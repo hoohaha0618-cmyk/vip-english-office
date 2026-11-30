@@ -4064,7 +4064,14 @@ var TVE = window.TVE || {};
     };
   };
   TVE.cam = cam;
-  /* 검수용 카메라 지정(팬/줌 고정 검증) */
+  /* 검수용: 앱 시간을 앞으로 돌린다(브라우저 탭이 백그라운드로 스로틀될 때 장면 확인) */
+  TVE.advance = function (sec) {
+    var n = Math.max(1, Math.round((sec || 1) / 0.05));
+    for (var i = 0; i < n; i++) frame(0.05);
+    return { frames: n, social: vipSocial.phase, partner: vipSocial.partner,
+      vip: [+userPos.x.toFixed(2), +userPos.y.toFixed(2)], say: userSay.t > 0 ? userSay.text : null };
+  };
+  /* 검수용 카메라 지정(팬/zoom 고정 검증) */
   TVE.setCam = function (o) {
     o = o || {};
     if (o.panX != null) cam.panX = o.panX;
