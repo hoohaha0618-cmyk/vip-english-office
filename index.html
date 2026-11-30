@@ -562,6 +562,25 @@ input,textarea,select{font-family:inherit;color:inherit}
   #sheet.chat .sh-sub{display:none}
 }
 
+/* ---- 음성 입력 (모든 입력창 공통) ---- */
+.micBtn{flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:17px;line-height:1;
+  background:linear-gradient(160deg,#FFF6E7,#FFEBD0);border:1px solid rgba(222,138,43,.30);color:#8A5A2B;
+  box-shadow:0 2px 6px rgba(36,28,21,.06);transition:transform .15s,box-shadow .2s,background .2s}
+.micBtn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(222,138,43,.22)}
+.micBtn.on{background:linear-gradient(160deg,#E2593F,#C4553C);border-color:#C4553C;color:#fff;
+  box-shadow:0 0 0 4px rgba(196,85,60,.18);animation:micPulse 1.2s ease-in-out infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 3px rgba(196,85,60,.16)}50%{box-shadow:0 0 0 9px rgba(196,85,60,.05)}}
+.micBtn.micSm{width:36px;height:36px;border-radius:11px;font-size:14px;align-self:flex-end;margin-top:9px}
+.ftextWrap{position:relative;display:flex;gap:8px;align-items:flex-start}
+.ftextWrap .ftext{flex:1 1 auto;min-width:0}
+.ttWrap{display:flex;gap:8px;align-items:flex-start}
+.ttWrap .ttInput{flex:1 1 auto;min-width:0}
+.ttWrap .micBtn{margin-top:10px}
+@media (max-width:900px){
+  .micBtn{width:40px;height:40px;border-radius:12px;font-size:16px}
+  .micBtn.micSm{width:34px;height:34px}
+}
+
 </style>
 </head>
 <body>
@@ -2378,6 +2397,8 @@ var TVE = window.TVE || {};
   var SC = document.createElement('canvas');
   var sctx = SC.getContext('2d');
   var sceneDirty = true;
+  /* 정지 장면이 그려질 때의 카메라 — 화면 합성 직전에 현재 카메라와 비교해 어긋나면 다시 그린다 */
+  var SC_VIEW = { panX: 0, panY: 0, zoom: 0, fx: 0, fy: 0, s: 0 };
 
   function drawScene() {
     sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -2392,7 +2413,13 @@ var TVE = window.TVE || {};
     list.forEach(function (p) { p.fn(); });
     drawLightShaft();
     ctx = real;
+    SC_VIEW.panX = cam.panX; SC_VIEW.panY = cam.panY; SC_VIEW.zoom = cam.zoom;
+    SC_VIEW.fx = cam.fx; SC_VIEW.fy = cam.fy; SC_VIEW.s = cam.s;
     sceneDirty = false;
+  }
+  function sceneStale() {
+    return sceneDirty || SC_VIEW.panX !== cam.panX || SC_VIEW.panY !== cam.panY ||
+      SC_VIEW.zoom !== cam.zoom || SC_VIEW.fx !== cam.fx || SC_VIEW.fy !== cam.fy || SC_VIEW.s !== cam.s;
   }
 
   function drawLightShaft() {
@@ -3100,7 +3127,8 @@ var TVE = window.TVE || {};
   function frame(dt) {
     updateUser(dt);
     updateStaff(dt);
-    if (sceneDirty) drawScene();
+    /* 배경 캔버스와 캐릭터·이름표·말풍선이 항상 같은 카메라를 쓰도록 매 프레임 확인 */
+    if (sceneStale()) { drawScene(); TVE._sceneRenders = (TVE._sceneRenders || 0) + 1; }
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(SC, 0, 0, W, H);
@@ -3150,7 +3178,7 @@ var TVE = window.TVE || {};
     drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
     if (drag.moved > 6) {
       cam.panX = drag.panX + dx; cam.panY = drag.panY + dy;
-      applyCam(); rebuildHotspots();
+      applyCam(); rebuildHotspots(); sceneDirty = true;
     }
   });
   cvs.addEventListener('pointerup', function (e) {
@@ -3417,6 +3445,76 @@ var TVE = window.TVE || {};
       g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.16);
       o.start(); o.stop(actx.currentTime + 0.18);
     } catch (e) { }
+  }
+
+  /* ============================================================
+     음성 입력 (Speech-to-Text) — 모든 입력창 공통
+     ============================================================ */
+  var MIC_SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var micRec = null, micBtnEl = null, micBase = '';
+  function micHtml(lang, cls) {
+    return '<button type="button" class="micBtn' + (cls ? ' ' + cls : '') + '" data-mic="' + (lang || 'en-US') + '" title="말해서 입력하기" aria-label="음성 입력">🎤</button>';
+  }
+  function stopMic() {
+    if (micRec) { try { micRec.abort(); } catch (e) { } }
+    micRec = null;
+    if (micBtnEl) { micBtnEl.classList.remove('on'); micBtnEl = null; }
+  }
+  function startMic(btn, lang) {
+    var wrap = btn.parentNode;
+    var field = wrap.querySelector('textarea, input');
+    if (!field) return;
+    if (!MIC_SR) {
+      toast('이 브라우저에서는 키보드 마이크 버튼 또는 Safari를 이용해 주세요', '🎤');
+      return;
+    }
+    if (micBtnEl === btn && micRec) { stopMic(); return; }
+    stopMic();
+    var rec;
+    try { rec = new MIC_SR(); } catch (e) {
+      toast('이 브라우저에서는 키보드 마이크 버튼 또는 Safari를 이용해 주세요', '🎤');
+      return;
+    }
+    rec.lang = lang || 'en-US';
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    micBase = field.value && field.value.trim() ? field.value.replace(/\s+$/, '') + ' ' : '';
+    micRec = rec; micBtnEl = btn;
+    btn.classList.add('on');
+    rec.onresult = function (e) {
+      var all = '';
+      for (var i = 0; i < e.results.length; i++) all += e.results[i][0].transcript;
+      field.value = micBase + all;
+      try { field.dispatchEvent(new Event('input', { bubbles: true })); } catch (err) { }
+    };
+    rec.onerror = function (e) {
+      btn.classList.remove('on');
+      micRec = null; micBtnEl = null;
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        toast('마이크 권한이 꺼져 있습니다. 주소창의 마이크 아이콘에서 허용해 주세요', '🎤');
+      } else if (e.error !== 'no-speech' && e.error !== 'aborted') {
+        toast('음성 인식을 시작하지 못했습니다. 잠시 후 다시 눌러 주세요', '🎤');
+      }
+    };
+    rec.onend = function () {
+      btn.classList.remove('on');
+      if (micBtnEl === btn) { micBtnEl = null; micRec = null; }
+    };
+    try { rec.start(); sfx('ok'); } catch (e) {
+      btn.classList.remove('on'); micBtnEl = null; micRec = null;
+      toast('이 브라우저에서는 키보드 마이크 버튼 또는 Safari를 이용해 주세요', '🎤');
+    }
+  }
+  function bindMics(root) {
+    (root || document).querySelectorAll('[data-mic]').forEach(function (btn) {
+      if (btn.__micBound) return;
+      btn.__micBound = true;
+      btn.onclick = function (e) {
+        e.preventDefault();
+        startMic(btn, btn.getAttribute('data-mic'));
+      };
+    });
   }
 
   /* ---------------- sheet ---------------- */
@@ -3742,10 +3840,11 @@ var TVE = window.TVE || {};
         '<button class="btn ghost sm" id="chatEnd">끝내기</button></div>' +
         '<div class="msgs" id="msgs"></div><div class="chips" id="chips"></div>' +
         '<div class="composer"><textarea id="chatInput" rows="1" placeholder="영어로 답해 보세요 (Enter 전송)"></textarea>' +
-        '<button class="sendBtn" id="chatSend">➤</button></div></div>',
+        micHtml('en-US') + '<button class="sendBtn" id="chatSend">➤</button></div></div>',
       foot: null
     });
     var input = $('chatInput'), msgs = $('msgs');
+    bindMics(sheet);
     $('chatSend').onclick = sendChat;
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
@@ -3934,8 +4033,9 @@ var TVE = window.TVE || {};
       if ($('callType')) return;
       var d = document.createElement('div');
       d.className = 'composer'; d.style.background = 'transparent'; d.style.borderTop = '0';
-      d.innerHTML = '<textarea id="callType" rows="1" placeholder="영어로 입력해도 됩니다" style="height:40px"></textarea><button class="sendBtn" id="callTypeSend">➤</button>';
+      d.innerHTML = '<textarea id="callType" rows="1" placeholder="영어로 입력해도 됩니다" style="height:40px"></textarea>' + micHtml('en-US') + '<button class="sendBtn" id="callTypeSend">➤</button>';
       sheet.querySelector('.chatShell').appendChild(d);
+      bindMics(d);
       $('callTypeSend').onclick = function () {
         var v = $('callType').value.trim(); if (!v) return;
         $('callType').value = '';
@@ -4085,7 +4185,7 @@ var TVE = window.TVE || {};
       '<div class="focusChips" id="focusChips">' + FOCUS_OPTIONS.map(function (f) {
         return '<button class="fchip" data-focus="' + f.id + '">' + f.emoji + ' ' + f.label + '</button>';
       }).join('') + '</div>' +
-      '<textarea class="ftext" id="focusNote" placeholder="예: 12월 삿포로 여행에서 호텔·이자카야 상황을 자신 있게 말하고 싶어요. (선택)"></textarea>' +
+      '<div class="ftextWrap"><textarea class="ftext" id="focusNote" placeholder="예: 12월 삿포로 여행에서 호텔·이자카야 상황을 자신 있게 말하고 싶어요. (선택)"></textarea>' + micHtml('ko-KR', 'micSm') + '</div>' +
       '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button class="btn green" id="saveFeedback" style="flex:1">👑 총괄 원장에게 주간 피드백 남기기</button>' +
       '<a class="btn ghost" id="consultCall" href="pickle://call" style="flex:0 0 auto">📞 주간 상담 전화</a></div>' +
@@ -4094,6 +4194,7 @@ var TVE = window.TVE || {};
       '<div class="miniH" style="margin-top:16px">🗂 상담 로그<span class="sp"></span><span class="x">' + S.feedback.length + '건</span></div>' +
       '<div class="consultLog">' + logHtml + '</div>';
 
+    bindMics(box);
     box.querySelectorAll('[data-focus]').forEach(function (el) {
       el.onclick = function () {
         var id = el.getAttribute('data-focus');
@@ -4163,7 +4264,7 @@ var TVE = window.TVE || {};
           }).join('') + '</div></div>';
       }
       return '<div class="qBox">' + num + '<div class="qTxt">' + q.q + '</div>' +
-        '<textarea class="ttInput" data-write="' + i + '" placeholder="' + esc(q.ph) + '"></textarea></div>';
+        '<div class="ttWrap"><textarea class="ttInput" data-write="' + i + '" placeholder="' + esc(q.ph) + '"></textarea>' + micHtml('en-US', 'micSm') + '</div></div>';
     }).join('') + '<div class="note">채점 결과는 이 기기에 저장되고, 접견실 주간 상담 요약에 반영됩니다.</div>';
   }
   function bindQuiz() {
@@ -4180,6 +4281,7 @@ var TVE = window.TVE || {};
     shBody.querySelectorAll('[data-write]').forEach(function (t) {
       t.oninput = function () { quiz.answers[+t.getAttribute('data-write')] = t.value; };
     });
+    bindMics(shBody);
     $('gradeBtn').onclick = gradeQuiz;
   }
   function gradeQuiz() {
