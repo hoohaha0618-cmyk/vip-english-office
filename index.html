@@ -451,6 +451,7 @@ input,textarea,select{font-family:inherit;color:inherit}
 }
 #mQuick{display:none}
 .mchip{display:none}
+.mlb{display:none}
 @media (max-width:900px){
   #app{grid-template-columns:1fr;grid-template-rows:56px minmax(0,1fr) 0}
   #topbar{padding:0 12px;gap:8px}
@@ -478,6 +479,8 @@ input,textarea,select{font-family:inherit;color:inherit}
   #soundBtn{display:none}
   .btxt .t1{max-width:150px}
   .chip .lb{display:none}
+  .mlb{display:inline;font-weight:900}
+  #topConsultBtn{background:#2B2F35;color:#FFF6E7;border-color:#2B2F35}
   #sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:92vh;border-radius:22px 22px 0 0;
     animation:up .3s cubic-bezier(.2,.9,.2,1)}
   @keyframes up{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
@@ -538,7 +541,7 @@ input,textarea,select{font-family:inherit;color:inherit}
     </div>
     <div class="topspacer"></div>
     <div class="chip live" id="clockChip"><span class="dot"></span><span id="clockTxt">11:47</span><span class="lb" id="dateTxt">11월 30일 (월)</span></div>
-    <button class="chip btn" id="topConsultBtn"><span>🤝</span><span class="lb">주간 총괄 상담</span></button>
+    <button class="chip btn" id="topConsultBtn"><span>🤝</span><span class="lb">주간 총괄 상담</span><span class="mlb">상담</span></button>
     <button class="chip btn mchip" id="mMemberChip"><span id="mLevel">B1+</span><span class="lb" id="mScore">72점</span></button>
     <button class="iconbtn" id="soundBtn" title="사운드">🔔</button>
   </header>
@@ -2363,7 +2366,7 @@ var TVE = window.TVE || {};
     var boxes = [];
     LABELS.forEach(function (l) {
       var p = P(l.x, l.y, l.z);
-      var fs = isMobile ? Math.max(8.5, Math.min(10.5, 9.4 * cam.s / .8)) : Math.max(9.5, Math.min(13, 11.4 * cam.s / .55));
+      var fs = isMobile ? Math.max(8, Math.min(9.6, 8.8 * cam.s / .8)) : Math.max(9.5, Math.min(13, 11.4 * cam.s / .55));
       var active = hover === l.id;
       ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT;
       var w1 = ctx.measureText(l.text).width;
@@ -2563,7 +2566,7 @@ var TVE = window.TVE || {};
       minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x); minY = Math.min(minY, r.y); maxY = Math.max(maxY, r.y);
     });
     var bw = Math.max(1, maxX - minX), bh = Math.max(1, maxY - minY);
-    var padX = isMobile ? 8 : 24, padTop = isMobile ? 6 : 26, padBot = isMobile ? 118 : 34;
+    var padX = isMobile ? 8 : 24, padTop = isMobile ? 4 : 26, padBot = isMobile ? 150 : 34;
     cam.fit = Math.min((W - padX * 2) / bw, (H - padTop - padBot) / bh);
     cam.bcX = -(minX + maxX) / 2; cam.bcY = -(minY + maxY) / 2;
     cam.padShiftY = (padTop - padBot) / 2;
@@ -2581,7 +2584,7 @@ var TVE = window.TVE || {};
     cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
     SC.width = Math.round(W * DPR); SC.height = Math.round(H * DPR);
     isMobile = window.matchMedia('(max-width: 900px)').matches;
-    cam.zoom = isMobile ? 1.55 : 1;
+    cam.zoom = isMobile ? 1.95 : 1;
     cam.panX = 0; cam.panY = 0;
     computeFit(); applyCam();
     sceneDirty = true;
@@ -2746,7 +2749,7 @@ var TVE = window.TVE || {};
     cam.panX = 0; cam.panY = 0; applyCam(); rebuildHotspots(); sceneDirty = true;
   };
   TVE.resetView = function () {
-    cam.fx = FLOOR.w / 2; cam.fy = FLOOR.d / 2; cam.zoom = isMobile ? 1.55 : 1;
+    cam.fx = FLOOR.w / 2; cam.fy = FLOOR.d / 2; cam.zoom = isMobile ? 1.95 : 1;
     cam.panX = 0; cam.panY = 0; applyCam(); rebuildHotspots(); sceneDirty = true;
   };
   TVE.zoom = function (dir) {
@@ -2898,12 +2901,18 @@ var TVE = window.TVE || {};
     }).join('');
 
     if ($('mQuick')) {
-      $('mQuick').innerHTML = bl.map(function (b) {
+      $('mQuick').innerHTML = '<button class="mqCard" data-mroom="principal"><span class="e">👑</span><span>원장실<span class="s">주간 로드맵</span></span></button>' +
+        '<button class="mqCard" data-mroom="consult"><span class="e">🤝</span><span>접견실<span class="s">주간 상담</span></span></button>' +
+        '<button class="mqCard" data-mroom="analyze"><span class="e">🗣️</span><span>분석실<span class="s">레벨 리포트</span></span></button>' +
+        '<button class="mqCard" data-mroom="lounge"><span class="e">☕</span><span>라운지<span class="s">프리토킹</span></span></button>' + bl.map(function (b) {
         return '<button class="mqCard' + (b.rec ? ' rec' : '') + '" data-mbooth="' + b.booth.id + '"><span class="e">' + b.scenario.emoji + '</span>' +
           '<span>부스 ' + b.booth.n + ' · ' + b.scenario.ko + '<span class="s">' + (b.rec ? '👑 원장 추천' : b.scenario.level + ' · ' + b.scenario.minutes + '분') + '</span></span></button>';
       }).join('') + '<button class="mqCard" data-mact="test"><span class="e">📊</span><span>레벨 진단<span class="s">3문제 · 3분</span></span></button>';
       $('mQuick').querySelectorAll('[data-mbooth]').forEach(function (el) {
         el.onclick = function () { openBooth(el.getAttribute('data-mbooth')); };
+      });
+      $('mQuick').querySelectorAll('[data-mroom]').forEach(function (el) {
+        el.onclick = function () { openRoom(el.getAttribute('data-mroom')); };
       });
       var mb = $('mQuick').querySelector('[data-mact]');
       if (mb) mb.onclick = openTest;
