@@ -149,7 +149,7 @@ input,textarea,select{font-family:inherit;color:inherit}
 .vc-name{position:relative;margin-top:9px;display:flex;align-items:center;gap:9px}
 .vc-ph{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#2b241d;
   border:2px solid rgba(242,180,92,.92);box-shadow:0 0 0 3px rgba(242,180,92,.16),0 6px 16px rgba(0,0,0,.38)}
-.vc-figure{position:absolute;right:-10px;bottom:-14px;height:132%;max-height:210px;width:auto;opacity:.20;
+.vc-figure{position:absolute;right:-10px;bottom:-14px;height:126%;max-height:200px;width:auto;opacity:.17;
   pointer-events:none;filter:saturate(.9);
   -webkit-mask-image:linear-gradient(100deg,transparent 0%,rgba(0,0,0,.25) 38%,#000 88%);
   mask-image:linear-gradient(100deg,transparent 0%,rgba(0,0,0,.25) 38%,#000 88%)}
@@ -2557,12 +2557,14 @@ var TVE = window.TVE || {};
     LABELS = [];
     /* 방 라벨은 각 방 '안쪽'의 빈 바닥(가구·벽을 피한 자리)에 둔다.
        화면 좌표는 drawLabels 가 충돌을 피해 미세 보정한다. */
+    /* 각 방 안쪽 모서리 중 직원 자리·가구와 겹치지 않는 빈 코너.
+       (방이 화면에서 작아 라벨을 방 중앙에 두면 책상·직원 핀을 덮는다) */
     var LPOS = {
-      principal: [7.05, 5.95],   /* 원장실: 책상 앞 오른쪽 빈 바닥 */
-      consult: [31.3, 6.35],     /* 접견실: 티테이블 오른쪽 앞 */
-      analyze: [7.75, 23.15],    /* 분석실: 스크린 앞 오른쪽 */
-      lounge: [32.55, 20.55],    /* 라운지: 스툴 오른쪽 빈 바닥 */
-      atrium: [12.35, 15.2]      /* 아트리움: 나무 왼쪽 */
+      principal: [8.45, 7.05],   /* 원장실: 앞 오른쪽 코너 */
+      consult: [25.6, 7.0],      /* 접견실: 앞 왼쪽 코너 */
+      analyze: [1.6, 24.2],      /* 분석실: 앞 왼쪽 코너 */
+      lounge: [32.8, 24.2],      /* 라운지: 앞 오른쪽 코너 */
+      atrium: [11.55, 12.6]      /* 아트리움: 왼쪽(나무 앞) */
     };
     ROOMS.forEach(function (r) {
       var lp = LPOS[r.id] || [r.x + r.w / 2, r.y + r.d / 2];
@@ -2586,6 +2588,7 @@ var TVE = window.TVE || {};
   var AGENT = {}, TALK = { active: [], idx: 0, cool: 3.2 };
   var TALK_LOG = [];
   var BUBBLE_BOXES = [];
+  var BUBBLE_LAST = {};
 
   function staffName(id) { for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === id) return STAFF[i].name || STAFF[i].en; return id; }
   function staffColor(id) { for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === id) return STAFF[i].color; return '#8A5A2B'; }
@@ -3039,7 +3042,16 @@ var TVE = window.TVE || {};
       if (sc < bestSc) { bestSc = sc; best = rect; }
     }
     if (!best) return;
+    var prevB = BUBBLE_LAST[a.id];
+    if (prevB && prevB.text === item.text) {
+      var pr = { x: prevB.x, y: prevB.y, w: w, h: h };
+      var psc = Math.abs((pr.x + w / 2) - p.x) * 0.20 + Math.abs((pr.y + h) - (pinTop - gap)) * 0.55;
+      for (var i3 = 0; i3 < hard.length; i3++) { var oa3 = overlapArea(pr, hard[i3]); if (oa3) psc += 1500 + oa3 * 0.9; }
+      for (var m3 = 0; m3 < BUBBLE_BOXES.length; m3++) { var ba3 = overlapArea(pr, BUBBLE_BOXES[m3]); psc += ba3 ? 1300 + ba3 * 0.9 : 0; }
+      if (psc <= bestSc + 160) best = pr;
+    }
     var placed = best;
+    BUBBLE_LAST[a.id] = { x: placed.x, y: placed.y, text: item.text };
 
     ctx.save();
     ctx.globalAlpha = alpha;
@@ -3111,19 +3123,30 @@ var TVE = window.TVE || {};
       var h = fs + 14;
       var offs = [[0, 0], [0, -h * 1.15], [0, h * 1.15], [-w * 0.55, 0], [w * 0.55, 0],
                   [0, -h * 2.3], [0, h * 2.3], [-w * 0.55, -h * 1.15], [w * 0.55, -h * 1.15]];
+      var scoreRect = function (rect, offx, offy) {
+        var sc = Math.abs(offx) * 0.5 + Math.abs(offy) * 0.7;
+        for (var j = 0; j < boxes.length; j++) { var oa = overlapArea(rect, boxes[j]); if (oa) sc += 1600 + oa * 2; }
+        /* 캐릭터 핀·말풍선은 라벨을 밀지 않는다(라벨이 제자리에 고정되도록).
+           핀은 라벨 위에 그려지고, 말풍선 쪽이 라벨을 피해 배치된다. */
+        for (var m = 0; m < hud.length; m++) { var ha = overlapArea(rect, hud[m]); if (ha) sc += 1300 + ha * 2; }
+        return sc;
+      };
       var best = null, bestSc = 1e9;
       for (var i = 0; i < offs.length; i++) {
         var bx = Math.max(5, Math.min(W - w - 5, p.x + offs[i][0] - w / 2));
         var by = Math.max(5, Math.min(H - h - 5, p.y + offs[i][1] - h / 2));
         var rect = { x: bx, y: by, w: w, h: h };
-        var sc = Math.abs(offs[i][0]) * 0.5 + Math.abs(offs[i][1]) * 0.7;
-        for (var j = 0; j < boxes.length; j++) { var oa = overlapArea(rect, boxes[j]); if (oa) sc += 1600 + oa * 2; }
-        for (var k = 0; k < pins.length; k++) { var pa = overlapArea(rect, pins[k]); if (pa) sc += 1900 + pa * 2; }
-        for (var m = 0; m < hud.length; m++) { var ha = overlapArea(rect, hud[m]); if (ha) sc += 1300 + ha * 2; }
-        for (var n = 0; n < BUBBLE_BOXES.length; n++) { var ba = overlapArea(rect, BUBBLE_BOXES[n]); if (ba) sc += 700 + ba; }
+        var sc = scoreRect(rect, offs[i][0], offs[i][1]);
         if (sc < bestSc) { bestSc = sc; best = { x: bx, y: by, w: w, h: h }; }
       }
       if (!best) return;
+      /* 이전 프레임 자리에서 크게 나쁘지 않으면 그대로 둔다(라벨이 덜컹거리지 않도록) */
+      var prevL = LABEL_POS[l.id];
+      if (prevL && (Math.abs(prevL.x - best.x) > 2 || Math.abs(prevL.y - best.y) > 2)) {
+        var prevRect = { x: prevL.x, y: prevL.y, w: w, h: h };
+        if (scoreRect(prevRect, (prevL.x + w / 2) - p.x, (prevL.y + h / 2) - p.y) <= bestSc + 220) best = prevRect;
+      }
+      LABEL_POS[l.id] = { x: best.x, y: best.y };
       /* 모바일: 다른 라벨과 크게 겹치면 이 라벨은 건너뛴다(겹친 라벨보다 정리가 우선) */
       if (isMobile) {
         var skip = false;
@@ -3170,6 +3193,7 @@ var TVE = window.TVE || {};
     LABEL_BOXES = boxes;
   }
   var LABEL_BOXES = [];
+  var LABEL_POS = {};
 
   /* ---------- hotspots ---------- */
   var HOT = [];
