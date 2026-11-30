@@ -2362,8 +2362,22 @@ var TVE = window.TVE || {};
     ctx.fillText(txt, p.x, ty + (fs + 8) / 2 + .5);
   }
 
+  function staffScreenBoxes() {
+    var out = [];
+    STAFF.forEach(function (st) {
+      var pos = STAFF_POS[st.id]; if (!pos) return;
+      var p = P(pos[0], pos[1], 0);
+      var br = Math.min(22, Math.max(13, 28 * cam.s));
+      var topY = p.y - 2.3 * ZH * cam.s - br * 0.4;
+      out.push({ x: p.x - br, y: topY - br, w: br * 2, h: br * 2 + 24 });
+    });
+    return out;
+  }
+  function rectsHit(a, b) { return !(a.x + a.w < b.x || a.x > b.x + b.w || a.y + a.h < b.y || a.y > b.y + b.h); }
+
   function drawLabels() {
     var boxes = [];
+    var sboxes = isMobile ? staffScreenBoxes() : null;
     LABELS.forEach(function (l) {
       var p = P(l.x, l.y, l.z);
       var fs = isMobile ? Math.max(8, Math.min(9.6, 8.8 * cam.s / .8)) : Math.max(9.5, Math.min(13, 11.4 * cam.s / .55));
@@ -2379,6 +2393,11 @@ var TVE = window.TVE || {};
         if (!(box.x + box.w < b.x || box.x > b.x + b.w || box.y + box.h < b.y || box.y > b.y + b.h)) {
           box.y = b.y + b.h + 4; p.y += (box.y - (p.y - h / 2));
         }
+      }
+      if (sboxes) {
+        var bad = box.x < 2 || box.y < 2 || box.x + box.w > W - 2 || box.y + box.h > H - 2;
+        for (var si = 0; si < sboxes.length && !bad; si++) if (rectsHit(box, sboxes[si])) bad = true;
+        if (bad) return;
       }
       boxes.push(box);
       ctx.save();
