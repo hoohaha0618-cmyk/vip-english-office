@@ -2784,12 +2784,12 @@ var TVE = window.TVE || {};
       { x: baseX, y: baseY - (h + 6) }];
     for (var k2 = 2; k2 <= 4; k2++) cands.push({ x: baseX, y: baseY - k2 * (h + 6) });
     var placed = null;
-    /* 1차: 방 라벨까지 피한다 · 2차: 핀·유저·다른 말풍선만 피한다 (라벨은 잠시 가려도 좋다) */
-    for (var pass = 0; pass < 2 && !placed; pass++) {
-      for (var ci = 0; ci < cands.length && !placed; ci++) {
-        var cand = { x: cands[ci].x, y: cands[ci].y, w: w, h: h };
-        if (cand.y < 6) continue;
-        var test = { x: cand.x + 5, y: cand.y + 5, w: cand.w - 10, h: cand.h - 10 };
+    /* 후보를 가까운 순서로 보되, 같은 자리면 라벨을 피하는 쪽 → 라벨을 양보하는 쪽 순서 */
+    for (var ci = 0; ci < cands.length && !placed; ci++) {
+      var cand = { x: cands[ci].x, y: cands[ci].y, w: w, h: h };
+      if (cand.y < 6) continue;
+      var test = { x: cand.x + 5, y: cand.y + 5, w: cand.w - 10, h: cand.h - 10 };
+      for (var pass = 0; pass < 2 && !placed; pass++) {
         var bad = false;
         for (var i = 0; i < hard.length && !bad; i++) if (rectsHit(test, hard[i])) bad = true;
         if (!bad && pass === 0) for (var j = 0; j < soft.length && !bad; j++) if (rectsHit(test, soft[j])) bad = true;
