@@ -448,6 +448,7 @@ input,textarea,select{font-family:inherit;color:inherit}
   #app{grid-template-columns:minmax(0,1fr) 340px}
   .btxt .t2{display:none}
 }
+#mQuick{display:none}
 .mchip{display:none}
 @media (max-width:900px){
   #app{grid-template-columns:1fr;grid-template-rows:56px minmax(0,1fr) 0}
@@ -461,6 +462,14 @@ input,textarea,select{font-family:inherit;color:inherit}
   #stage{padding-bottom:62px}
   #hintBar{bottom:76px;font-size:10.5px;padding:7px 11px;max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #directorNote{display:none}
+  #mQuick{display:flex;gap:8px;position:absolute;left:10px;right:10px;bottom:72px;overflow-x:auto;padding:2px 2px 8px;z-index:14;scrollbar-width:none}
+  #mQuick::-webkit-scrollbar{display:none}
+  .mqCard{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:14px;background:rgba(255,253,248,.95);
+    border:1px solid rgba(36,28,21,.10);box-shadow:0 6px 18px rgba(40,25,10,.14);font-size:11px;font-weight:800;color:#3A2C1E;backdrop-filter:blur(12px)}
+  .mqCard .e{font-size:16px}
+  .mqCard .s{display:block;font-size:8.5px;font-weight:800;color:#8B7C6C;letter-spacing:.02em}
+  .mqCard.rec{border-color:rgba(222,138,43,.42);background:linear-gradient(160deg,#FFF6E6,#FFFDF8)}
+  #hintBar{display:none}
   #boothStrip{display:none}
   .chip{padding:0 9px;font-size:10.5px;height:28px}
   .mchip{display:inline-flex;gap:5px;font-weight:900;color:#8A5A2B;background:#FFF4E2;border-color:rgba(222,138,43,.3)}
@@ -522,8 +531,8 @@ input,textarea,select{font-family:inherit;color:inherit}
     <div class="brand">
       <div class="logo"><span>T</span></div>
       <div class="btxt">
-        <div class="t1">TUNNI <em>VIP</em> ENGLISH OFFICE</div>
-        <div class="t2">1호 VIP 전용 · 프라이빗 영어 오피스 · Seattle Campus Style</div>
+        <div class="t1">TUNNI <em>VIP</em> OFFICE</div>
+        <div class="t2">1호 VIP 이투니님 전용 · 프라이빗 영어 오피스 · Seattle Campus</div>
       </div>
     </div>
     <div class="topspacer"></div>
@@ -548,6 +557,7 @@ input,textarea,select{font-family:inherit;color:inherit}
       <div class="dn-f" id="dnFoot"></div>
     </div>
     <div id="boothStrip"></div>
+    <div id="mQuick"></div>
   </main>
 
   <aside id="side">
@@ -2515,7 +2525,7 @@ var TVE = window.TVE || {};
       minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x); minY = Math.min(minY, r.y); maxY = Math.max(maxY, r.y);
     });
     var bw = Math.max(1, maxX - minX), bh = Math.max(1, maxY - minY);
-    var padX = isMobile ? 8 : 24, padTop = isMobile ? 10 : 26, padBot = isMobile ? 74 : 34;
+    var padX = isMobile ? 8 : 24, padTop = isMobile ? 10 : 26, padBot = isMobile ? 168 : 34;
     cam.fit = Math.min((W - padX * 2) / bw, (H - padTop - padBot) / bh);
     cam.bcX = -(minX + maxX) / 2; cam.bcY = -(minY + maxY) / 2;
     cam.padShiftY = (padTop - padBot) / 2;
@@ -2533,7 +2543,7 @@ var TVE = window.TVE || {};
     cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
     SC.width = Math.round(W * DPR); SC.height = Math.round(H * DPR);
     isMobile = window.matchMedia('(max-width: 900px)').matches;
-    cam.zoom = isMobile ? 1.6 : 1;
+    cam.zoom = isMobile ? 1.45 : 1;
     cam.panX = 0; cam.panY = 0;
     computeFit(); applyCam();
     sceneDirty = true;
@@ -2698,7 +2708,7 @@ var TVE = window.TVE || {};
     cam.panX = 0; cam.panY = 0; applyCam(); rebuildHotspots(); sceneDirty = true;
   };
   TVE.resetView = function () {
-    cam.fx = FLOOR.w / 2; cam.fy = FLOOR.d / 2; cam.zoom = isMobile ? 1.6 : 1;
+    cam.fx = FLOOR.w / 2; cam.fy = FLOOR.d / 2; cam.zoom = isMobile ? 1.45 : 1;
     cam.panX = 0; cam.panY = 0; applyCam(); rebuildHotspots(); sceneDirty = true;
   };
   TVE.zoom = function (dir) {
@@ -2849,6 +2859,17 @@ var TVE = window.TVE || {};
         '<div class="n">' + (st.name || st.en) + '</div><div class="r">' + st.role.replace(' 겸 상담실장', '') + '</div></div>';
     }).join('');
 
+    if ($('mQuick')) {
+      $('mQuick').innerHTML = bl.map(function (b) {
+        return '<button class="mqCard' + (b.rec ? ' rec' : '') + '" data-mbooth="' + b.booth.id + '"><span class="e">' + b.scenario.emoji + '</span>' +
+          '<span>부스 ' + b.booth.n + ' · ' + b.scenario.ko + '<span class="s">' + (b.rec ? '👑 원장 추천' : b.scenario.level + ' · ' + b.scenario.minutes + '분') + '</span></span></button>';
+      }).join('') + '<button class="mqCard" data-mact="test"><span class="e">📊</span><span>레벨 진단<span class="s">3문제 · 3분</span></span></button>';
+      $('mQuick').querySelectorAll('[data-mbooth]').forEach(function (el) {
+        el.onclick = function () { openBooth(el.getAttribute('data-mbooth')); };
+      });
+      var mb = $('mQuick').querySelector('[data-mact]');
+      if (mb) mb.onclick = openTest;
+    }
     $('hintTxt').textContent = S.dayShift ? '테스트 날짜 +' + S.dayShift + '일 · 부스가 바뀌었습니다' : '부스는 매일 3곳이 자동 교체됩니다';
     var todayStr = TVS.dstr(TVS.today());
     var doneCnt = 0;
