@@ -3739,6 +3739,14 @@ var TVE = window.TVE || {};
      BOOT
      ============================================================ */
   function boot() {
+    try {
+      var q0 = new URLSearchParams(location.search);
+      if (q0.get('reset') === '1') {
+        localStorage.removeItem('tve_state_v2');
+        location.replace(location.pathname);
+        return;
+      }
+    } catch (e) { }
     renderSide();
     TVE.boot();
     window.TVEOPEN = { room: openRoom, booth: openBooth, staff: openStaff };
