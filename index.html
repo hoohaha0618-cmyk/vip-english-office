@@ -448,6 +448,7 @@ input,textarea,select{font-family:inherit;color:inherit}
   #app{grid-template-columns:minmax(0,1fr) 340px}
   .btxt .t2{display:none}
 }
+.mchip{display:none}
 @media (max-width:900px){
   #app{grid-template-columns:1fr;grid-template-rows:56px minmax(0,1fr) 0}
   #topbar{padding:0 12px;gap:8px}
@@ -462,6 +463,10 @@ input,textarea,select{font-family:inherit;color:inherit}
   #directorNote{display:none}
   #boothStrip{display:none}
   .chip{padding:0 9px;font-size:10.5px;height:28px}
+  .mchip{display:inline-flex;gap:5px;font-weight:900;color:#8A5A2B;background:#FFF4E2;border-color:rgba(222,138,43,.3)}
+  #clockChip{display:none}
+  #soundBtn{display:none}
+  .btxt .t1{max-width:150px}
   .chip .lb{display:none}
   #sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:92vh;border-radius:22px 22px 0 0;
     animation:up .3s cubic-bezier(.2,.9,.2,1)}
@@ -524,6 +529,7 @@ input,textarea,select{font-family:inherit;color:inherit}
     <div class="topspacer"></div>
     <div class="chip live" id="clockChip"><span class="dot"></span><span id="clockTxt">11:47</span><span class="lb" id="dateTxt">11월 30일 (월)</span></div>
     <button class="chip btn" id="topConsultBtn"><span>🤝</span><span class="lb">주간 총괄 상담</span></button>
+    <button class="chip btn mchip" id="mMemberChip"><span id="mLevel">B1+</span><span class="lb" id="mScore">72점</span></button>
     <button class="iconbtn" id="soundBtn" title="사운드">🔔</button>
   </header>
 
@@ -2313,7 +2319,7 @@ var TVE = window.TVE || {};
     var boxes = [];
     LABELS.forEach(function (l) {
       var p = P(l.x, l.y, l.z);
-      var fs = Math.max(9.5, Math.min(13, 11.4 * cam.s / .55));
+      var fs = isMobile ? Math.max(8.5, Math.min(10.5, 9.4 * cam.s / .8)) : Math.max(9.5, Math.min(13, 11.4 * cam.s / .55));
       var active = hover === l.id;
       ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT;
       var w1 = ctx.measureText(l.text).width;
@@ -2509,14 +2515,15 @@ var TVE = window.TVE || {};
       minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x); minY = Math.min(minY, r.y); maxY = Math.max(maxY, r.y);
     });
     var bw = Math.max(1, maxX - minX), bh = Math.max(1, maxY - minY);
-    var padX = isMobile ? 6 : 24, padTop = isMobile ? 8 : 26, padBot = isMobile ? 78 : 34;
+    var padX = isMobile ? 8 : 24, padTop = isMobile ? 10 : 26, padBot = isMobile ? 74 : 34;
     cam.fit = Math.min((W - padX * 2) / bw, (H - padTop - padBot) / bh);
-    cam.bcX = -(minX + maxX) / 2; cam.bcY = -(minY + maxY) / 2 + (padTop - padBot) / 2 / Math.max(cam.fit, .0001);
+    cam.bcX = -(minX + maxX) / 2; cam.bcY = -(minY + maxY) / 2;
+    cam.padShiftY = (padTop - padBot) / 2;
   }
   function applyCam() {
     cam.s = cam.fit * cam.zoom;
     cam.ox = W / 2 + cam.bcX * cam.s + cam.panX;
-    cam.oy = H / 2 + cam.bcY * cam.s + cam.panY;
+    cam.oy = (H + (cam.padShiftY || 0) * 2) / 2 + cam.bcY * cam.s + cam.panY;
   }
 
   function resize() {
@@ -2526,8 +2533,8 @@ var TVE = window.TVE || {};
     cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
     SC.width = Math.round(W * DPR); SC.height = Math.round(H * DPR);
     isMobile = window.matchMedia('(max-width: 900px)').matches;
-    cam.zoom = isMobile ? 1.95 : 1;
-    cam.panX = isMobile ? 0 : 0; cam.panY = isMobile ? -20 : 0;
+    cam.zoom = isMobile ? 1.6 : 1;
+    cam.panX = 0; cam.panY = 0;
     computeFit(); applyCam();
     sceneDirty = true;
     rebuildHotspots();
@@ -2691,8 +2698,8 @@ var TVE = window.TVE || {};
     cam.panX = 0; cam.panY = 0; applyCam(); rebuildHotspots(); sceneDirty = true;
   };
   TVE.resetView = function () {
-    cam.fx = FLOOR.w / 2; cam.fy = FLOOR.d / 2; cam.zoom = isMobile ? 1.95 : 1;
-    cam.panX = 0; cam.panY = isMobile ? -20 : 0; applyCam(); rebuildHotspots(); sceneDirty = true;
+    cam.fx = FLOOR.w / 2; cam.fy = FLOOR.d / 2; cam.zoom = isMobile ? 1.6 : 1;
+    cam.panX = 0; cam.panY = 0; applyCam(); rebuildHotspots(); sceneDirty = true;
   };
   TVE.zoom = function (dir) {
     cam.zoom = Math.max(0.8, Math.min(3.4, cam.zoom * (dir > 0 ? 1.15 : 0.87)));
@@ -2823,6 +2830,8 @@ var TVE = window.TVE || {};
     $('vcProgTxt').textContent = prog + '%';
     $('vcTier').textContent = S.plan;
     $('vcNext').textContent = '다음 결제 ' + (S.plan === 'SILVER' ? '12/01' : '12/01');
+    if ($('mLevel')) $('mLevel').textContent = S.cefr;
+    if ($('mScore')) $('mScore').textContent = S.score + '점';
 
     var bl = TVS.getBooths();
     $('boothList').innerHTML = bl.map(function (b, i) {
@@ -3669,6 +3678,7 @@ var TVE = window.TVE || {};
     window.TVEOPEN = { room: openRoom, booth: openBooth, staff: openStaff };
 
     $('vipCard').onclick = openPlan;
+    $('mMemberChip').onclick = openPlan;
     $('topConsultBtn').onclick = openConsult;
     $('shiftDayBtn').onclick = function () { shiftDay(1); };
     $('refreshRotBtn').onclick = function () { shiftDay(0, true); };
