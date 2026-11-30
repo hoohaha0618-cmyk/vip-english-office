@@ -1545,9 +1545,9 @@ var TVE = window.TVE || {};
   /* ---------------- tree ---------------- */
   function bigTree(x, y) {
     prop(x, y, function () {
-      shadowEllipse(x, y, 2.2, 2.2, 0.16);
-      var b = P(x, y, 0), t = P(x, y, 5.2), s = cam.s;
-      var w0 = 0.5 * TW * s, w1 = 0.26 * TW * s;
+      shadowEllipse(x, y, 2.6, 2.6, 0.17);
+      var b = P(x, y, 0), t = P(x, y, 6.2), s = cam.s;
+      var w0 = 0.62 * TW * s, w1 = 0.3 * TW * s;
       ctx.beginPath(); ctx.moveTo(b.x - w0, b.y); ctx.quadraticCurveTo(b.x - w1 * 1.4, (b.y + t.y) / 2, t.x - w1, t.y);
       ctx.lineTo(t.x + w1, t.y); ctx.quadraticCurveTo(b.x + w1 * 1.4, (b.y + t.y) / 2, b.x + w0, b.y);
       ctx.closePath();
@@ -1566,8 +1566,8 @@ var TVE = window.TVE || {};
         [0.2, -5.1, 1.9, '#5A9C6C'], [3.1, -2.6, 1.5, '#35704F']
       ];
       blobs.forEach(function (b2) {
-        var c = P(x + b2[0] * 0.8, y + b2[1] * 0.32, 5.6 + (-b2[1]) * 0.55);
-        var r = b2[2] * TW * s * 0.52;
+        var c = P(x + b2[0] * 0.95, y + b2[1] * 0.36, 6.6 + (-b2[1]) * 0.62);
+        var r = b2[2] * TW * s * 0.64;
         var gg = ctx.createRadialGradient(c.x - r * .35, c.y - r * .45, r * .12, c.x, c.y, r);
         gg.addColorStop(0, shade(b2[3], 34)); gg.addColorStop(1, b2[3]);
         ctx.beginPath(); ctx.ellipse(c.x, c.y, r, r * 0.9, 0, 0, Math.PI * 2); ctx.fillStyle = gg; ctx.fill();
@@ -1841,6 +1841,83 @@ var TVE = window.TVE || {};
       ctx.fillStyle = 'rgba(90,70,50,.55)'; ctx.fillText('WELCOME · 이투니님', p.x, p.y); ctx.restore();
     });
 
+    /* ---------- 좌·우 코리도 라운지 ---------- */
+    /* 미니 라이브러리 (좌측) */
+    rug(1.9, 9.6, 6.0, 5.4, 'rgba(178,150,120,.26)');
+    prop(1.6, 11.4, function () {
+      rect3(1.1, 9.9, 0.62, 3.3, 0, 2.75, '#5C4632', '#3E2F22', '#2C2117');
+      for (var r2 = 0; r2 < 3; r2++) {
+        var y0 = 10.1 + r2 * 1.05;
+        for (var bi2 = 0; bi2 < 9; bi2++) {
+          var p2 = P(1.42, y0 + bi2 * 0.1, 0.5 + r2 * 0.85);
+          ctx.fillStyle = ['#E6D6BC', '#B5642A', '#3E7A52', '#4C6E8F', '#D9B98E'][bi2 % 5];
+          ctx.fillRect(p2.x - 1.5, p2.y - 4 * cam.s, 3, 4 * cam.s);
+        }
+      }
+    });
+    prop(2.9, 10.6, function () {
+      shadowEllipse(2.9, 10.6, 0.7, 0.7, 0.12);
+      rect3(2.3, 10.0, 1.3, 1.2, 0, 0.42, '#8A927E', '#5F6A58', '#4B5446');
+      rect3(2.3, 10.0, 1.3, 0.34, 0.42, 0.72, '#9AA48C', '#6E7A64', '#57614F');
+    });
+    prop(2.9, 13.4, function () {
+      shadowEllipse(2.9, 13.4, 0.7, 0.7, 0.12);
+      rect3(2.3, 12.8, 1.3, 1.2, 0, 0.42, '#8A927E', '#5F6A58', '#4B5446');
+      rect3(2.3, 12.8, 1.3, 0.34, 0.42, 0.72, '#9AA48C', '#6E7A64', '#57614F');
+    });
+    roundTable(5.2, 12.2, 0.6, '#E2CBA6');
+    prop(6.4, 9.9, function () {
+      var b2 = P(6.4, 9.9, 0), t2 = P(6.4, 9.9, 1.5);
+      line(b2, t2, '#23272C', Math.max(1, 2 * cam.s));
+      ctx.beginPath(); ctx.moveTo(t2.x - 7 * cam.s, t2.y); ctx.lineTo(t2.x + 7 * cam.s, t2.y); ctx.lineTo(t2.x + 3 * cam.s, t2.y + 5 * cam.s); ctx.lineTo(t2.x - 3 * cam.s, t2.y + 5 * cam.s); ctx.closePath();
+      ctx.fillStyle = '#F2B45C'; ctx.fill();
+    });
+
+    /* 포커스 팟 · 폰 부스 (우측) */
+    rug(26.8, 9.2, 6.4, 5.6, 'rgba(170,180,190,.22)');
+    [[27.2, 9.4], [30.4, 9.4]].forEach(function (pod) {
+      prop(pod[0] + 1, pod[1] + 1, function () {
+        var x = pod[0], y = pod[1], w = 2.0, d2 = 2.0, h = 2.5;
+        shadowEllipse(x + 1, y + 1, 1.1, 1.1, 0.12);
+        var fl = [P(x, y), P(x + w, y), P(x + w, y + d2), P(x, y + d2)];
+        poly(fl, 'rgba(246,238,224,.9)'); poly(fl, null, 'rgba(80,60,40,.15)', 1);
+        rect3(x + 0.4, y + 0.5, 1.2, 0.5, 0, 0.72, '#DCC7A6', '#A5825C', '#8B6A47');
+        var gw = [P(x, y), P(x + w, y), P(x + w, y, h), P(x, y, h)];
+        poly(gw, 'rgba(196,222,224,.22)'); poly(gw, null, 'rgba(38,42,46,.4)', 1.2);
+        var gw2 = [P(x, y), P(x, y + d2), P(x, y + d2, h), P(x, y, h)];
+        poly(gw2, 'rgba(196,222,224,.18)'); poly(gw2, null, 'rgba(38,42,46,.4)', 1.2);
+        var gw3 = [P(x + w, y), P(x + w, y + d2), P(x + w, y + d2, h), P(x + w, y, h)];
+        poly(gw3, 'rgba(196,222,224,.18)'); poly(gw3, null, 'rgba(38,42,46,.4)', 1.2);
+        [[x, y], [x + w, y], [x + w, y + d2], [x, y + d2]].forEach(function (c) { line(P(c[0], c[1], 0), P(c[0], c[1], h), '#23272C', 1.8); });
+        line(P(x, y, h), P(x + w, y, h), '#23272C', 1.8);
+        line(P(x, y, h), P(x, y + d2, h), '#23272C', 1.8);
+      });
+    });
+    prop(27.8, 13.4, function () {
+      shadowEllipse(27.8, 13.4, 1.5, 0.6, 0.12);
+      rect3(26.8, 13.0, 2.6, 0.85, 0.9, 0.1, '#E2CBA6', '#A97A4E', '#8A5E39');
+      line(P(26.95, 13.4, 0), P(26.95, 13.4, 0.9), '#23272C', 2); line(P(29.25, 13.4, 0), P(29.25, 13.4, 0.9), '#23272C', 2);
+      var m2 = P(28.1, 13.2, 1.35);
+      ctx.fillStyle = '#1E2227'; ctx.fillRect(m2.x - 12 * cam.s, m2.y - 9 * cam.s, 24 * cam.s, 14 * cam.s);
+      ctx.fillStyle = '#4C6E8F'; ctx.fillRect(m2.x - 10 * cam.s, m2.y - 7 * cam.s, 20 * cam.s, 10 * cam.s);
+    });
+    plant(32.4, 16.6, 1.0); plant(25.4, 17.2, 0.85);
+
+    /* 입구 로비 */
+    prop(13.6, 3.4, function () {
+      shadowEllipse(13.6, 3.4, 1.7, 0.7, 0.14);
+      rect3(12.4, 3.0, 2.4, 0.9, 0, 1.02, '#E7D2B2', '#8A5E39', '#6E4728');
+      var p2 = P(13.6, 3.0, 1.5);
+      ctx.save(); ctx.textAlign = 'center'; ctx.font = '900 ' + (7 * cam.s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillStyle = '#2C6047'; ctx.fillText('VIP  CONCIERGE', p2.x, p2.y); ctx.restore();
+    });
+    prop(19.8, 2.6, function () {
+      shadowEllipse(19.8, 2.6, 1.5, 0.6, 0.12);
+      rect3(18.8, 2.3, 2.0, 0.7, 0, 0.42, '#E0C9A6', '#A97A4E', '#8A5E39');
+      rect3(18.8, 2.3, 2.0, 0.22, 0.42, 0.2, '#8FC0A4', '#5E9B6E', '#417F58');
+    });
+    plant(11.2, 2.6, 0.9); plant(22.6, 2.6, 0.9);
+
     /* ---------- 디테일 소품 ---------- */
     /* 원장실 게스트 체어 · 명패 */
     deskChair(3.5, 4.1); deskChair(7.2, 4.1);
@@ -2066,14 +2143,14 @@ var TVE = window.TVE || {};
       pts.forEach(function (sg) {
         var a = sg[0], b = sg[1];
         var q = [P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], wl.h), P(a[0], a[1], wl.h)];
-        poly(q, 'rgba(214,236,232,.22)');
-        poly(q, null, 'rgba(38,42,46,.42)', 1);
-        line(P(a[0], a[1], wl.h), P(b[0], b[1], wl.h), '#2A2E33', 2);
+        poly(q, 'rgba(214,236,232,.10)');
+        poly(q, null, 'rgba(38,42,46,.30)', 1);
+        line(P(a[0], a[1], wl.h), P(b[0], b[1], wl.h), 'rgba(35,39,44,.85)', 1.8);
         /* mullions */
-        var len = Math.hypot(b[0] - a[0], b[1] - a[1]), steps = Math.max(1, Math.round(len / 1.1));
+        var len = Math.hypot(b[0] - a[0], b[1] - a[1]), steps = Math.max(1, Math.round(len / 1.4));
         for (var i = 0; i <= steps; i++) {
           var t = i / steps, mx = a[0] + (b[0] - a[0]) * t, my = a[1] + (b[1] - a[1]) * t;
-          line(P(mx, my, 0), P(mx, my, wl.h), 'rgba(38,42,46,.30)', 1);
+          line(P(mx, my, 0), P(mx, my, wl.h), 'rgba(38,42,46,.16)', 1);
         }
       });
     });
@@ -2114,10 +2191,11 @@ var TVE = window.TVE || {};
   function buildLabels() {
     LABELS = [];
     ROOMS.forEach(function (r) {
-      var z = r.id === 'atrium' ? 9.2 : 4.8;
-      labelFor(r.id, r.x + r.w / 2, r.y + r.d / 2, z, r.emoji + ' ' + r.name, r.en, r.color);
+      var lx = r.x + r.w - 2.2, ly = r.y + r.d - 0.45;
+      if (r.id === 'atrium') { lx = 16.8; ly = 15.7; }
+      labelFor(r.id, lx, ly, 0.06, r.emoji + ' ' + r.name, r.en, r.color);
     });
-    BOOTHS.forEach(function (b) { labelFor(b.id, b.x + b.w / 2, b.y + b.d / 2, 4.9, '🎙️ 부스 ' + b.n, '', '#7B4A22'); });
+    BOOTHS.forEach(function (b) { labelFor(b.id, b.x + b.w / 2, b.y + b.d + 0.5, 0.06, '🎙️ 부스 ' + b.n, '', '#7B4A22'); });
   }
 
   var STAFF_POS = {
@@ -2131,7 +2209,7 @@ var TVE = window.TVE || {};
     var pos = STAFF_POS[st.id]; if (!pos) return;
     var p = P(pos[0], pos[1], 0);
     var s = cam.s;
-    var baseR = Math.min(26, Math.max(15, 34 * s));
+    var baseR = Math.min(22, Math.max(13, 28 * s));
     var topY = p.y - 2.3 * ZH * s - baseR * 0.4;
     /* shadow */
     ctx.save(); ctx.globalAlpha = .16;
@@ -2282,7 +2360,7 @@ var TVE = window.TVE || {};
     STAFF.forEach(function (st) {
       var pos = STAFF_POS[st.id]; if (!pos) return;
       var p = P(pos[0], pos[1], 0);
-      var baseR = Math.min(26, Math.max(15, 34 * cam.s));
+      var baseR = Math.min(22, Math.max(13, 28 * cam.s));
       HOT.push({ type: 'staff', id: st.id, x: p.x, y: p.y - 2.3 * ZH * cam.s - baseR * 0.4, r: baseR + 6 });
     });
     LABELS.forEach(function (l) {
@@ -2335,6 +2413,15 @@ var TVE = window.TVE || {};
     block(31.4, 22.2, 32.9, 23.3);   /* recliner */
     block(12.6, 14.15, 14.7, 15.05); /* bench a */
     block(19.6, 9.75, 21.7, 10.65);  /* bench b */
+    block(1.05, 9.85, 1.8, 13.3);     /* library shelf */
+    block(2.25, 9.95, 3.65, 11.25);   /* armchair a */
+    block(2.25, 12.75, 3.65, 14.05);  /* armchair b */
+    block(4.55, 11.55, 5.85, 12.85);  /* side table */
+    block(27.1, 9.3, 29.2, 11.4);     /* pod 1 */
+    block(30.3, 9.3, 32.4, 11.4);     /* pod 2 */
+    block(26.7, 12.95, 29.5, 13.9);   /* standing desk */
+    block(12.3, 2.95, 14.9, 3.95);    /* welcome desk */
+    block(18.7, 2.2, 20.9, 3.05);     /* lobby bench */
     blockCircle(17.2, 12.0, 1.25);   /* tree */
     /* booth walls + interior */
     BOOTHS.forEach(function (b) {
@@ -2607,6 +2694,25 @@ var TVE = window.TVE || {};
   TVE.hotspots = function () { return HOT; };
   TVE.labels = function () { return LABEL_BOXES; };
   TVE.cam = cam;
+  TVE.audit = function () {
+    var boxes = LABEL_BOXES.map(function (b) { return { id: b.id, x: b.x, y: b.y, w: b.w, h: b.h }; });
+    var staffBoxes = [];
+    STAFF.forEach(function (st) {
+      var pos = STAFF_POS[st.id]; if (!pos) return;
+      var p = P(pos[0], pos[1], 0);
+      var baseR = Math.min(22, Math.max(13, 28 * cam.s));
+      var topY = p.y - 2.3 * ZH * cam.s - baseR * 0.4;
+      staffBoxes.push({ id: st.id, x: p.x - baseR, y: topY - baseR, w: baseR * 2, h: baseR * 2 + 24 });
+    });
+    function hit(a, b) { return !(a.x + a.w < b.x || a.x > b.x + b.w || a.y + a.h < b.y || a.y > b.y + b.h); }
+    var pairs = [], cross = [], outside = [];
+    for (var i = 0; i < boxes.length; i++) {
+      if (boxes[i].x < 0 || boxes[i].y < 0 || boxes[i].x + boxes[i].w > W || boxes[i].y + boxes[i].h > H) outside.push(boxes[i].id);
+      for (var j = i + 1; j < boxes.length; j++) if (hit(boxes[i], boxes[j])) pairs.push([boxes[i].id, boxes[j].id]);
+      for (var k = 0; k < staffBoxes.length; k++) if (hit(boxes[i], staffBoxes[k])) cross.push([boxes[i].id, staffBoxes[k].id]);
+    }
+    return { labels: boxes, staff: staffBoxes, labelOverlap: pairs, labelStaffOverlap: cross, outside: outside, w: W, h: H, s: cam.s };
+  };
 
   function boot() {
     preload();
