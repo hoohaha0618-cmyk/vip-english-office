@@ -2409,7 +2409,7 @@ var TVE = window.TVE || {};
   function buildLabels() {
     LABELS = [];
     var LPOS = {
-      principal: [6.4, 8.5], consult: [29.2, 8.5], analyze: [6.4, 17.5], lounge: [26.6, 17.4], atrium: [13.4, 9.7]
+      principal: [6.4, 8.5], consult: [29.2, 8.5], analyze: [6.4, 17.5], lounge: [26.6, 17.4], atrium: [12.2, 15.4]
     };
     ROOMS.forEach(function (r) {
       var lp = LPOS[r.id] || [r.x + r.w / 2, r.y + r.d + 0.6];
@@ -2729,11 +2729,11 @@ var TVE = window.TVE || {};
 
   function drawBubbles() {
     BUBBLE_BOXES = [];
-    var taken = [];
-    LABEL_BOXES.forEach(function (b) { taken.push({ x: b.x - 3, y: b.y - 3, w: b.w + 6, h: b.h + 14 }); });
-    STAFF.forEach(function (st) { var a = AGENT[st.id]; if (a) taken.push(staffPinBox(a)); });
+    var labelBoxes = [], pinBoxes = [];
+    LABEL_BOXES.forEach(function (b) { labelBoxes.push({ x: b.x - 3, y: b.y - 3, w: b.w + 6, h: b.h + 14 }); });
+    STAFF.forEach(function (st) { var a = AGENT[st.id]; if (a) pinBoxes.push({ id: st.id, b: staffPinBox(a) }); });
     var up = P(userPos.x, userPos.y, 0);
-    taken.push({ x: up.x - 16, y: up.y - 46, w: 32, h: 48 });
+    var userBox = { x: up.x - 16, y: up.y - 46, w: 32, h: 48 };
 
     var list = [];
     TALK.active.forEach(function (t) {
@@ -2747,7 +2747,13 @@ var TVE = window.TVE || {};
       list.push({ a: a, text: a.say, who: staffName(id), color: staffColor(id), pri: 1 });
     });
     list.sort(function (p, q) { return q.pri - p.pri; });
-    list.forEach(function (it) { drawOneBubble(it, taken); });
+    list.forEach(function (it) {
+      /* 말하는 사람 자기 핀은 장애물로 보지 않는다 (말꼬리가 가리키는 자리) */
+      var avoid = labelBoxes.concat([userBox]);
+      pinBoxes.forEach(function (pb) { if (pb.id !== it.a.id) avoid.push(pb.b); });
+      BUBBLE_BOXES.forEach(function (bb) { avoid.push(bb); });
+      drawOneBubble(it, avoid);
+    });
   }
 
   function drawOneBubble(item, taken) {
@@ -2773,13 +2779,17 @@ var TVE = window.TVE || {};
     if (alpha <= 0.02) return;
     var baseX = Math.max(6, Math.min(W - w - 6, p.x - w / 2));
     var baseY = pinTop - h - 10;
+    var cands = [];
+    for (var k = 0; k <= 2; k++) cands.push({ x: baseX, y: baseY - k * (h + 6) });
+    cands.push({ x: Math.max(6, Math.min(W - w - 6, baseX - w * 0.45)), y: baseY });
+    cands.push({ x: Math.max(6, Math.min(W - w - 6, baseX + w * 0.45)), y: baseY });
+    for (var k2 = 3; k2 <= 4; k2++) cands.push({ x: baseX, y: baseY - k2 * (h + 6) });
     var placed = null;
-    for (var k = 0; k < 5 && !placed; k++) {
-      var cand = { x: baseX, y: baseY - k * (h + 6), w: w, h: h };
-      if (cand.y < 6) break;
+    for (var ci = 0; ci < cands.length && !placed; ci++) {
+      var cand = { x: cands[ci].x, y: cands[ci].y, w: w, h: h };
+      if (cand.y < 6) continue;
       var bad = false;
       for (var i = 0; i < taken.length && !bad; i++) if (rectsHit(cand, taken[i])) bad = true;
-      for (var j = 0; j < BUBBLE_BOXES.length && !bad; j++) if (rectsHit(cand, BUBBLE_BOXES[j])) bad = true;
       if (!bad) placed = cand;
     }
     if (!placed) return;
@@ -2804,7 +2814,8 @@ var TVE = window.TVE || {};
     var gapY = placed.y + placed.h + 7;
     if (gapY < pinTop - 6) {
       ctx.beginPath(); ctx.moveTo(tx, gapY); ctx.lineTo(p.x, pinTop - 2);
-      ctx.strokeStyle = 'rgba(120,90,55,.34)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(120,90,55,.42)'; ctx.lineWidth = 1.2; ctx.setLineDash([3.5, 3.5]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(p.x, pinTop - 2, 1.8, 0, Math.PI * 2); ctx.fillStyle = 'rgba(120,90,55,.5)'; ctx.fill();
     }
     ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     ctx.font = '900 ' + nameFs.toFixed(1) + 'px ' + FONT;
