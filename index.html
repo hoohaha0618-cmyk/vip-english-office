@@ -1562,7 +1562,7 @@ var TVE = window.TVE || {};
   function bigTree(x, y) {
     prop(x, y, function () {
       shadowEllipse(x, y, 2.6, 2.6, 0.17);
-      var b = P(x, y, 0), t = P(x, y, 6.2), s = cam.s;
+      var b = P(x, y, 0), t = P(x, y, 5.6), s = cam.s;
       var w0 = 0.62 * TW * s, w1 = 0.3 * TW * s;
       ctx.beginPath(); ctx.moveTo(b.x - w0, b.y); ctx.quadraticCurveTo(b.x - w1 * 1.4, (b.y + t.y) / 2, t.x - w1, t.y);
       ctx.lineTo(t.x + w1, t.y); ctx.quadraticCurveTo(b.x + w1 * 1.4, (b.y + t.y) / 2, b.x + w0, b.y);
@@ -1583,7 +1583,7 @@ var TVE = window.TVE || {};
       ];
       blobs.forEach(function (b2) {
         var c = P(x + b2[0] * 0.95, y + b2[1] * 0.36, 6.6 + (-b2[1]) * 0.62);
-        var r = b2[2] * TW * s * 0.64;
+        var r = b2[2] * TW * s * 0.58;
         var gg = ctx.createRadialGradient(c.x - r * .35, c.y - r * .45, r * .12, c.x, c.y, r);
         gg.addColorStop(0, shade(b2[3], 34)); gg.addColorStop(1, b2[3]);
         ctx.beginPath(); ctx.ellipse(c.x, c.y, r, r * 0.9, 0, 0, Math.PI * 2); ctx.fillStyle = gg; ctx.fill();
@@ -2094,6 +2094,9 @@ var TVE = window.TVE || {};
     var c0 = P(14.5, 0, 4.5), c1 = P(19.5, 0, 4.5), c2 = P(19.5, 1.3, 4.5), c3 = P(14.5, 1.3, 4.5);
     poly([c0, c1, c2, c3], '#3A2A1C');
     poly([c0, c1, c2, c3], null, 'rgba(0,0,0,.35)', 1);
+    /* canopy posts */
+    line(P(14.7, 1.05, 0), P(14.7, 1.05, 4.5), '#2A2E33', 2);
+    line(P(19.3, 1.05, 0), P(19.3, 1.05, 4.5), '#2A2E33', 2);
     /* brand sign above canopy */
     var sg = P(17, 0, 5.25);
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -2214,9 +2217,12 @@ var TVE = window.TVE || {};
   }
   function buildLabels() {
     LABELS = [];
+    var LPOS = {
+      principal: [6.4, 8.5], consult: [29.2, 8.5], analyze: [6.4, 17.5], lounge: [29.6, 17.5], atrium: [13.4, 9.7]
+    };
     ROOMS.forEach(function (r) {
-      var lx = r.x + r.w - 2.2, ly = r.y + r.d - 0.45;
-      if (r.id === 'atrium') { lx = 14.0; ly = 15.0; }
+      var lp = LPOS[r.id] || [r.x + r.w / 2, r.y + r.d + 0.6];
+      var lx = lp[0], ly = lp[1];
       labelFor(r.id, lx, ly, 0.06, r.emoji + ' ' + r.name, r.en, r.color);
     });
     BOOTHS.forEach(function (b) { labelFor(b.id, b.x + b.w / 2, b.y + b.d + 0.5, 0.06, '🎙️ 부스 ' + b.n, '', '#7B4A22'); });
@@ -2519,7 +2525,7 @@ var TVE = window.TVE || {};
     function raw(x, y, z) { return { x: ((x - cam.fx) - (y - cam.fy)) * TW, y: ((x - cam.fx) + (y - cam.fy)) * TH - (z || 0) * ZH }; }
     var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
     [[0, 0, 0], [FLOOR.w, 0, 0], [0, FLOOR.d, 0], [FLOOR.w, FLOOR.d, 0],
-     [0, 0, 6.5], [FLOOR.w, 0, 6.5], [0, FLOOR.d, 3.8], [FLOOR.w, FLOOR.d, 3.8],
+     [0, 0, 6.6], [FLOOR.w, 0, 6.6], [0, FLOOR.d, 6.6], [FLOOR.w, FLOOR.d, 3.8],
      [BOOTHS[0].x, BOOTHS[0].y, 5.4], [BOOTHS[2].x + BOOTHS[2].w, BOOTHS[2].y, 5.4]].forEach(function (p) {
       var r = raw(p[0], p[1], p[2]);
       minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x); minY = Math.min(minY, r.y); maxY = Math.max(maxY, r.y);
