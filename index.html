@@ -2525,7 +2525,7 @@ var TVE = window.TVE || {};
       minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x); minY = Math.min(minY, r.y); maxY = Math.max(maxY, r.y);
     });
     var bw = Math.max(1, maxX - minX), bh = Math.max(1, maxY - minY);
-    var padX = isMobile ? 8 : 24, padTop = isMobile ? 10 : 26, padBot = isMobile ? 168 : 34;
+    var padX = isMobile ? 8 : 24, padTop = isMobile ? 6 : 26, padBot = isMobile ? 118 : 34;
     cam.fit = Math.min((W - padX * 2) / bw, (H - padTop - padBot) / bh);
     cam.bcX = -(minX + maxX) / 2; cam.bcY = -(minY + maxY) / 2;
     cam.padShiftY = (padTop - padBot) / 2;
@@ -2543,7 +2543,7 @@ var TVE = window.TVE || {};
     cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
     SC.width = Math.round(W * DPR); SC.height = Math.round(H * DPR);
     isMobile = window.matchMedia('(max-width: 900px)').matches;
-    cam.zoom = isMobile ? 1.45 : 1;
+    cam.zoom = isMobile ? 1.55 : 1;
     cam.panX = 0; cam.panY = 0;
     computeFit(); applyCam();
     sceneDirty = true;
@@ -2708,7 +2708,7 @@ var TVE = window.TVE || {};
     cam.panX = 0; cam.panY = 0; applyCam(); rebuildHotspots(); sceneDirty = true;
   };
   TVE.resetView = function () {
-    cam.fx = FLOOR.w / 2; cam.fy = FLOOR.d / 2; cam.zoom = isMobile ? 1.45 : 1;
+    cam.fx = FLOOR.w / 2; cam.fy = FLOOR.d / 2; cam.zoom = isMobile ? 1.55 : 1;
     cam.panX = 0; cam.panY = 0; applyCam(); rebuildHotspots(); sceneDirty = true;
   };
   TVE.zoom = function (dir) {
