@@ -302,9 +302,9 @@ input,textarea,select{font-family:inherit;color:inherit}
 .fbCard .hd{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:900;letter-spacing:.08em;color:var(--amber)}
 .fbCard .hd .sc{margin-left:auto;font-size:10px;color:var(--ink2);letter-spacing:0}
 .stars{letter-spacing:1px;color:var(--amber);font-size:10px}
-.fbCard .fix{margin-top:6px;font-size:11.5px;line-height:1.5;display:flex;gap:6px}
+.fbCard .fix{margin-top:7px;font-size:12px;line-height:1.55;display:flex;gap:6px;color:#3F3122}
 .fbCard .fix .k{flex:0 0 auto;font-size:9px;font-weight:900;color:#8C6A3F;background:#F6E6C8;border-radius:5px;padding:2px 5px;height:16px}
-.fbCard .ok{margin-top:6px;font-size:11.5px;color:#2F6248;line-height:1.5}
+.fbCard .ok{margin-top:7px;font-size:12px;color:#2F6248;line-height:1.55;font-weight:700}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px 0;flex:0 0 auto}
 .sug{font-size:10.5px;font-weight:800;color:#6C563C;background:#F6EBD8;border:1px solid rgba(150,110,60,.16);
   border-radius:99px;padding:6px 10px;cursor:pointer;transition:background .15s}
@@ -2207,7 +2207,7 @@ var TVE = window.TVE || {};
   }
 
   var STAFF_POS = {
-    principal: [5.2, 4.4], scenario: [7.3, 23.0], tutor: [19.4, 17.2],
+    principal: [5.2, 4.4], scenario: [7.3, 23.0], tutor: [18.8, 16.9],
     analyst: [3.4, 20.0], phone: [30.8, 22.6], concierge: [29.2, 5.6]
   };
   var userPos = { x: 17.0, y: 2.6, z: 0, moving: false, path: [], t: 0, face: 1, bob: 0 };
@@ -2841,6 +2841,11 @@ var TVE = window.TVE || {};
     }).join('');
 
     $('hintTxt').textContent = S.dayShift ? '테스트 날짜 +' + S.dayShift + '일 · 부스가 바뀌었습니다' : '부스는 매일 3곳이 자동 교체됩니다';
+    var todayStr = TVS.dstr(TVS.today());
+    var doneCnt = 0;
+    if (S.completedTestDate === todayStr) doneCnt++;
+    for (var fi = 0; fi < (S.feedback || []).length; fi++) { if (S.feedback[fi].d === todayStr) { doneCnt++; break; } }
+    $('questHint').textContent = '오늘 ' + Math.max(0, 3 - doneCnt) + '개 남음';
     renderDirectorNote();
   }
 
@@ -3254,6 +3259,14 @@ var TVE = window.TVE || {};
         $('callType').value = '';
         handleUser(v);
       };
+      $('callType').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          var v = $('callType').value.trim(); if (!v) return;
+          $('callType').value = '';
+          handleUser(v);
+        }
+      });
     }
 
     function handleUser(text) {
@@ -3426,6 +3439,8 @@ var TVE = window.TVE || {};
           (entry.note ? '<div class="r">“' + esc(entry.note) + '”</div>' : '') +
           '<div class="t">👑 원장 반응 · ' + esc(entry.reaction) + '</div></div>');
       }
+      var cnt = box.querySelector('.miniH .x');
+      if (cnt && /건/.test(cnt.textContent)) cnt.textContent = S.feedback.length + '건';
       box.querySelectorAll('[data-focus]').forEach(function (el) { el.classList.remove('on'); });
       $('focusNote').value = '';
       focus = {};
@@ -3486,6 +3501,7 @@ var TVE = window.TVE || {};
     $('gradeBtn').onclick = gradeQuiz;
   }
   function gradeQuiz() {
+    var prevCefr = S.cefr;
     var total = 0, detail = [];
     TEST_QUESTIONS.forEach(function (q, i) {
       if (q.kind === 'choice') {
@@ -3516,7 +3532,7 @@ var TVE = window.TVE || {};
         '<circle cx="52" cy="52" r="44" fill="none" stroke="url(#gg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + ring + '" stroke-dashoffset="' + off + '"></circle>' +
         '<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C79A68"/><stop offset="1" stop-color="#DE8A2B"/></linearGradient></defs></svg>' +
         '<div class="v">' + total + '<small>SCORE</small></div></div>' +
-        '<div class="tx"><div class="a">' + cefr + ' <span class="lv">UPDATED</span></div><div class="b">' + msg + '<br>이전 레벨 ' + (S.cefr === cefr ? cefr + ' 유지' : S.cefr + ' → ' + cefr) + '</div></div></div>' +
+        '<div class="tx"><div class="a">' + cefr + ' <span class="lv">UPDATED</span></div><div class="b">' + msg + '<br>이전 레벨 ' + (prevCefr === cefr ? cefr + ' 유지' : prevCefr + ' → ' + cefr) + '</div></div></div>' +
         '<div class="bars">' + detail.map(function (d, i) {
           return '<div class="barRow"><div class="lb">Q' + (i + 1) + ' ' + (d.q.kind === 'write' ? '영작' : '문법') + '</div><div class="tr"><div class="fl" style="width:' + Math.round(d.pts / d.q.pts * 100) + '%"></div></div><div class="vl">' + d.pts + '/' + d.q.pts + '</div></div>';
         }).join('') + '</div>' +
@@ -3551,7 +3567,7 @@ var TVE = window.TVE || {};
           return '<div class="barRow"><div class="lb">' + b[0] + '</div><div class="tr"><div class="fl" style="width:' + b[1] + '%"></div></div><div class="vl">' + b[1] + '</div></div>';
         }).join('') + '</div>' +
         '<div class="miniH">🧪 최근 테스트</div><div class="qa">' + tests.map(function (t) {
-          return '<div class="row"><div class="av b">' + t.score + '</div><div class="tx"><div class="e">' + t.d + ' · ' + (t.score >= 74 ? 'B1+' : 'B1') + '</div><div class="k">' + (t.score >= 72 ? '안정적' : '보완 필요') + ' · 오답 패턴 자동 수집</div></div></div>';
+          return '<div class="row"><div class="av b">' + t.score + '</div><div class="tx"><div class="e">' + t.d + ' · ' + TVS.cefrOf(t.score) + '</div><div class="k">' + (t.score >= 72 ? '안정적' : '보완 필요') + ' · 오답 패턴 자동 수집</div></div></div>';
         }).join('') + '</div>' +
         '<div class="miniH">🎯 취약 표현<span class="sp"></span><span class="x">클릭해서 복습</span></div>' +
         '<div class="focusChips">' + S.weak.map(function (x) { return '<button class="fchip">🔁 ' + esc(x) + '</button>'; }).join('') + '</div>',
@@ -3582,7 +3598,7 @@ var TVE = window.TVE || {};
             '<div class="nm">VIP ' + p.id + '</div><div class="pr">' + money(p.price) + '<small>원 / 월</small></div>' +
             '<ul>' + p.feats.map(function (f) { return '<li><b>✓</b>' + f + '</li>'; }).join('') + '</ul></div>';
         }).join('') + '</div>' +
-        '<div class="miniH">💳 결제 수단</div><div class="todo"><div class="c">✓</div><div class="tx"><div class="t">등록된 카드 · 신한카드 (끝자리 4417)</div><div class="s">이 기기에는 카드 정보가 저장되지 않습니다 · 프로토타입</div></div></div>' +
+        '<div class="miniH">💳 결제 수단</div><div class="todo"><div class="c">✓</div><div class="tx"><div class="t">등록된 카드 · 비접촉 결제 (끝자리 4417)</div><div class="s">카드 정보는 이 기기에 저장되지 않습니다 · 시연용</div></div></div>' +
         '<div class="miniH">🧾 최근 결제</div>' +
         ['2026-11-01 · VIP PLATINUM · 890,000원 · 결제 완료', '2026-10-01 · VIP PLATINUM · 890,000원 · 결제 완료'].map(function (t) {
           return '<div class="todo"><div class="c">✓</div><div class="tx"><div class="t">' + t + '</div><div class="s">영수증 보관</div></div></div>';
