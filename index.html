@@ -2730,7 +2730,7 @@ var TVE = window.TVE || {};
   function drawBubbles() {
     BUBBLE_BOXES = [];
     var labelBoxes = [], pinBoxes = [];
-    LABEL_BOXES.forEach(function (b) { labelBoxes.push({ x: b.x - 3, y: b.y - 3, w: b.w + 6, h: b.h + 14 }); });
+    LABEL_BOXES.forEach(function (b) { labelBoxes.push({ x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 8 }); });
     STAFF.forEach(function (st) { var a = AGENT[st.id]; if (a) pinBoxes.push({ id: st.id, b: staffPinBox(a) }); });
     var up = P(userPos.x, userPos.y, 0);
     var userBox = { x: up.x - 16, y: up.y - 46, w: 32, h: 48 };
@@ -2751,7 +2751,6 @@ var TVE = window.TVE || {};
       /* 말하는 사람 자기 핀은 장애물로 보지 않는다 (말꼬리가 가리키는 자리) */
       var avoid = labelBoxes.concat([userBox]);
       pinBoxes.forEach(function (pb) { if (pb.id !== it.a.id) avoid.push(pb.b); });
-      BUBBLE_BOXES.forEach(function (bb) { avoid.push(bb); });
       drawOneBubble(it, avoid);
     });
   }
@@ -2779,17 +2778,19 @@ var TVE = window.TVE || {};
     if (alpha <= 0.02) return;
     var baseX = Math.max(6, Math.min(W - w - 6, p.x - w / 2));
     var baseY = pinTop - h - 10;
-    var cands = [];
-    for (var k = 0; k <= 2; k++) cands.push({ x: baseX, y: baseY - k * (h + 6) });
-    cands.push({ x: Math.max(6, Math.min(W - w - 6, baseX - w * 0.45)), y: baseY });
-    cands.push({ x: Math.max(6, Math.min(W - w - 6, baseX + w * 0.45)), y: baseY });
-    for (var k2 = 3; k2 <= 4; k2++) cands.push({ x: baseX, y: baseY - k2 * (h + 6) });
+    var cands = [{ x: baseX, y: baseY }, { x: baseX, y: baseY - (h + 6) }];
+    cands.push({ x: Math.max(6, Math.min(W - w - 6, baseX - w * 0.5)), y: baseY });
+    cands.push({ x: Math.max(6, Math.min(W - w - 6, baseX + w * 0.5)), y: baseY });
+    for (var k2 = 2; k2 <= 4; k2++) cands.push({ x: baseX, y: baseY - k2 * (h + 6) });
     var placed = null;
     for (var ci = 0; ci < cands.length && !placed; ci++) {
       var cand = { x: cands[ci].x, y: cands[ci].y, w: w, h: h };
       if (cand.y < 6) continue;
+      /* 모서리 살짝 겹치는 건 허용 (5px 여유) */
+      var test = { x: cand.x + 5, y: cand.y + 5, w: cand.w - 10, h: cand.h - 10 };
       var bad = false;
-      for (var i = 0; i < taken.length && !bad; i++) if (rectsHit(cand, taken[i])) bad = true;
+      for (var i = 0; i < taken.length && !bad; i++) if (rectsHit(test, taken[i])) bad = true;
+      for (var j = 0; j < BUBBLE_BOXES.length && !bad; j++) if (rectsHit(cand, BUBBLE_BOXES[j])) bad = true;
       if (!bad) placed = cand;
     }
     if (!placed) return;
