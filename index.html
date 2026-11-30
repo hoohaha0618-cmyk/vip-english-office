@@ -3017,14 +3017,15 @@ var TVE = window.TVE || {};
     [-0.62, -0.32, 0, 0.32, 0.62].forEach(function (kx) {
       cands.push({ x: p.x + kx * w - w / 2, y: above });
     });
+    /* 바로 위가 막히면 '옆'이 '위로 한 칸 더'보다 낫다 — 옆은 발화자와 붙어 있다 */
+    cands.push({ x: p.x + baseR + 12, y: pinTop - h * 0.62 });
+    cands.push({ x: p.x - baseR - 12 - w, y: pinTop - h * 0.62 });
+    cands.push({ x: p.x + baseR + 12, y: pinTop - h * 1.02 });
+    cands.push({ x: p.x - baseR - 12 - w, y: pinTop - h * 1.02 });
     [1, 2].forEach(function (lv) {
       var yy = above - lv * (h + 9);
       [-0.95, -0.5, 0, 0.5, 0.95].forEach(function (kx) { cands.push({ x: p.x + kx * w - w / 2, y: yy }); });
     });
-    cands.push({ x: p.x + baseR + 12, y: pinTop - h * 0.62 });
-    cands.push({ x: p.x - baseR - 12 - w, y: pinTop - h * 0.62 });
-    cands.push({ x: p.x + baseR + 12, y: pinTop - h * 1.08 });
-    cands.push({ x: p.x - baseR - 12 - w, y: pinTop - h * 1.08 });
     cands.push({ x: p.x - w / 2, y: p.y - h - 18 });
 
     var best = null, bestSc = 1e9;
@@ -3034,7 +3035,7 @@ var TVE = window.TVE || {};
         y: Math.max(6, Math.min(H - h - 6, cands[ci].y)),
         w: w, h: h
       };
-      var sc = Math.abs((rect.x + w / 2) - p.x) * 0.20 + Math.abs((rect.y + h) - (pinTop - gap)) * 0.55;
+      var sc = Math.abs((rect.x + w / 2) - p.x) * 0.12 + Math.abs((rect.y + h) - (pinTop - gap)) * 0.85;
       for (var i2 = 0; i2 < hard.length; i2++) { var oa = overlapArea(rect, hard[i2]); if (oa) sc += 1500 + oa * 0.9; }
       for (var j2 = 0; j2 < soft.length; j2++) { var sa = overlapArea(rect, soft[j2]); if (sa) sc += 300 + sa * 0.3; }
       for (var m2 = 0; m2 < BUBBLE_BOXES.length; m2++) { var ba = overlapArea(rect, BUBBLE_BOXES[m2]); if (ba) sc += 1300 + ba * 0.9; }
