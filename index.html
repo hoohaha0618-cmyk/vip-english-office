@@ -634,7 +634,7 @@ input,textarea,select{font-family:inherit;color:inherit}
 .guideCard{background:linear-gradient(168deg,#FFFCF5 0%,#FFF6E6 100%);border-color:rgba(222,138,43,.26);
   box-shadow:0 3px 14px rgba(222,138,43,.10);cursor:pointer}
 .guideCard .sec-h{color:#7A4A1C}
-.guideCard .sec-h .mini{color:#A97840;font-weight:900}
+.guideCard .sec-h .mini{color:#A97840;font-weight:900;white-space:nowrap;flex:0 0 auto}
 .gSteps{margin-top:7px}
 .gSteps.big{margin-top:4px}
 .gStep{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:12px;border:1px solid transparent;transition:background .15s,border-color .15s}
@@ -1398,9 +1398,9 @@ var VIP_STROLL = [
 
 /* ---------- 이서연 실장의 '오늘의 학습 순서' 3단계 ---------- */
 var GUIDE_STEPS = [
-  { id: 'test', n: 1, emoji: '📊', title: '오늘의 레벨 체크', sub: '일일 레벨 테스트 · 3문제 약 3분' },
-  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', sub: '워딩 또는 음성 롤플레잉 1회' },
-  { id: 'extend', n: 3, emoji: '🗣️', title: '실전 확장', sub: '프리토킹 또는 밤 9시 전화 테스트' }
+  { id: 'test', n: 1, emoji: '📊', title: '오늘의 레벨 체크', short: '레벨 체크', sub: '일일 레벨 테스트 · 3문제 약 3분' },
+  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회' },
+  { id: 'extend', n: 3, emoji: '🗣️', title: '실전 확장', short: '실전 확장', sub: '프리토킹 또는 밤 9시 전화 테스트' }
 ];
 
 /* 이서연 실장이 이투니님 옆에서 띄우는 가이드 말풍선 */
@@ -1782,7 +1782,7 @@ var TVS = (function () {
     var p = practiceToday();
     var done = { test: S.completedTestDate === dstr(today()), booth: p.word || p.call, extend: p.free || p.phone };
     return GUIDE_STEPS.map(function (g) {
-      return { id: g.id, n: g.n, emoji: g.emoji, title: g.title, sub: g.sub, done: !!done[g.id] };
+      return { id: g.id, n: g.n, emoji: g.emoji, title: g.title, short: g.short, sub: g.sub, done: !!done[g.id] };
     });
   }
 
@@ -4145,11 +4145,10 @@ var TVE = window.TVE || {};
     if (box) {
       box.innerHTML = guideStepsHtml(g);
       bindGuide(box);
-      var sub = g.current ? (g.current.n + '단계 ' + g.current.title) : '오늘 3단계 모두 완료';
-      if ($('guideMini')) $('guideMini').textContent = g.done + '/3 · ' + sub;
+      if ($('guideMini')) $('guideMini').textContent = g.done + '/3' + (g.current ? ' · ' + g.current.n + '단계 진행' : ' · 완료');
     }
     if ($('mqGuideSub')) {
-      $('mqGuideSub').textContent = '이서연 · ' + (g.current ? g.current.n + '단계 ' + g.current.title : '3단계 완료 ✅');
+      $('mqGuideSub').textContent = '이서연 · ' + (g.current ? g.current.n + '단계 ' + (g.current.short || g.current.title) : '3단계 완료 ✅');
     }
   }
   function bindGuide(root) {
