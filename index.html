@@ -2245,7 +2245,7 @@ var TVE = window.TVE || {};
   function buildLabels() {
     LABELS = [];
     var LPOS = {
-      principal: [6.4, 8.5], consult: [29.2, 8.5], analyze: [6.4, 17.5], lounge: [29.6, 17.5], atrium: [13.4, 9.7]
+      principal: [6.4, 8.5], consult: [29.2, 8.5], analyze: [6.4, 17.5], lounge: [26.6, 17.4], atrium: [13.4, 9.7]
     };
     ROOMS.forEach(function (r) {
       var lp = LPOS[r.id] || [r.x + r.w / 2, r.y + r.d + 0.6];
@@ -3658,7 +3658,15 @@ var TVE = window.TVE || {};
     ];
     show({
       view: 'plan', cls: 'wide', kicker: 'VIP MEMBERSHIP', title: '💎 멤버십 · 플랜 관리', sub: '1호 VIP 이투니님 · ' + S.plan + ' 플랜 이용 중',
-      body: '<div class="kv"><div class="c"><div class="l">이번 달 수강 크레딧</div><div class="v">' + (S.creditsTotal - S.creditsUsed) + '<small>회 남음</small></div><div class="d">' + S.creditsUsed + ' / ' + S.creditsTotal + ' 사용</div></div>' +
+      body: '<div class="vipcard" style="cursor:default;margin-bottom:12px">' +
+        '<div class="vc-top"><span>💎 VIP MEMBERSHIP</span><span class="sp"></span><span class="tier">' + S.plan + '</span></div>' +
+        '<div class="vc-name"><span class="nm">이투니<small>님</small></span><span class="no">NO. 0001</span></div>' +
+        '<div class="vc-sub"><i>LEE KUNSEUNG</i><i>·</i><i>2026년 11월 가입 · 1호 VIP</i></div>' +
+        '<div class="vc-rows"><div class="vc-stat"><div class="l">CEFR LEVEL</div><div class="v">' + S.cefr + '</div></div>' +
+        '<div class="vc-stat"><div class="l">이번 달 수강</div><div class="v">' + S.creditsUsed + '<small>/ ' + S.creditsTotal + '</small></div></div>' +
+        '<div class="vc-stat"><div class="l">연속 출석</div><div class="v">' + (S.streak || 0) + '<small>일</small></div></div>' +
+        '<div class="vc-stat"><div class="l">최근 테스트</div><div class="v">' + S.score + '<small>점</small></div></div></div></div>' +
+        '<div class="kv"><div class="c"><div class="l">이번 달 수강 크레딧</div><div class="v">' + (S.creditsTotal - S.creditsUsed) + '<small>회 남음</small></div><div class="d">' + S.creditsUsed + ' / ' + S.creditsTotal + ' 사용</div></div>' +
         '<div class="c"><div class="l">다음 결제 예정</div><div class="v">' + money(890000) + '<small>원</small></div><div class="d">2026-12-01 자동 결제</div></div></div>' +
         '<div class="planGrid">' + plans.map(function (p) {
           return '<div class="plan' + (S.plan === p.id ? ' on' : '') + '" data-plan="' + p.id + '">' + (p.tag ? '<span class="tag">' + p.tag + '</span>' : '') +
