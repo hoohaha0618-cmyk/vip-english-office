@@ -1670,11 +1670,11 @@ var TVE = window.TVE || {};
       poly(roof, 'rgba(214,236,232,.16)');
       poly(roof, null, '#2A2E33', 1.6);
       /* signboard above the roof */
-      var sb = [P(x + 0.3, y + 0.25, gh + 0.45), P(x + w - 0.3, y + 0.25, gh + 0.45), P(x + w - 0.3, y + 0.25, gh + 1.5), P(x + 0.3, y + 0.25, gh + 1.5)];
+      var sb = [P(x + 0.35, y + d - 0.22, gh + 0.55), P(x + w - 0.35, y + d - 0.22, gh + 0.55), P(x + w - 0.35, y + d - 0.22, gh + 1.65), P(x + 0.35, y + d - 0.22, gh + 1.65)];
       poly(sb, '#231F1A');
-      poly(sb, null, 'rgba(242,180,92,.35)', 1);
+      poly(sb, null, 'rgba(242,180,92,.4)', 1);
       /* neon sign above the booth */
-      var sc = P(cx, y + 0.25, gh + 1.0);
+      var sc = P(cx, y + d - 0.22, gh + 1.1);
       ctx.save();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       var fs = Math.max(9, 11.5 * s / 0.55);
@@ -1926,6 +1926,31 @@ var TVE = window.TVE || {};
       ctx.fillStyle = '#4C6E8F'; ctx.fillRect(m2.x - 10 * cam.s, m2.y - 7 * cam.s, 20 * cam.s, 10 * cam.s);
     });
     plant(32.4, 16.6, 1.0); plant(25.4, 17.2, 0.85);
+
+    /* 우측 라운지 소파 그룹 */
+    rug(29.4, 14.4, 3.6, 2.6, 'rgba(214,180,140,.24)');
+    sofa(29.6, 14.5, 2.2, 0.95, '#6E7C6A');
+    prop(30.8, 16.0, function () {
+      roundTable(30.8, 16.0, 0.55, '#E2CBA6');
+    });
+    prop(28.3, 16.4, function () {
+      shadowEllipse(28.3, 16.4, 0.7, 0.7, 0.12);
+      rect3(27.8, 15.9, 1.1, 1.0, 0, 0.42, '#8A927E', '#5F6A58', '#4B5446');
+      rect3(27.8, 15.9, 1.1, 0.3, 0.42, 0.66, '#9AA48C', '#6E7A64', '#57614F');
+    });
+    plant(32.8, 14.5, 0.95);
+
+    /* 좌측 스탠딩 미팅 테이블 */
+    prop(5.4, 16.2, function () {
+      shadowEllipse(5.4, 16.2, 1.5, 0.7, 0.12);
+      rect3(4.2, 15.8, 2.4, 0.9, 0.95, 0.1, '#E2CBA6', '#A97A4E', '#8A5E39');
+      line(P(4.4, 16.2, 0), P(4.4, 16.2, 0.95), '#23272C', 2);
+      line(P(6.4, 16.2, 0), P(6.4, 16.2, 0.95), '#23272C', 2);
+      var m = P(5.4, 16.0, 1.3);
+      ctx.fillStyle = '#2A2E33'; ctx.fillRect(m.x - 10 * cam.s, m.y - 8 * cam.s, 20 * cam.s, 12 * cam.s);
+      ctx.fillStyle = '#7FB9A0'; ctx.fillRect(m.x - 8 * cam.s, m.y - 6 * cam.s, 16 * cam.s, 8 * cam.s);
+    });
+    plant(2.2, 15.6, 0.9); plant(8.4, 15.2, 0.85);
 
     /* 입구 로비 */
     prop(13.6, 3.4, function () {
@@ -2450,6 +2475,10 @@ var TVE = window.TVE || {};
     block(27.1, 9.3, 29.2, 11.4);     /* pod 1 */
     block(30.3, 9.3, 32.4, 11.4);     /* pod 2 */
     block(26.7, 12.95, 29.5, 13.9);   /* standing desk */
+    block(29.5, 14.45, 31.9, 15.5);   /* lounge sofa */
+    block(30.3, 15.5, 31.3, 16.5);    /* side table */
+    block(27.75, 15.85, 28.95, 16.95);/* armchair */
+    block(4.15, 15.75, 6.65, 16.75);  /* standing meeting table */
     block(12.3, 2.95, 14.9, 3.95);    /* welcome desk */
     block(18.7, 2.2, 20.9, 3.05);     /* lobby bench */
     blockCircle(17.2, 12.0, 1.25);   /* tree */
