@@ -668,6 +668,114 @@ input,textarea,select{font-family:inherit;color:inherit}
   .gStep .gTx .s{font-size:10px}
 }
 
+/* =====================================================
+   전화·음성 스피킹 v2 · 프리토킹 전화 · 문법 패턴 연습
+   ===================================================== */
+.hidden{display:none !important}
+.qbtn.green{background:linear-gradient(150deg,#E9F4EC,#F6FCF8);border-color:rgba(44,96,71,.28)}
+.qbtn.green .a{color:#245040}
+.modes{grid-template-columns:repeat(4,1fr)}
+.mode.p4{background:linear-gradient(160deg,#EDF3FA,#FDFDFF);border-color:rgba(76,110,143,.22)}
+@media (max-width:1180px){ .modes{grid-template-columns:repeat(2,1fr)} }
+
+/* 채팅 상단 */
+.cbtnMini{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:15px;
+  background:#fff;border:1px solid var(--line);transition:transform .15s,background .15s}
+.cbtnMini:hover{transform:translateY(-1px);background:#FFF6E9}
+.cbtnMini.call{background:linear-gradient(160deg,#3F7A5D,#2C6047);border-color:#2C6047;color:#fff}
+.varChip{font-size:8.5px;font-weight:900;letter-spacing:.04em;color:#8A5A2B;background:#FBE7C4;border-radius:99px;padding:2px 7px}
+.miniSpeak{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:11px;
+  background:rgba(222,138,43,.13);color:#8A5A2B;margin-left:6px;vertical-align:middle;transition:background .15s}
+.miniSpeak:hover{background:rgba(222,138,43,.28)}
+.callLog .miniSpeak{float:right;margin-left:6px;background:rgba(255,255,255,.12);color:#FFD79B}
+.msg .bub{position:relative}
+.fbCard .fix.patLine .k{background:#E1EFE6;color:#2F6248}
+
+/* 통화 상태 */
+.callStatus{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:560px}
+.pill{font-size:10.5px;font-weight:800;color:#EAF3EC;background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.16);padding:5px 10px;border-radius:999px;transition:background .2s,color .2s}
+.pill.listening{background:rgba(196,85,60,.88);border-color:#C4553C;color:#fff;animation:pulse 1.4s infinite}
+.pill.hearing{background:rgba(242,180,92,.92);border-color:#F2B45C;color:#2A1B0B;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill.got{background:rgba(78,138,103,.92);border-color:#4E8A67;color:#fff}
+.pill.retry{background:rgba(242,180,92,.20);border-color:rgba(242,180,92,.6);color:#FFD79B}
+.pill.denied,.pill.error{background:rgba(196,85,60,.24);border-color:rgba(196,85,60,.62);color:#FFC9BE}
+.pill.soft{opacity:.9}
+.pill.soft.speaking{background:rgba(143,192,164,.22);border-color:rgba(143,192,164,.5);color:#C9EBDA}
+.pill.soft.mute{opacity:.55}
+.cbtn{transition:transform .15s,box-shadow .2s,background .2s;cursor:pointer}
+.cbtn:active{transform:scale(.94)}
+.cbtn.on{box-shadow:0 0 0 3px rgba(255,215,155,.22)}
+.cbtn.liveDot{background:linear-gradient(160deg,#3F7A5D,#2C6047);font-size:13px;letter-spacing:.1em}
+.callOrb.live:after{animation:ring 1.6s infinite}
+.callOrb.speaking:after{border-color:rgba(255,215,155,.75);animation:ring 1s infinite}
+.rateRow{display:flex;align-items:center;gap:6px;font-size:9.5px;color:rgba(234,243,236,.55);margin-top:-2px}
+.rateRow .rl{font-weight:800;letter-spacing:.06em}
+.rateRow .rb{font-size:9.5px;font-weight:800;color:rgba(234,243,236,.72);background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:4px 9px;transition:background .15s}
+.rateRow .rb.on{background:#FFD79B;color:#2A1B0B;border-color:#FFD79B}
+.callComposer{background:rgba(20,26,24,.94);border-top:1px solid rgba(255,255,255,.08)}
+.callComposer textarea{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);color:#EAF3EC}
+.callComposer textarea::placeholder{color:rgba(234,243,236,.42)}
+.callComposer textarea.glow{border-color:#FFD79B;box-shadow:0 0 0 3px rgba(255,215,155,.18)}
+@media (max-width:900px){
+  .callStage{padding:16px 12px 4px;gap:10px;justify-content:flex-start}
+  .callOrb{width:78px;height:78px}
+  .callOrb img{width:66px;height:66px}
+  .callTimer{font-size:22px}
+  .callLine{font-size:12px;min-height:52px}
+  .callBtns{gap:9px}
+  .cbtn{width:46px;height:46px;font-size:17px}
+  .callLog{max-height:110px}
+  .modes{grid-template-columns:1fr}
+}
+
+/* 통화 리포트 */
+.callRepHero{display:flex;gap:12px;align-items:center;padding:14px 15px;border-radius:16px;
+  background:linear-gradient(150deg,#20302A,#182420);color:#EAF3EC}
+.callRepHero .em{font-size:30px;flex:0 0 auto}
+.callRepHero .a{font-size:21px;font-weight:900;color:#FFD79B;letter-spacing:-.01em}
+.callRepHero .b{font-size:11px;color:rgba(234,243,236,.78);margin-top:4px;line-height:1.5}
+
+/* 패턴 목록 · 드릴 */
+.patList{display:flex;flex-direction:column;gap:6px}
+.patRow{display:grid;grid-template-columns:minmax(0,1fr) 104px 74px;gap:8px;align-items:center;
+  padding:9px 11px;border-radius:11px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:border-color .15s,background .15s}
+.patRow:hover{border-color:rgba(222,138,43,.42);background:#FFFBF3}
+.patRow .lb{font-size:11.6px;font-weight:800;color:var(--ink);line-height:1.35;min-width:0;overflow:hidden}
+.patRow .lb .ko{display:block;font-size:9.6px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.35}
+.patRow .tr{height:6px;border-radius:99px;background:#F1E8D8;overflow:hidden}
+.patRow .fl{height:100%;border-radius:99px;background:linear-gradient(90deg,#E8A34A,#DE8A2B);transition:width .5s}
+.patRow.good .fl{background:linear-gradient(90deg,#6FAE8A,#2C6047)}
+.patRow.low .fl{background:linear-gradient(90deg,#E0A08F,#C4553C)}
+.patRow .ct{font-size:9.5px;font-weight:800;color:var(--muted);text-align:right;white-space:nowrap}
+.recList{display:flex;flex-direction:column;gap:5px}
+.recRow{padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.recRow .t{font-size:11.4px;font-weight:700;color:#2E241A;line-height:1.45}
+.recRow .m{font-size:9.5px;color:var(--muted);margin-top:3px}
+.addPat{display:flex;gap:6px;flex-wrap:wrap}
+.addPat input{flex:1 1 150px;height:38px;border-radius:11px;border:1px solid var(--line);padding:0 11px;
+  font-size:11.5px;background:#fff;outline:none}
+.addPat input:focus{border-color:rgba(222,138,43,.55);box-shadow:0 0 0 3px rgba(222,138,43,.1)}
+.drillCard{padding:14px;border-radius:16px;background:linear-gradient(160deg,#FFF9EE,#FFFDF8);border:1px solid rgba(222,138,43,.26)}
+.drillTop{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:900;color:var(--amber);letter-spacing:.06em}
+.drillTop .tag{background:#FBE7C4;color:#96601A;padding:2px 6px;border-radius:6px;letter-spacing:.02em}
+.drillTop .sp{flex:1}
+.drillTop .n{color:var(--muted);letter-spacing:0;font-weight:800}
+.drillPat{font-size:18px;font-weight:900;letter-spacing:-.02em;margin-top:9px;color:#1F170F;line-height:1.4}
+.drillKo{font-size:11.5px;color:var(--muted);margin-top:3px}
+.drillAsk{margin-top:10px;font-size:11.5px;font-weight:700;color:#4A3D31;line-height:1.5}
+.drillBtns{display:flex;gap:6px;margin-top:9px}
+.drillHintBox{margin-top:8px;padding:9px 11px;border-radius:11px;background:#fff;border:1px dashed rgba(120,90,50,.3);
+  font-size:11px;line-height:1.6;color:#4A3D31}
+.drillHintBox b{color:#8A5A2B}
+.drillCard .ttInput{height:74px}
+@media (max-width:900px){
+  .patRow{grid-template-columns:minmax(0,1fr) 74px 62px;gap:6px;padding:8px 9px}
+  .patRow .lb{font-size:11px}
+  .drillPat{font-size:16px}
+}
+
 </style>
 </head>
 <body>
@@ -761,6 +869,8 @@ input,textarea,select{font-family:inherit;color:inherit}
       <div class="sec-h"><span>⚡ VIP 학습 액션</span><span class="sp"></span><span class="mini" id="questHint">오늘 3개 남음</span></div>
       <div class="quick">
         <button class="qbtn amber" data-act="test"><span class="q">📊</span><span class="a">일일 레벨 진단</span><span class="b">3문제 · 약 3분</span></button>
+        <button class="qbtn green" data-act="phone"><span class="q">📞</span><span class="a">프리토킹 전화</span><span class="b">언제든 통화로 연습</span></button>
+        <button class="qbtn" data-act="grammar"><span class="q">📚</span><span class="a">문법 패턴 연습</span><span class="b">누적 패턴 · 드릴</span></button>
         <button class="qbtn" data-act="consult"><span class="q">🤝</span><span class="a">주간 총괄 상담</span><span class="b">원장실 주 1회</span></button>
         <button class="qbtn" data-act="report"><span class="q">📈</span><span class="a">학습 리포트</span><span class="b">취약 표현 추적</span></button>
         <button class="qbtn" data-act="plan"><span class="q">💳</span><span class="a">멤버십 관리</span><span class="b">플랜·결제·크레딧</span></button>
@@ -1874,6 +1984,717 @@ var TVS = (function () {
     stars: stars, sessionDone: sessionDone, touch: touch,
     practiceToday: practiceToday, guideSteps: guideSteps, markPhoneTest: markPhoneTest,
     curVersion: curVersion, queueProposal: queueProposal, applyProposal: applyProposal, makeProposal: makeProposal
+  };
+})();
+
+/* ============================================================
+   TUNNI VIP ENGLISH — voice engine (TTS · STT)
+   - 통화 화면 · 음성 입력 · 드릴이 모두 이 엔진을 씁니다.
+   - 브라우저가 음성을 지원하지 않아도 호출한 쪽이 텍스트로 이어갈 수 있게
+     항상 "지원 여부"를 돌려주고, 절대 예외로 멈추지 않습니다.
+   ============================================================ */
+var TVOICE = (function () {
+  var SR = null;
+  try { SR = window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { SR = null; }
+
+  var voices = [], rate = 0.92, unlocked = false, currentUtt = null;
+
+  function ttsOk() {
+    try { return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function'); }
+    catch (e) { return false; }
+  }
+  function sttOk() { return !!SR; }
+  function sttWhy() {
+    if (SR) return '';
+    if (!window.isSecureContext) return '이 페이지는 https가 아니어서 음성 입력을 쓸 수 없습니다.';
+    return '이 브라우저(앱 내 화면)는 음성 인식을 지원하지 않습니다.';
+  }
+
+  function loadVoices() {
+    if (!ttsOk()) return;
+    try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
+  }
+  loadVoices();
+  if (ttsOk()) {
+    try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e) { }
+    /* iOS는 첫 사용자 제스처 전에 voices가 비어 있습니다. */
+    setTimeout(loadVoices, 300);
+    setTimeout(loadVoices, 1200);
+  }
+
+  var PREFER = ['Samantha', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Ava', 'Allison', 'Karen', 'Moira', 'Serena', 'Daniel', 'Alex'];
+  function pickVoice() {
+    if (!voices.length) loadVoices();
+    if (!voices.length) return null;
+    var en = voices.filter(function (v) { return /^en([-_](US|GB|AU|CA))?/i.test(v.lang || ''); });
+    if (!en.length) en = voices;
+    for (var p = 0; p < PREFER.length; p++) {
+      for (var i = 0; i < en.length; i++) {
+        if ((en[i].name || '').toLowerCase().indexOf(PREFER[p].toLowerCase()) >= 0) return en[i];
+      }
+    }
+    for (var j = 0; j < en.length; j++) if (/^en[-_]US/i.test(en[j].lang || '')) return en[j];
+    return en[0];
+  }
+
+  /* iOS Safari: 사용자 제스처 안에서 한 번 말해야 이후 재생이 열립니다. */
+  function unlock() {
+    if (unlocked || !ttsOk()) return;
+    unlocked = true;
+    try {
+      var u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0; u.rate = 1.6;
+      window.speechSynthesis.speak(u);
+    } catch (e) { }
+  }
+
+  function setRate(r) { rate = Math.max(0.6, Math.min(1.15, Number(r) || 0.92)); }
+  function getRate() { return rate; }
+
+  function stop() {
+    if (!ttsOk()) return;
+    try { window.speechSynthesis.cancel(); } catch (e) { }
+    currentUtt = null;
+  }
+
+  /* say(text, {rate, onstart, onend, onerror}) */
+  function say(text, o) {
+    o = o || {};
+    text = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!text) { if (o.onend) o.onend(); return false; }
+    if (!ttsOk()) { if (o.onerror) o.onerror('unsupported'); if (o.onend) o.onend(); return false; }
+    unlock();
+    var done = false;
+    function fire(ev) {
+      if (done) return; done = true;
+      clearTimeout(watch);
+      if (ev === 'end' && o.onend) o.onend();
+      if (ev === 'error' && o.onerror) o.onerror('tts');
+    }
+    try { window.speechSynthesis.cancel(); } catch (e) { }
+    var u;
+    try { u = new SpeechSynthesisUtterance(text); } catch (e) { fire('error'); return false; }
+    u.lang = o.lang || 'en-US';
+    u.rate = Math.max(0.6, Math.min(1.15, o.rate || rate));
+    u.pitch = 1; u.volume = 1;
+    var v = pickVoice(); if (v) { try { u.voice = v; } catch (e) { } }
+    u.onstart = function () { if (o.onstart) o.onstart(); };
+    u.onend = function () { fire('end'); };
+    u.onerror = function () { fire('error'); };
+    /* 일부 iOS/WebView는 onend를 주지 않습니다 — 문장 길이 기준 안전장치 */
+    var watch = setTimeout(function () { fire('end'); }, Math.max(2500, text.length * 130 / (u.rate || 1) + 1500));
+    currentUtt = u;
+    try { window.speechSynthesis.speak(u); } catch (e) { fire('error'); return false; }
+    return true;
+  }
+
+  /* listen(opts) → { stop(), active }
+     opts: {lang, continuous, interim, onstate, oninterim, onfinal, onerror, onend}
+     state: 'listening' | 'result' | 'ended' | 'error' | 'stopped'
+     - 매번 새 Recognition 인스턴스를 만듭니다 (iOS·삼성 인터넷에서 재사용 시 먹통). */
+  function listen(o) {
+    o = o || {};
+    function state(s, detail) { if (o.onstate) { try { o.onstate(s, detail); } catch (e) { } } }
+    if (!SR) { state('error', 'unsupported'); if (o.onerror) o.onerror('unsupported'); return null; }
+    var rec;
+    try { rec = new SR(); } catch (e) { state('error', 'unsupported'); if (o.onerror) o.onerror('unsupported'); return null; }
+    rec.lang = o.lang || 'en-US';
+    rec.interimResults = true;
+    rec.continuous = !!o.continuous;
+    rec.maxAlternatives = 1;
+
+    var finalText = '', stopped = false, gotResult = false, ended = false;
+    var handle = {
+      active: true,
+      stop: function () {
+        if (!handle.active) return;
+        stopped = true; handle.active = false;
+        try { rec.abort(); } catch (e) { }
+      }
+    };
+    rec.onstart = function () { state('listening'); };
+    rec.onresult = function (e) {
+      var fin = '', inter = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var r = e.results[i];
+        var t = r[0] ? r[0].transcript : '';
+        if (r.isFinal) fin += t; else inter += t;
+      }
+      if (inter && o.oninterim) o.oninterim(inter);
+      if (fin) {
+        finalText = (finalText + ' ' + fin).replace(/\s+/g, ' ').trim();
+        gotResult = true;
+        state('result', finalText);
+        if (o.onfinal) o.onfinal(finalText);
+      }
+    };
+    rec.onerror = function (e) {
+      var err = (e && e.error) || 'unknown';
+      handle.active = false;
+      if (stopped || err === 'aborted') { state('stopped'); return; }
+      if (err === 'not-allowed' || err === 'service-not-allowed') { state('error', 'not-allowed'); if (o.onerror) o.onerror('not-allowed'); return; }
+      if (err === 'no-speech') { state('nospeech'); if (o.onerror) o.onerror('no-speech'); return; }
+      if (err === 'network') { state('error', 'network'); if (o.onerror) o.onerror('network'); return; }
+      state('error', err); if (o.onerror) o.onerror(err);
+    };
+    rec.onend = function () {
+      if (!ended) { ended = true; }
+      handle.active = false;
+      if (stopped) { state('stopped'); return; }
+      state(gotResult ? 'ended' : 'silent');
+      if (o.onend) o.onend(gotResult);
+    };
+    try { rec.start(); } catch (e) {
+      handle.active = false;
+      state('error', 'start');
+      if (o.onerror) o.onerror('start');
+      return null;
+    }
+    return handle;
+  }
+
+  return {
+    sttOk: sttOk, sttWhy: sttWhy, ttsOk: ttsOk,
+    say: say, stop: stop, unlock: unlock, setRate: setRate, getRate: getRate,
+    listen: listen, voices: function () { return voices.slice(); }
+  };
+})();
+
+/* ============================================================
+   TUNNI VIP ENGLISH — grammar pattern engine
+   말하거나 입력한 문장에서 핵심 문법 패턴을 뽑아 localStorage에 누적하고,
+   반복 드릴로 숙달도를 올립니다. (서버 없음 · 이 기기에만 저장)
+   ============================================================ */
+var TPAT = (function () {
+  var KEY = 'tve_patterns_v2';
+
+  /* id · tag · 화면에 보이는 틀(label) · 뜻(ko) · 판별식(re) · 한 줄 팁(tip) · 예문(ex) */
+  var CATALOG = [
+    { id: 'could_you', tag: '요청', label: 'Could you ~?', ko: '~해 주시겠어요?', re: /\bcould you\b/i,
+      tip: 'Could you + 동사원형. 낯선 사람에게 가장 무난한 부탁입니다.', ex: 'Could you tell me where gate 24 is?' },
+    { id: 'could_i', tag: '요청', label: 'Could I ~?', ko: '제가 ~해도 될까요?', re: /\bcould (i|we)\b/i,
+      tip: 'Could I get / Could I have ~? 로 물건·자리를 요청할 때 자주 씁니다.', ex: 'Could I get a medium iced Americano?' },
+    { id: 'would_you_mind', tag: '요청', label: 'Would you mind ~ing?', ko: '~해 주시겠어요? (한 단계 더 공손)', re: /\bwould you mind\b/i,
+      tip: 'mind 뒤에는 동명사(~ing)가 옵니다. Would you mind opening the window?', ex: 'Would you mind speaking a little slower?' },
+    { id: 'would_possible', tag: '요청', label: 'Would it be possible to ~?', ko: '~하는 것이 가능할까요?', re: /\bwould it be possible\b/i,
+      tip: '호텔·항공처럼 격식 있는 자리에서 가장 부드러운 요청입니다.', ex: 'Would it be possible to get a late check-out?' },
+    { id: 'may_i', tag: '요청', label: 'May I ~?', ko: '~해도 될까요?', re: /\bmay (i|we)\b/i,
+      tip: '허락을 구할 때 쓰는 격식 표현. May I see your passport?', ex: 'May I see your boarding pass?' },
+    { id: 'can_i', tag: '요청', label: 'Can I ~?', ko: '~해도 되나요?', re: /\bcan (i|we)\b/i,
+      tip: '편한 사이에서 쓰는 허락·요청. 격식 자리에서는 Could I 로 바꾸면 좋아요.', ex: 'Can I pay by card?' },
+    { id: 'id_like', tag: '희망', label: 'I’d like to ~ / I’d like ~', ko: '~하고 싶습니다 / ~을 주세요', re: /\bi(?:'|’)?d like\b|\bi would like\b/i,
+      tip: 'I want to 보다 부드러운 주문·요청 표현입니다.', ex: 'I’d like to check in, please.' },
+    { id: 'i_want', tag: '희망', label: 'I want to ~', ko: '~하고 싶어요', re: /\bi want to\b/i,
+      tip: '틀린 문장은 아니지만 다소 직접적입니다. 서비스 상황에서는 I’d like to 가 좋아요.', ex: 'I want to change my seat.' },
+    { id: 'do_you_have', tag: '질문', label: 'Do you have ~?', ko: '~ 있나요?', re: /\bdo you have\b|\bdo we have\b/i,
+      tip: '물건·자리·시간이 있는지 물을 때 가장 빠른 틀입니다.', ex: 'Do you have a table for two?' },
+    { id: 'is_there', tag: '질문', label: 'Is there / Are there ~?', ko: '~이 있나요?', re: /\b(is|are) there\b/i,
+      tip: '셀 수 없는 것·한 곳은 Is there, 여러 개는 Are there.', ex: 'Is there a quiet corner I can use?' },
+    { id: 'there_is', tag: '구문', label: 'There is/are ~', ko: '~이 있다', re: /\bthere (is|are|was|were)\b/i, skipIf: ['is_there'],
+      tip: '처음 언급하는 것의 존재를 말할 때 씁니다.', ex: 'There is a pharmacy around the corner.' },
+    { id: 'how_long_take', tag: '질문', label: 'How long does it take to ~?', ko: '~하는 데 얼마나 걸리나요?', re: /\bhow long does it take\b/i,
+      tip: '소요 시간을 물을 때는 does it take + to 동사원형.', ex: 'How long does it take to get to the station?' },
+    { id: 'how_long_have', tag: '시제', label: 'How long have you ~?', ko: '얼마나 ~해 오셨나요?', re: /\bhow long have\b/i,
+      tip: '현재완료로 기간을 물을 때. How long have you been here?', ex: 'How long have you been waiting?' },
+    { id: 'how_far', tag: '질문', label: 'How far is ~?', ko: '~까지 얼마나 먼가요?', re: /\bhow far\b/i,
+      tip: '거리 질문. How far is it from here?', ex: 'How far is the hotel from the station?' },
+    { id: 'how_much', tag: '질문', label: 'How much is/does ~?', ko: '얼마인가요?', re: /\bhow much (is|are|does|do|was)\b/i,
+      tip: '가격은 How much is it?, 비용이 드는 동작은 How much does it cost?', ex: 'How much is the maintenance fee?' },
+    { id: 'what_time', tag: '질문', label: 'What time does ~?', ko: '몇 시에 ~하나요?', re: /\bwhat time (does|do|is|are|will)\b/i,
+      tip: '시각을 물을 때 의문사 + 조동사 + 주어 + 동사 어순을 지키세요.', ex: 'What time does breakfast start?' },
+    { id: 'where_can', tag: '질문', label: 'Where can I ~?', ko: '어디서 ~할 수 있나요?', re: /\bwhere (can|do|is|are|should)\b/i,
+      tip: '장소를 물을 때. Where can I get a taxi?', ex: 'Where can I buy a ticket?' },
+    { id: 'have_you_ever', tag: '시제', label: 'Have you ever ~?', ko: '~해 본 적 있나요?', re: /\bhave you ever\b/i,
+      tip: '경험을 물을 때 have you ever + p.p.', ex: 'Have you ever tried hot sake?' },
+    { id: 'ive_been', tag: '시제', label: 'I’ve been ~ing / I’ve been ~', ko: '계속 ~해 왔어요', re: /\bi(?:'|’)?ve been\b|\bi have been\b/i,
+      tip: '지금까지 이어지는 상태·동작. I’ve been waiting for ten minutes.', ex: 'I’ve been waiting for about ten minutes.' },
+    { id: 'im_going_to', tag: '시제', label: 'I’m going to ~', ko: '~할 예정이에요', re: /\bi(?:'|’)?m going to\b|\bi am going to\b/i,
+      tip: '미리 정한 계획에는 be going to, 즉석 결정에는 will.', ex: 'I’m going to stay for three nights.' },
+    { id: 'used_to', tag: '시제', label: 'I used to ~', ko: '예전에는 ~했어요', re: /\bused to\b/i,
+      tip: '지금은 아닌 과거 습관. I used to live in Busan.', ex: 'I used to travel every winter.' },
+    { id: 'if_would', tag: '조건', label: 'If ~, I would ~', ko: '만약 ~라면 ~할 텐데요', re: /\bif\b[\s\S]{0,90}\bwould\b/i,
+      tip: '가정법: If + 과거형, 주어 + would + 동사원형.', ex: 'If I had more time, I would stay one more night.' },
+    { id: 'not_only', tag: '연결', label: 'not only ~ but also', ko: '~뿐만 아니라 …도', re: /\bnot only\b/i,
+      tip: '두 가지를 함께 강조할 때 씁니다.', ex: 'The room is not only quiet but also very bright.' },
+    { id: 'so_that', tag: '연결', label: 'so ~ that', ko: '너무 ~해서 …하다', re: /\bso\b\s+\w+\s+\bthat\b/i,
+      tip: '원인과 결과를 한 문장으로. It was so cold that I bought a coat.', ex: 'It was so cold that I stayed inside.' },
+    { id: 'because', tag: '연결', label: 'because ~', ko: '왜냐하면 ~', re: /\bbecause\b/i,
+      tip: '이유를 붙이면 문장이 길어지고 유창해 보입니다.', ex: 'I chose this hotel because it’s near the station.' },
+    { id: 'although', tag: '연결', label: 'although ~', ko: '비록 ~지만', re: /\b(although|even though|though)\b/i,
+      tip: 'although 뒤에는 but을 쓰지 않습니다.', ex: 'Although it was raining, we walked to the market.' },
+    { id: 'how_about', tag: '제안', label: 'How about ~ing?', ko: '~하는 게 어때요?', re: /\bhow about\b|\bwhat about\b/i,
+      tip: 'How about + 동명사. 가볍게 제안할 때 씁니다.', ex: 'How about trying the counter seats?' },
+    { id: 'lets', tag: '제안', label: 'Let’s ~', ko: '~해요', re: /\blet(?:'|’)?s\b/i,
+      tip: '함께 하자는 제안. Let’s take a taxi.', ex: 'Let’s meet at seven.' },
+    { id: 'should', tag: '조동사', label: 'should ~', ko: '~해야 해요 / ~하는 게 좋겠어요', re: /\bshould\b/i,
+      tip: '조언·권유의 조동사. 뒤에는 동사원형.', ex: 'You should try the grilled fish.' },
+    { id: 'would_rather', tag: '조동사', label: 'would rather ~', ko: '차라리 ~하겠어요', re: /\bwould rather\b/i,
+      tip: '두 선택 중 선호. would rather A than B.', ex: 'I would rather walk than take a taxi.' },
+    { id: 'must', tag: '조동사', label: 'must ~', ko: '반드시 ~해야 해요', re: /\bmust\b/i,
+      tip: '강한 의무나 확신. 규정 안내에서 자주 들립니다.', ex: 'You must show your passport at the counter.' },
+    { id: 'might', tag: '조동사', label: 'might ~', ko: '~할지도 몰라요', re: /\bmight\b/i,
+      tip: '가능성 낮은 추측. might + 동사원형.', ex: 'It might snow tonight.' },
+    { id: 'will', tag: '조동사', label: 'will ~', ko: '~할 것이다', re: /\bwill\b/i,
+      tip: '즉석 결정·약속. I’ll take it.', ex: 'I’ll take the window seat.' },
+    { id: 'looking_for', tag: '표현', label: 'I’m looking for ~', ko: '~을 찾고 있어요', re: /\b(look|looking|looked) for\b/i,
+      tip: '물건·사람을 찾을 때. look for = 찾다.', ex: 'I’m looking for a bottle of Japanese whisky.' },
+    { id: 'thank_for', tag: '표현', label: 'Thank you for ~ing', ko: '~해 주셔서 감사합니다', re: /\b(thank you|thanks) for\b/i,
+      tip: 'for 뒤에는 명사나 동명사가 옵니다.', ex: 'Thank you for your help.' },
+    { id: 'sorry_to', tag: '표현', label: 'Sorry to ~ / Sorry for ~', ko: '~해서 죄송합니다', re: /\bsorry (to|for|about)\b/i,
+      tip: 'Sorry to interrupt 처럼 to + 동사원형.', ex: 'Sorry to bother you.' },
+    { id: 'by_the_way', tag: '표현', label: 'by the way', ko: '그런데 (화제 전환)', re: /\bby the way\b/i,
+      tip: '대화를 자연스럽게 돌릴 때 씁니다.', ex: 'By the way, is breakfast included?' },
+    { id: 'i_think', tag: '의견', label: 'I think (that) ~', ko: '~라고 생각해요', re: /\bi think\b/i,
+      tip: '의견 말하기의 기본. that은 생략해도 됩니다.', ex: 'I think the second option is better.' },
+    { id: 'in_my_case', tag: '의견', label: 'In my case, ~', ko: '제 경우에는 ~', re: /\bin my case\b/i,
+      tip: '내 경험으로 말을 이어갈 때 좋은 연결어입니다.', ex: 'In my case, I always book early.' },
+    { id: 'prefer', tag: '표현', label: 'I prefer A to B', ko: 'B보다 A를 더 좋아해요', re: /\bprefer\b/i,
+      tip: '비교 대상은 to로 연결합니다. (than 아님)', ex: 'I prefer a window seat to an aisle seat.' },
+    { id: 'past_verb', tag: '시제', label: '과거형 동사 (went / took / had …)', ko: '지난 일 말하기', re: /\b(went|took|made|bought|saw|ate|had|came|got|thought|said|felt|found|kept|left|met|paid|ran|told|wrote|spent|gave|heard|slept)\b/i,
+      tip: '과거 이야기를 할 때는 동사를 과거형으로. 규칙 동사는 -ed.', ex: 'I went to Sapporo last winter.' },
+    { id: 'gerund', tag: '구문', label: '동명사 주어/목적어 (~ing)', ko: '~하는 것', re: /\b(enjoy|avoid|finish|mind|keep|suggest|recommend|practice|consider)\s+\w+ing\b/i,
+      tip: 'enjoy / avoid / finish / mind 뒤에는 동명사가 옵니다.', ex: 'I enjoy walking around new neighborhoods.' }
+  ];
+
+  var byId = {};
+  CATALOG.forEach(function (c) { byId[c.id] = c; });
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function blank() { return { v: 2, items: {}, utt: 0, recent: [], days: {} }; }
+  var D;
+  try { D = JSON.parse(localStorage.getItem(KEY) || 'null') || blank(); } catch (e) { D = blank(); }
+  if (!D || !D.items) D = blank();
+  if (!D.recent) D.recent = [];
+  if (!D.days) D.days = {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { } }
+  save();
+
+  function master(it) {
+    var ok = it.ok || 0, fix = it.fix || 0, n = it.n || 0;
+    if (!n) return 0;
+    var acc = (ok + fix) ? ok / (ok + fix) : 1;
+    var vol = Math.min(1, n / 6);
+    var m = Math.round(70 * acc + 30 * vol);
+    if (it.drillOk) m = Math.min(100, m + Math.min(8, it.drillOk));
+    return Math.max(5, Math.min(100, m));
+  }
+  function item(id, custom) {
+    var meta = byId[id];
+    if (!D.items[id]) {
+      D.items[id] = {
+        id: id, n: 0, ok: 0, fix: 0, drillOk: 0, drillFix: 0,
+        first: today(), last: null, examples: [],
+        label: meta ? meta.label : (custom && custom.label) || id,
+        ko: meta ? meta.ko : (custom && custom.ko) || '',
+        tag: meta ? meta.tag : (custom && custom.tag) || '직접 등록'
+      };
+    }
+    return D.items[id];
+  }
+
+  function normalize(t) { return String(t || '').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim(); }
+
+  function match(text) {
+    var s = normalize(text).toLowerCase();
+    if (!s) return [];
+    /* 사용자가 직접 등록한 패턴도 함께 검사 */
+    var pool = CATALOG.slice();
+    Object.keys(D.items).forEach(function (id) {
+      if (D.items[id].custom && D.items[id].re) {
+        var re = null;
+        try { re = new RegExp(D.items[id].re, 'i'); } catch (e) { re = null; }
+        if (re) pool.push({ id: id, re: re, label: D.items[id].label, ko: D.items[id].ko, tag: '직접 등록' });
+      }
+    });
+    var hit = [];
+    pool.forEach(function (c) {
+      if (!c.re) return;
+      if (c.skipIf) {
+        for (var i = 0; i < c.skipIf.length; i++) {
+          var other = byId[c.skipIf[i]];
+          if (other && other.re && other.re.test(s)) return;
+        }
+      }
+      if (c.re.test(s) && hit.indexOf(c.id) < 0) hit.push(c.id);
+      try { c.re.lastIndex = 0; } catch (e) { }
+    });
+    return hit;
+  }
+
+  /* ctx: {mode:'word'|'free'|'call'|'phone'|'test', sc, score, corrected} */
+  function record(text, ctx) {
+    ctx = ctx || {};
+    var s = normalize(text);
+    if (!s) return { ids: [], added: 0 };
+    var ids = match(s);
+    var korean = /[가-힣]/.test(s);
+    if (!ids.length) {
+      ids = ['misc'];
+      if (!D.items.misc) {
+        item('misc');
+        D.items.misc.label = '자유 문장 (기타 표현)';
+        D.items.misc.ko = '패턴에 묶이지 않은 자유 발화';
+        D.items.misc.tag = '기타';
+      }
+    }
+    var okFlag = (ctx.score == null) ? true : (ctx.score >= 78);
+    var at = today();
+    var added = 0;
+    ids.forEach(function (id) {
+      var it = item(id);
+      var wasNew = !it.n;
+      it.n++;
+      if (okFlag) it.ok++; else it.fix++;
+      it.last = at;
+      it.examples.unshift({ t: s.slice(0, 140), at: at, mode: ctx.mode || '', ok: okFlag });
+      if (it.examples.length > 5) it.examples.length = 5;
+      if (wasNew) added++;
+    });
+    D.utt++;
+    D.days[at] = D.days[at] || { n: 0, new: 0 };
+    D.days[at].n++;
+    D.days[at].new += added;
+    D.recent.unshift({ t: s.slice(0, 160), at: at, ids: ids, mode: ctx.mode || '', sc: ctx.sc || '' });
+    if (D.recent.length > 80) D.recent.length = 80;
+    save();
+    return { ids: ids, added: added, ok: okFlag, korean: korean };
+  }
+
+  function drill(id, ok, text) {
+    var it = item(id);
+    it.n++;
+    if (ok) { it.ok++; it.drillOk = (it.drillOk || 0) + 1; } else { it.fix++; it.drillFix = (it.drillFix || 0) + 1; }
+    it.last = today();
+    if (text) {
+      it.examples.unshift({ t: normalize(text).slice(0, 140), at: today(), mode: 'drill', ok: !!ok });
+      if (it.examples.length > 5) it.examples.length = 5;
+    }
+    var d = D.days[today()] = D.days[today()] || { n: 0, new: 0 };
+    d.drill = (d.drill || 0) + 1;
+    save();
+    return { mastery: master(it), item: it };
+  }
+
+  function addCustom(label, ko) {
+    label = String(label || '').trim();
+    if (!label) return null;
+    var id = 'c_' + label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 24);
+    if (!id || id === 'c_') id = 'c_' + new Date().getTime();
+    var body = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/~/g, '[\\s\\S]{0,60}?');
+    var re = '\\b' + body;
+    if (!D.items[id]) {
+      item(id);
+      D.items[id].custom = 1;
+      D.items[id].label = label;
+      D.items[id].ko = ko || '';
+      D.items[id].tag = '직접 등록';
+    } else {
+      D.items[id].label = label;
+      if (ko) D.items[id].ko = ko;
+    }
+    D.items[id].re = re;
+    save();
+    return D.items[id];
+  }
+  function removeCustom(id) {
+    if (!D.items[id] || !D.items[id].custom) return false;
+    delete D.items[id]; save(); return true;
+  }
+
+  function list() {
+    return Object.keys(D.items).map(function (id) {
+      var it = D.items[id];
+      return {
+        id: id, label: it.label, ko: it.ko, tag: it.tag, n: it.n, ok: it.ok, fix: it.fix,
+        last: it.last, examples: it.examples || [], custom: !!it.custom,
+        mastery: master(it), due: !it.n || master(it) < 60
+      };
+    }).sort(function (a, b) { return a.mastery - b.mastery || b.n - a.n; });
+  }
+  function get(id) { return D.items[id] || null; }
+  function meta(id) { return byId[id] || D.items[id] || null; }
+
+  function stats() {
+    var items = list();
+    var used = items.filter(function (x) { return x.n > 0; });
+    var avg = used.length ? Math.round(used.reduce(function (a, b) { return a + b.mastery; }, 0) / used.length) : 0;
+    var d = D.days[today()] || { n: 0, new: 0, drill: 0 };
+    return {
+      patterns: used.length, total: items.length, utterances: D.utt || 0, avg: avg,
+      today: d.n || 0, todayNew: d.new || 0, todayDrill: d.drill || 0,
+      strong: used.filter(function (x) { return x.mastery >= 75; }).length,
+      due: used.filter(function (x) { return x.mastery < 60; }).length
+    };
+  }
+  function recent(n) { return (D.recent || []).slice(0, n || 6); }
+  function todayCount() { var d = D.days[today()]; return d ? (d.n || 0) : 0; }
+  function reset() { D = blank(); save(); }
+
+  /* 하나의 발화에서 뽑힌 패턴을 사람이 읽을 문장으로 */
+  function describe(ids) {
+    return (ids || []).map(function (id) { var m = byId[id] || D.items[id]; return m ? m.label : id; });
+  }
+
+  return {
+    CATALOG: CATALOG, match: match, record: record, drill: drill,
+    addCustom: addCustom, removeCustom: removeCustom,
+    list: list, get: get, meta: meta, stats: stats, recent: recent,
+    todayCount: todayCount, reset: reset, describe: describe, master: master
+  };
+})();
+
+/* ============================================================
+   TUNNI VIP ENGLISH — dynamic dialogue engine
+   같은 첫 질문이 반복되지 않도록, 세션마다 다른 변주(variant)로
+   질문 순서를 짜고, 사용자 답변의 내용(긍정/부정/질문/숫자/키워드)에
+   따라 후속 질문을 다르게 만듭니다.
+   ============================================================ */
+var TDLG = (function () {
+  var VKEY = 'tve_dlg_v1';
+  var V = {};
+  try { V = JSON.parse(localStorage.getItem(VKEY) || '{}') || {}; } catch (e) { V = {}; }
+  function saveV() { try { localStorage.setItem(VKEY, JSON.stringify(V)); } catch (e) { } }
+
+  function nextVariant(scId) { V[scId] = (V[scId] || 0) + 1; saveV(); return V[scId]; }
+  function variantOf(scId) { return V[scId] || 0; }
+
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul ? Math.imul(h, 16777619) : (h * 16777619); } return Math.abs(h); }
+  function rngOf(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a += 0x6D2B79F5;
+      var t = a;
+      t = Math.imul ? Math.imul(t ^ (t >>> 15), t | 1) : (t ^ (t >>> 15)) * (t | 1);
+      t ^= t + (Math.imul ? Math.imul(t ^ (t >>> 7), t | 61) : (t ^ (t >>> 7)) * (t | 61));
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rng) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  var GROUP_GREET = {
+    travel: 'Hello! Welcome — how can I help you today?',
+    food: 'Good evening! Thanks for coming in.',
+    daily: 'Hi! What can I do for you?',
+    business: 'Good morning. Thanks for making the time today.',
+    realestate: 'Hello! Thanks for coming out to see the place.',
+    phone: 'Hello? Emma speaking.'
+  };
+
+  var ACK = {
+    yes: ['Great.', 'Perfect.', 'Wonderful.', 'Got it.'],
+    no: ['No problem.', 'That’s fine.', 'I understand.'],
+    question: ['Good question.', 'Sure, let me explain.', 'Of course.'],
+    number: ['Thanks, I noted that.', 'Okay, got it.', 'Perfect.'],
+    thanks: ['You’re welcome.', 'My pleasure.', 'Anytime.'],
+    ko: ['Good try in Korean — now let’s say it in English.', 'Let’s try that in English.'],
+    other: ['I see.', 'Right.', 'Okay.', 'Understood.']
+  };
+  var WRAP = [
+    'Before we finish — is there anything else you’d like to ask?',
+    'That’s everything on my side. Anything you want to check again?',
+    'Last question from me: is there anything that still worries you?',
+    'Okay, one more thing before you go. What will you do first when you arrive?'
+  ];
+  var PROBES = [
+    'You mentioned “{w}” — could you tell me a little more about that?',
+    'Why is “{w}” important for you?',
+    'How often do you think about “{w}” when you travel?',
+    'Interesting. What made you think of “{w}”?',
+    'If “{w}” were not possible, what would you do instead?',
+    'Could you say a bit more about “{w}” in one more sentence?'
+  ];
+  var FREE_EXTRA = [
+    'What has been the best part of your day so far?',
+    'Tell me about something you are looking forward to this month.',
+    'If you had one free afternoon, how would you spend it?',
+    'What is something small that made you happy recently?',
+    'How do you usually relax after a long day?',
+    'Do you prefer mornings or evenings? Why?',
+    'What is one thing you would like to get better at this year?',
+    'Tell me about a person who taught you something important.',
+    'What would your perfect weekend look like?',
+    'Is there a place you want to visit next year? Why there?',
+    'What do you usually talk about with your friends?',
+    'How has this year been different from last year?'
+  ];
+  var FREE_BY_GROUP = {
+    travel: ['What do you always pack first when you travel?', 'Do you plan every hour of a trip, or go with the flow?', 'What is the first thing you do after checking into a hotel?'],
+    food: ['What is a dish you could eat every week?', 'Do you cook at home often? What do you make?', 'How do you choose a restaurant in a city you don’t know?'],
+    daily: ['Walk me through your usual morning.', 'What do you do when you have thirty minutes of free time?', 'What is your favorite way to spend a quiet evening?'],
+    business: ['What part of your work do you enjoy most?', 'How do you prepare for an important meeting?', 'What makes a coworker easy to work with?'],
+    realestate: ['What matters most to you in a home?', 'Would you rather live near work or in a quiet area?', 'What would you change about your current home?'],
+    sapporo: ['What do you want to eat first in Sapporo?', 'Are you a snow person or a sun person?', 'What would you do on a free day in Hokkaido?'],
+    phone: ['What did you do today?', 'How was your week?']
+  };
+
+  function stopWords() {
+    return ('i you he she it we they me my your his her its our their this that these those a an the and or but so to of in on at for with from is am are was were be been being do does did have has had will would can could should may might must not no yes ok okay just very really about like as if then than there here what who when where why how all some any more most much many one two three go going get got want wanted would\'d it\'s i\'m don\'t doesn\'t did\'t can\'t let\'s thank thanks please yes yeah well oh').split(' ');
+  }
+  function contentWord(text) {
+    var sw = stopWords();
+    var words = String(text || '').toLowerCase().replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
+    var best = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w.length < 3 || sw.indexOf(w) >= 0) continue;
+      if (w.length > best.length) best = w;
+    }
+    return best;
+  }
+
+  function intent(text) {
+    var t = String(text || '').toLowerCase();
+    if (/[가-힣]/.test(t)) return 'ko';
+    if (/\b(thank|thanks)\b/.test(t)) return 'thanks';
+    if (/\?\s*$/.test(t) || /^(what|where|when|why|how|who|can|could|do|does|is|are|would|may|should|will)\b/.test(t)) return 'question';
+    if (/\b(no|not|never|don't|doesn't|can't|won't|nothing|none)\b/.test(t)) return 'no';
+    if (/\b(yes|yeah|yep|sure|okay|ok|certainly|of course|please)\b/.test(t)) return 'yes';
+    if (/\d|minute|hour|o'clock|won|yen|dollar/.test(t)) return 'number';
+    return 'other';
+  }
+  function ackFor(text, rng) {
+    var k = intent(text);
+    var arr = ACK[k] || ACK.other;
+    var r = rng ? rng() : Math.random();
+    return arr[Math.floor(r * arr.length) % arr.length];
+  }
+  function probeFor(text, rng) {
+    var w = contentWord(text);
+    if (!w) return null;
+    var t = PROBES[Math.floor((rng ? rng() : Math.random()) * PROBES.length) % PROBES.length];
+    return t.replace(/\{w\}/g, w);
+  }
+
+  /* ---------- 롤플레잉 경로 ---------- */
+  function uniqByQ(arr) {
+    var seen = {}, out = [];
+    arr.forEach(function (x) {
+      if (!x || !x.ai) return;
+      var k = x.ai.toLowerCase().replace(/\s+/g, ' ').trim();
+      if (seen[k]) return;
+      seen[k] = 1; out.push(x);
+    });
+    return out;
+  }
+  function buildPath(sc, variant) {
+    var st = sc.script || [];
+    var qa = sc.qa || [];
+    var v = Math.abs(variant || 0);
+    var rng = rngOf(hash(sc.id) + v * 7919);
+
+    var openers = [];
+    if (st[0]) openers.push({ ai: st[0].ai, ko: st[0].ko, kind: 'script' });
+    if (qa[0]) openers.push({ ai: qa[0][0], ko: '', kind: 'qa' });
+    if (GROUP_GREET[sc.group] || GROUP_GREET[sc.tag]) {
+      openers.push({ ai: (GROUP_GREET[sc.group] || GROUP_GREET[sc.tag]), ko: '', kind: 'greet' });
+    }
+    openers = uniqByQ(openers);
+    var path = [openers[v % openers.length]];
+
+    var rest = [];
+    for (var i = 1; i < st.length; i++) rest.push({ ai: st[i].ai, ko: st[i].ko, kind: 'script' });
+    qa.forEach(function (q) { rest.push({ ai: q[0], ko: '', kind: 'qa' }); });
+    rest = uniqByQ(rest).filter(function (x) { return x.ai !== path[0].ai; });
+
+    /* 대화 흐름은 살리되, 변주에 따라 중간 질문을 다른 것으로 바꿉니다 */
+    var spine = rest.filter(function (x) { return x.kind === 'script'; });
+    var extras = shuffle(rest.filter(function (x) { return x.kind !== 'script'; }), rng);
+
+    var picked = [];
+    if (v % 3 === 0 && extras.length) { picked.push(extras.shift()); }
+    spine.forEach(function (x) { picked.push(x); });
+    while (picked.length < 4 && extras.length) picked.push(extras.shift());
+    if (picked.length > 4) picked = picked.slice(0, 4);
+    /* 마지막 단계는 변주에 따라 다른 질문 */
+    if (v % 2 === 1 && extras.length) picked[picked.length - 1] = extras[0];
+
+    return path.concat(picked).slice(0, 4);
+  }
+
+  function newSession(mode, sc, opts) {
+    opts = opts || {};
+    var variant = opts.variant != null ? opts.variant : nextVariant(sc.id);
+    var rng = rngOf(hash(sc.id) + variant * 104729 + 17);
+    var pool = null;
+    if (mode === 'free') {
+      pool = (sc.freeTalk || []).slice();
+      var g = FREE_BY_GROUP[sc.group] || FREE_BY_GROUP[sc.tag] || [];
+      pool = pool.concat(g, FREE_EXTRA);
+      pool = shuffle(pool, rng);
+    }
+    return {
+      mode: mode, sc: sc, variant: variant, rng: rng,
+      turn: mode === 'free' ? 0 : 1, /* 첫 질문(path[0])은 이미 전달됨 */
+      count: 0, probes: 0, usedProbe: false, wrapSent: false, done: false,
+      path: mode === 'free' ? [] : buildPath(sc, variant),
+      pool: pool || [], asked: {}, ids: [], scores: []
+    };
+  }
+
+  function popStage(s) {
+    if (s.turn >= s.path.length) return null;
+    var st = s.path[s.turn];
+    s.turn++;
+    return st;
+  }
+  function popFree(s) {
+    while (s.pool.length) {
+      var q = s.pool.shift();
+      if (!s.asked[q]) { s.asked[q] = 1; return q; }
+    }
+    return FREE_EXTRA[Math.floor(s.rng() * FREE_EXTRA.length) % FREE_EXTRA.length];
+  }
+
+  /* 사용자 답변 후 튜터의 다음 말. {ai, ko, kind, done} */
+  function respond(s, userText) {
+    s.count++;
+    var ack = ackFor(userText, s.rng);
+
+    if (s.mode === 'free') {
+      var useProbe = (s.count % 3 === 2) && !s.usedProbe;
+      var probe = useProbe ? probeFor(userText, s.rng) : null;
+      if (probe) { s.usedProbe = true; return { ai: ack + ' ' + probe, ko: '방금 하신 말에서 이어서 물어봤어요.', kind: 'probe', done: false }; }
+      s.usedProbe = false;
+      var q = popFree(s);
+      return { ai: ack + ' ' + q, ko: '', kind: 'free', done: false };
+    }
+
+    /* 롤플레잉: 홀수 턴마다 응답 기반 후속 질문을 끼워 넣어 매번 흐름이 달라집니다 (세션당 2회까지) */
+    var wantProbe = (s.count % 2 === 0) && !s.usedProbe && s.probes < 2 && s.turn >= 1 && s.turn < s.path.length + 1;
+    if (wantProbe) {
+      var p2 = probeFor(userText, s.rng);
+      if (p2) { s.usedProbe = true; s.probes++; return { ai: ack + ' ' + p2, ko: '답변하신 내용에 대해 한 번 더 물어봤어요.', kind: 'probe', done: false }; }
+    }
+    s.usedProbe = false;
+    var st = popStage(s);
+    if (!st) {
+      if (s.wrapSent) { s.done = true; return { ai: '', done: true }; }
+      s.wrapSent = true;
+      return { ai: ack + ' ' + WRAP[Math.floor(s.rng() * WRAP.length) % WRAP.length], ko: '마지막 질문입니다. 답하면 통화를 정리할게요.', kind: 'wrap', done: false };
+    }
+    return { ai: ack + ' ' + st.ai, ko: st.ko || '', kind: st.kind, done: false, stage: s.turn };
+  }
+
+  /* 통화 마무리 인사 */
+  function closing(sc, avg) {
+    if (avg >= 85) return 'That was really smooth. You sounded natural today — see you next time.';
+    if (avg >= 70) return 'Nice work today. A little more practice and it will feel easy. See you next time.';
+    return 'Good job today. Let’s try the same situation again tomorrow — you’re getting there.';
+  }
+
+  return {
+    newSession: newSession, respond: respond, closing: closing,
+    variantOf: variantOf, nextVariant: nextVariant, buildPath: buildPath,
+    ackFor: ackFor, probeFor: probeFor, intent: intent, contentWord: contentWord
   };
 })();
 
@@ -4274,61 +5095,51 @@ var TVE = window.TVE || {};
   /* ============================================================
      음성 입력 (Speech-to-Text) — 모든 입력창 공통
      ============================================================ */
-  var MIC_SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var micRec = null, micBtnEl = null, micBase = '';
+  var MIC_SR = (window.TVOICE && TVOICE.sttOk()) ? true : null;
+  var micHandle = null, micBtnEl = null, micBase = '';
   function micHtml(lang, cls) {
     return '<button type="button" class="micBtn' + (cls ? ' ' + cls : '') + '" data-mic="' + (lang || 'en-US') + '" title="말해서 입력하기" aria-label="음성 입력">🎤</button>';
   }
   function stopMic() {
-    if (micRec) { try { micRec.abort(); } catch (e) { } }
-    micRec = null;
+    if (micHandle) { try { micHandle.stop(); } catch (e) { } }
+    micHandle = null;
     if (micBtnEl) { micBtnEl.classList.remove('on'); micBtnEl = null; }
   }
   function startMic(btn, lang) {
     var wrap = btn.parentNode;
     var field = wrap.querySelector('textarea, input');
     if (!field) return;
-    if (!MIC_SR) {
-      toast('이 브라우저에서는 키보드 마이크 버튼 또는 Safari를 이용해 주세요', '🎤');
-      return;
-    }
-    if (micBtnEl === btn && micRec) { stopMic(); return; }
+    if (micBtnEl === btn && micHandle) { stopMic(); return; }
     stopMic();
-    var rec;
-    try { rec = new MIC_SR(); } catch (e) {
-      toast('이 브라우저에서는 키보드 마이크 버튼 또는 Safari를 이용해 주세요', '🎤');
+    if (!TVOICE.sttOk()) {
+      toast('이 브라우저는 음성 인식을 지원하지 않아요. 키보드의 🎤 받아쓰기를 써 보세요', '🎤');
+      try { field.focus(); } catch (e) { }
       return;
     }
-    rec.lang = lang || 'en-US';
-    rec.interimResults = true;
-    rec.continuous = false;
-    rec.maxAlternatives = 1;
     micBase = field.value && field.value.trim() ? field.value.replace(/\s+$/, '') + ' ' : '';
-    micRec = rec; micBtnEl = btn;
-    btn.classList.add('on');
-    rec.onresult = function (e) {
-      var all = '';
-      for (var i = 0; i < e.results.length; i++) all += e.results[i][0].transcript;
-      field.value = micBase + all;
-      try { field.dispatchEvent(new Event('input', { bubbles: true })); } catch (err) { }
-    };
-    rec.onerror = function (e) {
-      btn.classList.remove('on');
-      micRec = null; micBtnEl = null;
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
-        toast('마이크 권한이 꺼져 있습니다. 주소창의 마이크 아이콘에서 허용해 주세요', '🎤');
-      } else if (e.error !== 'no-speech' && e.error !== 'aborted') {
-        toast('음성 인식을 시작하지 못했습니다. 잠시 후 다시 눌러 주세요', '🎤');
+    micBtnEl = btn; btn.classList.add('on');
+    micHandle = TVOICE.listen({
+      lang: lang || 'en-US',
+      oninterim: function (t) { field.value = micBase + t; },
+      onfinal: function (t) {
+        field.value = micBase + t;
+        try { field.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { }
+      },
+      onstate: function (s, d) {
+        if (s === 'listening') btn.classList.add('on');
+        if (s === 'result') btn.classList.add('ok');
+        if (s === 'ended' || s === 'silent' || s === 'error' || s === 'stopped') {
+          btn.classList.remove('on');
+          if (micBtnEl === btn) { micBtnEl = null; micHandle = null; }
+        }
+        if (s === 'silent') toast('아무 소리도 들리지 않았어요. 🎤를 다시 눌러 주세요', '🎤');
+        if (s === 'error' && d === 'not-allowed') toast('마이크 권한이 꺼져 있습니다. 주소창의 마이크 아이콘에서 허용해 주세요', '🎤');
+      },
+      onerror: function (err) {
+        if (err && err !== 'no-speech' && err !== 'aborted' && err !== 'not-allowed') toast('음성 인식을 시작하지 못했어요. 잠시 후 다시 눌러 주세요', '🎤');
       }
-    };
-    rec.onend = function () {
-      btn.classList.remove('on');
-      if (micBtnEl === btn) { micBtnEl = null; micRec = null; }
-    };
-    try { rec.start(); sfx('ok'); } catch (e) {
-      btn.classList.remove('on'); micBtnEl = null; micRec = null;
-      toast('이 브라우저에서는 키보드 마이크 버튼 또는 Safari를 이용해 주세요', '🎤');
-    }
+    });
+    if (micHandle) sfx('ok');
   }
   function bindMics(root) {
     (root || document).querySelectorAll('[data-mic]').forEach(function (btn) {
@@ -4360,8 +5171,9 @@ var TVE = window.TVE || {};
   function close() {
     sheetRoot.classList.remove('on');
     sheet.className = '';
-    chat = null; call = null;
     stopSpeak(); stopListen();
+    if (callTimer) { clearInterval(callTimer); callTimer = null; }
+    chat = null; call = null; drillState = null;
     renderGuide();
   }
   $('shClose').onclick = close;
@@ -4409,7 +5221,9 @@ var TVE = window.TVE || {};
         '<button class="mqCard" data-mroom="lounge"><span class="e">☕</span><span>라운지<span class="s">프리토킹</span></span></button>' + bl.map(function (b) {
         return '<button class="mqCard' + (b.rec ? ' rec' : '') + '" data-mbooth="' + b.booth.id + '"><span class="e">' + b.scenario.emoji + '</span>' +
           '<span>부스 ' + b.booth.n + ' · ' + b.scenario.ko + '<span class="s">' + (b.rec ? '👑 원장 추천' : b.scenario.level + ' · ' + b.scenario.minutes + '분') + '</span></span></button>';
-      }).join('') + '<button class="mqCard" data-mact="test"><span class="e">📊</span><span>레벨 진단<span class="s">3문제 · 3분</span></span></button>';
+      }).join('') + '<button class="mqCard" data-mact="test"><span class="e">📊</span><span>레벨 진단<span class="s">3문제 · 3분</span></span></button>' +
+        '<button class="mqCard" data-mact="phone"><span class="e">📞</span><span>프리토킹 전화<span class="s">언제든 통화로 연습</span></span></button>' +
+        '<button class="mqCard" data-mact="grammar"><span class="e">📚</span><span>문법 패턴 연습<span class="s">누적 패턴 · 반복 드릴</span></span></button>';
       $('mQuick').querySelectorAll('[data-mbooth]').forEach(function (el) {
         el.onclick = function () { openBooth(el.getAttribute('data-mbooth')); };
       });
@@ -4418,8 +5232,14 @@ var TVE = window.TVE || {};
       });
       var mg = $('mQuick').querySelector('[data-mguide]');
       if (mg) mg.onclick = openGuide;
-      var mb = $('mQuick').querySelector('[data-mact]');
-      if (mb) mb.onclick = openTest;
+      $('mQuick').querySelectorAll('[data-mact]').forEach(function (mb) {
+        mb.onclick = function () {
+          var a = mb.getAttribute('data-mact');
+          if (a === 'phone') startCall(TVS.getBooths()[0].scenario.id, TVS.getBooths()[0].booth.id, { mode: 'free' });
+          else if (a === 'grammar') openGrammar();
+          else openTest();
+        };
+      });
     }
     $('hintTxt').textContent = S.dayShift ? '테스트 날짜 +' + S.dayShift + '일 · 부스가 바뀌었습니다' : '부스는 매일 3곳이 자동 교체됩니다';
     if ($('vcCur')) $('vcCur').textContent = TVS.curVersion();
@@ -4569,7 +5389,8 @@ var TVE = window.TVE || {};
             return '<div class="row"><div class="av b">💬</div><div class="tx"><div class="e">' + esc(b.scenario.freeTalk[0]) + '</div>' +
               '<div class="k">' + b.scenario.ko + ' 부스와 연결된 주제</div></div></div>';
           }).join('') + '</div>',
-        foot: '<button class="btn amber" data-go="freetalk" style="flex:1">🗣️ 프리토킹 시작하기</button>'
+        foot: '<button class="btn amber" data-go="freetalk" style="flex:1">🗣️ 프리토킹 시작</button>' +
+          '<button class="btn green" data-go="freephone" style="flex:1">📞 전화로 프리토킹</button>'
       };
     }
     if (id === 'atrium') {
@@ -4599,7 +5420,9 @@ var TVE = window.TVE || {};
         else if (g === 'report') openReport();
         else if (g === 'test') openTest();
         else if (g === 'proposal') openProposal();
-        else if (g === 'freetalk') startChat('free', TVS.getBooths()[0].scenario.id, null);
+        else if (g === 'freetalk') startChat('free', TVS.getBooths()[0].scenario.id, TVS.getBooths()[0].booth.id);
+        else if (g === 'freephone') startCall(TVS.getBooths()[0].scenario.id, TVS.getBooths()[0].booth.id, { mode: 'free' });
+        else if (g === 'grammar') openGrammar();
       };
     });
     var db = shFoot.querySelector('[data-day]');
@@ -4637,8 +5460,9 @@ var TVE = window.TVE || {};
         '<div class="miniH">🎧 학습 모드 선택<span class="sp"></span><span class="x">바로 실행</span></div>' +
         '<div class="modes">' +
         '<button class="mode p1" data-mode="word"><span class="i">💬</span><span class="a">워딩 롤플레잉</span><span class="b">채팅으로 문장 주고받기 · 즉시 교정</span><span class="k">TEXT</span></button>' +
-        '<button class="mode p2" data-mode="call"><span class="i">📞</span><span class="a">전화 / 음성 스피킹</span><span class="b">마이크로 말하고 바로 피드백</span><span class="k">VOICE</span></button>' +
+        '<button class="mode p2" data-mode="call"><span class="i">📞</span><span class="a">전화 / 음성 스피킹</span><span class="b">통화하듯 말하고 바로 피드백</span><span class="k">VOICE</span></button>' +
         '<button class="mode p3" data-mode="free"><span class="i">🗣️</span><span class="a">프리토킹</span><span class="b">대본 없이 자유 주제로 대화</span><span class="k">FREE</span></button>' +
+        '<button class="mode p4" data-mode="freephone"><span class="i">📱</span><span class="a">프리토킹 전화</span><span class="b">전화를 걸어 자유롭게 통화 연습</span><span class="k">CALL</span></button>' +
         '</div>',
       foot: '<div style="display:flex;gap:6px;align-items:center;width:100%">' +
         '<span style="font-size:10px;color:var(--muted)">' + (idx + 1) + ' / 3 · ' + TVS.dateLabel() + '</span>' +
@@ -4648,7 +5472,8 @@ var TVE = window.TVE || {};
           el.onclick = function () {
             var m = el.getAttribute('data-mode');
             if (m === 'word' || m === 'free') startChat(m, sc.id, id);
-            else startCall(sc.id, id);
+            else if (m === 'freephone') startCall(sc.id, id, { mode: 'free' });
+            else startCall(sc.id, id, { mode: 'role' });
           };
         });
         shFoot.querySelectorAll('[data-day]').forEach(function (el) {
@@ -4727,23 +5552,37 @@ var TVE = window.TVE || {};
     else if (a === 'test') openTest();
     else if (a === 'plan') openPlan();
     else if (a === 'booth') openBooth(currentBoothId);
-    else if (a === 'callnow') startCall(TVS.getBooths()[0].scenario.id, TVS.getBooths()[0].booth.id);
+    else if (a === 'grammar') openGrammar();
+    else if (a === 'phone') startCall(TVS.getBooths()[0].scenario.id, TVS.getBooths()[0].booth.id, { mode: 'free' });
+    else if (a === 'callnow') startCall(TVS.getBooths()[0].scenario.id, TVS.getBooths()[0].booth.id, { mode: 'role' });
   }
 
   /* ============================================================
-     CHAT (word roleplay / free talk)
+     CHAT (word roleplay / free talk) — 동적 질문 흐름
      ============================================================ */
-  function startChat(mode, scId, boothId) {
-    var sc = TVS.scenarioById(scId);
-    chat = { mode: mode, sc: sc, id: scId, turn: 0, count: 0, scores: [], ended: false };
+  function chatTopHtml(sc, sess, mode) {
     var tutor = staffById('tutor');
+    return '<div class="chatTop"><img src="' + PORTRAITS[tutor.photo] + '" alt="">' +
+      '<div class="tx"><div class="a">Emma Collins <span class="live">LIVE</span>' +
+      '<span class="varChip">변주 ' + ((sess.variant % 9) + 1) + '</span></div>' +
+      '<div class="b">' + sc.ko + ' · ' + (mode === 'free' ? '자유 대화' : sc.en) + '</div></div>' +
+      '<button class="cbtnMini call" id="chatCall" title="전화 모드로">📞</button>' +
+      '<button class="cbtnMini" id="chatVar" title="다른 상황 변주로 다시">🎲</button>' +
+      '<button class="btn ghost sm" id="chatEnd">끝내기</button></div>';
+  }
+
+  function startChat(mode, scId, boothId, opts) {
+    var sc = TVS.scenarioById(scId);
+    if (!sc) return;
+    opts = opts || {};
+    var sess = TDLG.newSession(mode, sc, opts);
+    chat = { mode: mode, sc: sc, id: scId, boothId: boothId || currentBoothId, sess: sess,
+      count: 0, scores: [], ids: [], ended: false };
     var title = mode === 'free' ? '🗣️ 프리토킹 · ' + sc.ko : '💬 워딩 롤플레잉 · ' + sc.ko;
     show({
       view: 'chat', cls: 'chat', kicker: mode === 'free' ? 'FREE TALK' : 'TEXT ROLE-PLAY',
       title: title, sub: '', bodyClass: 'chatBody',
-      body: '<div class="chatShell"><div class="chatTop"><img src="' + PORTRAITS[tutor.photo] + '" alt="">' +
-        '<div class="tx"><div class="a">Emma Collins <span class="live">LIVE</span></div><div class="b">' + sc.ko + ' · ' + sc.en + '</div></div>' +
-        '<button class="btn ghost sm" id="chatEnd">끝내기</button></div>' +
+      body: '<div class="chatShell">' + chatTopHtml(sc, sess, mode) +
         '<div class="msgs" id="msgs"></div><div class="chips" id="chips"></div>' +
         '<div class="composer"><textarea id="chatInput" rows="1" placeholder="영어로 답해 보세요 (Enter 전송)"></textarea>' +
         micHtml('en-US') + '<button class="sendBtn" id="chatSend">➤</button></div></div>',
@@ -4756,29 +5595,44 @@ var TVE = window.TVE || {};
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
     });
     $('chatEnd').onclick = function () { endChat(); };
-    setTimeout(function () { input.focus(); }, 250);
+    $('chatCall').onclick = function () {
+      startCall(sc.id, chat.boothId, { mode: mode === 'free' ? 'free' : 'role' });
+    };
+    $('chatVar').onclick = function () {
+      startChat(chat.mode, chat.sc.id, chat.boothId, { variant: TDLG.nextVariant(chat.sc.id) });
+      toast('다른 상황 변주로 다시 시작했습니다', '🎲');
+    };
+    setTimeout(function () { try { input.focus(); } catch (e) { } }, 250);
 
-    var first = mode === 'free'
-      ? { ai: 'Hi!' + ' It’s just us — no script today. ' + sc.freeTalk[0], ko: '자유롭게 이야기해요. ' + sc.freeTalk[0] }
-      : sc.script[0];
-    addAi(first.ai, first.ko);
+    var first;
+    if (mode === 'free') {
+      var q = sess.pool.length ? sess.pool.shift() : 'What would you like to talk about today?';
+      first = { ai: 'Hi! It’s just us — no script today. ' + q, ko: '자유롭게 이야기해요. 편하게 답해 보세요.' };
+    } else {
+      first = sess.path[0];
+    }
+    addAi(first.ai, first.ko, 'open');
     renderChips();
     function renderChips() {
       var c = $('chips'); if (!c) return;
       var list = mode === 'free'
         ? ['Well, I usually...', 'That’s a good question.', 'In my case, ...']
-        : [sc.patterns[0].en, sc.patterns[1].en, 'Could you say that again?'];
+        : [sc.patterns[0].en, sc.patterns[1] ? sc.patterns[1].en : sc.patterns[0].en, 'Could you say that again?'];
       c.innerHTML = list.map(function (t) { return '<button class="sug" data-sug="' + esc(t) + '">' + esc(t.length > 46 ? t.slice(0, 44) + '…' : t) + '</button>'; }).join('');
       c.querySelectorAll('[data-sug]').forEach(function (b) {
         b.onclick = function () { input.value = b.getAttribute('data-sug'); input.focus(); };
       });
     }
-    function addAi(en, ko) {
+    function addAi(en, ko, kind) {
+      if (!en) return;
+      var tutor = staffById('tutor');
       var el = document.createElement('div');
       el.className = 'msg';
       el.innerHTML = '<div class="av"><img src="' + PORTRAITS[tutor.photo] + '" alt=""></div>' +
-        '<div class="bub"><div class="en">' + esc(en) + '</div>' + (ko ? '<div class="ko">' + esc(ko) + '</div>' : '') + '</div>';
+        '<div class="bub"><div class="en">' + esc(en) + '</div>' + (ko ? '<div class="ko">' + esc(ko) + '</div>' : '') +
+        '<button class="miniSpeak" data-say-ai="' + esc(en) + '" title="듣기">🔊</button></div>';
       msgs.appendChild(el); scrollMsgs();
+      bindSpeakBtns(el);
     }
     function addMe(text) {
       var el = document.createElement('div');
@@ -4796,29 +5650,20 @@ var TVE = window.TVE || {};
       addMe(v);
       sfx('ok');
       chat.count++;
-      var turnObj = chat.mode === 'free' ? null : chat.sc.script[Math.min(chat.turn, chat.sc.script.length - 1)];
-      var res = TVS.analyze(v, chat.sc, chat.turn);
+      var res = TVS.analyze(v, chat.sc, chat.sess.turn);
+      var rec = TPAT.record(v, { mode: chat.mode, sc: chat.sc.id, score: res.score });
       chat.scores.push(res.score);
-      setTimeout(function () { showFeedback(res, turnObj); }, 260);
+      chat.ids = chat.ids.concat(rec.ids);
+      showFeedback(res, rec);
       setTimeout(function () {
-        if (!chat) return;
-        if (chat.mode === 'free') {
-          var nextQ = chat.sc.freeTalk[chat.count % chat.sc.freeTalk.length];
-          var bridges = ['Nice. ', 'I see. ', 'Interesting. ', 'Got it. '];
-          addAi(bridges[chat.count % 4] + nextQ, '이어서 이야기해 볼까요?');
-        } else {
-          chat.turn++;
-          if (chat.turn < chat.sc.script.length) {
-            var nx = chat.sc.script[chat.turn];
-            addAi(nx.ai, nx.ko);
-          } else {
-            finishScript();
-          }
-        }
-      }, 780);
+        if (!chat || chat.ended) return;
+        var nx = TDLG.respond(chat.sess, v);
+        if (nx.done) { finishChat(); return; }
+        addAi(nx.ai, nx.ko, nx.kind);
+      }, 720);
     }
 
-    function showFeedback(res, turnObj) {
+    function showFeedback(res, rec) {
       var el = document.createElement('div');
       el.className = 'fbCard';
       var issues = res.issues.slice(0, 2);
@@ -4832,217 +5677,403 @@ var TVE = window.TVE || {};
         body += '<div class="ok">✓ 자연스러워요! 이대로 실제 상황에서도 써 보세요.</div>';
       }
       body += '<div class="fix"><span class="k">모범</span><span>“' + esc(res.model) + '”</span></div>';
+      if (rec && rec.ids && rec.ids.length) {
+        body += '<div class="fix patLine"><span class="k">패턴</span><span>📚 ' + esc(TPAT.describe(rec.ids).slice(0, 2).join(' · ')) + ' 누적</span></div>';
+      }
       el.innerHTML = head + body;
       $('msgs').appendChild(el); scrollMsgs();
     }
 
-    function finishScript() {
+    function finishChat() {
       chat.ended = true;
-      var avg = Math.round(chat.scores.reduce(function (a, b) { return a + b; }, 0) / Math.max(1, chat.scores.length));
+      var avg = chat.scores.length ? Math.round(chat.scores.reduce(function (a, b) { return a + b; }, 0) / chat.scores.length) : 0;
       var el = document.createElement('div');
       el.className = 'fbCard';
       el.style.background = 'linear-gradient(150deg,#20302A,#182420)'; el.style.color = '#EAF3EC';
       el.style.borderColor = 'rgba(143,192,164,.35)';
+      var ids = chat.ids.filter(function (x) { return x !== 'misc'; });
+      var labels = TPAT.describe(ids).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 3);
       el.innerHTML = '<div class="hd" style="color:#8FC0A4">SESSION COMPLETE <span class="sp"></span><span class="sc" style="color:#FFD79B">평균 ' + avg + '점</span></div>' +
         '<div class="fix" style="color:#EAF3EC"><span class="k" style="background:rgba(143,192,164,.2);color:#B9E3C7">오늘의 표현</span><span>' + esc(chat.sc.patterns[0].en) + '</span></div>' +
-        '<div class="fix" style="color:#EAF3EC"><span class="k" style="background:rgba(143,192,164,.2);color:#B9E3C7">다음에</span><span>같은 상황에서 ‘' + esc(chat.sc.patterns[1].en.slice(0, 40)) + '…’를 써 보세요.</span></div>';
+        (labels.length ? '<div class="fix" style="color:#EAF3EC"><span class="k" style="background:rgba(143,192,164,.2);color:#B9E3C7">누적 패턴</span><span>' + esc(labels.join(' · ')) + '</span></div>' : '') +
+        '<div class="fix" style="color:#EAF3EC"><span class="k" style="background:rgba(143,192,164,.2);color:#B9E3C7">다음에</span><span>같은 상황에서 ‘' + esc((chat.sc.patterns[1] || chat.sc.patterns[0]).en.slice(0, 40)) + '…’를 써 보세요.</span></div>';
       $('msgs').appendChild(el); scrollMsgs();
       TVS.sessionDone(chat.mode, chat.sc, chat.count);
       renderSide();
       var f = document.createElement('div');
-      f.className = 'chips'; f.style.paddingBottom = '8px';
-      f.innerHTML = '<button class="sug" data-again="1">↺ 다시 하기</button><button class="sug" data-call="1">📞 전화 모드로</button><button class="sug" data-back="1">🎙️ 부스로</button>';
+      f.className = 'chips';
+      f.style.paddingBottom = '8px';
+      f.innerHTML = '<button class="sug" data-again="1">🎲 다른 상황 변주</button>' +
+        '<button class="sug" data-same="1">↺ 같은 상황 반복</button>' +
+        '<button class="sug" data-call="1">📞 전화 모드로</button>' +
+        '<button class="sug" data-gram="1">📚 패턴 연습</button>' +
+        '<button class="sug" data-back="1">🎙️ 부스로</button>';
       $('msgs').appendChild(f);
-      f.querySelector('[data-again]').onclick = function () { startChat(chat.mode, chat.sc.id, currentBoothId); };
-      f.querySelector('[data-call]').onclick = function () { startCall(chat.sc.id, currentBoothId); };
-      f.querySelector('[data-back]').onclick = function () { openBooth(currentBoothId); };
+      f.querySelector('[data-again]').onclick = function () { startChat(chat.mode, chat.sc.id, chat.boothId, { variant: TDLG.nextVariant(chat.sc.id) }); };
+      f.querySelector('[data-same]').onclick = function () { startChat(chat.mode, chat.sc.id, chat.boothId, { variant: chat.sess.variant }); };
+      f.querySelector('[data-call]').onclick = function () { startCall(chat.sc.id, chat.boothId, { mode: chat.mode === 'free' ? 'free' : 'role' }); };
+      f.querySelector('[data-gram]').onclick = function () { openGrammar(); };
+      f.querySelector('[data-back]').onclick = function () { if (chat.mode === 'free') openRoom('lounge'); else openBooth(chat.boothId); };
     }
   }
   function endChat() {
     if (!chat) return;
     if (chat.count) TVS.sessionDone(chat.mode, chat.sc, chat.count);
     renderSide();
-    openBooth(currentBoothId);
+    var mode = chat.mode, sc = chat.sc, boothId = chat.boothId;
+    if (mode === 'free') { openRoom('lounge'); return; }
+    openBooth(boothId);
   }
 
   /* ============================================================
-     CALL / VOICE
+     CALL / VOICE — 롤플레잉 전화 · 프리토킹 전화
+     버튼은 처음부터 모두 살아 있습니다. (음성 미지원 → 텍스트로 계속)
      ============================================================ */
-  var recog = null, listenOn = false, callTimer = null;
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  function startCall(scId, boothId) {
+  var callTimer = null, callRateKey = 'tve_rate_v1';
+  function isIOS() {
+    try {
+      return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    } catch (e) { return false; }
+  }
+  function speakBtns(root) {
+    (root || document).querySelectorAll('[data-say-ai]').forEach(function (b) {
+      if (b.__sayBound) return;
+      b.__sayBound = true;
+      b.onclick = function (e) { e.preventDefault(); TVOICE.say(b.getAttribute('data-say-ai')); };
+    });
+  }
+  function bindSpeakBtns(root) { speakBtns(root); }
+
+  function startCall(scId, boothId, opts) {
+    opts = opts || {};
+    var isFree = opts.mode === 'free';
     var sc = TVS.scenarioById(scId);
+    if (!sc) return;
+    var sess = TDLG.newSession(isFree ? 'free' : 'role', sc, opts);
     var tutor = staffById('tutor');
-    call = { sc: sc, id: scId, turn: 0, count: 0, scores: [], on: false, sec: 0, log: [] };
+    call = { sc: sc, id: scId, boothId: boothId || currentBoothId, free: isFree, sess: sess,
+      on: false, sec: 0, count: 0, scores: [], ids: [], log: [], handle: null,
+      listening: false, speaking: false, lastTutor: '' };
+    var subLine = isFree ? '자유 대화 · 대본 없이 편하게' : sc.en + ' · ' + sc.level + ' · ' + sc.minutes + '분';
+    var stt = TVOICE.sttOk();
     show({
-      view: 'call', cls: 'chat', kicker: 'LIVE VOICE ROLE-PLAY', title: '📞 ' + sc.ko + ' · 전화 스피킹', sub: '',
-      bodyClass: 'chatBody',
+      view: 'call', cls: 'chat', kicker: isFree ? 'LIVE FREE-TALK CALL' : 'LIVE VOICE ROLE-PLAY',
+      title: '📞 ' + (isFree ? '프리토킹 전화' : sc.ko + ' · 전화 스피킹'), sub: '', bodyClass: 'chatBody',
       body: '<div class="chatShell"><div class="callStage">' +
-        '<div class="callOrb"><img src="' + PORTRAITS[tutor.photo] + '" alt=""></div>' +
-        '<div class="callWho">Emma Collins</div><div class="callSub">전담 스피킹 튜터 · ' + sc.en + '</div>' +
+        '<div class="callOrb" id="callOrb"><img src="' + PORTRAITS[tutor.photo] + '" alt=""></div>' +
+        '<div class="callWho">Emma Collins</div>' +
+        '<div class="callSub">전담 스피킹 튜터 · ' + subLine + '</div>' +
         '<div class="callTimer" id="callTimer">00:00</div>' +
-        '<div class="callLine" id="callLine">📞 버튼을 눌러 통화를 시작하세요<span class="k">마이크로 영어로 답하면 튜터가 바로 피드백합니다</span></div>' +
-        '<div class="wave" id="wave" style="visibility:hidden">' + '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>'.repeat(1) + '</div>' +
+        '<div class="callLine" id="callLine">📞 <b>통화 시작</b>을 누르면 Emma가 먼저 말을 겁니다<span class="k">마이크가 없어도 아래에 영어로 입력하면 통화가 그대로 이어집니다</span></div>' +
+        '<div class="callStatus"><span class="pill" id="micPill">🎙️ 마이크 대기</span><span class="pill soft" id="ttsPill">🔊 음성 준비</span></div>' +
+        '<div class="wave" id="wave" style="visibility:hidden"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
         '<div class="callBtns">' +
-        '<button class="cbtn green" id="callStart">📞</button>' +
-        '<button class="cbtn" id="callMic" disabled>🎙️</button>' +
-        '<button class="cbtn red" id="callEnd" disabled>✕</button></div>' +
+        '<button class="cbtn green" id="callStart" title="통화 시작">📞</button>' +
+        '<button class="cbtn" id="callRepeat" title="질문 다시 듣기">🔁</button>' +
+        '<button class="cbtn" id="callMic" title="마이크로 답하기">🎙️</button>' +
+        '<button class="cbtn" id="callText" title="키보드로 답하기">⌨️</button>' +
+        '<button class="cbtn red" id="callEnd" title="통화 종료">✕</button></div>' +
+        '<div class="rateRow" id="rateRow"><span class="rl">속도</span>' +
+        '<button class="rb" data-rate="0.72">느리게</button><button class="rb" data-rate="0.92">보통</button><button class="rb" data-rate="1.06">빠르게</button></div>' +
         '<div class="callLog" id="callLog"></div>' +
-        '<div class="pickleLink"><a class="btn ghost sm" id="pickleCall" href="pickle://call">📱 다니에게 바로 전화로 테스트받기</a>' +
-        '<div class="t">피클 앱이 열리며 다니와 실제 전화 스피킹으로 이어집니다</div></div>' +
-        '</div></div>',
+        '</div>' +
+        '<div class="composer callComposer"><textarea id="callType" rows="1" placeholder="영어로 입력해도 됩니다 (통화 중 언제든)"></textarea>' +
+        '<button class="sendBtn" id="callTypeSend">➤</button></div></div>',
       foot: null
     });
-    var stBtn = $('callStart'), micBtn = $('callMic'), endBtn = $('callEnd');
-    stBtn.onclick = begin;
-    endBtn.onclick = function () { endCall(true); };
-    /* 밤 9시 전화 테스트(다니에게 전화)를 누르면 3단계 완료로 기록 */
-    var pl = $('pickleCall');
-    if (pl) pl.onclick = function () { TVS.markPhoneTest(); renderGuide(); };
+    var micBtn = $('callMic'), startBtn = $('callStart'), endBtn = $('callEnd');
+    startBtn.onclick = function () { begin(); };
     micBtn.onclick = function () {
-      if (!call || !call.on) return;
-      if (listenOn) { stopListen(); micBtn.classList.remove('on'); }
-      else { listenOnce(); }
-    };
-
-    function begin() {
       if (!call) return;
-      call.on = true; call.sec = 0;
-      stBtn.disabled = true; endBtn.disabled = false; micBtn.disabled = !SR;
-      $('wave').style.visibility = 'visible';
-      callTimer = setInterval(function () {
-        if (!call) return;
-        call.sec++;
-        $('callTimer').textContent = ('0' + Math.floor(call.sec / 60)).slice(-2) + ':' + ('0' + (call.sec % 60)).slice(-2);
-      }, 1000);
-      var l = sc.script[0];
-      say(l.ai, l.ko);
-      if (SR) listenOnce();
-      else {
-        $('callLine').innerHTML = '이 브라우저는 음성 인식이 제한됩니다. 아래에 입력해도 통화는 그대로 진행됩니다.' +
-          '<span class="k">Chrome 데스크톱에서 마이크를 허용하면 말로 답할 수 있어요</span>';
-        addCallInput();
-      }
+      if (!call.on) { begin(); return; }
+      if (call.listening) { stopListening(); setMicPill('idle'); }
+      else listenOnce();
+    };
+    $('callRepeat').onclick = function () {
+      if (!call) return;
+      if (!call.on) { begin(); return; }
+      if (call.lastTutor) { say(call.lastTutor, '', true); }
+    };
+    $('callText').onclick = function () {
+      var t = $('callType');
+      if (t) { try { t.focus(); } catch (e) { } t.classList.add('glow'); setTimeout(function () { t.classList.remove('glow'); }, 1400); }
+      toast('키보드로 답해도 통화는 그대로 진행됩니다', '⌨️');
+    };
+    endBtn.onclick = function () { endCall(true); };
+    $('callTypeSend').onclick = sendTyped;
+    $('callType').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendTyped(); }
+    });
+    $('rateRow').querySelectorAll('[data-rate]').forEach(function (b) {
+      b.onclick = function () {
+        var r = parseFloat(b.getAttribute('data-rate'));
+        TVOICE.setRate(r);
+        try { localStorage.setItem(callRateKey, String(r)); } catch (e) { }
+        $('rateRow').querySelectorAll('[data-rate]').forEach(function (x) { x.classList.toggle('on', x === b); });
+        if (call && call.on && call.lastTutor) say(call.lastTutor, '', true);
+      };
+    });
+    try {
+      var saved = parseFloat(localStorage.getItem(callRateKey) || '');
+      if (saved) TVOICE.setRate(saved);
+    } catch (e) { }
+    $('rateRow').querySelectorAll('[data-rate]').forEach(function (x) {
+      x.classList.toggle('on', Math.abs(parseFloat(x.getAttribute('data-rate')) - TVOICE.getRate()) < 0.02);
+    });
+    if (!stt) {
+      setMicPill('limited');
+      $('callLine').innerHTML = '음성 인식이 제한된 브라우저입니다. <b>통화 시작</b> 후 아래에 영어로 입력하면 대화가 이어집니다' +
+        '<span class="k">' + esc(TVOICE.sttWhy()) + ' · 키보드의 🎤 받아쓰기도 사용할 수 있어요</span>';
     }
 
-    function say(en, ko) {
-      if (!call) return;
-      $('callLine').innerHTML = esc(en) + (ko ? '<span class="k">' + esc(ko) + '</span>' : '');
-      addLog(en, false, ko);
-      speak(en);
+    function setMicPill(state, detail) {
+      var p = $('micPill'); if (!p) return;
+      p.className = 'pill ' + state;
+      var map = {
+        idle: '🎙️ 마이크 대기', ready: '🎙️ 눌러서 답하기', listening: '🎙️ 듣는 중…',
+        hearing: '… ' + (detail ? '“' + detail + '”' : '듣는 중'), got: '✓ 인식 완료',
+        retry: '🔁 무음 — 다시 눌러 주세요', denied: '⚠️ 마이크 권한 필요',
+        notext: '⌨️ 아래에 입력해 주세요', limited: '⌨️ 텍스트로 진행', error: '⚠️ 다시 시도해 주세요'
+      };
+      p.textContent = map[state] || state;
+      micBtn.classList.toggle('on', state === 'listening' || state === 'hearing');
+    }
+    function setTtsPill(state) {
+      var p = $('ttsPill'); if (!p) return;
+      p.className = 'pill soft ' + state;
+      p.textContent = state === 'speaking' ? '🔊 Emma 말하는 중' : state === 'mute' ? '🔇 음성 꺼짐' : '🔊 음성 준비';
     }
     function addLog(text, me, ko) {
       var el = document.createElement('div');
       el.className = 'l' + (me ? ' me' : '');
-      el.innerHTML = esc(text) + (ko ? '<small>' + esc(ko) + '</small>' : '');
+      el.innerHTML = esc(text) + (ko ? '<small>' + esc(ko) + '</small>' : '') +
+        (me ? '' : '<button class="miniSpeak" data-say-ai="' + esc(text) + '">🔊</button>');
       $('callLog').appendChild(el);
       $('callLog').scrollTop = $('callLog').scrollHeight;
+      speakBtns(el);
     }
-    function addCallInput() {
-      if ($('callType')) return;
-      var d = document.createElement('div');
-      d.className = 'composer'; d.style.background = 'transparent'; d.style.borderTop = '0';
-      d.innerHTML = '<textarea id="callType" rows="1" placeholder="영어로 입력해도 됩니다" style="height:40px"></textarea>' + micHtml('en-US') + '<button class="sendBtn" id="callTypeSend">➤</button>';
-      sheet.querySelector('.chatShell').appendChild(d);
-      bindMics(d);
-      $('callTypeSend').onclick = function () {
-        var v = $('callType').value.trim(); if (!v) return;
-        $('callType').value = '';
-        handleUser(v);
-      };
-      $('callType').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          var v = $('callType').value.trim(); if (!v) return;
-          $('callType').value = '';
-          handleUser(v);
+    function say(en, ko, repeat) {
+      if (!call) return;
+      if (en) call.lastTutor = en;
+      $('callLine').innerHTML = esc(en || call.lastTutor) + (ko ? '<span class="k">' + esc(ko) + '</span>' : '');
+      if (!repeat) addLog(en, false, ko);
+      call.speaking = true;
+      $('callOrb').classList.add('speaking');
+      setTtsPill('speaking');
+      var done = false;
+      TVOICE.say(en || call.lastTutor, {
+        onend: function () {
+          if (done) return; done = true;
+          if (!call) return;
+          call.speaking = false;
+          $('callOrb').classList.remove('speaking');
+          setTtsPill(TVOICE.ttsOk() ? 'ready' : 'mute');
+          if (!call.on) return;
+          if (!TVOICE.sttOk()) { setMicPill('notext'); return; }
+          if (isIOS()) { setMicPill('ready'); return; }
+          setTimeout(function () {
+            if (call && call.on && !call.listening) listenOnce();
+          }, 420);
+        },
+        onerror: function () {
+          if (done) return; done = true;
+          call.speaking = false;
+          $('callOrb').classList.remove('speaking');
+          setTtsPill('mute');
+          if (call && call.on) setMicPill(TVOICE.sttOk() ? 'ready' : 'notext');
         }
       });
     }
-
+    function begin() {
+      if (!call || call.on) return;
+      call.on = true; call.sec = 0;
+      TVOICE.unlock();
+      startBtn.classList.add('on');
+      startBtn.textContent = '●';
+      startBtn.classList.add('liveDot');
+      $('wave').style.visibility = 'visible';
+      $('callOrb').classList.add('live');
+      if (callTimer) clearInterval(callTimer);
+      callTimer = setInterval(function () {
+        if (!call || !call.on) return;
+        call.sec++;
+        $('callTimer').textContent = ('0' + Math.floor(call.sec / 60)).slice(-2) + ':' + ('0' + (call.sec % 60)).slice(-2);
+      }, 1000);
+      sfx('ok');
+      setMicPill(TVOICE.sttOk() ? 'ready' : 'limited');
+      setTtsPill(TVOICE.ttsOk() ? 'ready' : 'mute');
+      var first;
+      if (isFree) {
+        var q = sess.pool.length ? sess.pool.shift() : 'What would you like to talk about today?';
+        first = { ai: 'Hi! It’s just you and me today — no script. ' + q, ko: '자유 대화입니다. 편하게 답해 보세요.' };
+      } else {
+        first = sess.path[0];
+      }
+      say(first.ai, first.ko, false);
+    }
+    function sendTyped() {
+      var t = $('callType'); if (!t) return;
+      var v = t.value.trim(); if (!v) return;
+      t.value = '';
+      if (!call || !call.on) {
+        if (!call) return;
+        begin();
+        setTimeout(function () { if (call && call.on) handleUser(v); }, 300);
+        return;
+      }
+      handleUser(v);
+    }
     function handleUser(text) {
       if (!call || !call.on) return;
+      text = String(text || '').trim();
+      if (!text) return;
       call.count++;
       addLog(text, true);
-      var res = TVS.analyze(text, sc, call.turn);
+      var res = TVS.analyze(text, sc, call.sess.turn);
+      var rec = TPAT.record(text, { mode: isFree ? 'phone' : 'call', sc: sc.id, score: res.score });
       call.scores.push(res.score);
+      call.ids = call.ids.concat(rec.ids);
       $('callLine').innerHTML = '✓ ' + esc(res.corrected || text) +
-        '<span class="k">' + stars(TVS.stars(res.score)) + ' ' + res.score + '점 · ' + (res.issues[0] ? esc(res.issues[0].msg) : '자연스러워요!') + '</span>';
-      call.turn++;
+        '<span class="k">' + stars(TVS.stars(res.score)) + ' ' + res.score + '점 · ' +
+        esc(res.issues[0] ? res.issues[0].msg : '자연스러워요!') + '</span>';
+      setMicPill('got');
       setTimeout(function () {
         if (!call || !call.on) return;
-        if (call.turn < sc.script.length) {
-          var nx = sc.script[call.turn];
-          setTimeout(function () { say(nx.ai, nx.ko); }, 700);
-        } else {
-          finish();
-        }
-      }, 500);
+        var nx = TDLG.respond(call.sess, text);
+        if (nx.done) { finish('script'); return; }
+        say(nx.ai, nx.ko, false);
+      }, 620);
     }
-
     function listenOnce() {
-      if (!SR || !call || !call.on) return;
-      try {
-        if (!recog) {
-          recog = new SR();
-          recog.lang = 'en-US'; recog.interimResults = false; recog.maxAlternatives = 1; recog.continuous = false;
-        }
-        recog.onresult = function (e) {
-          var t = e.results[0][0].transcript;
-          listenOn = false; micBtn.classList.remove('on');
+      if (!call || !call.on) return;
+      if (!TVOICE.sttOk()) {
+        setMicPill('limited');
+        toast('이 브라우저는 음성 인식이 제한됩니다. 아래에 입력하면 통화가 이어집니다', '🎤');
+        var t = $('callType'); if (t) try { t.focus(); } catch (e) { }
+        return;
+      }
+      stopListening();
+      call.listening = true;
+      setMicPill('listening');
+      call.handle = TVOICE.listen({
+        lang: 'en-US',
+        oninterim: function (t) { setMicPill('hearing', t.slice(-24)); },
+        onfinal: function (t) {
+          call.listening = false;
+          setMicPill('got');
           handleUser(t);
-        };
-        recog.onerror = function (e) {
-          listenOn = false; micBtn.classList.remove('on');
-          if (e.error === 'not-allowed') {
+        },
+        onstate: function (s, d) {
+          if (!call) return;
+          if (s === 'listening') { call.listening = true; setMicPill('listening'); }
+          else if (s === 'result') setMicPill('got');
+          else if (s === 'silent') { call.listening = false; setMicPill('retry'); }
+          else if (s === 'ended' || s === 'stopped') { call.listening = false; if ($('micPill').className.indexOf('got') < 0) setMicPill('idle'); }
+          else if (s === 'error') { call.listening = false; }
+        },
+        onerror: function (err) {
+          if (!call) return;
+          call.listening = false;
+          if (err === 'not-allowed') {
+            setMicPill('denied');
             $('callLine').innerHTML = '마이크 권한이 꺼져 있습니다. 주소창의 마이크 아이콘에서 허용해 주세요.' +
-              '<span class="k">허용하면 다시 🎙️ 버튼으로 말할 수 있습니다</span>';
-            addCallInput();
-          } else if (e.error !== 'no-speech' && e.error !== 'aborted') {
-            addCallInput();
+              '<span class="k">허용하면 다시 🎙️로 말할 수 있고, 지금은 아래에 입력해도 통화가 이어집니다</span>';
+            var t = $('callType'); if (t) try { t.focus(); } catch (e) { }
+          } else if (err === 'no-speech') {
+            setMicPill('retry');
+          } else if (err === 'unsupported') {
+            setMicPill('limited');
+          } else {
+            setMicPill('error');
           }
-        };
-        recog.onend = function () { listenOn = false; micBtn.classList.remove('on'); };
-        recog.start();
-        listenOn = true; micBtn.classList.add('on');
-      } catch (e) { addCallInput(); }
+        }
+      });
+      if (!call.handle) { call.listening = false; setMicPill('error'); }
     }
-
-    function finish() {
-      var avg = Math.round(call.scores.reduce(function (a, b) { return a + b; }, 0) / Math.max(1, call.scores.length));
-      call.on = false; clearInterval(callTimer);
+    function stopListening() {
+      if (call && call.handle) { try { call.handle.stop(); } catch (e) { } call.handle = null; }
+      if (call) call.listening = false;
+      micBtn.classList.remove('on');
+    }
+    function finish(reason) {
+      if (!call || !call.on) return;
+      call.on = false;
+      if (callTimer) { clearInterval(callTimer); callTimer = null; }
+      stopListening();
+      TVOICE.stop();
       $('wave').style.visibility = 'hidden';
-      $('callLine').innerHTML = '통화 종료 · 평균 ' + avg + '점<span class="k">오늘의 표현: ' + esc(sc.patterns[0].en) + '</span>';
-      micBtn.disabled = true; endBtn.disabled = true;
-      TVS.sessionDone('call', sc, call.count); renderSide();
-      speak('Great job today. See you tonight at nine.');
-      toast('전화 스피킹 완료 · 평균 ' + avg + '점 · 레벨 분석가에게 전달했습니다', '📞');
+      $('callOrb').classList.remove('live', 'speaking');
+      var avg = call.scores.length ? Math.round(call.scores.reduce(function (a, b) { return a + b; }, 0) / call.scores.length) : 0;
+      var secs = call.sec;
+      TVS.sessionDone(isFree ? 'free' : 'call', sc, call.count);
+      renderSide();
+      sfx('ok');
+      toast('📞 통화 종료 · 평균 ' + avg + '점 · 패턴 ' + TPAT.describe(call.ids).filter(function (x, i, a) { return a.indexOf(x) === i; }).length + '개 누적', '📞');
+      callReport(avg, secs, reason);
     }
-
     function endCall(manual) {
       if (!call) return;
-      call.on = false; clearInterval(callTimer); stopSpeak(); stopListen();
-      if (manual) {
-        if (call.count) { TVS.sessionDone('call', sc, call.count); renderSide(); }
-        openBooth(boothId);
+      if (!manual) return;
+      if (!call.on) {
+        if (call.count) { TVS.sessionDone(isFree ? 'free' : 'call', sc, call.count); renderSide(); }
+        if (isFree) openRoom('lounge'); else openBooth(call.boothId);
+        return;
       }
+      finish('manual');
+    }
+    function callReport(avg, secs, reason) {
+      var seen = {}, ids = [];
+      call.ids.forEach(function (id) { if (id !== 'misc' && !seen[id]) { seen[id] = 1; ids.push(id); } });
+      var items = ids.map(function (id) { return TPAT.get(id); }).filter(Boolean);
+      var st = TPAT.stats();
+      var mm = ('0' + Math.floor(secs / 60)).slice(-2) + ':' + ('0' + (secs % 60)).slice(-2);
+      var closing = TDLG.closing(sc, avg);
+      var nextTip = items.length
+        ? '가장 약한 패턴은 <b>' + esc(items[items.length - 1].label) + '</b>입니다. 패턴 연습에서 한 번 더 돌려 보세요.'
+        : '오늘 나온 문장이 아직 적습니다. 한 번 더 통화하면 패턴이 더 쌓입니다.';
+      show({
+        view: 'call-report', cls: 'narrow', kicker: 'CALL REPORT',
+        title: '📞 ' + (isFree ? '프리토킹 전화' : sc.ko) + ' 리포트',
+        sub: TVS.dateLabel() + ' · Emma Collins · ' + (reason === 'script' ? '상황 마무리' : '통화 종료'),
+        body: '<div class="callRepHero"><div class="em">📞</div><div class="tx"><div class="a">평균 ' + avg + '점</div>' +
+          '<div class="b">' + esc(closing) + '</div></div></div>' +
+          '<div class="kv" style="margin-top:11px">' +
+          '<div class="c"><div class="l">답변 수</div><div class="v">' + call.count + '<small>문장</small></div></div>' +
+          '<div class="c"><div class="l">통화 시간</div><div class="v">' + mm + '</div></div>' +
+          '<div class="c"><div class="l">누적 패턴</div><div class="v">' + st.patterns + '<small>개</small></div></div>' +
+          '<div class="c"><div class="l">오늘 발화</div><div class="v">' + st.today + '<small>문장</small></div></div></div>' +
+          '<div class="miniH">📚 이번 통화에서 쌓인 패턴<span class="sp"></span><span class="x">' + (items.length ? items.length + '개' : '없음') + '</span></div>' +
+          (items.length
+            ? '<div class="patList">' + items.map(function (it) {
+              return '<div class="patRow"><div class="lb">' + esc(it.label) + '</div><div class="tr"><div class="fl" style="width:' + TPAT.master(it) + '%"></div></div>' +
+                '<div class="ct">' + (it.n || 0) + '회</div></div>';
+            }).join('') + '</div>'
+            : '<div class="note">이번 통화에서는 새 패턴이 잡히지 않았습니다. 조금 더 길게 말해 보면 패턴이 쌓입니다.</div>') +
+          '<div class="miniH">💡 오늘의 표현</div>' +
+          '<div class="pat" style="border-radius:14px"><div class="en">' + esc(sc.patterns[0].en) + '</div><div class="ko">' + esc(sc.patterns[0].ko || '') + '</div>' +
+          '<div class="say" data-say-ai="' + esc(sc.patterns[0].en) + '">🔊 듣기</div></div>' +
+          '<div class="miniH">🎯 다음 연습</div><div class="note">' + nextTip + '</div>',
+        foot: '<button class="btn ghost" id="crAgain">↺ 다시 걸기</button>' +
+          '<button class="btn ghost" id="crBooth">🎙️ 부스</button>' +
+          '<button class="btn amber" style="flex:1" id="crPat">📚 패턴 연습</button>',
+        after: function () {
+          speakBtns(sheet);
+          $('crAgain').onclick = function () { startCall(scId, boothId, { mode: isFree ? 'free' : 'role', variant: TDLG.nextVariant(sc.id) }); };
+          $('crBooth').onclick = function () { if (isFree) openRoom('lounge'); else openBooth(boothId || currentBoothId); };
+          $('crPat').onclick = function () { openGrammar(); };
+        }
+      });
     }
   }
 
-  /* speech synthesis */
-  function speak(text) {
-    if (!window.speechSynthesis) return;
-    try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; u.rate = 0.92; u.pitch = 1;
-      var vs = window.speechSynthesis.getVoices();
-      for (var i = 0; i < vs.length; i++) if (/en-(US|GB)/.test(vs[i].lang) && /female|Samantha|Google US/i.test(vs[i].name)) { u.voice = vs[i]; break; }
-      window.speechSynthesis.speak(u);
-    } catch (e) { }
+  /* speech synthesis helpers (다른 화면에서도 사용) */
+  function speak(text, opts) { return TVOICE.say(text, opts); }
+  function stopSpeak() { TVOICE.stop(); }
+  function stopListen() {
+    if (call && call.handle) { try { call.handle.stop(); } catch (e) { } call.handle = null; call.listening = false; }
+    if (micHandle) { try { micHandle.stop(); } catch (e) { } micHandle = null; }
   }
-  function stopSpeak() { try { window.speechSynthesis.cancel(); } catch (e) { } }
-  function stopListen() { listenOn = false; try { if (recog) recog.abort(); } catch (e) { } }
 
   /* ============================================================
      WEEKLY CONSULTATION (상담실장 + 총괄 원장)
@@ -5423,6 +6454,197 @@ var TVE = window.TVE || {};
   }
 
   /* ============================================================
+     📚 문법 패턴 연습 — 누적된 패턴을 말하기·영작 드릴로 반복
+     ============================================================ */
+  var drillState = null;
+  function uniqArr(a) { var o = [], s = {}; a.forEach(function (x) { if (!s[x]) { s[x] = 1; o.push(x); } }); return o; }
+
+  function patRow(it) {
+    var m = it.mastery != null ? it.mastery : TPAT.master(it);
+    var tone = m >= 75 ? 'good' : m >= 55 ? 'mid' : 'low';
+    return '<div class="patRow ' + tone + '" data-pat="' + esc(it.id) + '">' +
+      '<div class="lb">' + esc(it.label) + (it.ko ? '<span class="ko">' + esc(it.ko) + '</span>' : '') + '</div>' +
+      '<div class="tr"><div class="fl" style="width:' + m + '%"></div></div>' +
+      '<div class="ct">' + (it.n || 0) + '회 · ' + m + '%</div></div>';
+  }
+
+  function openGrammar(opts) {
+    opts = opts || {};
+    var st = TPAT.stats();
+    var all = TPAT.list();
+    var used = all.filter(function (x) { return x.n > 0; });
+    var due = used.filter(function (x) { return x.mastery < 65; }).slice(0, 6);
+    var top = used.slice().sort(function (a, b) { return b.n - a.n; }).slice(0, 4);
+    var recents = TPAT.recent(5);
+    var empty = !used.length;
+    show({
+      view: 'grammar', cls: 'wide', kicker: 'GRAMMAR PATTERN LAB',
+      title: '📚 문법 패턴 연습',
+      sub: '롤플레잉·프리토킹·전화에서 말한 문장에서 패턴을 자동으로 뽑아 쌓습니다 · 이 기기에만 저장',
+      body:
+        '<div class="placeHero"><div class="em">📚</div><div class="tx"><div class="k">PATTERN DATA</div>' +
+        '<div class="a">말한 만큼 쌓이는 문법 패턴 <em>' + st.patterns + ' / ' + st.total + '</em></div>' +
+        '<div class="b">' + (empty
+          ? '아직 쌓인 패턴이 없습니다. 아래에서 <b>기본 패턴 드릴</b>로 시작해 보세요. 한 문장만 말해도 바로 기록됩니다.'
+          : '가장 약한 패턴부터 드릴로 돌립니다. 오늘 ' + st.today + '문장 · 새 패턴 ' + st.todayNew + '개를 기록했습니다.') + '</div></div></div>' +
+        '<div class="kv" style="margin-top:11px">' +
+        '<div class="c"><div class="l">누적 패턴</div><div class="v">' + st.patterns + '<small>개</small></div><div class="d">전체 카탈로그 ' + st.total + '</div></div>' +
+        '<div class="c"><div class="l">분석한 문장</div><div class="v">' + st.utterances + '<small>개</small></div><div class="d">오늘 ' + st.today + '개</div></div>' +
+        '<div class="c"><div class="l">평균 숙달도</div><div class="v">' + st.avg + '<small>%</small></div><div class="d">' + (st.avg >= 70 ? '안정권' : '연습 필요') + '</div></div>' +
+        '<div class="c"><div class="l">드릴 오늘</div><div class="v">' + st.todayDrill + '<small>회</small></div><div class="d">' + (st.due ? '복습 대상 ' + st.due + '개' : '복습 대상 없음') + '</div></div></div>' +
+        '<div class="miniH">🎯 지금 연습하면 좋은 패턴<span class="sp"></span><span class="x">숙달 낮은 순</span></div>' +
+        (due.length ? '<div class="patList">' + due.map(patRow).join('') + '</div>'
+          : '<div class="note">' + (used.length ? '모든 패턴이 65% 이상입니다. 새 패턴을 쌓아 보세요.' : '패턴을 말해 보면 이곳에 쌓입니다. 지금은 기본 패턴으로 드릴을 시작합니다.') + '</div>') +
+        (top.length ? '<div class="miniH">🔥 자주 쓴 패턴</div><div class="chips">' + top.map(function (it) {
+          return '<button class="sug" data-drillone="' + esc(it.id) + '">' + esc(it.label) + ' · ' + it.n + '회</button>';
+        }).join('') + '</div>' : '') +
+        '<div class="miniH">🗂 전체 패턴<span class="sp"></span><span class="x">' + st.total + '개 카탈로그</span></div>' +
+        '<div class="patList all">' + all.slice(0, 40).map(patRow).join('') + '</div>' +
+        (recents.length ? '<div class="miniH">🕘 최근 발화</div><div class="recList">' + recents.map(function (r) {
+          return '<div class="recRow"><div class="t">“' + esc(r.t) + '”</div><div class="m">' + esc(r.at || '') + ' · ' +
+            esc(TPAT.describe(r.ids).slice(0, 2).join(' / ')) + '</div></div>';
+        }).join('') + '</div>' : '') +
+        '<div class="miniH">➕ 내 패턴 직접 등록<span class="sp"></span><span class="x">~ 는 아무 표현이나</span></div>' +
+        '<div class="addPat"><input id="patLabel" placeholder="예: How come ~?"><input id="patKo" placeholder="뜻 (선택) 예: 왜 ~인가요?">' +
+        '<button class="btn ghost sm" id="patAdd">등록</button></div>' +
+        '<div class="note" style="margin-top:9px">등록한 패턴도 대화에서 자동으로 잡히고, 아래 드릴 목록에 함께 들어갑니다.</div>',
+      foot: '<button class="btn ghost" id="gramSay">🎤 말하기 드릴</button>' +
+        '<button class="btn ghost" id="gramWrite">✍️ 영작 드릴</button>' +
+        '<button class="btn amber" style="flex:1" id="gramStart">▶ 패턴 드릴 시작</button>',
+      after: function () {
+        $('gramSay').onclick = function () { openDrill('say'); };
+        $('gramWrite').onclick = function () { openDrill('write'); };
+        $('gramStart').onclick = function () { openDrill('say'); };
+        $('patAdd').onclick = function () {
+          var label = ($('patLabel').value || '').trim();
+          var ko = ($('patKo').value || '').trim();
+          if (!label) { toast('패턴을 입력해 주세요', '📚'); return; }
+          TPAT.addCustom(label, ko);
+          toast('패턴을 등록했습니다 · 대화에서 자동으로 잡힙니다', '📚');
+          openGrammar();
+        };
+        shBody.querySelectorAll('[data-pat]').forEach(function (el) {
+          el.onclick = function () { openDrill('say', el.getAttribute('data-pat')); };
+        });
+        shBody.querySelectorAll('[data-drillone]').forEach(function (el) {
+          el.onclick = function () { openDrill('say', el.getAttribute('data-drillone')); };
+        });
+      }
+    });
+  }
+
+  function drillQueue(startId) {
+    var used = TPAT.list().filter(function (x) { return x.n > 0; });
+    var q = [];
+    if (startId) {
+      var one = TPAT.list().filter(function (x) { return x.id === startId; })[0];
+      if (one) q.push(one);
+    }
+    used.sort(function (a, b) { return a.mastery - b.mastery || b.n - a.n; });
+    used.forEach(function (x) { if (q.length < 6 && x.id !== startId) q.push(x); });
+    if (q.length < 4) {
+      var starters = ['could_you', 'id_like', 'is_there', 'what_time', 'how_much', 'want_to', 'would_you_mind', 'there_is'];
+      starters.forEach(function (id) {
+        if (q.length >= 5) return;
+        var meta = null;
+        TPAT.CATALOG.forEach(function (c) { if (c.id === id) meta = c; });
+        if (!meta) return;
+        if (q.some(function (x) { return x.id === id; })) return;
+        q.push({ id: meta.id, label: meta.label, ko: meta.ko, tag: meta.tag, n: 0, mastery: 0, examples: [] });
+      });
+    }
+    return q.slice(0, 6);
+  }
+
+  function openDrill(kind, startId) {
+    var q = drillQueue(startId);
+    drillState = { kind: kind || 'say', queue: q, i: 0, ok: 0, total: q.length, done: false };
+    renderDrill();
+  }
+
+  function renderDrill() {
+    var d = drillState;
+    if (!d) { openGrammar(); return; }
+    if (d.i >= d.queue.length) {
+      show({
+        view: 'grammar', cls: 'narrow', kicker: 'DRILL COMPLETE', title: '✅ 패턴 드릴 완료',
+        sub: d.ok + ' / ' + d.total + ' 성공 · 숙달도가 갱신되었습니다',
+        body: '<div class="callRepHero"><div class="em">📚</div><div class="tx"><div class="a">' + d.ok + ' / ' + d.total + '</div>' +
+          '<div class="b">' + (d.ok === d.total ? '완벽합니다. 이 패턴은 이제 몸에 붙었어요.' : '틀린 패턴은 목록에서 다시 골라 반복할 수 있습니다.') + '</div></div></div>' +
+          '<div class="miniH">📈 오늘 기록</div>' +
+          '<div class="kv"><div class="c"><div class="l">오늘 발화</div><div class="v">' + TPAT.stats().today + '<small>문장</small></div></div>' +
+          '<div class="c"><div class="l">드릴</div><div class="v">' + TPAT.stats().todayDrill + '<small>회</small></div></div></div>' +
+          '<div class="note" style="margin-top:10px">드릴 결과도 숙달도에 반영됩니다. 대화에서 다시 쓰면 성공 기록이 쌓입니다.</div>',
+        foot: '<button class="btn ghost" id="drMore">↺ 한 번 더</button><button class="btn amber" style="flex:1" id="drList">📚 패턴 목록</button>',
+        after: function () {
+          $('drMore').onclick = function () { openDrill(d.kind); };
+          $('drList').onclick = function () { openGrammar(); };
+        }
+      });
+      return;
+    }
+    var it = d.queue[d.i];
+    var meta = TPAT.meta(it.id) || it;
+    var ex = (meta && meta.ex) || '';
+    var tip = (meta && meta.tip) || '';
+    var isSay = d.kind === 'say';
+    show({
+      view: 'grammar-drill', cls: 'narrow', kicker: isSay ? 'SPEAKING DRILL' : 'WRITING DRILL',
+      title: '📚 ' + (isSay ? '말하기 드릴' : '영작 드릴') + ' <em style="font-style:normal;font-size:13px;color:var(--amber)">' + (d.i + 1) + ' / ' + d.total + '</em>',
+      sub: '패턴을 보지 않고 말해 본 뒤, 틀을 확인하세요. 채점은 즉시 됩니다.',
+      body: '<div class="drillCard">' +
+        '<div class="drillTop"><span class="tag">' + esc(it.tag || 'PATTERN') + '</span><span class="sp"></span><span class="n">숙달 ' + (it.mastery || 0) + '% · ' + (it.n || 0) + '회</span></div>' +
+        '<div class="drillPat">' + esc(it.label) + '</div>' +
+        (it.ko ? '<div class="drillKo">' + esc(it.ko) + '</div>' : '') +
+        '<div class="drillAsk">' + (isSay ? '🎙️ 이 틀을 써서 실제 상황처럼 한 문장을 말해 보세요.' : '✍️ 이 틀을 써서 한 문장을 적어 보세요.') + '</div>' +
+        '<div class="drillBtns"><button class="btn ghost sm" id="drillHint">힌트</button>' +
+        (ex ? '<button class="btn ghost sm" data-say-ai="' + esc(ex) + '">🔊 예문 듣기</button>' : '') + '</div>' +
+        '<div class="drillHintBox hidden" id="drillHintBox"><b>예문</b> ' + esc(ex || '—') + (tip ? '<br><b>팁</b> ' + esc(tip) : '') + '</div>' +
+        '<div class="ttWrap" style="margin-top:10px"><textarea class="ttInput" id="drillInput" placeholder="' + (isSay ? '말한 문장을 그대로 적거나, 마이크로 말하세요' : '영어로 한 문장') + '"></textarea>' + micHtml('en-US', 'micSm') + '</div>' +
+        '<div id="drillResult"></div></div>',
+      foot: '<button class="btn ghost" id="drillSkip">건너뛰기</button><button class="btn amber" style="flex:1" id="drillCheck">확인하고 채점</button>',
+      after: function () {
+        bindMics(sheet);
+        speakBtns(sheet);
+        $('drillHint').onclick = function () { $('drillHintBox').classList.toggle('hidden'); };
+        $('drillCheck').onclick = function () { checkDrill(it, meta); };
+        $('drillSkip').onclick = function () { d.i++; renderDrill(); };
+        var t = $('drillInput'); if (t) try { t.focus(); } catch (e) { }
+      }
+    });
+  }
+
+  function checkDrill(it, meta) {
+    var t = $('drillInput'); if (!t) return;
+    var text = (t.value || '').trim();
+    if (!text) { toast('영어로 한 문장을 말하거나 적어 주세요', '✍️'); return; }
+    var m = TPAT.match(text);
+    var contains = m.indexOf(it.id) >= 0;
+    var korean = /[가-힣]/.test(text);
+    var words = text.split(/\s+/).filter(Boolean).length;
+    var ok = contains && words >= 3 && !korean;
+    var score = ok ? (words >= 7 ? 96 : 88) : (contains ? 72 : 52);
+    var r = TPAT.drill(it.id, ok, text);
+    if (ok) drillState.ok++;
+    var box = $('drillResult'); if (!box) return;
+    var issues = '';
+    if (korean) issues += '<div class="fix"><span class="k">언어</span><span>한국어가 섞였습니다. 영어로만 말해 보세요.</span></div>';
+    if (!contains) issues += '<div class="fix"><span class="k">패턴</span><span>이번 목표 틀 <b>' + esc(it.label) + '</b>이(가) 문장에 없습니다.</span></div>';
+    if (words < 3) issues += '<div class="fix"><span class="k">길이</span><span>두 단어보다 긴 한 문장으로 말해 보세요.</span></div>';
+    box.innerHTML = '<div class="fbCard" style="margin-top:12px">' +
+      '<div class="hd">DRILL RESULT <span class="sp"></span><span class="stars">' + stars(TVS.stars(score)) + '</span><span class="sc">' + score + '점</span></div>' +
+      (ok ? '<div class="ok">✓ 패턴을 정확히 썼습니다. 숙달도 ' + r.mastery + '%</div>' : issues) +
+      ((meta && meta.ex) ? '<div class="fix"><span class="k">모범</span><span>“' + esc(meta.ex) + '”</span></div>' : '') +
+      ((meta && meta.tip) ? '<div class="fix"><span class="k">팁</span><span>' + esc(meta.tip) + '</span></div>' : '') +
+      '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost sm" id="drillRetry" style="flex:1">다시 말하기</button>' +
+      '<button class="btn amber sm" id="drillNext" style="flex:1">다음 패턴 ›</button></div></div>';
+    speakBtns(box);
+    $('drillRetry').onclick = function () { t.value = ''; box.innerHTML = ''; try { t.focus(); } catch (e) { } };
+    $('drillNext').onclick = function () { drillState.i++; renderDrill(); };
+    box.scrollIntoView({ block: 'nearest' });
+  }
+
+  /* ============================================================
      MOBILE SHEETS
      ============================================================ */
   function openBoothList() {
@@ -5484,7 +6706,10 @@ var TVE = window.TVE || {};
     } catch (e) { }
     renderSide();
     TVE.boot();
-    window.TVEOPEN = { room: openRoom, booth: openBooth, staff: openStaff, plan: openPlan, guide: openGuide };
+    window.TVEOPEN = { room: openRoom, booth: openBooth, staff: openStaff, plan: openPlan, guide: openGuide,
+      grammar: openGrammar, drill: function (k, id) { openDrill(k || 'say', id); },
+      call: function (scId, boothId, mode) { startCall(scId, boothId, { mode: mode || 'role' }); },
+      chat: function (mode, scId, boothId) { startChat(mode || 'word', scId, boothId); } };
     TVE.onLog = pushTalk;
     TVE.onProposal = function (info) {
       if (S.pendingProposal) { renderProposalBadge(); return; }
@@ -5517,6 +6742,8 @@ var TVE = window.TVE || {};
         else if (a === 'consult') openConsult();
         else if (a === 'report') openReport();
         else if (a === 'plan') openPlan();
+        else if (a === 'grammar') openGrammar();
+        else if (a === 'phone') startCall(TVS.getBooths()[0].scenario.id, TVS.getBooths()[0].booth.id, { mode: 'free' });
       };
     });
     $('boothList').addEventListener('click', function (e) {
