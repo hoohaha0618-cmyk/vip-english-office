@@ -779,6 +779,115 @@ input,textarea,select{font-family:inherit;color:inherit}
   .drillPat{font-size:16px}
 }
 
+/* ============================================================
+   엄격 채점 · 레벨별 테스트 · 전체회의
+   ============================================================ */
+.fbCard.strict{background:linear-gradient(160deg,#FFF8EA,#FFFDF8);border-color:rgba(222,138,43,.3)}
+.fbCard .scBadge{display:inline-block;padding:2px 8px;border-radius:8px;font-weight:900;font-size:10.5px;letter-spacing:0;color:#fff}
+.scBadge.b-exc{background:linear-gradient(180deg,#3F7A5D,#2C6047)}
+.scBadge.b-good{background:linear-gradient(180deg,#6FAE8A,#4E8A67)}
+.scBadge.b-fair{background:linear-gradient(180deg,#E8A34A,#DE8A2B);color:#2A1B0B}
+.scBadge.b-weak{background:linear-gradient(180deg,#E0937C,#C4553C)}
+.scBadge.b-poor{background:linear-gradient(180deg,#B5642A,#8F4A18)}
+.areaBars{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-top:8px}
+.areaBars .ab{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:800;color:#6C563C}
+.areaBars .ab .l{width:34px;flex:0 0 auto;color:#8B7C6C}
+.areaBars .ab .tr{flex:1;height:5px;border-radius:99px;background:#EFE7D8;overflow:hidden}
+.areaBars .ab .fl{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#C79A68,#DE8A2B)}
+.areaBars .ab .v{width:22px;text-align:right;color:#8B7C6C;font-size:9px}
+.fbCard .fix .k.k-g{background:#F6D9CF;color:#A8442F}
+.fbCard .fix .k.k-c{background:#DDE8F1;color:#3C5E7C}
+.fbCard .fix .k.k-v{background:#E4EEE2;color:#3E6B4C}
+.fbCard .fix .k.k-f{background:#EFE7D8;color:#7A6647}
+.fbCard .fix .ded{margin-left:auto;flex:0 0 auto;font-size:9.5px;font-weight:900;color:#C4553C}
+
+/* 레벨 테스트 */
+.testHead{padding:12px 13px;border-radius:14px;background:linear-gradient(150deg,#FBEED6,#FFFDF8);border:1px solid rgba(222,138,43,.26);margin-bottom:11px}
+.testHead .th-l{font-size:9.5px;font-weight:900;letter-spacing:.1em;color:var(--amber)}
+.lvPills{display:flex;align-items:center;gap:3px;margin-top:8px;flex-wrap:wrap}
+.lvPill{font-size:10.5px;font-weight:900;color:#9A8A76;background:#fff;border:1px solid var(--line);border-radius:9px;padding:4px 8px}
+.lvPill.cur{background:#FFF1D9;border-color:rgba(222,138,43,.55);color:#96601A;box-shadow:0 0 0 3px rgba(222,138,43,.12)}
+.lvPill.pass{background:#E8F3EB;border-color:rgba(78,138,103,.45);color:#2C6047}
+.lvPill.fail{background:#FBE9E4;border-color:rgba(196,85,60,.4);color:#A8442F}
+.lvArrow{color:#C9B9A3;font-size:10px}
+.testHead .th-s{margin-top:7px;font-size:11px;color:var(--ink2);font-weight:700}
+.stList{display:flex;flex-direction:column;gap:6px}
+.stRow{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;background:#fff;border:1px solid var(--line);font-size:11px}
+.stRow .lv{font-size:11px;font-weight:900;width:26px}
+.stRow .sc{font-weight:900;color:var(--ink)}
+.stRow .r{margin-left:auto;font-size:10px;color:var(--muted);font-weight:700}
+.stRow.pass{border-color:rgba(78,138,103,.34);background:#F5FBF7}
+.stRow.fail{border-color:rgba(196,85,60,.28);background:#FDF4F2}
+.fixBox{padding:11px 12px;border-radius:12px;background:#fff;border:1px dashed rgba(120,90,50,.28)}
+.fixBox .fix{margin-top:6px}
+.fixBox .fix:first-child{margin-top:0}
+
+/* 공유 */
+.shareRow{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.shareRow .sbtn{width:100%;justify-content:center;height:38px;font-size:11px}
+.shareCardWrap{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#F7F0E2}
+.shareCardImg{display:block;width:100%;height:auto}
+.chip.meetchip{background:linear-gradient(180deg,#FCEBCF,#F7DFB6);border-color:rgba(222,138,43,.4)}
+.qbtn.meet{background:linear-gradient(150deg,#EAF3EC,#DCEBE1);border-color:rgba(44,96,71,.3)}
+.mqCard.meet{background:linear-gradient(150deg,#EAF3EC,#DCEBE1);border-color:rgba(44,96,71,.28)}
+
+/* 전체회의 HUD */
+#meetHUD{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:14;width:min(560px,86%);
+  padding:10px 13px 9px;border-radius:16px;color:#F6EEDF;
+  background:linear-gradient(150deg,rgba(48,36,26,.95),rgba(26,32,28,.95));
+  border:1px solid rgba(242,180,92,.38);box-shadow:0 12px 34px rgba(20,14,8,.34);
+  transition:opacity .25s,transform .25s}
+#meetHUD.hidden{opacity:0;pointer-events:none;transform:translate(-50%,-10px)}
+#meetHUD .mh{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#FFD79B}
+#meetHUD .mh .t{color:#FFF3DA}
+#meetHUD .mh .st{margin-left:auto;font-size:9.5px;letter-spacing:0;color:#B9D8C2}
+#meetHUD .mh button{height:22px;padding:0 8px;border-radius:7px;border:1px solid rgba(242,180,92,.45);
+  background:rgba(242,180,92,.14);color:#FFE6BB;font-size:9.5px;font-weight:900;cursor:pointer}
+#meetHUD .mh button:hover{background:rgba(242,180,92,.26)}
+#meetHUD .ml{margin-top:6px;font-size:11.5px;line-height:1.5;color:#F3EADA;min-height:17px}
+#meetHUD .ml b{color:#FFD79B}
+#meetHUD .mp{margin-top:7px;height:4px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#meetHUD .mp .fl{height:100%;border-radius:99px;background:linear-gradient(90deg,#E8A34A,#FFD79B);transition:width .4s}
+
+/* 전체회의 리포트 */
+.ahHero{display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:16px;
+  background:linear-gradient(150deg,#2E3A33,#202A25);color:#F4F8F4}
+.ahHero .em{font-size:26px}
+.ahHero .tx .a{font-size:15px;font-weight:900;color:#FFF3DA}
+.ahHero .tx .b{margin-top:5px;font-size:11px;color:#C9DCCD;line-height:1.5}
+.ahAgenda{display:flex;flex-direction:column;gap:5px}
+.agRow{display:flex;gap:8px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:11px;line-height:1.45}
+.agRow .k{flex:0 0 92px;font-weight:900;color:#8A5A2B;font-size:10px;letter-spacing:.02em}
+.agRow .v{flex:1;color:#3F3122;font-weight:700}
+.ahOps{display:flex;flex-direction:column;gap:7px}
+.opRow{display:flex;gap:9px;padding:9px 10px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.opRow img{width:36px;height:36px;border-radius:11px;object-fit:cover;object-position:50% 18%;flex:0 0 auto;background:#2b241d}
+.opRow .tx{min-width:0}
+.opRow .n{font-size:11px;font-weight:900;color:var(--ink)}
+.opRow .n small{font-size:9px;font-weight:700;color:var(--muted);margin-left:3px}
+.opRow .l{margin-top:3px;font-size:11px;line-height:1.55;color:#4A3D31}
+.ahOpts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ahOpt{padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.ahOpt.picked{background:linear-gradient(160deg,#EFF7F1,#FFFDF8);border-color:rgba(78,138,103,.45);box-shadow:0 0 0 3px rgba(78,138,103,.1)}
+.ahOpt .h{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--ink)}
+.ahOpt .h .em{font-size:15px}
+.ahOpt .h .pk{margin-left:auto;font-size:9px;font-weight:900;color:#2C6047;background:#DCEBE1;border-radius:6px;padding:2px 6px}
+.ahOpt .d{font-size:10.5px;font-weight:800;color:#8A5A2B}
+.ahOpt .b{font-size:10.5px;line-height:1.55;color:#4A3D31}
+.ahOpt .e{font-size:9.5px;color:var(--muted);line-height:1.5}
+.ahOpt .btn{margin-top:auto;width:100%;height:32px;font-size:10.5px}
+.ahFocus{display:flex;flex-direction:column;gap:6px}
+.fcRow{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:11px;background:#FFF9EC;border:1px solid rgba(222,138,43,.24);font-size:11px;line-height:1.5;color:#3F3122}
+.fcRow .n{width:19px;height:19px;border-radius:50%;background:var(--amber);color:#2A1B0B;font-size:10px;font-weight:900;display:grid;place-items:center;flex:0 0 auto}
+@media (max-width:900px){
+  .areaBars{grid-template-columns:1fr}
+  .shareRow{grid-template-columns:1fr 1fr}
+  .ahOpts{grid-template-columns:1fr}
+  #meetHUD{width:calc(100% - 24px);top:8px;padding:9px 11px 8px}
+  #meetHUD .ml{font-size:11px}
+  .lvPill{font-size:10px;padding:3px 6px}
+}
+
 </style>
 </head>
 <body>
@@ -793,6 +902,7 @@ input,textarea,select{font-family:inherit;color:inherit}
     </div>
     <div class="topspacer"></div>
     <div class="chip live" id="clockChip"><span class="dot"></span><span id="clockTxt">11:47</span><span class="lb" id="dateTxt">11월 30일 (월)</span></div>
+    <button class="chip btn meetchip" id="topMeetBtn"><span>🏛️</span><span class="lb">전체회의</span><span class="mlb">회의</span></button>
     <button class="chip btn" id="topConsultBtn"><span>🤝</span><span class="lb">주간 총괄 상담</span><span class="mlb">상담</span></button>
     <button class="chip btn mchip" id="mMemberChip"><img class="mav" id="mAvatar" alt="이투니님"><span id="mLevel">B1+</span><span class="lb" id="mScore">72점</span></button>
     <button class="iconbtn" id="soundBtn" title="사운드">🔔</button>
@@ -827,6 +937,11 @@ input,textarea,select{font-family:inherit;color:inherit}
       <div id="talkLogList"></div>
     </div>
     <div id="boothStrip"></div>
+    <div id="meetHUD" class="hidden">
+      <div class="mh"><span class="e">🏛️</span><span class="t">전체회의 · 아트리움</span><span class="st" id="mhState">소집 중</span><button id="mhSkip">결과 보기 ›</button></div>
+      <div class="ml" id="mhLine">전담 6인이 모이고 있습니다…</div>
+      <div class="mp"><div class="fl" id="mhProg" style="width:8%"></div></div>
+    </div>
     <div id="mQuick"></div>
   </main>
 
@@ -871,7 +986,8 @@ input,textarea,select{font-family:inherit;color:inherit}
     <div class="sec">
       <div class="sec-h"><span>⚡ VIP 학습 액션</span><span class="sp"></span><span class="mini" id="questHint">오늘 3개 남음</span></div>
       <div class="quick">
-        <button class="qbtn amber" data-act="test"><span class="q">📊</span><span class="a">일일 레벨 진단</span><span class="b">3문제 · 약 3분</span></button>
+        <button class="qbtn meet" data-act="allhands"><span class="q">🏛️</span><span class="a">전체회의 소집</span><span class="b">6인 토론 · 결과 공유</span></button>
+        <button class="qbtn amber" data-act="test"><span class="q">🧪</span><span class="a">레벨별 실력 테스트</span><span class="b">A1~C1 단계 판정</span></button>
         <button class="qbtn green" data-act="phone"><span class="q">📞</span><span class="a">프리토킹 전화</span><span class="b">언제든 통화로 연습</span></button>
         <button class="qbtn" data-act="grammar"><span class="q">📚</span><span class="a">문법 패턴 연습</span><span class="b">누적 패턴 · 드릴</span></button>
         <button class="qbtn" data-act="consult"><span class="q">🤝</span><span class="a">주간 총괄 상담</span><span class="b">원장실 주 1회</span></button>
@@ -1365,6 +1481,87 @@ var TEST_QUESTIONS = [
   }
 ];
 
+/* ---------- 레벨별 실력 테스트 (A1 → C1 단계) ----------
+   각 레벨 = 문법·어휘 선택 1문항 + 말하기/영작 1문항.
+   응시 결과로 판정 레벨·측정 점수·4축 점수·취약 포인트를 계산한다. */
+var LEVEL_TEST = [
+  {
+    level: 'A1', name: '입문', desc: '기초 단어·현재형·자기소개',
+    items: [
+      { kind: 'choice', tag: '기초 문법', level: 'A1',
+        q: '빈칸에 맞는 것은?<br><em>“I ___ from Korea.”</em>',
+        opts: ['am', 'is', 'are'], answer: 0,
+        why: 'I 뒤에는 am을 씁니다. (I am / you are / he is)' },
+      { kind: 'write', tag: '자기소개', level: 'A1', minWords: 5,
+        prompt: '자기소개를 영어로 해 보세요. 이름과 사는 곳을 넣어 두 문장으로.',
+        ph: 'Hi, I’m ... I live in ...',
+        keys: ["i'm", 'i am', 'my name', 'live', 'from'],
+        model: 'Hi, I’m Kunseung. I live in Gwangmyeong.',
+        why: 'be동사 + 이름, live in + 도시 순서로 말하면 됩니다.' }
+    ]
+  },
+  {
+    level: 'A2', name: '초급', desc: '의문문·예약·간단한 요청',
+    items: [
+      { kind: 'choice', tag: '의문문', level: 'A2',
+        q: '빈칸에 맞는 것은?<br><em>“___ you have a table for two?”</em>',
+        opts: ['Do', 'Does', 'Are'], answer: 0,
+        why: '주어가 you이므로 Do you have ~? 입니다. (he/she일 때만 Does)' },
+      { kind: 'write', tag: '호텔 예약', level: 'A2', minWords: 8,
+        prompt: '호텔 프런트에서 예약했다고 말하고 체크인을 요청하세요. (한두 문장)',
+        ph: 'Hello, I have a reservation ...',
+        keys: ['reservation', 'have', 'name', 'check', 'booked'],
+        model: 'Hello, I have a reservation under the name Lee. I’d like to check in, please.',
+        why: 'I have a reservation under the name ~ / I’d like to check in이 기본 틀입니다.' }
+    ]
+  },
+  {
+    level: 'B1', name: '중급', desc: '과거 시제·정중한 요청',
+    items: [
+      { kind: 'choice', tag: '시제', level: 'B1',
+        q: '빈칸에 맞는 것은?<br><em>“I ___ to Sapporo last winter.”</em>',
+        opts: ['go', 'went', 'am going', 'have gone'], answer: 1,
+        why: 'last winter처럼 끝난 과거 시점에는 과거형 went를 씁니다.' },
+      { kind: 'write', tag: '정중한 요청', level: 'B1', minWords: 9,
+        prompt: '공항 라운지에서 조용한 자리가 있는지 정중하게 물어보세요. (두 문장 이내)',
+        ph: 'Is there a quiet ... Could I ...',
+        keys: ['quiet', 'seat', 'corner', 'there', 'call', 'where', 'window'],
+        model: 'Is there a quiet corner where I can take a quick call?',
+        why: 'Is there a quiet corner where I can ~? 가 가장 자연스러운 틀입니다.' }
+    ]
+  },
+  {
+    level: 'B2', name: '중상급', desc: '가정법·이유와 양보',
+    items: [
+      { kind: 'choice', tag: '가정법', level: 'B2',
+        q: '빈칸에 맞는 것은?<br><em>“If I ___ more time, I would stay one more night.”</em>',
+        opts: ['have', 'had', 'will have', 'would have'], answer: 1,
+        why: '가정법 과거는 If + 과거형, 주어 + would + 동사원형입니다.' },
+      { kind: 'write', tag: '이유·양보', level: 'B2', minWords: 14,
+        prompt: '이 호텔을 고른 이유를 이유(because)와 양보(although)를 넣어 두 문장으로 설명하세요.',
+        ph: 'I chose this hotel because ... Although ...',
+        keys: ['because', 'although', 'though', 'hotel', 'station', 'breakfast', 'price', 'location', 'room'],
+        model: 'I chose this hotel because it’s right next to the station. Although it’s a little expensive, the breakfast and the onsen make it worth it.',
+        why: 'because로 이유, although로 양보를 붙이면 B2 수준 문장이 됩니다. although 뒤에는 but을 쓰지 않습니다.' }
+    ]
+  },
+  {
+    level: 'C1', name: '실전', desc: '도치·복합 연결·설득',
+    items: [
+      { kind: 'choice', tag: '도치', level: 'C1',
+        q: '빈칸에 맞는 것은?<br><em>“Not only ___ quiet, but it also had a great view.”</em>',
+        opts: ['was the room', 'the room was', 'the room is'], answer: 0,
+        why: 'Not only가 문장 앞에 오면 주어와 동사가 도치됩니다. (Not only was the room ~)' },
+      { kind: 'write', tag: '복합 연결', level: 'C1', minWords: 18,
+        prompt: '삿포로 여행 계획을 조건(if)·이유(because)·양보(although)를 넣어 세 문장 이내로 설명하세요.',
+        ph: 'If it snows, I’d rather ... because ...',
+        keys: ['if', 'unless', 'although', 'even though', 'because', 'would', 'rather', 'snow', 'sapporo'],
+        model: 'If it snows heavily, I’d rather take the subway than a taxi, because the roads get icy. Although the trip is short, I’d like to fit in one onsen and one izakaya.',
+        why: '조건·이유·양보를 한 흐름으로 연결하면 C1 수준입니다. I’d rather A than B도 함께 써 보세요.' }
+    ]
+  }
+];
+
 var FOCUS_OPTIONS = [
   { id: 'sapporo', emoji: '❄️', label: '삿포로 여행', tag: 'sapporo', boost: 1.7 },
   { id: 'airport', emoji: '🛫', label: '공항·라운지', tag: 'travel', boost: 1.5 },
@@ -1648,6 +1845,8 @@ var TVS = (function () {
       practice: { word: null, call: null, free: null, phone: null },
       curriculum: { version: 'v1.0', applied: [], updatedAt: '2026-11-26' },
       pendingProposal: null,
+      placement: null,
+      allHands: null,
       lastReaction: { text: '삿포로 여행 · 식당 비중 상향 반영 완료 (+20%p)', at: '2026-11-27', by: '서정원 원장' }
     };
   }
@@ -1878,7 +2077,178 @@ var TVS = (function () {
     }
   }
 
-  /* ---------------- tutor engine ---------------- */
+  /* ============================================================
+     엄격 채점 엔진 (문법 · 어휘 · 문맥 · 유창성 4축)
+     - 무의미한 단답 · 동문서답 · 문법 오류 → 20~55점대
+     - 틀리지 않은 평범한 문장            → 60~75점대
+     - 문법·어휘·맥락이 모두 좋은 문장    → 85~95점대
+     감점 사유와 교정 문장을 함께 돌려준다.
+     ============================================================ */
+  var STOPW = {};
+  ('a an the i you he she it we they me my your his her its our their this that these those and or but so to of in on at for with from ' +
+    'is am are was were be been being do does did have has had will would can could should may might must not no yes ok okay ' +
+    'just very really about like as if then than there here what who when where why how all some any more most much many ' +
+    'one two three please well oh um uh er hmm').split(' ').forEach(function (w) { STOPW[w] = 1; });
+
+  var BASE_VERBS = ('go come eat see meet buy take visit arrive leave start finish have do get make say tell think feel find know ' +
+    'give send book check stay fly drink sleep pay watch play work wait call ask look want need try study walk talk help ' +
+    'open change rent move show bring catch forget enjoy speak agree cost live').split(' ');
+  var PAST = { go: 'went', come: 'came', eat: 'ate', see: 'saw', meet: 'met', buy: 'bought', take: 'took', visit: 'visited',
+    arrive: 'arrived', leave: 'left', start: 'started', finish: 'finished', have: 'had', do: 'did', get: 'got', make: 'made',
+    say: 'said', tell: 'told', think: 'thought', feel: 'felt', find: 'found', know: 'knew', give: 'gave', send: 'sent',
+    book: 'booked', check: 'checked', stay: 'stayed', fly: 'flew', drink: 'drank', sleep: 'slept', pay: 'paid',
+    watch: 'watched', play: 'played', work: 'worked', wait: 'waited', call: 'called', ask: 'asked', look: 'looked',
+    want: 'wanted', need: 'needed', try: 'tried', study: 'studied', walk: 'walked', talk: 'talked', help: 'helped',
+    open: 'opened', change: 'changed', rent: 'rented', move: 'moved', show: 'showed', bring: 'brought', catch: 'caught',
+    forget: 'forgot', enjoy: 'enjoyed', speak: 'spoke', agree: 'agreed', cost: 'cost', live: 'lived' };
+  var BASE_OF = {};
+  Object.keys(PAST).forEach(function (k) { BASE_OF[PAST[k]] = k; });
+  var VB = BASE_VERBS.join('|');
+  var PASTV = Object.keys(BASE_OF).join('|');
+  var TENSE_W = '(?:yesterday|last\\s+(?:night|week|month|year|summer|winter|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|' +
+    'this\\s+(?:morning|afternoon|evening)|\\d+\\s+(?:days?|hours?|weeks?)\\s+ago|a\\s+(?:day|week|month|year)\\s+ago)';
+  var MODALS = "did|does|do|didn't|doesn't|don't|can|could|will|would|should|must|may";
+
+  function pastOf(v) { var l = String(v).toLowerCase(); return PAST[l] || (l + 'ed'); }
+  function thirdOf(v) {
+    var l = String(v).toLowerCase();
+    if (l === 'have') return 'has';
+    if (l === 'do') return 'does';
+    if (l === 'go') return 'goes';
+    if (/(s|sh|ch|x|o)$/.test(l)) return l + 'es';
+    if (/[^aeiou]y$/.test(l)) return l.slice(0, -1) + 'ies';
+    return l + 's';
+  }
+
+  /* 각 규칙: tag(감점 항목) kind(문법/표현/표기) w(감점 폭) re(판별) msg(이유) fix(교정) */
+  var GRAMMAR = [
+    { tag: '시제(과거형)', kind: '문법', w: 16,
+      re: new RegExp('\\b(i|we|you|they|he|she)\\s+(' + VB + ')\\s+(' + TENSE_W + ')\\b', 'gi'),
+      msg: '과거 시점 표현(yesterday 등)이 있는데 동사가 현재형입니다. go → went처럼 과거형을 써야 합니다.',
+      fix: function (s, re) { return s.replace(re, function (all, subj, v, tm) { return subj + ' ' + pastOf(v) + ' ' + tm; }); } },
+    { tag: '시제(과거형)', kind: '문법', w: 16,
+      re: new RegExp('\\b(' + TENSE_W + ')\\s*,?\\s*(i|we|you|they|he|she)\\s+(' + VB + ')\\b', 'gi'),
+      msg: '과거 시점 다음의 동사가 현재형입니다. 과거형으로 바꿔야 문장이 맞습니다.',
+      fix: function (s, re) { return s.replace(re, function (all, tm, subj, v) { return tm + ', ' + subj + ' ' + pastOf(v); }); } },
+    { tag: '주어-동사 일치', kind: '문법', w: 14,
+      re: /\b(he|she|it)\s+(go|come|have|do|say|like|want|need|take|make|get|think|know|eat|live|work|look|feel|watch|study|play|try)\b/gi,
+      msg: '3인칭 단수 주어(he/she/it) 뒤에는 동사에 -s/-es를 붙입니다. (he goes, she has)',
+      fix: function (s, re) { return s.replace(re, function (all, subj, v) { return subj + ' ' + thirdOf(v); }); } },
+    { tag: 'be동사 + 동사원형', kind: '문법', w: 14,
+      re: new RegExp('\\b(i|we|you|they|he|she)\\s+(am|is|are)\\s+(' + VB + ')\\b', 'gi'),
+      msg: 'be동사 뒤에는 동사원형을 쓰지 않습니다. I am go ✗ → I am going / I go ○',
+      fix: function (s, re) { return s.replace(re, function (all, subj, be, v) { return subj + ' ' + v; }); } },
+    { tag: '주어-동사 일치', kind: '문법', w: 14,
+      re: /\b(i)\s+(are|is)\b|\b(you|we|they)\s+(is|am)\b|\b(he|she|it)\s+(are|am)\b/gi,
+      msg: '주어와 be동사가 맞지 않습니다. I am / you are / he is 로 맞춰 주세요.',
+      fix: function (s, re) {
+        return s.replace(re, function (all, i1, b1, s2, b2, s3, b3) {
+          if (i1) return i1 + ' am';
+          if (s2) return s2 + ' are';
+          return s3 + ' is';
+        });
+      } },
+    { tag: '조동사 뒤 동사형', kind: '문법', w: 14,
+      re: new RegExp('\\b(' + MODALS + ')\\s+(' + PASTV + ')\\b', 'gi'),
+      msg: '조동사(did/can/will 등) 뒤에는 동사원형이 옵니다. did went ✗ → did go ○',
+      fix: function (s, re) { return s.replace(re, function (all, m, v) { return m + ' ' + (BASE_OF[v.toLowerCase()] || v); }); } },
+    { tag: '조동사 중복', kind: '문법', w: 12,
+      re: /\b(can|could|will|would|should|must|may)\s+(can|could|will|would|should|must|may)\b/gi,
+      msg: '조동사를 두 번 쓰지 않습니다. can will ✗ → will ○',
+      fix: function (s, re) { return s.replace(re, function (all, a, b) { return b; }); } },
+    { tag: '의문문 어순', kind: '문법', w: 14,
+      re: /\bhow much (is|are) (it|this|that) cost\b/gi,
+      msg: '가격을 물을 때는 how much does it cost가 맞습니다. (is/are + cost ✗)',
+      fix: function (s, re) { return s.replace(re, 'how much does it cost'); } },
+    { tag: '의문문 어순', kind: '문법', w: 14,
+      re: /^(what|where|when|why|how)\s+(i|we|you|they|he|she)\s+(can|could|should|will|would|do|does|is|are)\b/i,
+      msg: '의문문은 의문사 + 조동사 + 주어 순서입니다. Where I can ✗ → Where can I ○',
+      fix: function (s, re) {
+        return s.replace(re, function (all, wh, subj, aux) { return wh + ' ' + aux + ' ' + subj; });
+      } },
+    { tag: '전치사', kind: '문법', w: 12,
+      re: /\b(go|goes|went|going)\s+((?:yesterday|today|tomorrow|last\s+\w+|this\s+\w+))\s+(school|work|hospital|station|airport|hotel|store|market|office)\b/gi,
+      msg: '장소 앞에는 to가 필요합니다. go school ✗ → go to school ○',
+      fix: function (s, re) { return s.replace(re, '$1 to $3 $2'); } },
+    { tag: '전치사', kind: '문법', w: 12,
+      re: /\bgo (school|hospital|market|store|airport|hotel|station|office)\b/gi,
+      msg: '장소로 “가다”는 go to + 장소입니다. go school ✗ → go to school ○',
+      fix: function (s, re) { return s.replace(re, 'go to $1'); } },
+    { tag: '전치사', kind: '문법', w: 12,
+      re: /\bgo to (there|here|home)\b/gi,
+      msg: 'there/here/home 앞에는 to를 쓰지 않습니다. go to there ✗ → go there ○',
+      fix: function (s, re) { return s.replace(re, 'go $1'); } },
+    { tag: '전치사', kind: '문법', w: 12,
+      re: /\barrive to\b/gi, msg: 'arrive는 arrive at(장소) / arrive in(도시)로 씁니다.',
+      fix: function (s, re) { return s.replace(re, 'arrive at'); } },
+    { tag: '전치사', kind: '문법', w: 12,
+      re: /\bin (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi,
+      msg: '요일 앞에는 on을 씁니다. in Monday ✗ → on Monday ○',
+      fix: function (s, re) { return s.replace(re, 'on $1'); } },
+    { tag: '전치사', kind: '문법', w: 12,
+      re: /\bat (the )?(morning|afternoon|evening)\b/gi,
+      msg: '아침·오후·저녁은 in the morning / in the afternoon입니다.',
+      fix: function (s, re) { return s.replace(re, 'in the $2'); } },
+    { tag: '전치사', kind: '문법', w: 10,
+      re: /\blisten (music|the radio)\b/gi, msg: 'listen 뒤에는 to가 필요합니다. listen to music ○',
+      fix: function (s, re) { return s.replace(re, 'listen to $1'); } },
+    { tag: '전치사', kind: '문법', w: 10,
+      re: /\bwait (me|a minute|a moment)\b/gi, msg: 'wait는 wait for + 사람/시간입니다.',
+      fix: function (s, re) { return s.replace(re, 'wait for $1'); } },
+    { tag: '전치사', kind: '문법', w: 10,
+      re: /\bdepends? of\b/gi, msg: 'depend는 depend on입니다.',
+      fix: function (s, re) { return s.replace(re, 'depend on'); } },
+    { tag: '부정문', kind: '문법', w: 14,
+      re: /\b(i|we|you|they|he|she)\s+no\s+(like|want|need|have|know|go|think|understand|speak|eat|drink)\b/gi,
+      msg: '동사 부정은 do/does + not입니다. I no like ✗ → I don’t like ○',
+      fix: function (s, re) {
+        return s.replace(re, function (all, subj, v) {
+          var aux = (subj.toLowerCase() === 'he' || subj.toLowerCase() === 'she') ? 'doesn’t' : 'don’t';
+          return subj + ' ' + aux + ' ' + v;
+        });
+      } },
+    { tag: '관사', kind: '문법', w: 10,
+      re: /\b(i want|i need|i’d like|i'd like|i would like|can i get|could i get|give me)\s+(book|table|room|ticket|seat|menu|taxi|key|bag|card|phone)\b/gi,
+      msg: '셀 수 있는 단수 명사 앞에는 a/an/the가 필요합니다. I want book ✗ → I want a book ○',
+      fix: function (s, re) { return s.replace(re, '$1 a $2'); } },
+    { tag: '복수형', kind: '문법', w: 10,
+      re: /\b(informations|advices|furnitures|luggages|equipments|staffs)\b/gi,
+      msg: 'information/advice/furniture/luggage는 셀 수 없는 명사라 -s를 붙이지 않습니다.',
+      fix: function (s, re) { return s.replace(re, function (all, w) { return w.slice(0, -1); }); } },
+    { tag: '비교급', kind: '문법', w: 10,
+      re: /\b(more|most)\s+(better|worse|bigger|easier|faster|cheaper|higher)\b/gi,
+      msg: '이미 비교급·최상급인 형용사에 more/most를 겹쳐 쓰지 않습니다. more better ✗ → better ○',
+      fix: function (s, re) { return s.replace(re, '$2'); } },
+    { tag: '동사 용법', kind: '문법', w: 10,
+      re: /\bdiscuss about\b/gi, msg: 'discuss는 타동사라 about이 필요 없습니다.',
+      fix: function (s, re) { return s.replace(re, 'discuss'); } },
+    { tag: '동사 용법', kind: '문법', w: 10,
+      re: /\bexplain me\b/gi, msg: 'explain은 explain something to someone 형태입니다.',
+      fix: function (s, re) { return s.replace(re, 'explain to me'); } },
+    { tag: '동사 용법', kind: '문법', w: 10,
+      re: /\bi have went\b/gi, msg: '현재완료는 have + p.p.입니다. have went ✗ → have gone ○',
+      fix: function (s, re) { return s.replace(re, 'I have gone'); } },
+    { tag: '동사 용법', kind: '문법', w: 10,
+      re: /\bpeople is\b/gi, msg: 'people은 복수 취급합니다. people is ✗ → people are ○',
+      fix: function (s, re) { return s.replace(re, 'people are'); } },
+    { tag: '어순', kind: '문법', w: 10,
+      re: /\bi very (like|want|need|enjoy)\b/gi, msg: 'very는 동사를 꾸미지 못합니다. I very like ✗ → I really like ○',
+      fix: function (s, re) { return s.replace(re, 'I really $1'); } },
+    { tag: '철자', kind: '표기', w: 5,
+      re: /\b(yesterdy|yestarday|tommorow|tomorow|brekfast|resevation|recomend|pleese|thnaks|wich|becuase|alot|recieve|adress|resturant)\b/gi,
+      msg: '철자가 틀렸습니다. (yesterday, tomorrow, breakfast, reservation, recommend …)',
+      fix: function (s, re) {
+        var map = { yesterdy: 'yesterday', yestarday: 'yesterday', tommorow: 'tomorrow', tomorow: 'tomorrow', brekfast: 'breakfast',
+          resevation: 'reservation', recomend: 'recommend', pleese: 'please', thnaks: 'thanks', wich: 'which',
+          becuase: 'because', alot: 'a lot', recieve: 'receive', adress: 'address', resturant: 'restaurant' };
+        return s.replace(re, function (all, w) { return map[w.toLowerCase()] || w; });
+      } },
+    { tag: '문장부호', kind: '표기', w: 3,
+      re: /[a-z]$/, msg: '문장 끝에 마침표(.)를 붙여 주세요.', fix: function (s) { return s; } },
+    { tag: '대문자', kind: '표기', w: 2,
+      re: /^[a-z]/, msg: '문장은 대문자로 시작합니다.', fix: function (s) { return s; } }
+  ];
+
   var FIXES = [
     { re: /\bi want to\b/gi, to: "I’d like to", why: 'I want to는 직역투예요. 공항·호텔·식당에서는 I’d like to가 훨씬 부드럽습니다.', kind: '정중함' },
     { re: /\bgive me\b/gi, to: 'Could I get', why: 'give me는 명령처럼 들립니다. Could I get ~?으로 바꿔 보세요.', kind: '정중함' },
@@ -1894,43 +2264,177 @@ var TVS = (function () {
     { re: /\bCan you\b/g, to: 'Could you', why: 'Can you도 맞지만, 낯선 사람에게는 Could you가 더 공손합니다.', kind: '정중함' }
   ];
 
-  function analyze(text, sc, turn) {
-    var raw = (text || '').trim();
-    var issues = [], corrected = raw;
-    if (!raw) return { score: 0, issues: [], model: '', upgrade: '', empty: true };
-    var korean = /[가-힣]/.test(raw);
-    if (korean) {
-      issues.push({ kind: '언어', msg: '영어로 말해 주세요. 한국어는 힌트로만 쓸게요.', fix: '' });
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function wordsOf(s) { return String(s || '').replace(/[^A-Za-z' ]+/g, ' ').split(/\s+/).filter(Boolean); }
+  function ucFirst(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function uniqCount(arr) {
+    var seen = {}, n = 0;
+    arr.forEach(function (x) { var l = x.toLowerCase(); if (!seen[l]) { seen[l] = 1; n++; } });
+    return n;
+  }
+
+  function bandOf(score) {
+    if (score >= 85) return { key: 'excellent', label: '우수', note: '문법·어휘·맥락이 모두 갖춰진 문장입니다.' };
+    if (score >= 70) return { key: 'good', label: '양호', note: '의미는 통합니다. 표현을 조금만 다듬으면 85점대입니다.' };
+    if (score >= 56) return { key: 'fair', label: '보통', note: '틀리지는 않았지만 짧고 평범합니다. 이유나 구체적인 정보를 한 가지 더 붙여 보세요.' };
+    if (score >= 40) return { key: 'weak', label: '기초 부족', note: '빈약하거나 틀린 부분이 있습니다. 교정 문장을 그대로 한 번 말해 보세요.' };
+    return { key: 'poor', label: '미달', note: '답이 거의 없거나 질문과 무관합니다. 최소 한 문장으로 다시 답해 보세요.' };
+  }
+
+  var LEVEL_MIN_WORDS = { A1: 4, A2: 6, B1: 8, B2: 11, C1: 14 };
+
+  /* 문장 하나를 4축으로 채점한다. opt = {keys, level, minWords, mode, intent} */
+  function grade(text, opt) {
+    opt = opt || {};
+    var raw = String(text == null ? '' : text).replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+    var level = opt.level || 'B1';
+    var minW = opt.minWords || LEVEL_MIN_WORDS[level] || 6;
+    var issues = [];
+    if (!raw) {
+      return { score: 0, band: bandOf(0), areas: { grammar: 0, vocabulary: 0, context: 0, fluency: 0 },
+        issues: [{ kind: '응답', tag: '무응.', w: 0, msg: '답변이 없습니다. 한 문장이라도 말해 보세요.', fix: '' }],
+        corrected: '', model: '', upgrade: '', empty: true, korean: false, offTopic: false, words: 0, level: level };
     }
+    var words = wordsOf(raw);
+    var w = words.length;
+    var korean = /[가-힣]/.test(raw);
+    var hasEn = /[A-Za-z]{2,}/.test(raw);
+    var low = raw.toLowerCase();
+    var corrected = raw;
+
+    if (korean) issues.push({ kind: '언어', tag: '한국어', w: 40, msg: '영어로 말해 주세요. 지금은 한국어가 섞여 있어 실력을 측정할 수 없습니다.', fix: '' });
+
+    /* 1) 문법·표기 규칙 */
+    GRAMMAR.forEach(function (r) {
+      r.re.lastIndex = 0;
+      if (!r.re.test(corrected)) { r.re.lastIndex = 0; return; }
+      r.re.lastIndex = 0;
+      corrected = r.fix(corrected, r.re);
+      r.re.lastIndex = 0;
+      issues.push({ kind: r.kind, tag: r.tag, w: r.w, msg: r.msg, fix: '' });
+    });
+
+    /* 2) 정중함·자연스러움 (감점은 작게) */
     FIXES.forEach(function (f) {
-      if (f.re.test(corrected)) {
-        corrected = corrected.replace(f.re, f.to);
-        issues.push({ kind: f.kind, msg: f.why, fix: f.to });
-      }
+      f.re.lastIndex = 0;
+      if (!f.re.test(corrected)) { f.re.lastIndex = 0; return; }
+      f.re.lastIndex = 0;
+      corrected = corrected.replace(f.re, f.to);
+      issues.push({ kind: f.kind === '문법' ? '문법' : '표현', tag: f.kind, w: f.kind === '문법' ? 8 : 4, msg: f.why, fix: f.to });
       f.re.lastIndex = 0;
     });
-    if (/^[a-z]/.test(corrected)) {
-      corrected = corrected.charAt(0).toUpperCase() + corrected.slice(1);
-      issues.push({ kind: '표기', msg: '문장은 대문자로 시작합니다.', fix: '' });
+
+    /* 3) 무의미한 단답 / 회피 */
+    var FILLER = /^(uh+|um+|er+|hmm+|ah+|oh+|eh+|yes|yeah|yep|no|nope|ok|okay|sure|fine|maybe|what|hello|hi|thanks|thank you|good|well|right|alright|please)[\s.!?,]*$/i;
+    var fillerOnly = FILLER.test(raw);
+    if (!fillerOnly && w <= 2 && words.every(function (x) { return /^(yes|yeah|yep|no|nope|ok|okay|sure|fine|what|hello|hi|thanks|uh|um|er|hmm)$/i.test(x); })) fillerOnly = true;
+    var dodge = /\b(i (don’t|don't|do not) know|dunno|no idea|not sure|i can’t|i can't)\b/i.test(raw) && w <= 6;
+    if (fillerOnly && !korean) issues.push({ kind: '어휘', tag: '단답', w: 30, msg: '한 단어짜리 대답은 실력을 보여 주지 못합니다. 주어 + 동사가 있는 한 문장으로 답해 보세요.', fix: '' });
+    if (dodge) issues.push({ kind: '문맥', tag: '회피', w: 22, msg: '모르겠다고만 하면 채점할 수 없습니다. 아는 만큼이라도 한 문장으로 답해 보세요.', fix: '' });
+
+    /* 4) 문맥(질문 의도 충족) */
+    var keys = opt.keys || null;
+    var hits = 0, matched = [];
+    if (keys && keys.length) {
+      keys.forEach(function (k) {
+        if (!k) return;
+        if (low.indexOf(String(k).toLowerCase()) >= 0) { hits++; matched.push(k); }
+      });
     }
-    if (!/[.!?]$/.test(corrected)) {
-      corrected += '.';
-      issues.push({ kind: '표기', msg: '문장 끝에 마침표를 붙여 주세요.', fix: '' });
+    var offTopic = !!(keys && keys.length && !hits && w >= 3 && !korean);
+    if (offTopic) issues.push({ kind: '문맥', tag: '질문 의도', w: 24, msg: '질문이 묻는 내용과 다른 이야기입니다' + (opt.intent ? ' (“' + String(opt.intent).slice(0, 70) + '…”)' : '') + '. 질문의 핵심 단어를 넣어 다시 답해 보세요.', fix: '' });
+    if (w < minW && !fillerOnly && !korean) {
+      issues.push({ kind: '유창성', tag: '문장 길이', w: 14, msg: '조금 더 길게 답해야 실력이 드러납니다. 목표 ' + minW + '단어 이상, 이유나 구체적인 정보를 붙여 보세요.', fix: '' });
     }
-    var words = raw.split(/\s+/).filter(Boolean).length;
-    if (words < 3) issues.push({ kind: '길이', msg: '한 단어보다 한 문장으로 말해 보세요. 예: “Sure, here you go.”', fix: '' });
-    var score = 100;
-    issues.forEach(function (i) {
-      if (i.kind === '언어') score -= 34;
-      else if (i.kind === '길이') score -= 12;
-      else if (i.kind === '정중함' || i.kind === '문법' || i.kind === '자연스러움') score -= 8;
-      else score -= 3;
+    if (/\b(uh|um|er|hmm)\b/i.test(raw)) issues.push({ kind: '유창성', tag: '머뭇거림', w: 8, msg: 'uh/um 같은 머뭇거림은 감점됩니다. 잠깐 멈춘 뒤 또박또박 말해 보세요.', fix: '' });
+
+    /* 5) 4축 점수 */
+    var grammar = 100, gramErr = 0;
+    issues.forEach(function (i) { if (i.kind === '문법') { grammar -= i.w; gramErr++; } else if (i.kind === '표기') grammar -= i.w; });
+    grammar = clamp(grammar, 0, 100);
+
+    var uniq = uniqCount(words);
+    var content = words.filter(function (x) { return !STOPW[x.toLowerCase()] && x.length > 2; });
+    var advanced = content.filter(function (x) { return x.length >= 8; }).length;
+    var vBase = w <= 1 ? 8 : w <= 2 ? 18 : w <= 3 ? 28 : w <= 4 ? 40 : w <= 6 ? 50 : w <= 8 ? 60 : w <= 12 ? 72 : 82;
+    var div = w ? uniq / w : 0;
+    var vBonus = (div >= 0.82 ? 6 : div >= 0.66 ? 3 : 0) + Math.min(9, advanced * 3) + Math.min(12, hits * 4);
+    if (/\b(because|although|however|so that|if|unless|while|actually|instead|besides|such as)\b/i.test(raw)) vBonus += 4;
+    if (w >= 5 && uniq < w * 0.5) vBonus -= 8;
+    if (/(\b\w+\b)\s+\1/i.test(raw)) vBonus -= 3;
+    var vocabulary = clamp(Math.round(vBase + vBonus), 0, 100);
+
+    var context;
+    if (keys && keys.length) {
+      if (!hits) context = w <= 2 ? 22 : 12;
+      else context = clamp(Math.round(45 + (hits / Math.min(3, keys.length)) * 50), 0, 100);
+    } else {
+      context = clamp(45 + Math.min(45, content.length * 9), 0, 100);
+    }
+
+    var sents = (raw.match(/[.!?]+/g) || []).length || 1;
+    var fBase = w <= 1 ? 6 : w <= 2 ? 14 : w <= 4 ? 34 : w <= 6 ? 50 : w <= 8 ? 64 : w <= 12 ? 76 : w <= 18 ? 85 : 90;
+    var fBonus = (sents >= 2 ? 6 : 0) + (/\b(because|although|however|so|but|and then|when|if|actually|also)\b/i.test(raw) ? 6 : 0);
+    fBonus -= ((raw.match(/\b(uh|um|er|hmm)\b/gi) || []).length) * 9;
+    if (/(\b\w+\b)\s+\1/i.test(raw)) fBonus -= 4;
+    var fluency = clamp(fBase + fBonus, 0, 100);
+
+    var total = Math.round(grammar * 0.32 + vocabulary * 0.22 + context * 0.26 + fluency * 0.20);
+
+    /* 6) 상한선 — 엄격 채점의 핵심 */
+    if (!hasEn) total = 0;
+    if (korean) total = Math.min(total, 32);
+    if (fillerOnly) total = Math.min(total, 26);
+    if (dodge) total = Math.min(total, 38);
+    if (w <= 1) total = Math.min(total, 24);
+    else if (w <= 2) total = Math.min(total, 40);
+    else if (w <= 4) total = Math.min(total, 60);
+    if (gramErr >= 3) total = Math.min(total, 52);
+    else if (gramErr >= 2) total = Math.min(total, 62);
+    if (offTopic) total = Math.min(total, 48);
+    if (w < minW) total = Math.min(total, 68);
+    /* 목표 길이에 못 미치면 85점대 진입을 막는다 (짧은 문장은 높은 점수를 받을 수 없음) */
+    if (w < minW + 2 && total > 80) total = 80;
+    /* 어휘·유창성이 받쳐 주지 않으면 ‘평범한 문장’을 넘지 못한다 */
+    if (vocabulary < 80 && total > 76) total = 76;
+    if (fluency < 65 && total > 72) total = 72;
+    total = clamp(total, 0, 98);
+
+    /* 7) 교정 문장 */
+    corrected = corrected.replace(/\s+/g, ' ').replace(/\s+([.,!?])/g, '$1').trim();
+    corrected = ucFirst(corrected);
+    if (!/[.!?]$/.test(corrected)) corrected += '.';
+
+    return {
+      score: total, band: bandOf(total), raw: raw,
+      areas: { grammar: grammar, vocabulary: vocabulary, context: context, fluency: fluency },
+      issues: issues.sort(function (a, b) { return (b.w || 0) - (a.w || 0); }),
+      corrected: corrected, model: '', upgrade: '', empty: false, korean: korean,
+      offTopic: offTopic, hits: hits, matched: matched, words: w, level: level, gramErrors: gramErr
+    };
+  }
+
+  /* 롤플레잉·프리토킹·전화 채점 (기존 analyze 호환) */
+  function analyze(text, sc, turn, ctx) {
+    ctx = ctx || {};
+    var ask = ctx.ask || null;
+    var keys = ctx.keys || (ask && ask.k) || null;
+    var ti = (typeof turn === 'number' && isFinite(turn)) ? turn : 0;
+    var res = grade(text, {
+      keys: keys, level: ctx.level || (sc && sc.level) || 'B1', minWords: ctx.minWords,
+      mode: ctx.mode, intent: ask ? ask.ai : ''
     });
-    score = Math.max(42, Math.min(100, score));
-    var qa = sc.qa[turn % sc.qa.length];
-    var model = qa ? qa[1] : (sc.patterns[0] ? sc.patterns[0].en : '');
-    var upgrade = sc.patterns[turn % sc.patterns.length].en;
-    return { score: score, issues: issues, corrected: corrected, model: model, upgrade: upgrade, empty: false, korean: korean };
+    var qa = (sc && sc.qa && sc.qa.length) ? sc.qa[ti % sc.qa.length] : null;
+    res.model = qa ? qa[1] : (sc && sc.patterns && sc.patterns[0] ? sc.patterns[0].en : '');
+    res.upgrade = (sc && sc.patterns && sc.patterns.length) ? sc.patterns[ti % sc.patterns.length].en : '';
+    return res;
+  }
+
+  /* 레벨별 테스트 한 문항 채점 */
+  function gradeLevelItem(item, text) {
+    var res = grade(text, { keys: item.keys || null, level: item.level, minWords: item.minWords, mode: 'test', intent: item.prompt || item.q || '' });
+    res.model = item.model || '';
+    return res;
   }
 
   function isRelevant(text, turnObj) {
@@ -1979,14 +2483,188 @@ var TVS = (function () {
     });
   }
 
+  /* ============================================================
+     레벨별 실력 테스트 (A1~C1) 결과 저장
+     ============================================================ */
+  function placement() { return S.placement || null; }
+  function savePlacement(p) {
+    var d = dstr(today());
+    S.placement = {
+      at: d, level: p.level, score: p.score, areas: p.areas, weak: p.weak || [],
+      stages: p.stages || [], passed: p.passed || []
+    };
+    S.cefr = p.level;
+    S.score = p.score;
+    if (p.weak && p.weak.length) S.weak = p.weak.slice(0, 3).concat(S.weak.filter(function (x) { return p.weak.indexOf(x) < 0; })).slice(0, 3);
+    var ex = null;
+    S.tests.forEach(function (t) { if (t.d === d && t.tag === 'placement') ex = t; });
+    if (ex) ex.score = p.score;
+    else S.tests.push({ d: d, score: p.score, tag: 'placement' });
+    S.completedTestDate = d;
+    S.xp += 60;
+    touch(); save();
+    return S.placement;
+  }
+
+  /* ============================================================
+     전체회의 (6인 스쿼드) — 안건·의견·A/B안·집중 포인트 생성
+     실제 학습 데이터(레벨 테스트·테스트 점수·누적 문법 패턴)를 근거로 만든다.
+     ============================================================ */
+  function allHandsPlan() {
+    var w = weekSummary();
+    var pl = S.placement || null;
+    var lv = pl ? pl.level : (S.cefr || 'B1');
+    var sc = pl ? pl.score : (S.score || 0);
+    var areas = pl ? pl.areas : {
+      grammar: clamp((S.score || 60) - 6, 0, 100), vocabulary: clamp((S.score || 60) + 3, 0, 100),
+      fluency: clamp((S.score || 60) + 1, 0, 100), context: clamp((S.score || 60) + 7, 0, 100)
+    };
+    var pats = (typeof TPAT !== 'undefined') ? TPAT.stats() : { patterns: 0, avg: 0, due: 0, today: 0, todayNew: 0 };
+    var weakPats = (typeof TPAT !== 'undefined')
+      ? TPAT.list().filter(function (x) { return x.n > 0; }).sort(function (a, b) { return a.mastery - b.mastery; }).slice(0, 2)
+      : [];
+    var weak = (pl && pl.weak && pl.weak.length) ? pl.weak.slice(0, 3) : (S.weak || []).slice(0, 3);
+    if (!weak.length) weak = ['시제(과거형)', '전치사', '문장 길이'];
+    var w0 = weak[0];
+    var delta = w.delta >= 0 ? '+' + w.delta : String(w.delta);
+
+    var options = [
+      { id: 'A', emoji: '🧱', name: '문법 바닥 다지기 — 시제·전치사 2주 집중', short: '문법 기초 보강',
+        desc: w0 + '·전치사 교정을 매일 5문장 드릴로 돌리고, 역할극 답변마다 교정 문장을 한 번씩 다시 말합니다.',
+        weights: { daily: 1.45, food: 1.35, travel: 1.3 },
+        focus: ['☕ 일상 회화', '🍽️ 식당·이자카야'],
+        effect: '부스 추천이 일상·식당 중심으로 바뀌고, 피드백 카드에 시제 교정이 먼저 나옵니다.' },
+      { id: 'B', emoji: '❄️', name: '삿포로 실전 몰입 — 12/25 출발 전 4주 스퍼트', short: '삿포로 실전 몰입',
+        desc: '공항·호텔·이자카야·택시 케이스를 매일 부스에 배치하고, 과거형 말하기를 상황 안에서 바로 연습합니다.',
+        weights: { sapporo: 1.9, travel: 1.7, food: 1.5 },
+        focus: ['❄️ 삿포로 여행', '🛫 공항·라운지'],
+        effect: '부스 추천이 삿포로·공항 중심으로 바뀝니다 (가중치 1.9).' }
+    ];
+
+    var opinions = [
+      { id: 'analyst', line: '최근 6회 평균 ' + w.avg + '점, 상승폭 ' + delta + '점입니다. 4축은 문법 ' + areas.grammar + ' · 어휘 ' + areas.vocabulary + ' · 유창성 ' + areas.fluency + ' · 맥락 ' + areas.context + '. 감점은 주로 ' + w0 + '에서 나왔습니다.' },
+      { id: 'tutor', line: '채점을 엄격하게 바꾼 뒤로 대충 답하면 50점 아래로 내려갑니다. 이제 실제 약점이 보여요. ' + (weakPats[0] ? '‘' + weakPats[0].label + '’ 숙달도 ' + weakPats[0].mastery + '%부터 잡겠습니다.' : '기본 요청 패턴부터 다시 잡겠습니다.') },
+      { id: 'scenario', line: '삿포로 이자카야·택시·호텔 케이스에 ' + w0 + '를 넣어 대본을 다시 씁니다. 여행 전에 세 번 반복하면 몸에 붙습니다.' },
+      { id: 'phone', line: '밤 9시 통화 첫 3분은 과거형 문장 5개로 워밍업하고, 마지막에 같은 질문을 다시 물어 향상폭을 확인하겠습니다.' },
+      { id: 'concierge', line: '오늘 순서는 ①레벨 테스트 ②부스 롤플레잉 ③전화 테스트입니다. 주간 상담은 목요일 저녁으로 잡아 뒀습니다.' },
+      { id: 'principal', line: '결론은 두 갈래입니다. A안 ' + options[0].short + ', B안 ' + options[1].short + '. 고르시면 오늘 부스부터 바로 반영합니다.' }
+    ];
+
+    var focus3 = [
+      w0 + ' 교정 문장 5개를 매일 소리 내어 말하기',
+      '역할극 답변에 because로 이유를 붙여 두 문장으로 답하기',
+      '밤 9시 전화에서 오늘 배운 표현 1개 이상 쓰기'
+    ];
+
+    var agenda = [
+      { k: '레벨 판정', v: lv + ' · 측정 ' + sc + '점' + (pl ? ' (' + pl.at + ')' : ' · 아직 레벨 테스트 전') },
+      { k: '최근 6회 평균', v: w.avg + '점 · 상승폭 ' + delta + '점' },
+      { k: '4축 진단', v: '문법 ' + areas.grammar + ' · 어휘 ' + areas.vocabulary + ' · 유창성 ' + areas.fluency + ' · 맥락 ' + areas.context },
+      { k: '누적 문법 패턴', v: pats.patterns + '개 분석 · 평균 숙달 ' + pats.avg + '% · 복습 대상 ' + pats.due + '개' },
+      { k: '취약 포인트', v: weak.join(' · ') },
+      { k: '다음 일정', v: '12/25~29 삿포로 여행 · 밤 9시 전화 테스트' }
+    ];
+
+    var lines = [
+      ['principal', '전원 모였습니다. 오늘 안건은 이투니님 판정 레벨 ' + lv + '와 4축 진단입니다.'],
+      ['analyst', '평균 ' + w.avg + '점, 상승폭 ' + delta + '. 문법 ' + areas.grammar + ' · 어휘 ' + areas.vocabulary + ' · 유창성 ' + areas.fluency + ' · 맥락 ' + areas.context + '입니다.'],
+      ['tutor', '엄격 채점으로 바뀌어서 대충 답하면 50점 아래로 내려갑니다. ' + w0 + '가 제일 자주 걸립니다.'],
+      ['scenario', '여행 케이스 대본에 ' + w0 + '를 넣어 다시 쓰겠습니다.'],
+      ['phone', '밤 9시 통화 첫 3분은 과거형 문장으로 워밍업하겠습니다.'],
+      ['concierge', '오늘 순서는 레벨 테스트 → 부스 → 전화. 주간 상담은 목요일입니다.'],
+      ['analyst', 'A안은 문법 보강, B안은 삿포로 실전 몰입으로 정리했습니다.'],
+      ['tutor', 'A안이면 드릴 5문장, B안이면 상황극 3판으로 진행합니다.'],
+      ['principal', '정리했습니다. 두 안 모두 오늘 부스에 반영합니다. 선택은 이투니님이 하십니다.']
+    ];
+
+    return {
+      at: dstr(today()), level: lv, score: sc, areas: areas, weak: weak, avg: w.avg, delta: w.delta,
+      patterns: pats, agenda: agenda, opinions: opinions, options: options, focus: focus3, lines: lines,
+      pick: (S.allHands && S.allHands.pick) ? S.allHands.pick : null
+    };
+  }
+
+  function applyAllHands(pickId) {
+    var ah = S.allHands; if (!ah) return null;
+    var opt = null;
+    (ah.options || []).forEach(function (o) { if (o.id === pickId) opt = o; });
+    if (!opt) return null;
+    S.weights = {};
+    Object.keys(opt.weights).forEach(function (k) { S.weights[k] = opt.weights[k]; });
+    var ver = bumpVersion(curVersion());
+    S.curriculum.version = ver;
+    S.curriculum.updatedAt = dstr(today());
+    S.curriculum.applied = (S.curriculum.applied || []).concat([{ ver: ver, option: opt.id, name: opt.name, at: dstr(today()), reason: 'all-hands' }]);
+    ah.pick = opt.id; ah.pickedAt = dstr(today()); ah.pickVer = ver;
+    S.lastReaction = { text: '전체회의 결재 · ' + opt.short + ' (' + ver + ')', at: dstr(today()), by: '서정원 원장' };
+    touch(); save();
+    return { option: opt, ver: ver };
+  }
+
+  function allHandsText(p) {
+    p = p || allHandsPlan();
+    var st = staffMap();
+    var L = [];
+    L.push('🏛️ TUNNI VIP ENGLISH — 전체회의 결과 리포트');
+    L.push('이투니님 · ' + p.at + ' · 전담 스쿼드 6인');
+    L.push('');
+    L.push('[안건]');
+    p.agenda.forEach(function (a) { L.push('· ' + a.k + ': ' + a.v); });
+    L.push('');
+    L.push('[팀원별 핵심 의견]');
+    p.opinions.forEach(function (o) {
+      var s = st[o.id] || {};
+      L.push('· ' + (s.name || o.id) + ' ' + (s.role || '') + ': ' + o.line);
+    });
+    L.push('');
+    L.push('[맞춤형 커리큘럼 A/B안]');
+    p.options.forEach(function (o) { L.push(o.id + '안 · ' + o.name + ' — ' + o.desc); });
+    L.push(p.pick ? ('→ 결재: ' + p.pick + '안') : '→ 결재 대기 (이투니님이 선택)');
+    L.push('');
+    L.push('[다음 집중 훈련 포인트]');
+    p.focus.forEach(function (f, i) { L.push((i + 1) + '. ' + f); });
+    L.push('');
+    L.push('— TUNNI VIP ENGLISH · 1호 VIP 이투니님 전용 오피스');
+    return L.join('\n');
+  }
+
+  function levelTestText(p) {
+    p = p || S.placement;
+    if (!p) return '';
+    var L = [];
+    L.push('🧪 TUNNI VIP ENGLISH — 레벨별 실력 테스트 결과');
+    L.push('이투니님 · ' + p.at + ' · 판정 ' + p.level + ' (' + p.score + '점)');
+    L.push('');
+    L.push('[영역별 점수] 문법 ' + p.areas.grammar + ' · 어휘 ' + p.areas.vocabulary + ' · 유창성 ' + p.areas.fluency + ' · 맥락 ' + p.areas.context);
+    L.push('');
+    L.push('[단계별 결과]');
+    (p.stages || []).forEach(function (s) {
+      L.push('· ' + s.level + ' — ' + s.score + '점 · ' + (s.passed ? '통과' : '미달'));
+    });
+    L.push('');
+    L.push('[취약 포인트] ' + ((p.weak && p.weak.length) ? p.weak.join(' · ') : '없음'));
+    L.push('');
+    L.push('— 김도현 레벨·데이터 분석가');
+    return L.join('\n');
+  }
+
+  function staffMap() {
+    var m = {};
+    if (typeof STAFF !== 'undefined') STAFF.forEach(function (s) { m[s.id] = s; });
+    return m;
+  }
+
   return {
     S: S, save: save, dstr: dstr, today: today, activeDate: activeDate, dateLabel: dateLabel,
     dayNo: dayNo, getBooths: getBooths, scenarioById: scenarioById, topFocus: topFocus, weightOf: weightOf,
     cefrOf: cefrOf, latestTest: latestTest, addTest: addTest, weekSummary: weekSummary,
     saveFeedback: saveFeedback, focusMeta: focusMeta, analyze: analyze, isRelevant: isRelevant,
+    grade: grade, gradeLevelItem: gradeLevelItem, bandOf: bandOf, LEVEL_MIN_WORDS: LEVEL_MIN_WORDS,
     stars: stars, sessionDone: sessionDone, touch: touch,
     practiceToday: practiceToday, guideSteps: guideSteps, markPhoneTest: markPhoneTest,
-    curVersion: curVersion, queueProposal: queueProposal, applyProposal: applyProposal, makeProposal: makeProposal
+    curVersion: curVersion, queueProposal: queueProposal, applyProposal: applyProposal, makeProposal: makeProposal,
+    placement: placement, savePlacement: savePlacement, allHandsPlan: allHandsPlan, applyAllHands: applyAllHands,
+    allHandsText: allHandsText, levelTestText: levelTestText
   };
 })();
 
@@ -3705,6 +4383,7 @@ var TVE = window.TVE || {};
     return !!(vipSocial.want === id && vipSocial.wantT > 0 && vipSocial.cool <= 0);
   }
   function startVipSocial() {
+    if (ALL.phase) return false;
     var order = vipMeetOrder();
     if (!vipSocial.want || vipSocial.wantT <= 0) {
       vipSocial.want = order[0].m.partner; vipSocial.wantT = 26;
@@ -3793,6 +4472,140 @@ var TVE = window.TVE || {};
   var BUBBLE_BOXES = [];
   var BUBBLE_LAST = {};
 
+  /* ============================================================
+     🏛️ 전체회의 — 6인 전담 스쿼드가 아트리움 중앙으로 A* 이동해 모여
+     정해진 안건 순서로 릴레이 토론한 뒤, 리포트를 띄운다.
+     ============================================================ */
+  var ALL = { phase: null, t: 0, line: -1, lines: [], spots: [], speaker: null, text: '', place: '🏛️ 전체회의 · 아트리움', cool: 0 };
+  var ALL_CENTER = [17.2, 13.4];
+
+  function snapSpot(x, y) {
+    var c = toCell(x, y);
+    if (walkable(c.gx, c.gy)) return [x, y];
+    for (var r = 1; r <= 4; r++) {
+      for (var ox = -r; ox <= r; ox++) for (var oy = -r; oy <= r; oy++) {
+        var nx = c.gx + ox, ny = c.gy + oy;
+        if (walkable(nx, ny)) return [nx * GS + GS / 2, ny * GS + GS / 2];
+      }
+    }
+    return [x, y];
+  }
+  function allHandsSpots() {
+    var out = [];
+    var n = STAFF.length || 6;
+    for (var i = 0; i < n; i++) {
+      var ang = -Math.PI / 2 + i * (Math.PI * 2 / n);
+      var x = ALL_CENTER[0] + Math.cos(ang) * 2.35;
+      var y = ALL_CENTER[1] + Math.sin(ang) * 2.05;
+      out.push(snapSpot(x, y));
+    }
+    return out;
+  }
+  function faceCenter(ids, cx, cy) {
+    ids.forEach(function (id) {
+      var a = AGENT[id]; if (!a) return;
+      a.face = ((cx - a.x) - (cy - a.y)) >= 0 ? 1 : -1;
+    });
+  }
+  function allHandsStart(lines, opt) {
+    opt = opt || {};
+    /* 다른 토의·산책·안내·VIP 합류는 모두 정리하고 한자리에 모인다 */
+    TALK.active.forEach(function (t) { t.phase = 'back'; t.t = 9; });
+    TALK.active = [];
+    Object.keys(AGENT).forEach(function (id) { releaseSolo(AGENT[id]); releaseGuide(AGENT[id]); });
+    if (vipSocial.phase) endVipSocial(true);
+    STAFF.forEach(function (st) {
+      var a = AGENT[st.id]; if (!a) return;
+      a.group = null; a.social = false; a.say = null; a.sayT = 0; a.onArrive = null; a.path = [];
+    });
+    var spots = allHandsSpots();
+    ALL = { phase: 'walk', t: 0, line: -1, lines: lines || [], spots: spots, speaker: null, text: '', place: '🏛️ 전체회의 · 아트리움', cool: 0 };
+    STAFF.forEach(function (st, i) {
+      var a = AGENT[st.id]; if (!a) return;
+      var sp = spots[i] || ALL_CENTER;
+      a.group = 'allhands'; a.solo = false; a.guide = false; a.place = ALL.place;
+      staffWalk(a, sp[0], sp[1]);
+    });
+    /* 카메라를 회의장으로 */
+    cam.fx = ALL_CENTER[0]; cam.fy = ALL_CENTER[1];
+    cam.zoom = isMobile ? 2.2 : 1.5; cam.panX = 0; cam.panY = 0;
+    applyCam(); rebuildHotspots(); sceneDirty = true;
+    pushLog({ id: 'principal', who: '전체회의', color: '#8A5A2B', text: '전원 아트리움으로 모입니다. 오늘 안건 바로 시작하죠.', place: ALL.place });
+    notifyAll('walk');
+    return { phase: ALL.phase, spots: spots.length, lines: ALL.lines.length };
+  }
+  function allHandsStop() {
+    if (!ALL.phase) return { stopped: false };
+    STAFF.forEach(function (st) {
+      var a = AGENT[st.id]; if (!a) return;
+      a.group = null; a.say = null; a.sayT = 0;
+      staffWalk(a, a.home[0], a.home[1], function (ag) { ag.place = null; });
+    });
+    ALL.phase = null; ALL.t = 0;
+    notifyAll('stopped');
+    return { stopped: true };
+  }
+  function notifyAll(phase, extra) {
+    var info = { phase: phase, line: ALL.line, total: ALL.lines.length, speaker: ALL.speaker, text: ALL.text, place: ALL.place };
+    if (extra) Object.keys(extra).forEach(function (k) { info[k] = extra[k]; });
+    if (typeof TVE.onAllHands === 'function') { try { TVE.onAllHands(info); } catch (e) { } }
+  }
+  function updateAllHands(dt) {
+    if (!ALL.phase) return;
+    ALL.t += dt;
+    if (ALL.phase === 'walk') {
+      var arrived = true;
+      STAFF.forEach(function (st, i) {
+        var a = AGENT[st.id]; if (!a) return;
+        var sp = ALL.spots[i] || ALL_CENTER;
+        if (a.path.length || Math.hypot(a.x - sp[0], a.y - sp[1]) > 0.6) arrived = false;
+      });
+      if (arrived || ALL.t > 18) {
+        ALL.phase = 'talk'; ALL.t = 0; ALL.line = -1;
+        faceCenter(STAFF.map(function (s) { return s.id; }), ALL_CENTER[0], ALL_CENTER[1]);
+        notifyAll('talk');
+      }
+      return;
+    }
+    if (ALL.phase === 'talk') {
+      var per = 2.9;
+      var li = Math.floor(ALL.t / per);
+      if (li !== ALL.line && li < ALL.lines.length) {
+        ALL.line = li;
+        var ln = ALL.lines[li];
+        var a = AGENT[ln[0]];
+        if (a) { a.say = ln[1]; a.sayT = per + 0.6; a.sayDur = per + 0.6; }
+        ALL.speaker = ln[0]; ALL.text = ln[1];
+        pushLog({ id: ln[0], who: staffName(ln[0]), color: staffColor(ln[0]), text: ln[1], place: ALL.place, allhands: true });
+        notifyAll('talk');
+      }
+      if (ALL.t >= ALL.lines.length * per + 1.2) { ALL.phase = 'done'; ALL.t = 0; notifyAll('done'); }
+      return;
+    }
+    if (ALL.phase === 'done' && ALL.t > 1.1) {
+      STAFF.forEach(function (st) {
+        var a = AGENT[st.id]; if (!a) return;
+        a.group = null; a.say = null; a.sayT = 0;
+        staffWalk(a, a.home[0], a.home[1], function (ag) { ag.place = null; });
+      });
+      ALL.phase = null; ALL.t = 0; ALL.cool = 16;
+      notifyAll('return');
+    }
+    if (ALL.cool > 0) ALL.cool = Math.max(0, ALL.cool - dt);
+  }
+  function drawAllHandsRing() {
+    if (!ALL.phase) return;
+    var p = P(ALL_CENTER[0], ALL_CENTER[1], 0.02);
+    var rx = 2.75 * TW * cam.s, ry = 2.75 * TW * cam.s * 0.5;
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(242,180,92,.13)'; ctx.fill();
+    ctx.setLineDash([7 * cam.s, 6 * cam.s]);
+    ctx.lineWidth = Math.max(1.4, 2.2 * cam.s); ctx.strokeStyle = 'rgba(222,138,43,.75)'; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
   function staffName(id) { for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === id) return STAFF[i].name || STAFF[i].en; return id; }
   function staffColor(id) { for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === id) return STAFF[i].color; return '#8A5A2B'; }
 
@@ -3874,6 +4687,7 @@ var TVE = window.TVE || {};
     TALK.active.push(t);
   }
   function tryStartTalk() {
+    if (ALL.phase || ALL.cool > 0) { TALK.cool = 2.0; return; }
     if (TALK.active.length >= 2) { TALK.cool = 1.0; return; }
     for (var tries = 0; tries < TALK_GROUPS.length; tries++) {
       var g = TALK_GROUPS[(TALK.idx + tries) % TALK_GROUPS.length];
@@ -3935,6 +4749,7 @@ var TVE = window.TVE || {};
     if (TALK.cool <= 0) tryStartTalk();
   }
   function updateSolo(dt) {
+    if (ALL.phase) return;
     SOLO_TRIPS.forEach(function (s) {
       var a = AGENT[s.id]; if (!a || a.group || a.guide || a.social || vipReserving(s.id)) return;
       if (a.solo) {
@@ -3976,6 +4791,7 @@ var TVE = window.TVE || {};
   }
   function updateGuideNudge(dt) {
     var a = AGENT['concierge']; if (!a) return;
+    if (ALL.phase) return;
     if (nudge.phase === 'go') {
       if (!a.path.length) { nudge.phase = 'talk'; nudge.t = 5.8; }
       return;
@@ -4009,6 +4825,7 @@ var TVE = window.TVE || {};
       if (a.sayT > 0) a.sayT = Math.max(0, a.sayT - dt);
     });
     updateTalks(dt);
+    updateAllHands(dt);
     updateSolo(dt);
     updateGuideNudge(dt);
     if (moved) rebuildHotspots();
@@ -4283,6 +5100,10 @@ var TVE = window.TVE || {};
     hudRects().forEach(function (r) { hard.push({ x: r.x, y: r.y, w: r.w, h: r.h, pen: 3400 }); });
 
     var list = [];
+    if (ALL.phase && ALL.speaker) {
+      var am = AGENT[ALL.speaker];
+      if (am && am.say && am.sayT > 0) list.push({ a: am, text: am.say, who: staffName(ALL.speaker), color: staffColor(ALL.speaker), pri: 3 });
+    }
     TALK.active.forEach(function (t) {
       if (t.phase !== 'talk' || !t.speaker) return;
       var a = AGENT[t.speaker];
@@ -4723,6 +5544,7 @@ var TVE = window.TVE || {};
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(SC, 0, 0, W, H);
+    drawAllHandsRing();
     drawLabels();
     /* staff sorted by depth */
     STAFF.slice().sort(function (a, b) {
@@ -4885,6 +5707,19 @@ var TVE = window.TVE || {};
     applyCam(); rebuildHotspots(); sceneDirty = true;
   };
   TVE.walkTo = walkTo;
+  /* 검수·연출용: 전체회의 소집 / 중단 / 상태 */
+  TVE.allHands = function (lines) { return allHandsStart(lines, {}); };
+  TVE.allHandsStop = allHandsStop;
+  TVE.allHandsState = function () {
+    return {
+      phase: ALL.phase, line: ALL.line, total: ALL.lines.length, speaker: ALL.speaker, text: ALL.text,
+      center: ALL_CENTER, spots: ALL.spots,
+      staff: STAFF.map(function (st) {
+        var a = AGENT[st.id];
+        return a ? { id: st.id, x: +a.x.toFixed(2), y: +a.y.toFixed(2), walking: !!a.path.length, group: a.group } : null;
+      })
+    };
+  };
   TVE.spotOk = function (x, y) { var c = toCell(x, y); return walkable(c.gx, c.gy); };
   TVE.hotspots = function () { return HOT; };
   TVE.labels = function () { return LABEL_BOXES; };
@@ -5095,8 +5930,11 @@ var TVE = window.TVE || {};
   var toastT = null;
   function toast(msg, icon) {
     var t = $('toast');
-    $('toastTxt').innerHTML = msg;
-    t.querySelector('.i').textContent = icon || '✅';
+    if (!t) return;
+    var txt = $('toastTxt');
+    if (txt) txt.innerHTML = msg;
+    var ic = t.querySelector('.i');
+    if (ic) ic.textContent = icon || '✅';
     t.classList.add('on');
     clearTimeout(toastT);
     toastT = setTimeout(function () { t.classList.remove('on'); }, 3600);
@@ -5248,7 +6086,8 @@ var TVE = window.TVE || {};
         '<button class="mqCard" data-mroom="lounge"><span class="e">☕</span><span>라운지<span class="s">프리토킹</span></span></button>' + bl.map(function (b) {
         return '<button class="mqCard' + (b.rec ? ' rec' : '') + '" data-mbooth="' + b.booth.id + '"><span class="e">' + b.scenario.emoji + '</span>' +
           '<span>부스 ' + b.booth.n + ' · ' + b.scenario.ko + '<span class="s">' + (b.rec ? '👑 원장 추천' : b.scenario.level + ' · ' + b.scenario.minutes + '분') + '</span></span></button>';
-      }).join('') + '<button class="mqCard" data-mact="test"><span class="e">📊</span><span>레벨 진단<span class="s">3문제 · 3분</span></span></button>' +
+      }).join('') + '<button class="mqCard" data-mact="test"><span class="e">🧪</span><span>레벨 테스트<span class="s">A1~C1 단계 판정</span></span></button>' +
+        '<button class="mqCard meet" data-mact="allhands"><span class="e">🏛️</span><span>전체회의 소집<span class="s">6인 토론 · 결과 공유</span></span></button>' +
         '<button class="mqCard" data-mact="phone"><span class="e">📞</span><span>프리토킹 전화<span class="s">언제든 통화로 연습</span></span></button>' +
         '<button class="mqCard" data-mact="grammar"><span class="e">📚</span><span>문법 패턴 연습<span class="s">누적 패턴 · 반복 드릴</span></span></button>';
       $('mQuick').querySelectorAll('[data-mbooth]').forEach(function (el) {
@@ -5264,6 +6103,7 @@ var TVE = window.TVE || {};
           var a = mb.getAttribute('data-mact');
           if (a === 'phone') startCall(TVS.getBooths()[0].scenario.id, TVS.getBooths()[0].booth.id, { mode: 'free' });
           else if (a === 'grammar') openGrammar();
+          else if (a === 'allhands') startAllHands();
           else openTest();
         };
       });
@@ -5677,7 +6517,7 @@ var TVE = window.TVE || {};
       addMe(v);
       sfx('ok');
       chat.count++;
-      var res = TVS.analyze(v, chat.sc, chat.sess.turn);
+      var res = TVS.analyze(v, chat.sc, chat.sess.turn, { ask: askOf(chat.sess) });
       var rec = TPAT.record(v, { mode: chat.mode, sc: chat.sc.id, score: res.score });
       chat.scores.push(res.score);
       chat.ids = chat.ids.concat(rec.ids);
@@ -5692,23 +6532,8 @@ var TVE = window.TVE || {};
 
     function showFeedback(res, rec) {
       var el = document.createElement('div');
-      el.className = 'fbCard';
-      var issues = res.issues.slice(0, 2);
-      var head = '<div class="hd">EMMA’S FEEDBACK <span class="sp"></span><span class="stars">' + stars(TVS.stars(res.score)) + '</span><span class="sc">' + res.score + '점</span></div>';
-      var body = '';
-      if (issues.length) {
-        body += '<div class="fix"><span class="k">' + issues[0].kind + '</span><span>' + esc(issues[0].msg) + '</span></div>';
-        if (res.corrected && !res.korean) body += '<div class="fix"><span class="k">교정</span><span>“' + esc(res.corrected) + '”</span></div>';
-        if (issues[1]) body += '<div class="fix"><span class="k">' + issues[1].kind + '</span><span>' + esc(issues[1].msg) + '</span></div>';
-      } else {
-        body += '<div class="ok">✓ 자연스러워요! 이대로 실제 상황에서도 써 보세요.</div>';
-      }
-      body += '<div class="fix"><span class="k">모범</span><span>“' + esc(res.model) + '”</span></div>';
-      if (rec && rec.ids && rec.ids.length) {
-        var labels = TPAT.describe(rec.ids.filter(function (x) { return x !== 'misc'; })).slice(0, 2);
-        if (labels.length) body += '<div class="fix patLine"><span class="k">패턴</span><span>📚 ' + esc(labels.join(' · ')) + ' 누적</span></div>';
-      }
-      el.innerHTML = head + body;
+      el.className = 'fbCard strict';
+      el.innerHTML = strictCardHtml(res, rec, { title: 'EMMA’S STRICT FEEDBACK', raw: res.raw, maxIssues: 3 });
       $('msgs').appendChild(el); scrollMsgs();
     }
 
@@ -5967,13 +6792,14 @@ var TVE = window.TVE || {};
       if (!text) return;
       call.count++;
       addLog(text, true);
-      var res = TVS.analyze(text, sc, call.sess.turn);
+      var res = TVS.analyze(text, sc, call.sess.turn, { ask: askOf(call.sess) });
       var rec = TPAT.record(text, { mode: isFree ? 'phone' : 'call', sc: sc.id, score: res.score });
       call.scores.push(res.score);
       call.ids = call.ids.concat(rec.ids);
+      var band = res.band || TVS.bandOf(res.score);
       $('callLine').innerHTML = '✓ ' + esc(res.corrected || text) +
-        '<span class="k">' + stars(TVS.stars(res.score)) + ' ' + res.score + '점 · ' +
-        esc(res.issues[0] ? res.issues[0].msg : '자연스러워요!') + '</span>';
+        '<span class="k"><b class="scBadge ' + bandCls(res.score) + '">' + res.score + '점</b> ' + band.label + ' · ' +
+        esc(res.issues[0] ? res.issues[0].msg : '자연스러워요! 이대로 써 보세요.') + ' · 문법 ' + res.areas.grammar + '/맥락 ' + res.areas.context + '</span>';
       setMicPill(viaVoice ? 'got' : 'typed');
       setTimeout(function () {
         if (!call || !call.on) return;
@@ -6318,100 +7144,520 @@ var TVE = window.TVE || {};
   }
 
   /* ============================================================
-     LEVEL TEST
+     엄격 채점 결과 카드 (롤플레잉 · 전화 · 드릴 공통)
      ============================================================ */
-  function openTest() {
-    quiz = { answers: [null, '', null], done: false };
-    show({
-      view: 'test', cls: 'narrow', kicker: 'DAILY LEVEL DIAGNOSIS',
-      title: '📊 오늘의 레벨 진단', sub: '3문제 · 약 3분 · 김도현 분석가가 채점하고 레벨을 업데이트합니다.',
-      body: renderQuiz(), foot: '<button class="btn amber full" id="gradeBtn">채점하고 레벨 업데이트</button>',
-      after: bindQuiz
+  var BAND_CLS = { excellent: 'b-exc', good: 'b-good', fair: 'b-fair', weak: 'b-weak', poor: 'b-poor' };
+  function bandCls(score) {
+    var b = TVS.bandOf(score);
+    return BAND_CLS[b.key] || 'b-fair';
+  }
+  function areaBarsHtml(areas) {
+    var rows = [['문법', areas.grammar], ['어휘', areas.vocabulary], ['유창성', areas.fluency], ['맥락', areas.context]];
+    return '<div class="areaBars">' + rows.map(function (r) {
+      return '<div class="ab"><span class="l">' + r[0] + '</span><span class="tr"><span class="fl" style="width:' + Math.max(2, r[1]) + '%"></span></span><span class="v">' + r[1] + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function issuesHtml(res, max) {
+    var list = (res.issues || []).filter(function (i) { return i.kind !== '표기' || i.tag === '철자'; });
+    if (!list.length) return '';
+    return list.slice(0, max || 3).map(function (i) {
+      return '<div class="fix"><span class="k ' + (i.kind === '문법' ? 'k-g' : i.kind === '문맥' ? 'k-c' : i.kind === '어휘' ? 'k-v' : 'k-f') + '">' + esc(i.kind) + '</span>' +
+        '<span>' + esc(i.msg) + '</span><span class="ded">-' + (i.w || 0) + '</span></div>';
+    }).join('');
+  }
+  function strictCardHtml(res, rec, opts) {
+    opts = opts || {};
+    var b = res.band || TVS.bandOf(res.score);
+    var h = '<div class="hd">' + (opts.title || 'STRICT FEEDBACK') + ' <span class="sp"></span>' +
+      '<span class="sc"><span class="scBadge ' + bandCls(res.score) + '">' + res.score + '점</span> ' + b.label + '</span></div>';
+    h += areaBarsHtml(res.areas);
+    h += issuesHtml(res, opts.maxIssues || 3);
+    if (res.corrected && !res.korean && res.corrected.toLowerCase() !== String(opts.raw || '').toLowerCase()) {
+      h += '<div class="fix"><span class="k">교정</span><span>“' + esc(res.corrected) + '”</span></div>';
+    }
+    if (res.model && opts.model !== false) h += '<div class="fix"><span class="k">모범</span><span>“' + esc(res.model) + '”</span></div>';
+    if (rec && rec.ids && rec.ids.length) {
+      var labels = TPAT.describe(rec.ids.filter(function (x) { return x !== 'misc'; })).slice(0, 2);
+      if (labels.length) h += '<div class="fix patLine"><span class="k">패턴</span><span>📚 ' + esc(labels.join(' · ')) + ' 누적</span></div>';
+    }
+    return h;
+  }
+  /* 지금 물어본 질문(기대 키워드) — 문맥 채점에 사용 */
+  function askOf(sess) {
+    try {
+      if (!sess || sess.mode === 'free' || !sess.path || !sess.path.length) return null;
+      var i = Math.min(Math.max(0, (sess.turn || 1) - 1), sess.path.length - 1);
+      var st = sess.path[i];
+      if (!st) return null;
+      return { ai: st.ai, k: st.k && st.k.length ? st.k : null };
+    } catch (e) { return null; }
+  }
+
+  /* ============================================================
+     결과 공유 (복사 · 메일 · 문자 · 공유 카드)
+     ============================================================ */
+  var SHARE_MAIL = 'hooha0618@naver.com';
+  function mailtoUrl(subject, text) {
+    return 'mailto:' + SHARE_MAIL + '?subject=' + encodeURIComponent(subject || 'TUNNI VIP ENGLISH 결과') +
+      '&body=' + encodeURIComponent(String(text || '').slice(0, 1800));
+  }
+  function smsUrl(text) {
+    return 'sms:?&body=' + encodeURIComponent(String(text || '').slice(0, 900));
+  }
+  function copyText(text) {
+    var done = function () { toast('📋 결과를 클립보드에 복사했습니다', '📋'); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { copyFallback(text, done); });
+        return true;
+      }
+    } catch (e) { }
+    return copyFallback(text, done);
+  }
+  function copyFallback(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+      return true;
+    } catch (e) {
+      toast('복사가 막혔어요. 아래 미리보기에서 길게 눌러 복사해 주세요', '📋');
+      return false;
+    }
+  }
+  function goShare(url) {
+    try {
+      var a = document.createElement('a');
+      a.href = url; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { document.body.removeChild(a); } catch (e) { } }, 400);
+    } catch (e) { try { window.location.href = url; } catch (e2) { } }
+  }
+  function shareRowHtml(kind) {
+    return '<div class="shareRow" data-share="' + kind + '">' +
+      '<button class="btn ghost sm sbtn" data-share-act="copy">📋 결과 복사</button>' +
+      '<button class="btn ghost sm sbtn" data-share-act="mail">✉️ 이메일로 보내기</button>' +
+      '<button class="btn ghost sm sbtn" data-share-act="sms">💬 문자로 보내기</button>' +
+      '<button class="btn amber sm sbtn" data-share-act="card">📤 결과 공유 카드</button></div>';
+  }
+  function bindShareRow(root, getText, getSubject) {
+    (root || shBody).querySelectorAll('[data-share]').forEach(function (row) {
+      row.querySelectorAll('[data-share-act]').forEach(function (b) {
+        b.onclick = function () {
+          var act = b.getAttribute('data-share-act');
+          var txt = getText();
+          var sub = getSubject();
+          if (act === 'copy') { copyText(txt); return; }
+          if (act === 'mail') { goShare(mailtoUrl(sub, txt)); toast('✉️ 메일 앱으로 결과를 엽니다 · ' + SHARE_MAIL, '✉️'); return; }
+          if (act === 'sms') {
+            if (navigator.share) {
+              try { navigator.share({ title: sub, text: txt.slice(0, 900) }).catch(function () { goShare(smsUrl(txt)); }); return; } catch (e) { }
+            }
+            goShare(smsUrl(txt));
+            toast('💬 문자 앱으로 결과를 엽니다', '💬');
+            return;
+          }
+          if (act === 'card') { openShareCard(sub, txt); return; }
+        };
+      });
     });
   }
-  function renderQuiz() {
-    return TEST_QUESTIONS.map(function (q, i) {
-      var num = '<div class="qTop"><span>Q' + (i + 1) + ' · ' + (q.kind === 'write' ? '영작' : '문법·상황') + '</span><span class="sp"></span><span class="pt">' + q.pts + '점</span></div>';
-      if (q.kind === 'choice') {
-        return '<div class="qBox">' + num + '<div class="qTxt">' + q.q + '</div><div class="opts" data-q="' + i + '">' +
-          q.opts.map(function (o, j) {
-            return '<button class="opt" data-opt="' + j + '"><span class="rd"></span><span>' + esc(o) + '</span><span class="mk"></span></button>';
-          }).join('') + '</div></div>';
-      }
-      return '<div class="qBox">' + num + '<div class="qTxt">' + q.q + '</div>' +
-        '<div class="ttWrap"><textarea class="ttInput" data-write="' + i + '" placeholder="' + esc(q.ph) + '"></textarea>' + micHtml('en-US', 'micSm') + '</div></div>';
-    }).join('') + '<div class="note">채점 결과는 이 기기에 저장되고, 접견실 주간 상담 요약에 반영됩니다.</div>';
+
+  /* 공유 카드(이미지) — 1080×1350 PNG로 그려 미리보기·저장 */
+  function buildShareCard(subject, text, meta) {
+    var W = 1080, H = 1350;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var c = cv.getContext('2d');
+    var g = c.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#FFF8EA'); g.addColorStop(0.55, '#F7EFDF'); g.addColorStop(1, '#EFE3CC');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = 'rgba(199,154,104,.18)';
+    c.beginPath(); c.arc(940, 120, 220, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(44,96,71,.10)';
+    c.beginPath(); c.arc(90, 1240, 260, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#8A5A2B'; c.font = '900 30px -apple-system,"Apple SD Gothic Neo",sans-serif';
+    c.fillText('TUNNI VIP ENGLISH', 72, 108);
+    c.fillStyle = '#B08A5E'; c.font = '700 22px -apple-system,"Apple SD Gothic Neo",sans-serif';
+    c.fillText('1호 VIP 이투니님 전용 오피스', 72, 146);
+    c.fillStyle = '#241C15'; c.font = '900 46px -apple-system,"Apple SD Gothic Neo",sans-serif';
+    wrapCanvasText(c, subject, 72, 236, W - 144, 56, 3);
+    var y = 320;
+    if (meta) {
+      c.fillStyle = '#96601A'; c.font = '900 30px -apple-system,"Apple SD Gothic Neo",sans-serif';
+      c.fillText(meta, 72, y); y += 46;
+    }
+    c.strokeStyle = 'rgba(36,28,21,.16)'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(72, y); c.lineTo(W - 72, y); c.stroke();
+    y += 44;
+    var lines = String(text || '').split('\n');
+    c.font = '700 27px -apple-system,"Apple SD Gothic Neo",sans-serif';
+    for (var i = 0; i < lines.length && y < H - 120; i++) {
+      var ln = lines[i];
+      if (!ln) { y += 18; continue; }
+      var head = /^\[/.test(ln);
+      c.fillStyle = head ? '#8A5A2B' : '#3F3122';
+      c.font = (head ? '900 ' : '700 ') + (head ? 28 : 26) + 'px -apple-system,"Apple SD Gothic Neo",sans-serif';
+      var rows = wrapCanvasText(c, ln, 72, y, W - 144, 38, 6);
+      y += rows * 38 + 6;
+    }
+    c.fillStyle = '#8B7C6C'; c.font = '700 22px -apple-system,"Apple SD Gothic Neo",sans-serif';
+    c.fillText('hoohaha0618-cmyk.github.io/vip-english-office', 72, H - 56);
+    return cv.toDataURL('image/png');
   }
-  function bindQuiz() {
-    shBody.querySelectorAll('.opts').forEach(function (g) {
-      var qi = +g.getAttribute('data-q');
+  function wrapCanvasText(c, text, x, y, maxW, lh, maxRows) {
+    var words = String(text || '').split(/\s+/);
+    var line = '', rows = 0;
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (c.measureText(test).width > maxW && line) {
+        c.fillText(line, x, y + rows * lh); rows++;
+        line = words[i];
+        if (maxRows && rows >= maxRows) { return rows; }
+      } else line = test;
+    }
+    if (line) { c.fillText(line, x, y + rows * lh); rows++; }
+    return rows;
+  }
+  function openShareCard(subject, text, meta) {
+    var url = '';
+    try { url = buildShareCard(subject, text, meta); }
+    catch (e) { toast('공유 카드를 만들지 못했어요. 결과 복사를 이용해 주세요', '📤'); return; }
+    show({
+      view: 'share-card', cls: 'narrow', kicker: 'SHARE CARD', title: '📤 결과 공유 카드',
+      sub: '이미지로 저장하거나 공유할 수 있습니다 · 1080×1350',
+      body: '<div class="shareCardWrap"><img class="shareCardImg" id="shareCardImg" src="' + url + '" alt="공유 카드"></div>' +
+        '<div class="note" style="margin-top:10px">카드를 길게 눌러 저장하거나, 아래 버튼으로 이미지 파일을 내려받으세요.</div>',
+      foot: '<button class="btn ghost" id="scDownload">💾 이미지 저장</button>' +
+        '<button class="btn amber" style="flex:1" id="scNative">📤 공유하기</button>',
+      after: function () {
+        $('scDownload').onclick = function () {
+          try {
+            var a = document.createElement('a');
+            a.href = url; a.download = 'tunni-vip-result.png';
+            document.body.appendChild(a); a.click();
+            setTimeout(function () { try { document.body.removeChild(a); } catch (e) { } }, 400);
+            toast('공유 카드를 이미지로 저장했습니다', '💾');
+          } catch (e) { toast('저장이 막혔어요. 이미지를 길게 눌러 저장해 주세요', '💾'); }
+        };
+        $('scNative').onclick = function () {
+          if (!navigator.share) { toast('이 브라우저는 공유 시트를 지원하지 않습니다. 이미지 저장을 이용해 주세요', '📤'); return; }
+          try {
+            var bin = atob(url.split(',')[1]);
+            var arr = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            var file = new File([arr], 'tunni-vip-result.png', { type: 'image/png' });
+            navigator.share({ files: [file], title: subject, text: text.slice(0, 300) }).catch(function () { });
+          } catch (e) { toast('공유 시트를 열지 못했어요. 이미지 저장을 이용해 주세요', '📤'); }
+        };
+      }
+    });
+  }
+
+  /* ============================================================
+     🧪 레벨별 실력 테스트 (A1 → C1 단계 · 적응형)
+     ============================================================ */
+  var LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  var LEVEL_FLOOR = { A1: 10, A2: 30, B1: 50, B2: 70, C1: 86 };
+  var LEVEL_SPAN = { A1: 20, A2: 20, B1: 20, B2: 16, C1: 12 };
+
+  function levelMeta(lv) {
+    for (var i = 0; i < LEVEL_TEST.length; i++) if (LEVEL_TEST[i].level === lv) return LEVEL_TEST[i];
+    return null;
+  }
+  function openTest() {
+    quiz = { idx: 1, results: [], answers: {}, done: false, judged: null };
+    renderTestStage();
+  }
+  function testPills() {
+    return '<div class="lvPills">' + LEVELS.map(function (lv) {
+      var r = null;
+      quiz.results.forEach(function (x) { if (x.level === lv) r = x; });
+      var cls = r ? (r.passed ? 'pass' : 'fail') : (lv === LEVELS[quiz.idx] ? 'cur' : '');
+      return '<span class="lvPill ' + cls + '">' + lv + (r ? (r.passed ? ' ✓' : ' ✕') : '') + '</span>';
+    }).join('<span class="lvArrow">›</span>') + '</div>';
+  }
+  function renderTestStage() {
+    var st = LEVEL_TEST[quiz.idx];
+    var ans = quiz.answers[st.level] || (quiz.answers[st.level] = { choice: null, text: '' });
+    var choice = st.items[0], write = st.items[1];
+    var body = '<div class="testHead"><div class="th-l">레벨별 실력 테스트</div>' + testPills() +
+      '<div class="th-s">' + st.level + ' · ' + st.name + ' — ' + st.desc + '</div></div>';
+    body += '<div class="qBox"><div class="qTop"><span>Q1 · 문법·어휘</span><span class="sp"></span><span class="pt">' + st.level + '</span></div>' +
+      '<div class="qTxt">' + choice.q + '</div><div class="opts" data-q="0">' +
+      choice.opts.map(function (o, j) {
+        return '<button class="opt' + (ans.choice === j ? ' on' : '') + '" data-opt="' + j + '"><span class="rd"></span><span>' + esc(o) + '</span><span class="mk"></span></button>';
+      }).join('') + '</div></div>';
+    body += '<div class="qBox"><div class="qTop"><span>Q2 · 말하기 / 영작</span><span class="sp"></span><span class="pt">' + st.level + ' · ' + write.tag + '</span></div>' +
+      '<div class="qTxt">' + esc(write.prompt) + '</div>' +
+      '<div class="ttWrap"><textarea class="ttInput" id="lvWrite" placeholder="' + esc(write.ph) + '">' + esc(ans.text) + '</textarea>' + micHtml('en-US', 'micSm') + '</div>' +
+      '<div class="note" style="margin-top:6px">말해서 입력하거나 직접 적어 주세요. 문법·어휘·유창성·맥락 4축으로 채점합니다.</div></div>';
+    body += '<div class="note">레벨은 답변 수준에 따라 자동으로 오르내립니다 · 통과 기준 ' + 60 + '점 · 결과는 이 기기에 저장됩니다.</div>';
+    show({
+      view: 'test', cls: 'narrow', kicker: 'LEVEL PLACEMENT TEST',
+      title: '🧪 레벨별 실력 테스트',
+      sub: '김도현 레벨·데이터 분석가 · ' + st.level + ' 단계 (' + (quiz.results.length + 1) + '번째 단계)',
+      body: body,
+      foot: '<button class="btn ghost" id="lvQuit">그만하기</button><button class="btn amber" style="flex:1" id="gradeBtn">이 단계 채점하고 ' + (quiz.idx === LEVELS.length - 1 ? '판정' : '다음') + '</button>',
+      after: bindTestStage
+    });
+  }
+  function bindTestStage() {
+    var st = LEVEL_TEST[quiz.idx];
+    var ans = quiz.answers[st.level];
+    shBody.querySelectorAll('.opts[data-q]').forEach(function (g) {
       g.querySelectorAll('.opt').forEach(function (b) {
         b.onclick = function () {
           g.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('on'); });
           b.classList.add('on');
-          quiz.answers[qi] = +b.getAttribute('data-opt');
+          ans.choice = +b.getAttribute('data-opt');
         };
       });
     });
-    shBody.querySelectorAll('[data-write]').forEach(function (t) {
-      t.oninput = function () { quiz.answers[+t.getAttribute('data-write')] = t.value; };
-    });
+    var ta = $('lvWrite');
+    if (ta) ta.oninput = function () { ans.text = ta.value; };
     bindMics(shBody);
-    $('gradeBtn').onclick = gradeQuiz;
+    $('lvQuit').onclick = function () { close(); };
+    $('gradeBtn').onclick = gradeStage;
   }
-  function gradeQuiz() {
-    var prevCefr = S.cefr;
-    var total = 0, detail = [];
-    TEST_QUESTIONS.forEach(function (q, i) {
-      if (q.kind === 'choice') {
-        var ok = quiz.answers[i] === q.answer;
-        total += ok ? q.pts : 0;
-        detail.push({ ok: ok, pts: ok ? q.pts : 0, q: q });
-      } else {
-        var txt = (quiz.answers[i] || '').toLowerCase();
-        var hit = 0;
-        q.keys.forEach(function (group) {
-          if (group.some(function (k) { return txt.indexOf(k) >= 0; })) hit++;
-        });
-        var pt = Math.round(q.pts * (hit / q.keys.length));
-        if (/[가-힣]/.test(txt)) pt = Math.round(pt * 0.4);
-        total += pt;
-        detail.push({ ok: pt >= q.pts * 0.6, pts: pt, q: q, txt: quiz.answers[i] });
+  function gradeStage() {
+    var st = LEVEL_TEST[quiz.idx];
+    var ans = quiz.answers[st.level] || {};
+    var choice = st.items[0], write = st.items[1];
+    if (ans.choice == null) { toast('Q1 문법 문제의 답을 골라 주세요', '🧪'); return; }
+    if (!String(ans.text || '').trim()) { toast('Q2 말하기/영작 답변을 입력해 주세요', '🧪'); return; }
+    var ok = ans.choice === choice.answer;
+    var res = TVS.gradeLevelItem(write, ans.text);
+    var stageScore = (ok ? 50 : 0) + Math.round(res.score * 0.5);
+    var result = { level: st.level, score: stageScore, passed: stageScore >= 60, choiceOk: ok,
+      choiceTag: choice.tag, choiceWhy: choice.why, writeScore: res.score, write: res, text: ans.text };
+    quiz.results.push(result);
+    sfx(ok ? 'ok' : 'err');
+    nextStage(result);
+  }
+  function nextStage(result) {
+    var i = quiz.idx;
+    function tested(lv) { var t = false; quiz.results.forEach(function (r) { if (r.level === lv) t = true; }); return t; }
+    function judgedNow() {
+      for (var k = LEVELS.length - 1; k >= 0; k--) {
+        var pass = false;
+        quiz.results.forEach(function (r) { if (r.level === LEVELS[k] && r.passed) pass = true; });
+        if (pass) return LEVELS[k];
       }
+      return 'A1';
+    }
+    if (result.passed) {
+      if (i >= LEVELS.length - 1) { finishTest('C1'); return; }
+      if (tested(LEVELS[i + 1])) { finishTest(judgedNow()); return; }
+      quiz.idx = i + 1;
+      toast('✅ ' + result.level + ' 통과 (' + result.score + '점) · 다음은 ' + LEVELS[quiz.idx] + ' 단계', '🧪');
+      renderTestStage();
+      return;
+    }
+    if (i === 0) { finishTest('A1'); return; }
+    if (tested(LEVELS[i - 1])) { finishTest(judgedNow()); return; }
+    quiz.idx = i - 1;
+    toast('△ ' + result.level + ' ' + result.score + '점 · ' + LEVELS[quiz.idx] + ' 단계를 다시 확인합니다', '🧪');
+    renderTestStage();
+  }
+  function finishTest(judged) {
+    var at = null;
+    quiz.results.forEach(function (r) { if (r.level === judged) at = r; });
+    var within = at ? Math.max(0, Math.min(1, (at.score - 40) / 60)) : 0.5;
+    var score = Math.round(LEVEL_FLOOR[judged] + within * LEVEL_SPAN[judged]);
+    score = Math.max(0, Math.min(100, score));
+    var writes = quiz.results.filter(function (r) { return r.write; });
+    var acc = 0, accN = 0;
+    quiz.results.forEach(function (r) { acc += r.choiceOk ? 1 : 0; accN++; });
+    var avg = { grammar: 0, vocabulary: 0, fluency: 0, context: 0 };
+    writes.forEach(function (r) {
+      avg.grammar += r.write.areas.grammar; avg.vocabulary += r.write.areas.vocabulary;
+      avg.fluency += r.write.areas.fluency; avg.context += r.write.areas.context;
     });
-    total = Math.max(0, Math.min(100, total));
-    TVS.addTest(total, TVS.getBooths()[0].scenario.tag);
+    var n = writes.length || 1;
+    var areas = {
+      grammar: Math.round((avg.grammar / n) * 0.6 + (accN ? (acc / accN) * 100 : 0) * 0.4),
+      vocabulary: Math.round(avg.vocabulary / n),
+      fluency: Math.round(avg.fluency / n),
+      context: Math.round(avg.context / n)
+    };
+    /* 취약 포인트: 틀린 문항 태그 + 감점 사유 + 가장 낮은 영역 */
+    var weak = [];
+    quiz.results.forEach(function (r) {
+      if (!r.choiceOk) weak.push(r.choiceTag + ' (선택 문항)');
+      (r.write && r.write.issues ? r.write.issues : []).forEach(function (i) {
+        if (i.kind === '문법' || i.kind === '문맥') weak.push(i.tag);
+      });
+    });
+    var areaNames = { grammar: '문법', vocabulary: '어휘', fluency: '유창성', context: '맥락' };
+    var lowest = 'grammar';
+    Object.keys(areas).forEach(function (k) { if (areas[k] < areas[lowest]) lowest = k; });
+    weak.push(areaNames[lowest] + ' 보강 (' + areas[lowest] + '점)');
+    var seen = {};
+    weak = weak.filter(function (x) { if (!x || seen[x]) return false; seen[x] = 1; return true; }).slice(0, 3);
+
+    var prevLevel = (TVS.placement() && TVS.placement().at !== TVS.dstr(TVS.today())) ? TVS.placement().level : null;
+    var saved = TVS.savePlacement({ level: judged, score: score, areas: areas, weak: weak, stages: quiz.results.map(function (r) {
+      return { level: r.level, score: r.score, passed: r.passed };
+    }), passed: quiz.results.filter(function (r) { return r.passed; }).map(function (r) { return r.level; }) });
+    quiz.done = true; quiz.judged = judged; quiz.score = score; quiz.areas = areas; quiz.weak = weak; quiz.prevLevel = prevLevel;
     renderSide();
-    /* 테스트 결과를 반영한 새 커리큘럼 제안 */
-    TVS.queueProposal('level-test');
-    renderProposalBadge();
-    setTimeout(function () { toast('📊 테스트 결과를 반영한 새 커리큘럼 제안이 도착했습니다', '✨'); }, 1100);
-    var cefr = TVS.cefrOf(total);
-    var ring = 2 * Math.PI * 44, off = ring * (1 - total / 100);
-    var msg = total >= 86 ? '원어민과 바로 대화해도 좋은 수준입니다.' : total >= 74 ? '여행·호텔 상황은 자신 있게 해내는 수준입니다.' : total >= 62 ? '기본기는 탄탄합니다. 정중한 요청 표현을 다듬어 봐요.' : '기초 문장을 조금 더 반복하면 빠르게 올라갑니다.';
+    sfx('ok');
+    showTestResult();
+  }
+  function showTestResult() {
+    var judged = quiz.judged, score = quiz.score, areas = quiz.areas, weak = quiz.weak;
+    var ring = 2 * Math.PI * 44, off = ring * (1 - score / 100);
+    var prev = quiz.prevLevel;
+    var prevNote = prev ? ('이전 판정 ' + prev + ' → ' + judged) : '이번 측정 결과가 프로필 레벨·점수에 반영되었습니다';
+    var msg = judged === 'C1' ? 'C1 · 실전 수준입니다. 뉘앙스와 설득 표현을 다듬을 단계입니다.'
+      : judged === 'B2' ? 'B2 · 중상급입니다. 이유·양보를 붙인 긴 문장이 가능합니다.'
+        : judged === 'B1' ? 'B1 · 중급입니다. 여행·일상 상황은 해내고, 시제·관사 정확도를 올리면 B2입니다.'
+          : judged === 'A2' ? 'A2 · 초급입니다. 기본 요청은 되고, 문장을 두 개로 늘리면 B1입니다.'
+            : 'A1 · 입문입니다. 짧은 문장부터 차근차근 쌓으면 빠르게 올라갑니다.';
+    var stageRows = quiz.results.map(function (r) {
+      return '<div class="stRow ' + (r.passed ? 'pass' : 'fail') + '"><span class="lv">' + r.level + '</span>' +
+        '<span class="sc">' + r.score + '점</span><span class="r">' + (r.passed ? '통과' : '미달') + ' · 문법 ' + (r.choiceOk ? 'O' : 'X') + ' · 영작 ' + r.writeScore + '점</span></div>';
+    }).join('');
+    var fixes = quiz.results.filter(function (r) { return r.write && r.write.corrected && r.text && r.write.corrected.toLowerCase() !== String(r.text).toLowerCase(); })
+      .map(function (r) {
+        return '<div class="fix"><span class="k">교정</span><span>' + esc(r.level) + ' · “' + esc(r.write.corrected) + '”</span></div>';
+      }).join('');
+    var body = '<div class="resultHero"><div class="ring"><svg viewBox="0 0 104 104">' +
+      '<circle cx="52" cy="52" r="44" fill="none" stroke="#EEE3D0" stroke-width="9"></circle>' +
+      '<circle cx="52" cy="52" r="44" fill="none" stroke="url(#glv)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + ring + '" stroke-dashoffset="' + off + '"></circle>' +
+      '<defs><linearGradient id="glv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C79A68"/><stop offset="1" stop-color="#DE8A2B"/></linearGradient></defs></svg>' +
+      '<div class="v">' + score + '<small>SCORE</small></div></div>' +
+      '<div class="tx"><div class="a">' + judged + ' <span class="lv">JUDGED LEVEL</span></div>' +
+      '<div class="b">' + msg + '<br>' + prevNote + '</div></div></div>' +
+      '<div class="miniH">📐 영역별 점수</div>' + areaBarsHtml(areas) +
+      '<div class="miniH">🪜 단계별 결과<span class="sp"></span><span class="x">' + quiz.results.length + '단계 응시</span></div>' +
+      '<div class="stList">' + stageRows + '</div>' +
+      (fixes ? '<div class="miniH">✍️ 교정 문장</div><div class="fixBox">' + fixes + '</div>' : '') +
+      '<div class="miniH">🎯 취약 포인트</div><div class="focusChips">' + weak.map(function (x) { return '<span class="fchip">🔁 ' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<div class="miniH">📤 결과 공유</div>' + shareRowHtml('test') +
+      '<div class="note" style="margin-top:8px">복사·메일·문자는 브라우저에서 기본 앱을 열어 보냅니다. 실제 발송은 직접 확인 후 눌러 주세요.</div>';
     show({
-      view: 'test-result', cls: 'narrow', kicker: 'LEVEL REPORT', title: '📈 오늘의 레벨 리포트', sub: TVS.dateLabel() + ' · 김도현 레벨·데이터 분석가',
-      body: '<div class="resultHero"><div class="ring"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="#EEE3D0" stroke-width="9"></circle>' +
-        '<circle cx="52" cy="52" r="44" fill="none" stroke="url(#gg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + ring + '" stroke-dashoffset="' + off + '"></circle>' +
-        '<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C79A68"/><stop offset="1" stop-color="#DE8A2B"/></linearGradient></defs></svg>' +
-        '<div class="v">' + total + '<small>SCORE</small></div></div>' +
-        '<div class="tx"><div class="a">' + cefr + ' <span class="lv">UPDATED</span></div><div class="b">' + msg + '<br>이전 레벨 ' + (prevCefr === cefr ? cefr + ' 유지' : prevCefr + ' → ' + cefr) + '</div></div></div>' +
-        '<div class="bars">' + detail.map(function (d, i) {
-          return '<div class="barRow"><div class="lb">Q' + (i + 1) + ' ' + (d.q.kind === 'write' ? '영작' : '문법') + '</div><div class="tr"><div class="fl" style="width:' + Math.round(d.pts / d.q.pts * 100) + '%"></div></div><div class="vl">' + d.pts + '/' + d.q.pts + '</div></div>';
-        }).join('') + '</div>' +
-        '<div class="miniH">📝 채점 코멘트</div>' +
-        detail.map(function (d, i) {
-          return '<div class="todo' + (d.ok ? ' done' : '') + '"><div class="c">' + (d.ok ? '✓' : '!') + '</div><div class="tx"><div class="t">Q' + (i + 1) + ' · ' + (d.ok ? '통과' : '보완 필요') + '</div><div class="s">' + d.q.why + '</div></div></div>';
-        }).join('') +
-        '<div class="miniH">🎯 다음 액션</div><div class="note">취약 표현은 <b>학습 리포트</b>에 쌓이고, 오늘 밤 9시 전화 테스트 주제에 반영됩니다.</div>',
-      foot: '<button class="btn amber" style="flex:1" id="goBooth">🎙️ 부스로 연습</button><button class="btn ghost" id="goProposal">✨ 제안</button><button class="btn ghost" id="goReport">📈</button>',
+      view: 'test-result', cls: 'narrow', kicker: 'LEVEL REPORT', title: '📈 레벨 판정 리포트',
+      sub: TVS.dateLabel() + ' · 김도현 레벨·데이터 분석가 · 판정 ' + judged + ' (' + score + '점)',
+      body: body,
+      foot: '<button class="btn ghost" id="lvAgain">↺ 다시 테스트</button><button class="btn amber" style="flex:1" id="lvBooth">🎙️ 부스로 연습</button>',
       after: function () {
-        $('goBooth').onclick = function () { openBooth(currentBoothId); };
-        $('goProposal').onclick = function () { openProposal(); };
-        $('goReport').onclick = function () { openReport(); };
+        bindShareRow(shBody, function () { return TVS.levelTestText(); }, function () { return '[TUNNI VIP] 레벨 판정 ' + judged + ' (' + score + '점)'; });
+        $('lvAgain').onclick = openTest;
+        $('lvBooth').onclick = function () { openBooth(currentBoothId); };
       }
     });
-    sfx('ok');
+  }
+
+  /* ============================================================
+     🏛️ 전체회의 — 6인 소집 · 릴레이 토론 · 결과 리포트
+     ============================================================ */
+  var meet = null;
+  function meetHud(on) {
+    var el = $('meetHUD');
+    if (!el) return;
+    if (on) el.classList.remove('hidden'); else el.classList.add('hidden');
+  }
+  function meetHudState(phase, line, total, speaker, text) {
+    if (!$('meetHUD')) return;
+    var stTxt = phase === 'walk' ? '6인 이동 중' : phase === 'talk' ? ('토론 ' + Math.min(total, line + 1) + '/' + total) : '정리 중';
+    $('mhState').textContent = stTxt;
+    if (phase === 'talk' && text) {
+      var who = '';
+      try { who = staffById(speaker).name + ' · '; } catch (e) { }
+      $('mhLine').innerHTML = '<b>' + esc(who) + '</b>' + esc(text);
+    } else if (phase === 'walk') {
+      $('mhLine').textContent = '전담 6인이 아트리움 중앙으로 모이고 있습니다…';
+    }
+    $('mhProg').style.width = Math.round((phase === 'walk' ? 0.08 : Math.min(1, (line + 1) / Math.max(1, total))) * 100) + '%';
+  }
+  function startAllHands() {
+    close();
+    var plan = TVS.allHandsPlan();
+    S.allHands = plan; TVS.save();
+    meet = { plan: plan, at: new Date().getTime() };
+    meetHud(true);
+    meetHudState('walk', 0, plan.lines.length, null, '');
+    TVE.allHands(plan.lines);
+    toast('🏛️ 전체회의를 소집했습니다 · 6인이 아트리움으로 모입니다', '🏛️');
+  }
+  function onAllHands(info) {
+    if (!info) return;
+    if (info.phase === 'walk' || info.phase === 'talk') meetHudState(info.phase, info.line, info.total, info.speaker, info.text);
+    if (info.phase === 'talk' && $('talkFeed')) {
+      $('talkWho').textContent = '🏛️ 전체회의';
+      $('talkLine').textContent = (info.speaker ? (staffById(info.speaker).name + ': ') : '') + (info.text || '');
+      if ($('talkWrap') && $('talkWrap').classList.contains('on')) renderTalkLog();
+    }
+    if (info.phase === 'done') {
+      meetHudState('done', 0, 0, null, '');
+      setTimeout(function () { meetHud(false); openAllHandsReport(); }, 900);
+    }
+    if (info.phase === 'return' || info.phase === 'stopped') meetHud(false);
+  }
+  function openAllHandsReport() {
+    var plan = S.allHands || TVS.allHandsPlan();
+    var subjects = [];
+    var body = '';
+    body += '<div class="ahHero"><div class="em">🏛️</div><div class="tx"><div class="a">전체회의 결과 리포트</div>' +
+      '<div class="b">' + plan.at + ' · 전담 스쿼드 6인 전원 참석 · 판정 ' + plan.level + ' (' + plan.score + '점)</div></div></div>';
+    body += '<div class="kv" style="margin-top:11px">' +
+      '<div class="c"><div class="l">판정 레벨</div><div class="v">' + plan.level + '<small>CEFR</small></div><div class="d">측정 ' + plan.score + '점</div></div>' +
+      '<div class="c"><div class="l">최근 6회 평균</div><div class="v">' + plan.avg + '<small>점</small></div><div class="d">상승폭 ' + (plan.delta >= 0 ? '+' : '') + plan.delta + '점</div></div>' +
+      '<div class="c"><div class="l">누적 문법 패턴</div><div class="v">' + plan.patterns.patterns + '<small>개</small></div><div class="d">평균 숙달 ' + plan.patterns.avg + '%</div></div>' +
+      '<div class="c"><div class="l">취약 포인트</div><div class="v" style="font-size:12.5px">' + esc(plan.weak[0] || '—') + '</div><div class="d">' + esc(plan.weak.slice(1).join(' · ') || '—') + '</div></div></div>';
+    body += '<div class="miniH">📋 안건 요약</div><div class="ahAgenda">' + plan.agenda.map(function (a) {
+      return '<div class="agRow"><span class="k">' + esc(a.k) + '</span><span class="v">' + esc(a.v) + '</span></div>';
+    }).join('') + '</div>';
+    body += '<div class="miniH">🗣️ 팀원별 핵심 의견</div><div class="ahOps">' + plan.opinions.map(function (o) {
+      var st = staffById(o.id);
+      return '<div class="opRow"><img src="' + PORTRAITS[st.photo] + '" alt="">' +
+        '<div class="tx"><div class="n">' + esc(st.name) + ' <small>' + esc(st.role) + '</small></div>' +
+        '<div class="l">' + esc(o.line) + '</div></div></div>';
+    }).join('') + '</div>';
+    body += '<div class="miniH">⚖️ 맞춤형 커리큘럼 A/B안 결재<span class="sp"></span><span class="x">' + (plan.pick ? '결재 완료' : '하나를 선택') + '</span></div>';
+    body += '<div class="ahOpts">' + plan.options.map(function (o) {
+      var picked = plan.pick === o.id;
+      return '<div class="ahOpt' + (picked ? ' picked' : '') + '" data-opt="' + o.id + '">' +
+        '<div class="h"><span class="em">' + o.emoji + '</span><span class="n">' + o.id + '안 · ' + esc(o.short) + '</span>' + (picked ? '<span class="pk">✓ 결재</span>' : '') + '</div>' +
+        '<div class="d">' + esc(o.name) + '</div><div class="b">' + esc(o.desc) + '</div>' +
+        '<div class="e">↳ ' + esc(o.effect) + '</div>' +
+        '<button class="btn ' + (picked ? 'green' : 'ghost') + ' sm" data-pick="' + o.id + '">' + (picked ? '✓ 이 안으로 결정됨' : '이 안으로 결재') + '</button></div>';
+    }).join('') + '</div>';
+    body += '<div class="miniH">🎯 다음 집중 훈련 포인트</div><div class="ahFocus">' + plan.focus.map(function (f, i) {
+      return '<div class="fcRow"><span class="n">' + (i + 1) + '</span><span>' + esc(f) + '</span></div>';
+    }).join('') + '</div>';
+    body += '<div class="miniH">📤 회의 결과 공유</div>' + shareRowHtml('meeting');
+    body += '<div class="note" style="margin-top:8px">복사·메일·문자는 브라우저에서 기본 앱을 엽니다. 실제 발송 전에 받는 사람과 내용을 확인해 주세요.</div>';
+    show({
+      view: 'allhands', cls: 'wide', kicker: 'ALL-HANDS MEETING',
+      title: '🏛️ 전체회의 결과 리포트',
+      sub: '서정원 원장 주재 · ' + plan.at + ' · 6인 전담 스쿼드',
+      body: body,
+      foot: '<button class="btn ghost" id="ahAgain">↺ 다시 소집</button><button class="btn amber" style="flex:1" id="ahClose">확인</button>',
+      after: function () {
+        bindShareRow(shBody, function () { return TVS.allHandsText(); }, function () { return '[TUNNI VIP] 전체회의 결과 · 판정 ' + plan.level + ' ' + plan.score + '점'; });
+        shBody.querySelectorAll('[data-pick]').forEach(function (b) {
+          b.onclick = function () {
+            var id = b.getAttribute('data-pick');
+            var r = TVS.applyAllHands(id);
+            if (!r) { toast('결재를 저장하지 못했어요', '⚖️'); return; }
+            renderSide();
+            toast('⚖️ ' + id + '안 결재 완료 · 커리큘럼 ' + r.ver + ' · 부스 추천에 반영했습니다', '⚖️');
+            openAllHandsReport();
+          };
+        });
+        $('ahAgain').onclick = startAllHands;
+        $('ahClose').onclick = close;
+      }
+    });
   }
 
   /* ============================================================
@@ -6430,15 +7676,26 @@ var TVE = window.TVE || {};
         '<div class="bars" style="margin-top:14px">' + [['말하기 유창성', Math.min(96, S.score + 4)], ['표현 정확도', Math.max(40, S.score - 5)], ['여행 어휘', Math.min(96, S.score + 9)], ['비즈니스', Math.max(38, S.score - 11)], ['전화 영어', Math.max(40, S.score - 3)]].map(function (b) {
           return '<div class="barRow"><div class="lb">' + b[0] + '</div><div class="tr"><div class="fl" style="width:' + b[1] + '%"></div></div><div class="vl">' + b[1] + '</div></div>';
         }).join('') + '</div>' +
+        '<div class="miniH">🧪 레벨별 실력 테스트 (A1~C1)<span class="sp"></span><span class="x">' + (TVS.placement() ? TVS.placement().at + ' 판정' : '아직 미응시') + '</span></div>' +
+        (TVS.placement()
+          ? '<div class="stRow pass" style="gap:10px"><span class="lv" style="width:auto;font-size:15px">' + TVS.placement().level + '</span>' +
+            '<span class="sc">' + TVS.placement().score + '점</span><span class="r">문법 ' + TVS.placement().areas.grammar + ' · 어휘 ' + TVS.placement().areas.vocabulary + ' · 유창성 ' + TVS.placement().areas.fluency + ' · 맥락 ' + TVS.placement().areas.context + '</span></div>' +
+            '<div class="focusChips" style="margin-top:7px">' + (TVS.placement().weak || []).map(function (x) { return '<span class="fchip">🔁 ' + esc(x) + '</span>'; }).join('') + '</div>'
+          : '<div class="note">레벨별 테스트(A1~C1)로 판정 레벨·측정 점수를 확인하세요. 결과는 프로필 카드에도 바로 반영됩니다.</div>') +
         '<div class="miniH">🧪 최근 테스트</div><div class="qa">' + tests.map(function (t) {
           return '<div class="row"><div class="av b">' + t.score + '</div><div class="tx"><div class="e">' + t.d + ' · ' + TVS.cefrOf(t.score) + '</div><div class="k">' + (t.score >= 72 ? '안정적' : '보완 필요') + ' · 오답 패턴 자동 수집</div></div></div>';
         }).join('') + '</div>' +
         '<div class="miniH">🎯 취약 표현<span class="sp"></span><span class="x">클릭해서 복습</span></div>' +
         '<div class="focusChips">' + S.weak.map(function (x) { return '<button class="fchip">🔁 ' + esc(x) + '</button>'; }).join('') + '</div>',
-      foot: '<button class="btn amber" style="flex:1" data-go="test">📊 레벨 진단 다시 보기</button><button class="btn ghost" data-go="consult">🤝 주간 상담</button>',
+      foot: '<button class="btn amber" style="flex:1" data-go="test">🧪 레벨 테스트 다시 보기</button>' + (S.allHands ? '<button class="btn ghost" data-go="allhands">🏛️ 전체회의 결과</button>' : '') + '<button class="btn ghost" data-go="consult">🤝 주간 상담</button>',
       after: function () {
         shFoot.querySelectorAll('[data-go]').forEach(function (el) {
-          el.onclick = function () { el.getAttribute('data-go') === 'test' ? openTest() : openConsult(); };
+          el.onclick = function () {
+            var k = el.getAttribute('data-go');
+            if (k === 'test') openTest();
+            else if (k === 'allhands') openAllHandsReport();
+            else openConsult();
+          };
         });
       }
     });
@@ -6665,24 +7922,27 @@ var TVE = window.TVE || {};
     if (!text) { toast('영어로 한 문장을 말하거나 적어 주세요', '✍️'); return; }
     var m = TPAT.match(text);
     var contains = m.indexOf(it.id) >= 0;
-    var korean = /[가-힣]/.test(text);
-    var words = text.split(/\s+/).filter(Boolean).length;
-    var ok = contains && words >= 3 && !korean;
-    var score = ok ? (words >= 7 ? 96 : 88) : (contains ? 72 : 52);
+    var res = TVS.grade(text, { level: 'B1', minWords: 6, mode: 'drill' });
+    var score = res.score;
+    if (contains) score = Math.min(98, score + 4);
+    else score = Math.min(score, 45);
+    res.score = score; res.band = TVS.bandOf(score);
+    if (!contains) {
+      (res.issues || []).unshift({ kind: '문맥', tag: '목표 패턴', w: 20, msg: '이번 목표 틀 ‘' + (it.label || it.id) + '’이(가) 문장에 없습니다. 틀을 그대로 써서 다시 말해 보세요.', fix: '' });
+    }
+    var ok = contains && score >= 60;
     var r = TPAT.drill(it.id, ok, text);
     if (ok) drillState.ok++;
     var box = $('drillResult'); if (!box) return;
-    var issues = '';
-    if (korean) issues += '<div class="fix"><span class="k">언어</span><span>한국어가 섞였습니다. 영어로만 말해 보세요.</span></div>';
-    if (!contains) issues += '<div class="fix"><span class="k">패턴</span><span>이번 목표 틀 <b>' + esc(it.label) + '</b>이(가) 문장에 없습니다.</span></div>';
-    if (words < 3) issues += '<div class="fix"><span class="k">길이</span><span>두 단어보다 긴 한 문장으로 말해 보세요.</span></div>';
-    box.innerHTML = '<div class="fbCard" style="margin-top:12px">' +
-      '<div class="hd">DRILL RESULT <span class="sp"></span><span class="stars">' + stars(TVS.stars(score)) + '</span><span class="sc">' + score + '점</span></div>' +
-      (ok ? '<div class="ok">✓ 패턴을 정확히 썼습니다. 숙달도 ' + r.mastery + '%</div>' : issues) +
-      ((meta && meta.ex) ? '<div class="fix"><span class="k">모범</span><span>“' + esc(meta.ex) + '”</span></div>' : '') +
+    var korean = /[가-힣]/.test(text);
+    var bar = '<div class="fbCard strict" style="margin-top:12px">' +
+      strictCardHtml(res, null, { title: 'DRILL RESULT', raw: text, maxIssues: 3, model: !!(meta && meta.ex) }) +
+      (ok ? '<div class="ok">✓ 목표 패턴을 정확히 썼습니다 · 숙달도 ' + r.mastery + '%</div>' : '<div class="ok" style="color:#A8442F">△ 아직 목표 수준이 아닙니다 · 다시 한 번 말해 보세요</div>') +
+      ((meta && meta.ex) ? '<div class="fix"><span class="k">예문</span><span>“' + esc(meta.ex) + '”</span></div>' : '') +
       ((meta && meta.tip) ? '<div class="fix"><span class="k">팁</span><span>' + esc(meta.tip) + '</span></div>' : '') +
       '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost sm" id="drillRetry" style="flex:1">다시 말하기</button>' +
       '<button class="btn amber sm" id="drillNext" style="flex:1">다음 패턴 ›</button></div></div>';
+    box.innerHTML = bar;
     speakBtns(box);
     $('drillRetry').onclick = function () { t.value = ''; box.innerHTML = ''; try { t.focus(); } catch (e) { } };
     $('drillNext').onclick = function () { drillState.i++; renderDrill(); };
@@ -6764,9 +8024,19 @@ var TVE = window.TVE || {};
     TVE.boot();
     window.TVEOPEN = { room: openRoom, booth: openBooth, staff: openStaff, plan: openPlan, guide: openGuide,
       grammar: openGrammar, drill: function (k, id) { openDrill(k || 'say', id); },
+      test: openTest, allHands: startAllHands, allHandsReport: openAllHandsReport,
+      shareCard: openShareCard,
+      share: { mailto: mailtoUrl, sms: smsUrl, copy: copyText, allHandsText: function () { return TVS.allHandsText(); }, levelText: function () { return TVS.levelTestText(); } },
       call: function (scId, boothId, mode) { startCall(scId, boothId, { mode: mode || 'role' }); },
       chat: function (mode, scId, boothId) { startChat(mode || 'word', scId, boothId); } };
     TVE.onLog = pushTalk;
+    TVE.onAllHands = onAllHands;
+    if ($('topMeetBtn')) $('topMeetBtn').onclick = startAllHands;
+    if ($('mhSkip')) $('mhSkip').onclick = function () {
+      TVE.allHandsStop();
+      meetHud(false);
+      openAllHandsReport();
+    };
     TVE.onProposal = function (info) {
       if (S.pendingProposal) { renderProposalBadge(); return; }
       if (new Date().getTime() - lastProposalAt < 90000) return;
@@ -6799,6 +8069,7 @@ var TVE = window.TVE || {};
         else if (a === 'report') openReport();
         else if (a === 'plan') openPlan();
         else if (a === 'grammar') openGrammar();
+        else if (a === 'allhands') startAllHands();
         else if (a === 'phone') startCall(TVS.getBooths()[0].scenario.id, TVS.getBooths()[0].booth.id, { mode: 'free' });
       };
     });
