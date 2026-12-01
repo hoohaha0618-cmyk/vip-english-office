@@ -2390,7 +2390,7 @@ var TVS = (function () {
     else if (w <= 2) total = Math.min(total, 40);
     else if (w <= 4) total = Math.min(total, 60);
     if (gramErr >= 3) total = Math.min(total, 52);
-    else if (gramErr >= 2) total = Math.min(total, 62);
+    else if (gramErr >= 2) total = Math.min(total, 55);
     if (offTopic) total = Math.min(total, 48);
     if (w < minW) total = Math.min(total, 68);
     /* 목표 길이에 못 미치면 85점대 진입을 막는다 (짧은 문장은 높은 점수를 받을 수 없음) */
@@ -2425,7 +2425,19 @@ var TVS = (function () {
       mode: ctx.mode, intent: ask ? ask.ai : ''
     });
     var qa = (sc && sc.qa && sc.qa.length) ? sc.qa[ti % sc.qa.length] : null;
-    res.model = qa ? qa[1] : (sc && sc.patterns && sc.patterns[0] ? sc.patterns[0].en : '');
+    var model = qa ? qa[1] : (sc && sc.patterns && sc.patterns[0] ? sc.patterns[0].en : '');
+    /* 지금 물어본 질문과 가장 비슷한 모범답안을 고른다 */
+    if (ask && ask.ai && sc && sc.qa && sc.qa.length) {
+      var qWords = String(ask.ai).toLowerCase().replace(/[^a-z ]+/g, ' ').split(/\s+/).filter(function (w) { return w.length > 3; });
+      var best = null, bestScore = 0;
+      sc.qa.forEach(function (pair) {
+        var q = String(pair[0]).toLowerCase(), n = 0;
+        qWords.forEach(function (w) { if (q.indexOf(w) >= 0) n++; });
+        if (n > bestScore) { bestScore = n; best = pair; }
+      });
+      if (best && bestScore > 0) model = best[1];
+    }
+    res.model = model;
     res.upgrade = (sc && sc.patterns && sc.patterns.length) ? sc.patterns[ti % sc.patterns.length].en : '';
     return res;
   }
@@ -2525,7 +2537,10 @@ var TVS = (function () {
       : [];
     var weak = (pl && pl.weak && pl.weak.length) ? pl.weak.slice(0, 3) : (S.weak || []).slice(0, 3);
     if (!weak.length) weak = ['시제(과거형)', '전치사', '문장 길이'];
-    var w0 = weak[0];
+    /* 문장에 넣을 때는 괄호 설명을 덜어 낸다: “가정법 (선택 문항)” → “가정법” */
+    var weakClean = weak.map(function (x) { return String(x).replace(/\s*\([^)]*\)/g, '').trim(); }).filter(Boolean);
+    if (!weakClean.length) weakClean = ['시제'];
+    var w0 = weakClean[0];
     var delta = w.delta >= 0 ? '+' + w.delta : String(w.delta);
 
     var options = [
@@ -7270,6 +7285,15 @@ var TVE = window.TVE || {};
   }
 
   /* 공유 카드(이미지) — 1080×1350 PNG로 그려 미리보기·저장 */
+  function cardRows(c, text, maxW, font) {
+    c.font = font;
+    var words = String(text || '').split(/\s+/), line = '', rows = 1;
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (c.measureText(test).width > maxW && line) { rows++; line = words[i]; } else line = test;
+    }
+    return rows;
+  }
   function buildShareCard(subject, text, meta) {
     var W = 1080, H = 1350;
     var cv = document.createElement('canvas');
@@ -7286,29 +7310,61 @@ var TVE = window.TVE || {};
     c.fillText('TUNNI VIP ENGLISH', 72, 108);
     c.fillStyle = '#B08A5E'; c.font = '700 22px -apple-system,"Apple SD Gothic Neo",sans-serif';
     c.fillText('1호 VIP 이투니님 전용 오피스', 72, 146);
-    c.fillStyle = '#241C15'; c.font = '900 46px -apple-system,"Apple SD Gothic Neo",sans-serif';
-    wrapCanvasText(c, subject, 72, 236, W - 144, 56, 3);
-    var y = 320;
+    c.fillStyle = '#241C15'; c.font = '900 44px -apple-system,"Apple SD Gothic Neo",sans-serif';
+    var headRows = wrapCanvasText(c, subject, 72, 232, W - 144, 54, 3);
+    var y = 232 + headRows * 54 + 18;
     if (meta) {
-      c.fillStyle = '#96601A'; c.font = '900 30px -apple-system,"Apple SD Gothic Neo",sans-serif';
-      c.fillText(meta, 72, y); y += 46;
+      c.fillStyle = '#96601A'; c.font = '900 28px -apple-system,"Apple SD Gothic Neo",sans-serif';
+      c.fillText(meta, 72, y); y += 42;
     }
     c.strokeStyle = 'rgba(36,28,21,.16)'; c.lineWidth = 2;
     c.beginPath(); c.moveTo(72, y); c.lineTo(W - 72, y); c.stroke();
-    y += 44;
-    var lines = String(text || '').split('\n');
-    c.font = '700 27px -apple-system,"Apple SD Gothic Neo",sans-serif';
-    for (var i = 0; i < lines.length && y < H - 120; i++) {
-      var ln = lines[i];
-      if (!ln) { y += 18; continue; }
-      var head = /^\[/.test(ln);
-      c.fillStyle = head ? '#8A5A2B' : '#3F3122';
-      c.font = (head ? '900 ' : '700 ') + (head ? 28 : 26) + 'px -apple-system,"Apple SD Gothic Neo",sans-serif';
-      var rows = wrapCanvasText(c, ln, 72, y, W - 144, 38, 6);
-      y += rows * 38 + 6;
+    y += 40;
+
+    var items = String(text || '').split('\n').map(function (ln) {
+      return { text: ln, head: /^\[/.test(ln) };
+    }).filter(function (it) {
+      /* 제목·부제·서명은 카드 머리에서 이미 보여 준다 */
+      if (!it.text) return false;
+      if (/^🏛️|^🧪/.test(it.text) || /^이투니님 ·/.test(it.text) || /^— TUNNI/.test(it.text)) return false;
+      return true;
+    });
+
+    var scales = [{ f: 26, lh: 38 }, { f: 24, lh: 34 }, { f: 22, lh: 31 }, { f: 20, lh: 28 }];
+    var chosen = scales[scales.length - 1], rowsList = [], total = 0;
+    for (var s = 0; s < scales.length; s++) {
+      var sc2 = scales[s]; total = 0; rowsList = [];
+      for (var i2 = 0; i2 < items.length; i2++) {
+        var it = items[i2];
+        var font = (it.head ? '900 ' : '700 ') + (it.head ? sc2.f + 1 : sc2.f) + 'px -apple-system,"Apple SD Gothic Neo",sans-serif';
+        var r = cardRows(c, it.text, W - 144, font);
+        rowsList.push(r);
+        total += r * (it.head ? sc2.lh + 2 : sc2.lh) + (it.head ? 12 : 5);
+      }
+      chosen = sc2;
+      if (y + total <= H - 96) break;
     }
-    c.fillStyle = '#8B7C6C'; c.font = '700 22px -apple-system,"Apple SD Gothic Neo",sans-serif';
-    c.fillText('hoohaha0618-cmyk.github.io/vip-english-office', 72, H - 56);
+    var budget = H - 96 - y;
+    var used = 0;
+    for (var k = 0; k < items.length; k++) {
+      var it2 = items[k];
+      var rows2 = rowsList[k];
+      var rowH = it2.head ? chosen.lh + 2 : chosen.lh;
+      var blockH = rows2 * rowH + (it2.head ? 12 : 5);
+      if (used + blockH > budget) {
+        if (used + rowH < budget) {
+          c.fillStyle = '#8B7C6C'; c.font = '700 ' + chosen.f + 'px -apple-system,"Apple SD Gothic Neo",sans-serif';
+          c.fillText('…', 72, y + used + rowH * 0.8);
+        }
+        break;
+      }
+      c.fillStyle = it2.head ? '#8A5A2B' : '#3F3122';
+      c.font = (it2.head ? '900 ' : '700 ') + (it2.head ? chosen.f + 1 : chosen.f) + 'px -apple-system,"Apple SD Gothic Neo",sans-serif';
+      wrapCanvasText(c, it2.text, 72, y + used + chosen.f, W - 144, rowH, rows2);
+      used += blockH;
+    }
+    c.fillStyle = '#8B7C6C'; c.font = '700 21px -apple-system,"Apple SD Gothic Neo",sans-serif';
+    c.fillText('hoohaha0618-cmyk.github.io/vip-english-office', 72, H - 52);
     return cv.toDataURL('image/png');
   }
   function wrapCanvasText(c, text, x, y, maxW, lh, maxRows) {
