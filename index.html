@@ -672,6 +672,7 @@ input,textarea,select{font-family:inherit;color:inherit}
    전화·음성 스피킹 v2 · 프리토킹 전화 · 문법 패턴 연습
    ===================================================== */
 .hidden{display:none !important}
+.btn{white-space:nowrap}
 .qbtn.green{background:linear-gradient(150deg,#E9F4EC,#F6FCF8);border-color:rgba(44,96,71,.28)}
 .qbtn.green .a{color:#245040}
 .modes{grid-template-columns:repeat(4,1fr)}
@@ -771,6 +772,8 @@ input,textarea,select{font-family:inherit;color:inherit}
 .drillHintBox b{color:#8A5A2B}
 .drillCard .ttInput{height:74px}
 @media (max-width:900px){
+  .sh-foot{gap:6px}
+  .sh-foot .btn{padding:0 10px;font-size:11.5px}
   .patRow{grid-template-columns:minmax(0,1fr) 74px 62px;gap:6px;padding:8px 9px}
   .patRow .lb{font-size:11px}
   .drillPat{font-size:16px}
@@ -2405,7 +2408,7 @@ var TPAT = (function () {
   }
 
   function list() {
-    return Object.keys(D.items).map(function (id) {
+    return Object.keys(D.items).filter(function (id) { return id !== 'misc'; }).map(function (id) {
       var it = D.items[id];
       return {
         id: id, label: it.label, ko: it.ko, tag: it.tag, n: it.n, ok: it.ok, fix: it.fix,
@@ -2413,6 +2416,29 @@ var TPAT = (function () {
         mastery: master(it), due: !it.n || master(it) < 60
       };
     }).sort(function (a, b) { return a.mastery - b.mastery || b.n - a.n; });
+  }
+  /* 카타로그 전체 + 직접 등록 패턴 (기록이 없으면 n=0) */
+  function listAll() {
+    var seen = {}, out = [];
+    CATALOG.forEach(function (c) {
+      var it = D.items[c.id];
+      seen[c.id] = 1;
+      out.push({
+        id: c.id, label: c.label, ko: c.ko, tag: c.tag, n: it ? it.n : 0, ok: it ? it.ok : 0,
+        fix: it ? it.fix : 0, last: it ? it.last : null, examples: (it && it.examples) || [],
+        custom: false, mastery: it ? master(it) : 0, due: !it || !it.n || master(it) < 60
+      });
+    });
+    Object.keys(D.items).forEach(function (id) {
+      if (seen[id] || id === 'misc') return;
+      var it = D.items[id];
+      out.push({
+        id: id, label: it.label, ko: it.ko, tag: it.tag, n: it.n, ok: it.ok, fix: it.fix,
+        last: it.last, examples: it.examples || [], custom: !!it.custom,
+        mastery: master(it), due: !it.n || master(it) < 60
+      });
+    });
+    return out;
   }
   function get(id) { return D.items[id] || null; }
   function meta(id) { return byId[id] || D.items[id] || null; }
@@ -2422,8 +2448,9 @@ var TPAT = (function () {
     var used = items.filter(function (x) { return x.n > 0; });
     var avg = used.length ? Math.round(used.reduce(function (a, b) { return a + b.mastery; }, 0) / used.length) : 0;
     var d = D.days[today()] || { n: 0, new: 0, drill: 0 };
+    var customs = items.filter(function (x) { return x.custom; }).length;
     return {
-      patterns: used.length, total: items.length, utterances: D.utt || 0, avg: avg,
+      patterns: used.length, total: CATALOG.length + customs, utterances: D.utt || 0, avg: avg,
       today: d.n || 0, todayNew: d.new || 0, todayDrill: d.drill || 0,
       strong: used.filter(function (x) { return x.mastery >= 75; }).length,
       due: used.filter(function (x) { return x.mastery < 60; }).length
@@ -2441,7 +2468,7 @@ var TPAT = (function () {
   return {
     CATALOG: CATALOG, match: match, record: record, drill: drill,
     addCustom: addCustom, removeCustom: removeCustom,
-    list: list, get: get, meta: meta, stats: stats, recent: recent,
+    list: list, listAll: listAll, get: get, meta: meta, stats: stats, recent: recent,
     todayCount: todayCount, reset: reset, describe: describe, master: master
   };
 })();
@@ -5678,7 +5705,8 @@ var TVE = window.TVE || {};
       }
       body += '<div class="fix"><span class="k">모범</span><span>“' + esc(res.model) + '”</span></div>';
       if (rec && rec.ids && rec.ids.length) {
-        body += '<div class="fix patLine"><span class="k">패턴</span><span>📚 ' + esc(TPAT.describe(rec.ids).slice(0, 2).join(' · ')) + ' 누적</span></div>';
+        var labels = TPAT.describe(rec.ids.filter(function (x) { return x !== 'misc'; })).slice(0, 2);
+        if (labels.length) body += '<div class="fix patLine"><span class="k">패턴</span><span>📚 ' + esc(labels.join(' · ')) + ' 누적</span></div>';
       }
       el.innerHTML = head + body;
       $('msgs').appendChild(el); scrollMsgs();
@@ -5947,6 +5975,7 @@ var TVE = window.TVE || {};
     }
     function listenOnce() {
       if (!call || !call.on) return;
+      call.denied = false;
       if (!TVOICE.sttOk()) {
         setMicPill('limited');
         toast('이 브라우저는 음성 인식이 제한됩니다. 아래에 입력하면 통화가 이어집니다', '🎤');
@@ -5968,14 +5997,19 @@ var TVE = window.TVE || {};
           if (!call) return;
           if (s === 'listening') { call.listening = true; setMicPill('listening'); }
           else if (s === 'result') setMicPill('got');
-          else if (s === 'silent') { call.listening = false; setMicPill('retry'); }
-          else if (s === 'ended' || s === 'stopped') { call.listening = false; if ($('micPill').className.indexOf('got') < 0) setMicPill('idle'); }
+          else if (s === 'silent') { call.listening = false; if (!call.denied) setMicPill('retry'); }
+          else if (s === 'ended' || s === 'stopped') {
+            call.listening = false;
+            if (call.denied) return;
+            if ($('micPill').className.indexOf('got') < 0 && $('micPill').className.indexOf('retry') < 0) setMicPill('idle');
+          }
           else if (s === 'error') { call.listening = false; }
         },
         onerror: function (err) {
           if (!call) return;
           call.listening = false;
           if (err === 'not-allowed') {
+            call.denied = true;
             setMicPill('denied');
             $('callLine').innerHTML = '마이크 권한이 꺼져 있습니다. 주소창의 마이크 아이콘에서 허용해 주세요.' +
               '<span class="k">허용하면 다시 🎙️로 말할 수 있고, 지금은 아래에 입력해도 통화가 이어집니다</span>';
@@ -6009,7 +6043,7 @@ var TVE = window.TVE || {};
       TVS.sessionDone(isFree ? 'free' : 'call', sc, call.count);
       renderSide();
       sfx('ok');
-      toast('📞 통화 종료 · 평균 ' + avg + '점 · 패턴 ' + TPAT.describe(call.ids).filter(function (x, i, a) { return a.indexOf(x) === i; }).length + '개 누적', '📞');
+      toast('📞 통화 종료 · 평균 ' + avg + '점 · 패턴 ' + TPAT.describe(call.ids.filter(function (x) { return x !== 'misc'; })).filter(function (x, i, a) { return a.indexOf(x) === i; }).length + '개 누적', '📞');
       callReport(avg, secs, reason);
     }
     function endCall(manual) {
@@ -6472,6 +6506,7 @@ var TVE = window.TVE || {};
     opts = opts || {};
     var st = TPAT.stats();
     var all = TPAT.list();
+    var catalog = TPAT.listAll();
     var used = all.filter(function (x) { return x.n > 0; });
     var due = used.filter(function (x) { return x.mastery < 65; }).slice(0, 6);
     var top = used.slice().sort(function (a, b) { return b.n - a.n; }).slice(0, 4);
@@ -6498,8 +6533,8 @@ var TVE = window.TVE || {};
         (top.length ? '<div class="miniH">🔥 자주 쓴 패턴</div><div class="chips">' + top.map(function (it) {
           return '<button class="sug" data-drillone="' + esc(it.id) + '">' + esc(it.label) + ' · ' + it.n + '회</button>';
         }).join('') + '</div>' : '') +
-        '<div class="miniH">🗂 전체 패턴<span class="sp"></span><span class="x">' + st.total + '개 카탈로그</span></div>' +
-        '<div class="patList all">' + all.slice(0, 40).map(patRow).join('') + '</div>' +
+        '<div class="miniH">🗂 전체 패턴<span class="sp"></span><span class="x">' + st.total + '개 카탈로그 · 눌러서 드릴</span></div>' +
+        '<div class="patList all">' + catalog.slice(0, 60).map(patRow).join('') + '</div>' +
         (recents.length ? '<div class="miniH">🕘 최근 발화</div><div class="recList">' + recents.map(function (r) {
           return '<div class="recRow"><div class="t">“' + esc(r.t) + '”</div><div class="m">' + esc(r.at || '') + ' · ' +
             esc(TPAT.describe(r.ids).slice(0, 2).join(' / ')) + '</div></div>';
@@ -6508,9 +6543,9 @@ var TVE = window.TVE || {};
         '<div class="addPat"><input id="patLabel" placeholder="예: How come ~?"><input id="patKo" placeholder="뜻 (선택) 예: 왜 ~인가요?">' +
         '<button class="btn ghost sm" id="patAdd">등록</button></div>' +
         '<div class="note" style="margin-top:9px">등록한 패턴도 대화에서 자동으로 잡히고, 아래 드릴 목록에 함께 들어갑니다.</div>',
-      foot: '<button class="btn ghost" id="gramSay">🎤 말하기 드릴</button>' +
-        '<button class="btn ghost" id="gramWrite">✍️ 영작 드릴</button>' +
-        '<button class="btn amber" style="flex:1" id="gramStart">▶ 패턴 드릴 시작</button>',
+      foot: '<button class="btn ghost" id="gramSay">🎤 말하기</button>' +
+        '<button class="btn ghost" id="gramWrite">✍️ 영작</button>' +
+        '<button class="btn amber" style="flex:1" id="gramStart">▶ 드릴 시작</button>',
       after: function () {
         $('gramSay').onclick = function () { openDrill('say'); };
         $('gramWrite').onclick = function () { openDrill('write'); };
@@ -6537,13 +6572,14 @@ var TVE = window.TVE || {};
     var used = TPAT.list().filter(function (x) { return x.n > 0; });
     var q = [];
     if (startId) {
-      var one = TPAT.list().filter(function (x) { return x.id === startId; })[0];
+      var all = TPAT.listAll();
+      var one = all.filter(function (x) { return x.id === startId; })[0];
       if (one) q.push(one);
     }
     used.sort(function (a, b) { return a.mastery - b.mastery || b.n - a.n; });
     used.forEach(function (x) { if (q.length < 6 && x.id !== startId) q.push(x); });
     if (q.length < 4) {
-      var starters = ['could_you', 'id_like', 'is_there', 'what_time', 'how_much', 'want_to', 'would_you_mind', 'there_is'];
+      var starters = ['could_you', 'id_like', 'is_there', 'what_time', 'how_much', 'i_want', 'would_you_mind', 'there_is'];
       starters.forEach(function (id) {
         if (q.length >= 5) return;
         var meta = null;
