@@ -7269,7 +7269,33 @@ var TVE = window.TVE || {};
       '<button class="btn ghost sm sbtn" data-share-act="sms">💬 문자로 보내기</button>' +
       '<button class="btn amber sm sbtn" data-share-act="card">📤 결과 공유 카드</button></div>';
   }
-  function bindShareRow(root, getText, getSubject) {
+  function cutText(s, n) {
+    s = String(s == null ? '' : s);
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+  /* 공유 카드용 압축본 — 카드 한 장에 핵심만 담는다 */
+  function allHandsCardText(plan) {
+    var L = [];
+    L.push('[안건]');
+    L.push('· 판정 ' + plan.level + ' ' + plan.score + '점 · 최근 6회 평균 ' + plan.avg + '점 (' + (plan.delta >= 0 ? '+' : '') + plan.delta + ')');
+    L.push('· 4축 문법 ' + plan.areas.grammar + ' · 어휘 ' + plan.areas.vocabulary + ' · 유창성 ' + plan.areas.fluency + ' · 맥락 ' + plan.areas.context);
+    L.push('· 취약 ' + plan.weak.join(' · '));
+    L.push('');
+    L.push('[팀 의견]');
+    plan.opinions.forEach(function (o) {
+      var st = staffById(o.id);
+      L.push('· ' + (st ? st.name : o.id) + ': ' + cutText(o.line, 62));
+    });
+    L.push('');
+    L.push('[커리큘럼 결재]');
+    plan.options.forEach(function (o) { L.push(o.id + '안 ' + o.short + ' — ' + cutText(o.desc, 50)); });
+    L.push('→ ' + (plan.pick ? ('결재 ' + plan.pick + '안') : '결재 대기 (이투니님이 선택)'));
+    L.push('');
+    L.push('[다음 집중 훈련]');
+    plan.focus.forEach(function (f, i) { L.push((i + 1) + '. ' + cutText(f, 54)); });
+    return L.join('\n');
+  }
+  function bindShareRow(root, getText, getSubject, getCard) {
     (root || shBody).querySelectorAll('[data-share]').forEach(function (row) {
       row.querySelectorAll('[data-share-act]').forEach(function (b) {
         b.onclick = function () {
@@ -7286,7 +7312,7 @@ var TVE = window.TVE || {};
             toast('💬 문자 앱으로 결과를 엽니다', '💬');
             return;
           }
-          if (act === 'card') { openShareCard(sub, txt); return; }
+          if (act === 'card') { openShareCard(sub, getCard ? getCard() : txt); return; }
         };
       });
     });
@@ -7707,7 +7733,9 @@ var TVE = window.TVE || {};
       body: body,
       foot: '<button class="btn ghost" id="ahAgain">↺ 다시 소집</button><button class="btn amber" style="flex:1" id="ahClose">확인</button>',
       after: function () {
-        bindShareRow(shBody, function () { return TVS.allHandsText(); }, function () { return '[TUNNI VIP] 전체회의 결과 · 판정 ' + plan.level + ' ' + plan.score + '점'; });
+        bindShareRow(shBody, function () { return TVS.allHandsText(); },
+          function () { return '[TUNNI VIP] 전체회의 결과 · 판정 ' + plan.level + ' ' + plan.score + '점'; },
+          function () { return allHandsCardText(plan); });
         shBody.querySelectorAll('[data-pick]').forEach(function (b) {
           b.onclick = function () {
             var id = b.getAttribute('data-pick');
