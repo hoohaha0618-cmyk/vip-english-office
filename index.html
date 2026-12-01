@@ -2522,6 +2522,14 @@ var TVS = (function () {
      전체회의 (6인 스쿼드) — 안건·의견·A/B안·집중 포인트 생성
      실제 학습 데이터(레벨 테스트·테스트 점수·누적 문법 패턴)를 근거로 만든다.
      ============================================================ */
+  /* 받침에 따라 조사를 고른다: josa('가정법','을','를') → '을' */
+  function josa(word, withBatchim, without) {
+    var s = String(word == null ? '' : word).trim();
+    if (!s) return without;
+    var ch = s.charCodeAt(s.length - 1);
+    if (ch < 0xAC00 || ch > 0xD7A3) return without;
+    return ((ch - 0xAC00) % 28) ? withBatchim : without;
+  }
   function allHandsPlan() {
     var w = weekSummary();
     var pl = S.placement || null;
@@ -2559,7 +2567,7 @@ var TVS = (function () {
     var opinions = [
       { id: 'analyst', line: '최근 6회 평균 ' + w.avg + '점, 상승폭 ' + delta + '점입니다. 4축은 문법 ' + areas.grammar + ' · 어휘 ' + areas.vocabulary + ' · 유창성 ' + areas.fluency + ' · 맥락 ' + areas.context + '. 감점은 주로 ' + w0 + '에서 나왔습니다.' },
       { id: 'tutor', line: '채점을 엄격하게 바꾼 뒤로 대충 답하면 50점 아래로 내려갑니다. 이제 실제 약점이 보여요. ' + (weakPats[0] ? '‘' + weakPats[0].label + '’ 숙달도 ' + weakPats[0].mastery + '%부터 잡겠습니다.' : '기본 요청 패턴부터 다시 잡겠습니다.') },
-      { id: 'scenario', line: '삿포로 이자카야·택시·호텔 케이스에 ' + w0 + '를 넣어 대본을 다시 씁니다. 여행 전에 세 번 반복하면 몸에 붙습니다.' },
+      { id: 'scenario', line: '삿포로 이자카야·택시·호텔 케이스에 ‘' + w0 + '’' + josa(w0, '을', '를') + ' 넣어 대본을 다시 씁니다. 여행 전에 세 번 반복하면 몸에 붙습니다.' },
       { id: 'phone', line: '밤 9시 통화 첫 3분은 과거형 문장 5개로 워밍업하고, 마지막에 같은 질문을 다시 물어 향상폭을 확인하겠습니다.' },
       { id: 'concierge', line: '오늘 순서는 ①레벨 테스트 ②부스 롤플레잉 ③전화 테스트입니다. 주간 상담은 목요일 저녁으로 잡아 뒀습니다.' },
       { id: 'principal', line: '결론은 두 갈래입니다. A안 ' + options[0].short + ', B안 ' + options[1].short + '. 고르시면 오늘 부스부터 바로 반영합니다.' }
