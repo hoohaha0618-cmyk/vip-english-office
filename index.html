@@ -2243,8 +2243,7 @@ var TVS = (function () {
           becuase: 'because', alot: 'a lot', recieve: 'receive', adress: 'address', resturant: 'restaurant' };
         return s.replace(re, function (all, w) { return map[w.toLowerCase()] || w; });
       } },
-    { tag: '문장부호', kind: '표기', w: 3,
-      re: /[a-z]$/, msg: '문장 끝에 마침표(.)를 붙여 주세요.', fix: function (s) { return s; } },
+    /* 문장 끝 마침표·구두점은 채점하지 않는다 (음성·모바일 입력은 마침표 없이 들어옴) */
     { tag: '대문자', kind: '표기', w: 2,
       re: /^[a-z]/, msg: '문장은 대문자로 시작합니다.', fix: function (s) { return s; } }
   ];
@@ -7180,6 +7179,15 @@ var TVE = window.TVE || {};
       return '<div class="ab"><span class="l">' + r[0] + '</span><span class="tr"><span class="fl" style="width:' + Math.max(2, r[1]) + '%"></span></span><span class="v">' + r[1] + '</span></div>';
     }).join('') + '</div>';
   }
+  /* 문장 끝 구두점·첫 글자 대소문자만 다른 경우는 ‘교정’으로 보지 않는다.
+     음성·모바일 입력은 마침표 없이 들어오므로, 마침표를 붙였는지로 교정 카드를 띄우지 않는다. */
+  function sameSentence(a, b) {
+    function n(x) {
+      return String(x == null ? '' : x).toLowerCase()
+        .replace(/[\s.!?。？！…,]+$/, '').replace(/\s+/g, ' ').trim();
+    }
+    return n(a) === n(b);
+  }
   function issuesHtml(res, max) {
     var list = (res.issues || []).filter(function (i) { return i.kind !== '표기' || i.tag === '철자'; });
     if (!list.length) return '';
@@ -7195,7 +7203,7 @@ var TVE = window.TVE || {};
       '<span class="sc"><span class="scBadge ' + bandCls(res.score) + '">' + res.score + '점</span> ' + b.label + '</span></div>';
     h += areaBarsHtml(res.areas);
     h += issuesHtml(res, opts.maxIssues || 3);
-    if (res.corrected && !res.korean && res.corrected.toLowerCase() !== String(opts.raw || '').toLowerCase()) {
+    if (res.corrected && !res.korean && !sameSentence(res.corrected, opts.raw)) {
       h += '<div class="fix"><span class="k">교정</span><span>“' + esc(res.corrected) + '”</span></div>';
     }
     if (res.model && opts.model !== false) h += '<div class="fix"><span class="k">모범</span><span>“' + esc(res.model) + '”</span></div>';
@@ -7617,7 +7625,7 @@ var TVE = window.TVE || {};
       return '<div class="stRow ' + (r.passed ? 'pass' : 'fail') + '"><span class="lv">' + r.level + '</span>' +
         '<span class="sc">' + r.score + '점</span><span class="r">' + (r.passed ? '통과' : '미달') + ' · 문법 ' + (r.choiceOk ? 'O' : 'X') + ' · 영작 ' + r.writeScore + '점</span></div>';
     }).join('');
-    var fixes = quiz.results.filter(function (r) { return r.write && r.write.corrected && r.text && r.write.corrected.toLowerCase() !== String(r.text).toLowerCase(); })
+    var fixes = quiz.results.filter(function (r) { return r.write && r.write.corrected && r.text && !sameSentence(r.write.corrected, r.text); })
       .map(function (r) {
         return '<div class="fix"><span class="k">교정</span><span>' + esc(r.level) + ' · “' + esc(r.write.corrected) + '”</span></div>';
       }).join('');
