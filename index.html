@@ -5884,6 +5884,7 @@ var TVE = window.TVE || {};
     function say(en, ko, repeat) {
       if (!call) return;
       if (en) call.lastTutor = en;
+      var token = (call.sayToken = (call.sayToken || 0) + 1);
       $('callLine').innerHTML = esc(en || call.lastTutor) + (ko ? '<span class="k">' + esc(ko) + '</span>' : '');
       if (!repeat) addLog(en, false, ko);
       call.speaking = true;
@@ -5892,24 +5893,32 @@ var TVE = window.TVE || {};
       var done = false;
       TVOICE.say(en || call.lastTutor, {
         onend: function () {
-          if (done) return; done = true;
-          if (!call) return;
+          if (done || !call || token !== call.sayToken) return;
+          done = true;
           call.speaking = false;
           $('callOrb').classList.remove('speaking');
           setTtsPill(TVOICE.ttsOk() ? 'ready' : 'mute');
           if (!call.on) return;
           if (!TVOICE.sttOk()) { setMicPill('notext'); return; }
-          if (isIOS()) { setMicPill('ready'); return; }
+          if (isIOS()) {
+            setMicPill('ready');
+            var cl = $('callLine');
+            if (cl && cl.innerHTML.indexOf('마이크를 눌러 답하세요') < 0) {
+              cl.innerHTML += '<span class="k">🎙️ 마이크를 눌러 답하세요</span>';
+            }
+            return;
+          }
           setTimeout(function () {
-            if (call && call.on && !call.listening) listenOnce();
+            if (call && call.on && !call.listening && token === call.sayToken) listenOnce();
           }, 420);
         },
         onerror: function () {
-          if (done) return; done = true;
+          if (done || !call || token !== call.sayToken) return;
+          done = true;
           call.speaking = false;
           $('callOrb').classList.remove('speaking');
-          setTtsPill('mute');
-          if (call && call.on) setMicPill(TVOICE.sttOk() ? 'ready' : 'notext');
+          setTtsPill(TVOICE.ttsOk() ? 'ready' : 'mute');
+          if (call.on) setMicPill(TVOICE.sttOk() ? 'ready' : 'notext');
         }
       });
     }
@@ -6677,6 +6686,17 @@ var TVE = window.TVE || {};
     speakBtns(box);
     $('drillRetry').onclick = function () { t.value = ''; box.innerHTML = ''; try { t.focus(); } catch (e) { } };
     $('drillNext').onclick = function () { drillState.i++; renderDrill(); };
+    /* 채점 후에는 아래 버튼도 다음 패턴으로 바뀝니다 (중복 채점 방지) */
+    var checkBtn = $('drillCheck');
+    if (checkBtn) {
+      checkBtn.textContent = '다음 패턴 ›';
+      checkBtn.onclick = function () { drillState.i++; renderDrill(); };
+    }
+    var skipBtn = $('drillSkip');
+    if (skipBtn) {
+      skipBtn.textContent = '그만하기';
+      skipBtn.onclick = function () { drillState.i = drillState.queue.length; renderDrill(); };
+    }
     box.scrollIntoView({ block: 'nearest' });
   }
 
