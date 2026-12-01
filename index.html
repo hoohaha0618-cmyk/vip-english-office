@@ -5860,7 +5860,7 @@ var TVE = window.TVE || {};
       p.className = 'pill ' + state;
       var map = {
         idle: '🎙️ 마이크 대기', ready: '🎙️ 눌러서 답하기', listening: '🎙️ 듣는 중…',
-        hearing: '… ' + (detail ? '“' + detail + '”' : '듣는 중'), got: '✓ 인식 완료',
+        hearing: '… ' + (detail ? '“' + detail + '”' : '듣는 중'), got: '✓ 인식 완료', typed: '⌨️ 입력 접수',
         retry: '🔁 무음 — 다시 눌러 주세요', denied: '⚠️ 마이크 권한 필요',
         notext: '⌨️ 아래에 입력해 주세요', limited: '⌨️ 텍스트로 진행', error: '⚠️ 다시 시도해 주세요'
       };
@@ -5956,12 +5956,12 @@ var TVE = window.TVE || {};
       if (!call || !call.on) {
         if (!call) return;
         begin();
-        setTimeout(function () { if (call && call.on) handleUser(v); }, 300);
+        setTimeout(function () { if (call && call.on) handleUser(v, false); }, 300);
         return;
       }
-      handleUser(v);
+      handleUser(v, false);
     }
-    function handleUser(text) {
+    function handleUser(text, viaVoice) {
       if (!call || !call.on) return;
       text = String(text || '').trim();
       if (!text) return;
@@ -5974,7 +5974,7 @@ var TVE = window.TVE || {};
       $('callLine').innerHTML = '✓ ' + esc(res.corrected || text) +
         '<span class="k">' + stars(TVS.stars(res.score)) + ' ' + res.score + '점 · ' +
         esc(res.issues[0] ? res.issues[0].msg : '자연스러워요!') + '</span>';
-      setMicPill('got');
+      setMicPill(viaVoice ? 'got' : 'typed');
       setTimeout(function () {
         if (!call || !call.on) return;
         var nx = TDLG.respond(call.sess, text);
@@ -6000,7 +6000,7 @@ var TVE = window.TVE || {};
         onfinal: function (t) {
           call.listening = false;
           setMicPill('got');
-          handleUser(t);
+          handleUser(t, true);
         },
         onstate: function (s, d) {
           if (!call) return;
