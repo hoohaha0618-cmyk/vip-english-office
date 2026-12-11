@@ -2809,6 +2809,8 @@ var TVS = (function () {
         if (n > bestScore) { bestScore = n; best = pair; }
       });
       if (best && bestScore > 0) model = best[1];
+      /* 물어본 질문과 맞는 모범답안이 없으면 엉뚱한 문장을 보여 주지 않는다 */
+      else model = '';
     }
     res.model = model;
     res.upgrade = (sc && sc.patterns && sc.patterns.length) ? sc.patterns[ti % sc.patterns.length].en : '';
