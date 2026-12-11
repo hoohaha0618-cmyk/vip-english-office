@@ -1,0 +1,955 @@
+/* ============================================================
+   TUNNI VIP ENGLISH — data layer
+   ============================================================ */
+var VIP = {
+  name: '이투니', en: 'TUNNI', no: '0001', since: '2026년 11월',
+  plan: 'PLATINUM', fee: 890000, creditsTotal: 40, creditsUsed: 12,
+  nextBilling: '2027-01-01'
+};
+
+var STAFF = [
+  {
+    id: 'principal', name: '서정원', en: 'James Seo', role: '총괄 원장', enRole: 'Director',
+    emoji: '👑', photo: 'd_principal', room: 'principal', color: '#8A5A2B',
+    tag: '레벨 진단 · 주간 로드맵 총괄',
+    bio: '20년간 성인 영어 교육을 이끌어 온 원장. 이투니님의 레벨을 매주 직접 진단하고, 6인 스쿼드의 커리큘럼을 최종 승인합니다.',
+    quote: '“주 1회, 제가 직접 이투니님의 한 주를 돌아봅니다.”',
+    stats: [['경력', '20년'], ['담당', 'VIP 1:1']],
+    todo: [
+      ['지난주 진단 리포트 검토', '완료 · 12/11'],
+      ['토요일 부스 난이도 조정', '오늘 14:00'],
+      ['이투니님 주간 피드백 반영', '상담 후 즉시']
+    ]
+  },
+  {
+    id: 'scenario', name: '한유진', en: 'Yuna Han', role: '시나리오 설계자', enRole: 'Scenario Designer',
+    emoji: '🎬', photo: 's_scenario', room: 'analyze', color: '#A4682F',
+    tag: '삿포로 여행 · 공항 · 호텔 · 부동산 케이스 제작',
+    bio: '이투니님의 실제 일정과 관심사로 상황극을 설계합니다. 12월 삿포로 여행 동선을 그대로 영어 롤플레잉으로 옮겼습니다.',
+    quote: '“실제로 겪을 상황만 만듭니다. 나머지는 시간 낭비니까요.”',
+    stats: [['제작 케이스', '48개'], ['이번 주', '3개']],
+    todo: [
+      ['이자카야 ‘맥주 종류’ 대본 v3', '오늘 11:00'],
+      ['호텔 와이파이 트러블 케이스 검수', '오늘 15:00'],
+      ['공항 라운지 좌석 종류 반영', '완료']
+    ]
+  },
+  {
+    id: 'tutor', name: 'Emma Collins', en: '에마 콜린스', role: '전담 스피킹 튜터', enRole: 'Speaking Tutor',
+    emoji: '🗣️', photo: 't_speaking', room: 'booths', color: '#2C6047',
+    tag: '핵심 패턴 · 질문/답변 · 실시간 롤플레잉',
+    bio: '영국 출신 스피킹 전문 튜터. 부스에서 이투니님의 문장을 바로잡고, 실제 원어민이 쓰는 표현으로 업그레이드해 드립니다.',
+    quote: '“완벽한 문장보다, 한 번 더 입 밖으로 내는 게 낫습니다.”',
+    stats: [['튜터링', '9년'], ['오늘 세션', '2건']],
+    todo: [
+      ['오늘 부스 3곳 대본 최종 확인', '진행 중'],
+      ['밤 9시 전화 테스트 사전 리허설', '20:30'],
+      ['취약 표현 3개 복습 카드', '완료']
+    ]
+  },
+  {
+    id: 'analyst', name: '김도현', en: 'Daniel Kim', role: '레벨·데이터 분석가', enRole: 'Level Analyst',
+    emoji: '📈', photo: 'a_data', room: 'analyze', color: '#4C6E8F',
+    tag: '일일 테스트 채점 · 취약 표현 추적 · 레벨 리포트',
+    bio: '매일의 테스트를 채점하고 문장 단위로 취약 표현을 쌓아 올립니다. 이투니님의 레벨 곡선을 가장 정확히 아는 사람입니다.',
+    quote: '“느낌이 아니라 숫자로 보여 드립니다.”',
+    stats: [['분석 문장', '1,284'], ['주간 리포트', '6주']],
+    todo: [
+      ['12/12 주말 레벨 진단 채점', '테스트 후'],
+      ['종류 묻기 패턴 추적', '진행 중'],
+      ['주간 성장 곡선 업데이트', '금요일']
+    ]
+  },
+  {
+    id: 'phone', name: '박시우', en: 'Leo Park', role: '전화 테스트 매니저', enRole: 'Phone Test Manager',
+    emoji: '📞', photo: 'p_phone', room: 'lounge', color: '#B4632F',
+    tag: '밤 9시 전화 테스트 · 주제 세팅 · 사후 피드백',
+    bio: '매일 밤 9시, 다니와의 전화 스피킹 테스트를 준비합니다. 그날 배운 패턴이 실제 통화에서 나오는지 확인합니다.',
+    quote: '“전화는 도망갈 곳이 없어서 제일 좋습니다.”',
+    stats: [['전화 테스트', '38회'], ['오늘 주제', '맥주·좌석 종류']],
+    todo: [
+      ['21:00 전화 테스트 주제 발송', '예약됨'],
+      ['어제 통화 피드백 정리', '완료'],
+      ['주말 통화 스크립트 준비', '17:00']
+    ]
+  },
+  {
+    id: 'concierge', name: '이서연', en: 'Claire Lee', role: '상담실장 · 학습 순서 가이드',
+    enRole: 'Concierge & Learning Guide',
+    emoji: '🤝', photo: 'c_concierge', roleNote: 'VIP 전담 학습 순서 가이드 겸 상담실장', room: 'consult', color: '#7B5A3A',
+    short: '상담실장 · 가이드',
+    tag: '오늘의 학습 순서 3단계 안내 · 접견실 상담 · 멤버십·일정 관리',
+    bio: '이투니님 전담 학습 순서 가이드. 오늘 무엇부터 하면 되는지 3단계로 정리해 직접 안내하고, 주 1회 총괄 원장 주간 상담을 접수하며 멤버십과 모든 일정을 조율합니다.',
+    quote: '“오늘 순서는 제가 정리해 둘게요. 이투니님은 1단계만 누르세요.”',
+    stats: [['담당 VIP', '1명'], ['안내 단계', '3단계']],
+    todo: [
+      ['토요일 학습 순서 3단계 갱신', '07:30 완료'],
+      ['레벨 체크 후 이자카야 부스 배정', '레벨 체크 직후'],
+      ['주간 상담 아젠다 원장님께 전달', '완료']
+    ]
+  }
+];
+
+/* ---------- room definitions (floor rects) ---------- */
+var FLOOR = { w: 34, d: 26 };
+var ROOMS = [
+  { id: 'principal', emoji: '👑', name: 'VIP 원장실', en: 'Director’s Suite', x: 1, y: 1, w: 8, d: 6.6,
+    sub: '주간 로드맵 · 레벨 총괄', staff: 'principal', color: '#8A5A2B' },
+  { id: 'consult', emoji: '🤝', name: 'VIP 접견실', en: 'Consultation Lounge', x: 25, y: 1, w: 8.4, d: 6.6,
+    sub: '주간 총괄 상담 · 멤버십', staff: 'concierge', color: '#7B5A3A' },
+  { id: 'analyze', emoji: '🗣️', name: '커리큘럼·분석실', en: 'Curriculum & Data Lab', x: 1, y: 18.4, w: 8.4, d: 6.4,
+    sub: '시나리오 제작 · 레벨 분석', staff: 'analyst', color: '#4C6E8F' },
+  { id: 'lounge', emoji: '☕', name: '프리토킹 라운지', en: 'Free-talk Lounge', x: 26.2, y: 18.4, w: 7.2, d: 6.4,
+    sub: '아메리칸 커피바 · 빈백 존', staff: 'phone', color: '#B4632F' },
+  { id: 'atrium', emoji: '🌳', name: '바이오필릭 아트리움', en: 'The Atrium', x: 11, y: 8.6, w: 12, d: 8,
+    sub: '인도어 포레스트 · 프리토킹', staff: null, color: '#2C6047' }
+];
+var BOOTHS = [
+  { id: 'booth1', n: 1, x: 10.6, y: 19.4, w: 4.4, d: 4.8, sign: 'SPEAK' },
+  { id: 'booth2', n: 2, x: 15.9, y: 19.4, w: 4.4, d: 4.8, sign: 'ROLE · PLAY' },
+  { id: 'booth3', n: 3, x: 21.2, y: 19.4, w: 4.4, d: 4.8, sign: 'TALK' }
+];
+
+/* ---------- 이투니님 실제 일정 ----------
+   2026-12-25~29 삿포로 여행. 출발 2주 전부터는 공항 입국심사·호텔 체크인·
+   이자카야 주문 케이스가 첫 화면 추천 부스에 먼저 배치된다. */
+var TRIP = {
+  city: '삿포로', emoji: '❄️', start: '2026-12-25', end: '2026-12-29', nights: 4,
+  flights: '12/25 출국 · 12/29 귀국',
+  cases: ['immigration', 'hotel', 'izakaya', 'taxi', 'dutyfree', 'onsen'],
+  notes: {
+    immigration: '신치토세 입국심사 — 방문 목적·숙박 일수·체류지',
+    hotel: '호텔 체크인 — 예약 확인·조식 시간·늦은 체크아웃',
+    izakaya: '이자카야 — 자리 요청·사케 추천·건배',
+    taxi: '택시 — 주소 전달·소요 시간·카드 결제',
+    dutyfree: '면세점 — 재고·세금 환급·기내 반입',
+    onsen: '료칸·온천 — 유카타·노천탕·타투 규정'
+  }
+};
+
+/* ---------- 🌅 오늘의 브리핑 (2026-12-12 토 · Day 16 · 삿포로 D-13) ----------
+   아침 영어 패턴 2개와 토요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
+   날짜 로테이션 대신 지정 부스를 쓰고, 다른 날에는 기존 로테이션이 그대로 돈다. */
+var DAILY = {
+  date: '2026-12-12', weekday: '토', dayNo: 16, tripLabel: 'D-13',
+  theme: '주말 삿포로 리허설 — 종류 묻고, 애먹는 순간 말하기',
+  note: '토요일은 10분만. 이자카야에서 맥주 종류를 묻고, 호텔에서 와이파이가 안 될 때 도움을 청하는 두 장면을 또렷하게.',
+  patterns: [
+    { n: 1, en: 'What kind of ~ do you have?', ko: '어떤 종류의 ~가 있나요?',
+      ex: [
+        { en: 'What kind of beer do you have?', ko: '어떤 맥주가 있나요?' },
+        { en: 'What kind of seats do you have left?', ko: '남은 좌석은 어떤 종류가 있나요?' }
+      ],
+      tip: '종류를 물을 때는 셀 수 있는 명사를 복수로(beers, seats). 대답은 “We have three kinds — draft, bottled, and local craft.”처럼 나열해 옵니다.' },
+    { n: 2, en: 'I’m having trouble ~ing', ko: '~하는 게 잘 안 돼요 / ~에 애를 먹고 있어요',
+      ex: [
+        { en: 'I’m having trouble connecting to the Wi-Fi.', ko: '와이파이 연결이 잘 안 돼요.' },
+        { en: 'I’m having trouble using this ticket machine.', ko: '발권기 사용이 잘 안 돼요.' }
+      ],
+      tip: 'I can’t ~보다 부드럽고 상대가 바로 도와주기 쉬운 표현입니다. trouble 뒤에는 동명사(~ing), 끝에 문제 대상을 붙이면 해결이 빨라집니다.' }
+  ],
+  points: [
+    '두 패턴이 “물어보기 → 도움받기” 한 흐름이라 오늘 부스 1·2·3번에서 연달아 나옵니다.',
+    '종류를 물은 뒤에는 꼭 하나를 골라 다시 말해 보세요. “I’ll take the local craft beer, please.”까지 해야 주문이 끝납니다.'
+  ],
+  plan: {
+    '2026-12-12': {
+      theme: '주말 삿포로 리허설',
+      booths: ['izakaya', 'airport', 'hotel'],
+      why: {
+        izakaya: '맥주·사케 종류 묻기 — What kind of beer do you have?',
+        airport: '남은 좌석 종류 확인 — What kind of seats do you have left?',
+        hotel: '와이파이 트러블 — I’m having trouble connecting to the Wi-Fi.'
+      }
+    }
+  }
+};
+
+/* ---------- 🧰 무기 창고 (말문이 막힐 때 쓰는 핵심 표현 3개) ----------
+   상황별로 3개만 띄운다. 칩을 누르면 발음이 나오고 입력창에 들어간다. */
+var PHRASE_KITS = {
+  immigration: { label: '입국심사 · 공항', emoji: '🛂', chips: [
+    { en: 'I’m here for sightseeing.', ko: '관광하러 왔습니다.' },
+    { en: 'I’m staying for five days.', ko: '5일 머뭅니다.' },
+    { en: 'I’m staying at the Sapporo Grand Hotel.', ko: '삿포로 그랜드 호텔에 묵습니다.' }
+  ] },
+  airport: { label: '공항 · 라운지', emoji: '🛬', chips: [
+    { en: 'What kind of seats do you have left?', ko: '남은 좌석은 어떤 종류가 있나요?' },
+    { en: 'Is there a quiet corner where I can take a call?', ko: '통화할 조용한 자리 있을까요?' },
+    { en: 'What time does boarding start?', ko: '탑승은 몇 시에 시작하나요?' }
+  ] },
+  hotel: { label: '호텔 · 체크인', emoji: '🏨', chips: [
+    { en: 'I’d like to check in, please.', ko: '체크인하고 싶습니다.' },
+    { en: 'What time is breakfast served?', ko: '조식은 몇 시인가요?' },
+    { en: 'I’m having trouble connecting to the Wi-Fi.', ko: '와이파이 연결이 잘 안 돼요.' }
+  ] },
+  izakaya: { label: '이자카야 · 식당', emoji: '🍶', chips: [
+    { en: 'What kind of beer do you have?', ko: '어떤 맥주가 있나요?' },
+    { en: 'What would you recommend with this sake?', ko: '이 사케에 뭐가 어울릴까요?' },
+    { en: 'I’m having trouble reading the menu. Could you help me?', ko: '메뉴 읽는 게 잘 안 돼요. 도와주시겠어요?' }
+  ] },
+  food: { label: '식당 · 카페', emoji: '🍽️', chips: [
+    { en: 'Do you have a table for two?', ko: '두 명 자리 있나요?' },
+    { en: 'Could you recommend something not too spicy?', ko: '너무 맵지 않은 걸 추천해 주세요.' },
+    { en: 'Could I get that to go, please?', ko: '포장해 주시겠어요?' }
+  ] },
+  taxi: { label: '택시 · 이동', emoji: '🚕', chips: [
+    { en: 'Could you take me to this address, please?', ko: '이 주소로 가 주시겠어요?' },
+    { en: 'How long will it take?', ko: '얼마나 걸리나요?' },
+    { en: 'Card, please. Could I get a receipt?', ko: '카드로 할게요. 영수증 주시겠어요?' }
+  ] },
+  business: { label: '비즈니스 · 미팅', emoji: '💼', chips: [
+    { en: 'Thanks for making the time today.', ko: '시간 내 주셔서 감사합니다.' },
+    { en: 'Could we confirm the agenda first?', ko: '먼저 안건을 확인해도 될까요?' },
+    { en: 'That works for me.', ko: '저는 괜찮습니다.' }
+  ] },
+  realestate: { label: '부동산 · 집 보기', emoji: '🏠', chips: [
+    { en: 'How much is the maintenance fee?', ko: '관리비는 얼마인가요?' },
+    { en: 'How far is the station from here?', ko: '역까지 얼마나 먼가요?' },
+    { en: 'Is one parking space included?', ko: '주차 한 대 포함인가요?' }
+  ] },
+  daily: { label: '일상 · 스몰토크', emoji: '☕', chips: [
+    { en: 'That’s a good question.', ko: '좋은 질문이네요.' },
+    { en: 'In my case, I usually stay home.', ko: '제 경우엔 보통 집에 있어요.' },
+    { en: 'Could you say that again, please?', ko: '다시 한 번 말씀해 주시겠어요?' }
+  ] },
+  default: { label: '말문이 막힐 때', emoji: '🧰', chips: [
+    { en: 'Could you say that again, please?', ko: '다시 한 번 말씀해 주시겠어요?' },
+    { en: 'Let me think for a second.', ko: '잠깐만 생각해 볼게요.' },
+    { en: 'Could I ask you one more thing?', ko: '하나만 더 여쭤봐도 될까요?' }
+  ] }
+};
+
+/* ---------- 🧩 3초 문장 조립 드릴 ----------
+   한국어 문장을 보고 섞인 영어 단어 블록을 어순대로 눌러 문장을 만든 뒤,
+   방금 만든 문장을 입으로 한 번 더 말한다. (어순 감각 → 말하기) */
+var DRILL_SENTENCES = [
+  { id: 'checkin', sc: 'hotel', tag: '요청', ko: '체크인 좀 할 수 있을까요?',
+    en: 'Could I check in, please?', hint: '부탁은 Could I + 동사원형으로 시작합니다.' },
+  { id: 'breakfast', sc: 'hotel', tag: '질문', ko: '조식은 몇 시에 나오나요?',
+    en: 'What time is breakfast served?', hint: '의문사 What time 다음에 be동사가 옵니다.' },
+  { id: 'table', sc: 'izakaya', tag: '요청', ko: '두 명 자리 있을까요?',
+    en: 'Do you have a table for two?', hint: '있냐고 물을 때는 Do you have ~?입니다.' },
+  { id: 'sake', sc: 'izakaya', tag: '질문', ko: '이 사케에 뭐가 어울릴까요?',
+    en: 'What would you recommend with this sake?', hint: '추천을 부탁할 때는 What would you recommend ~?입니다.' },
+  { id: 'lounge', sc: 'airport', tag: '요청', ko: '라운지를 써도 될까요?',
+    en: 'Could I use the lounge?', hint: '허락을 구할 때는 Could I + 동사원형입니다.' },
+  { id: 'purpose', sc: 'immigration', tag: '답변', ko: '관광하러 왔습니다.',
+    en: 'I’m here for sightseeing.', hint: '목적은 I’m here for + 명사로 말합니다.' },
+  { id: 'staying', sc: 'immigration', tag: '답변', ko: '5일 동안 머뭅니다.',
+    en: 'I’m staying for five days.', hint: '기간은 for + 숫자 + days입니다.' },
+  { id: 'station', sc: 'directions', tag: '질문', ko: '역까지 어떻게 가나요?',
+    en: 'How do I get to the station?', hint: '길을 물을 때는 How do I get to ~?입니다.' },
+  { id: 'late', sc: 'hotel', tag: '요청', ko: '늦은 체크아웃이 가능할까요?',
+    en: 'Would it be possible to check out late?', hint: 'Would it be possible to + 동사원형이 가장 공손합니다.' },
+  { id: 'spicy', sc: 'restaurant', tag: '요청', ko: '너무 맵지 않은 걸 추천해 주세요.',
+    en: 'Could you recommend something not too spicy?', hint: 'Could you + 동사원형 뒤에 목적어를 붙입니다.' },
+  { id: 'card', sc: 'taxi', tag: '답변', ko: '카드로 결제할게요.',
+    en: 'I’ll pay by card.', hint: '결제 수단은 by + card로 말합니다.' },
+  { id: 'gift', sc: 'dutyfree', tag: '질문', ko: '이거 선물 포장해 주시겠어요?',
+    en: 'Could you gift-wrap this, please?', hint: '부탁은 Could you + 동사원형입니다.' },
+  { id: 'meeting', sc: 'business', tag: '요청', ko: '먼저 일정을 확인해도 될까요?',
+    en: 'Could we confirm the schedule first?', hint: 'Could we + 동사원형으로 제안합니다.' },
+  { id: 'fee', sc: 'realestate', tag: '질문', ko: '관리비는 얼마인가요?',
+    en: 'How much is the maintenance fee?', hint: '가격은 How much is ~?입니다.' },
+  { id: 'repeat', sc: 'daily', tag: '요청', ko: '다시 한 번 말씀해 주시겠어요?',
+    en: 'Could you say that again?', hint: '다시 말해 달라고 할 때는 say that again입니다.' },
+  { id: 'photo', sc: 'daily', tag: '요청', ko: '사진 좀 찍어 주시겠어요?',
+    en: 'Could you take a picture of us?', hint: '사진을 찍다는 take a picture입니다.' },
+  { id: 'beerkind', sc: 'izakaya', tag: '질문', ko: '어떤 맥주가 있나요?',
+    en: 'What kind of beer do you have?', hint: '종류를 물을 때는 What kind of + 복수 명사 + do you have?입니다.' },
+  { id: 'wifi', sc: 'hotel', tag: '요청', ko: '와이파이 연결이 잘 안 돼요.',
+    en: 'I’m having trouble connecting to the Wi-Fi.', hint: 'have trouble + 동명사(~ing)로 “~하는 게 잘 안 된다”를 말합니다.' }
+];
+
+/* ---------- scenario pool : 4 days x 3 ---------- */
+var SCENARIOS = [
+  {
+    id: 'airport', emoji: '🛬', ko: '공항 라운지', en: 'Airport Lounge', tag: 'travel', group: 'sapporo',
+    level: 'B1', minutes: 7,
+    blurb: '인천공항 라운지 카운터. 탑승권을 보여 주고, 조용한 자리와 출발 시간을 확인하는 상황.',
+    patterns: [
+      { en: 'What kind of seats do you have left?', ko: '남은 좌석은 어떤 종류가 있나요?' },
+      { en: 'I’m flying to Sapporo this afternoon. Could I use the lounge with this pass?', ko: '오늘 오후 삿포로로 가는데, 이 이용권으로 라운지를 써도 될까요?' },
+      { en: 'Is there a quiet corner where I can take a quick call?', ko: '잠깐 통화할 수 있는 조용한 자리가 있을까요?' }
+    ],
+    qa: [
+      ['May I see your boarding pass and lounge invitation?', 'Sure, here you go. My flight is KE 765 to Sapporo at 4:20.'],
+      ['Would you like a seat by the window or near the buffet?', 'By the window, please. And what kind of seats do you have left near the gate?'],
+      ['Anything to drink while you wait?', 'Just a sparkling water, thank you.']
+    ],
+    keywords: ['lounge', 'boarding', 'pass', 'flight', 'sapporo', 'seat', 'quiet', 'window', 'drink'],
+    script: [
+      { ai: 'Good afternoon! Welcome to the Sky Lounge. May I see your boarding pass?', ko: '안녕하세요, 스카이 라운지입니다. 탑승권 보여 주시겠어요?', k: ['here', 'sure', 'boarding', 'pass', 'yes'] },
+      { ai: 'Thank you. Your flight to Sapporo boards at gate 24. How can I help you today?', ko: '감사합니다. 삿포로행은 24번 게이트에서 탑승합니다. 무엇을 도와드릴까요?', k: ['seat', 'kind', 'quiet', 'window', 'call', 'where', 'shower'] },
+      { ai: 'Of course. The quiet zone is just past the buffet on your left. Would you like me to show you?', ko: '물론이죠. 조용한 구역은 뷔페 지나 왼쪽에 있습니다. 안내해 드릴까요?', k: ['yes', 'please', 'thank', 'fine', 'ok'] },
+      { ai: 'My pleasure. One more thing — your gate is a 12-minute walk. When would you like a wake-up call?', ko: '천만에요. 한 가지 더, 게이트까지 12분 걸립니다. 몇 시에 알려 드릴까요?', k: ['call', 'minute', 'before', 'at', 'clock', 'wake'] }
+    ],
+    freeTalk: [
+      'What do you always do first when you get to an airport lounge?',
+      'Do you prefer a window seat or an aisle seat on a short flight? Why?',
+      'Tell me about the best trip you have ever taken.'
+    ]
+  },
+  {
+    id: 'immigration', emoji: '🛂', ko: '입국심사', en: 'Immigration', tag: 'travel', group: 'sapporo',
+    level: 'B1', minutes: 6,
+    blurb: '신치토세 공항 입국심사. 방문 목적·숙박 일수·체류지를 짧고 분명하게 답하는 12/25 실전 상황.',
+    patterns: [
+      { en: 'I’m here for sightseeing for five days.', ko: '관광으로 5일 머무릅니다.' },
+      { en: 'I’m staying at the Sapporo Grand Hotel near Odori Park.', ko: '오도리 공원 근처 삿포로 그랜드 호텔에 묵습니다.' }
+    ],
+    qa: [
+      ['What is the purpose of your visit?', 'Sightseeing. I’m staying for five days.'],
+      ['How long will you stay?', 'Until December twenty-ninth — five nights.'],
+      ['Where will you be staying?', 'At the Sapporo Grand Hotel, near Odori Park.'],
+      ['Do you have a return ticket?', 'Yes, here it is. I fly back on the twenty-ninth.']
+    ],
+    keywords: ['sightseeing', 'tourist', 'days', 'five', 'hotel', 'nights', 'return', 'ticket', 'staying'],
+    script: [
+      { ai: 'Next, please. Passport and arrival card.', ko: '다음 분, 여권과 입국 신고서 주세요.', k: ['here', 'passport', 'sure', 'yes'] },
+      { ai: 'Thank you. What is the purpose of your visit?', ko: '감사합니다. 방문 목적이 무엇인가요?', k: ['sightseeing', 'tourist', 'travel', 'visit', 'business'] },
+      { ai: 'And how long will you stay in Japan?', ko: '일본에 얼마나 머무르시나요?', k: ['days', 'five', 'until', 'nights', 'week', 'december'] },
+      { ai: 'Where will you be staying? The hotel name, please.', ko: '어디에 묵으시나요? 호텔 이름을 말씀해 주세요.', k: ['hotel', 'staying', 'sapporo', 'odori', 'address'] },
+      { ai: 'Do you have a return ticket? Last question.', ko: '귀국 항공권 있으신가요? 마지막 질문입니다.', k: ['yes', 'ticket', 'return', 'here', 'twenty'] }
+    ],
+    freeTalk: [
+      'Do you get nervous at immigration? Why?',
+      'What do you always do right after you land?',
+      'Tell me about a trip that started badly but ended well.'
+    ]
+  },
+  {
+    id: 'restaurant', emoji: '🍽️', ko: '현지 식당', en: 'Local Restaurant', tag: 'food', group: 'travel',
+    level: 'B1', minutes: 7,
+    blurb: '저녁 식당 입구. 예약 없이 두 명 자리를 요청하고, 추천 메뉴와 알레르기를 확인하는 상황.',
+    patterns: [
+      { en: 'We don’t have a reservation. Do you have a table for two?', ko: '예약은 안 했는데, 두 명 자리 있을까요?' },
+      { en: 'Could you recommend something not too spicy? I’m allergic to shellfish.', ko: '너무 맵지 않은 걸 추천해 주시겠어요? 조개류 알레르기가 있어요.' }
+    ],
+    qa: [
+      ['Do you have a reservation?', 'No, we don’t. Would it be possible to wait for a table for two?'],
+      ['Are you ready to order?', 'Yes — could we start with the grilled fish, and one glass of white wine?'],
+      ['How would you like the steak?', 'Medium, please. And could we get the sauce on the side?']
+    ],
+    keywords: ['table', 'two', 'reservation', 'menu', 'recommend', 'spicy', 'order', 'fish', 'wine', 'allergy'],
+    script: [
+      { ai: 'Good evening. Do you have a reservation with us tonight?', ko: '안녕하세요. 오늘 예약하셨나요?', k: ['no', 'reservation', 'yes', 'two', 'table'] },
+      { ai: 'No problem — I can seat you at the bar in ten minutes. Is that all right?', ko: '괜찮습니다. 10분 뒤 바 자리로 안내해 드릴 수 있어요. 괜찮으실까요?', k: ['yes', 'fine', 'ok', 'wait', 'sure'] },
+      { ai: 'Great. While you wait, can I get you something to drink?', ko: '좋습니다. 기다리시는 동안 마실 것 좀 드릴까요?', k: ['water', 'beer', 'wine', 'please', 'drink'] },
+      { ai: 'Here is the menu. Our grilled fish is very popular tonight — would you like to try it?', ko: '메뉴입니다. 오늘 구운 생선이 인기인데, 드셔 보시겠어요?', k: ['yes', 'recommend', 'fish', 'order', 'sure'] }
+    ],
+    freeTalk: [
+      'What is your favorite food when you travel?',
+      'How do you decide which restaurant to try in a new city?',
+      'Describe a meal you will never forget.'
+    ]
+  },
+  {
+    id: 'hotel', emoji: '🏨', ko: '호텔 체크인', en: 'Hotel Check-in', tag: 'travel', group: 'sapporo',
+    level: 'B1+', minutes: 8,
+    blurb: '삿포로 호텔 프런트. 예약 확인, 조식 시간, 늦은 체크아웃까지 한 번에 해결하는 상황.',
+    patterns: [
+      { en: 'I’m having trouble connecting to the Wi-Fi. Could you help me?', ko: '와이파이 연결이 잘 안 돼요. 도와주시겠어요?' },
+      { en: 'I have a reservation under the name Lee. I’d like to check in, please.', ko: '이(李) 이름으로 예약했는데 체크인하고 싶습니다.' },
+      { en: 'Would it be possible to get a late check-out at two?', ko: '2시 늦은 체크아웃이 가능할까요?' }
+    ],
+    qa: [
+      ['May I have your name and booking number?', 'It’s under LEE, booking number 48-2210.'],
+      ['What time is breakfast served?', 'Could you tell me what time breakfast is served, and where?'],
+      ['Is there anything else about the room?', 'Actually, I’m having trouble connecting to the Wi-Fi. Could you help me?']
+    ],
+    keywords: ['reservation', 'check', 'in', 'name', 'breakfast', 'time', 'late', 'checkout', 'room', 'floor'],
+    script: [
+      { ai: 'Good evening, welcome to the Sapporo Grand Hotel. How may I help you?', ko: '안녕하세요, 삿포로 그랜드 호텔입니다. 무엇을 도와드릴까요?', k: ['check', 'in', 'reservation', 'room', 'yes'] },
+      { ai: 'Certainly. May I have your name and booking number?', ko: '네. 성함과 예약 번호를 말씀해 주시겠어요?', k: ['lee', 'booking', 'number', 'it', 'is'] },
+      { ai: 'Thank you, Mr. Lee. You’re in room 1208. Is there anything you’d like to know about the hotel?', ko: '감사합니다, 이 선생님. 1208호입니다. 호텔에 대해 궁금한 점 있으신가요?', k: ['breakfast', 'time', 'where', 'wifi', 'trouble', 'gym', 'onsen'] },
+      { ai: 'Breakfast is from 6:30 to 10:00 on the second floor. Is everything all right with the Wi-Fi in your room?', ko: '조식은 2층에서 6시 30분부터 10시까지입니다. 방 와이파이는 괜찮으신가요?', k: ['wifi', 'trouble', 'connecting', 'internet', 'password', 'no', 'yes'] }
+    ],
+    freeTalk: [
+      'What do you check first when you enter a hotel room?',
+      'Do you prefer hotels or Airbnb when you travel?',
+      'Tell me about a hotel that surprised you.'
+    ]
+  },
+  {
+    id: 'cafe', emoji: '☕', ko: '카페 주문', en: 'Coffee Order', tag: 'daily', group: 'daily',
+    level: 'A2+', minutes: 5,
+    blurb: '동네 카페 카운터. 사이즈·온도·포장 여부까지 한 번에 주문하는 상황.',
+    patterns: [
+      { en: 'Could I get a medium iced Americano, please?', ko: '아이스 아메리카노 미디엄으로 주세요.' },
+      { en: 'Could I have that to go, and no syrup please?', ko: '포장으로 해 주시고, 시럽은 빼 주세요.' }
+    ],
+    qa: [
+      ['For here or to go?', 'To go, please.'],
+      ['What size would you like?', 'A medium, please. And could I get an extra shot?'],
+      ['Would you like anything to eat with that?', 'No, thank you. Just the coffee.']
+    ],
+    keywords: ['medium', 'iced', 'americano', 'latte', 'to go', 'size', 'shot', 'please', 'card'],
+    script: [
+      { ai: 'Hi there! What can I get started for you today?', ko: '안녕하세요! 오늘 뭐 드릴까요?', k: ['americano', 'latte', 'coffee', 'tea', 'could', 'get'] },
+      { ai: 'Sure. What size — small, medium, or large?', ko: '네. 사이즈는 스몰, 미디엄, 라지 중에 어떻게 해 드릴까요?', k: ['medium', 'small', 'large', 'size'] },
+      { ai: 'Iced or hot? And for here or to go?', ko: '아이스로 드릴까요, 핫으로 드릴까요? 그리고 매장에서 드시나요, 포장인가요?', k: ['iced', 'hot', 'go', 'here', 'take'] },
+      { ai: 'You got it. That’s 5,800 won. How would you like to pay?', ko: '네. 5,800원입니다. 결제는 어떻게 하시겠어요?', k: ['card', 'cash', 'pay', 'here'] }
+    ],
+    freeTalk: [
+      'How do you usually start your morning?',
+      'What is your go-to coffee order?',
+      'Do you work better in a cafe or at home?'
+    ]
+  },
+  {
+    id: 'directions', emoji: '🧭', ko: '길 찾기', en: 'Asking Directions', tag: 'daily', group: 'travel',
+    level: 'A2+', minutes: 5,
+    blurb: '낯선 거리에서 지하철역과 약국 위치를 묻고, 걸어서 몇 분인지 확인하는 상황.',
+    patterns: [
+      { en: 'Excuse me, could you tell me how to get to the nearest station?', ko: '실례합니다, 가장 가까운 역까지 가는 길 알려 주시겠어요?' },
+      { en: 'Is it within walking distance, or should I take a taxi?', ko: '걸어갈 만한 거리인가요, 아니면 택시를 타야 하나요?' }
+    ],
+    qa: [
+      ['How do I get to the station?', 'Go straight for two blocks, then turn left at the bank. You’ll see it on your right.'],
+      ['Is it far from here?', 'Not really — about a ten-minute walk.'],
+      ['Where can I find a pharmacy?', 'There’s one just around the corner, next to the convenience store.']
+    ],
+    keywords: ['station', 'straight', 'left', 'right', 'block', 'walk', 'minutes', 'pharmacy', 'near'],
+    script: [
+      { ai: 'Hi, you look a little lost. Do you need some help?', ko: '안녕하세요, 길을 잃으신 것 같네요. 도와드릴까요?', k: ['yes', 'station', 'where', 'help', 'looking'] },
+      { ai: 'The station? Sure. Go straight for two blocks and turn left at the bank.', ko: '역이요? 네. 두 블록 직진해서 은행에서 왼쪽으로 도세요.', k: ['thank', 'ok', 'got', 'left', 'straight'] },
+      { ai: 'It’s about a ten-minute walk. Do you want to take the subway instead?', ko: '걸어서 10분 정도 걸립니다. 지하철을 타시겠어요?', k: ['walk', 'subway', 'yes', 'no', 'fine'] },
+      { ai: 'No problem. If you need anything else, there’s a pharmacy right around the corner.', ko: '천만에요. 다른 게 필요하시면 바로 모퉁이에 약국이 있어요.', k: ['thank', 'pharmacy', 'good', 'ok'] }
+    ],
+    freeTalk: [
+      'Do you like exploring a new city on foot?',
+      'What do you do when your phone dies in a strange city?',
+      'Describe the neighborhood you live in.'
+    ]
+  },
+  {
+    id: 'realestate', emoji: '🏠', ko: '부동산 상담', en: 'Real Estate Viewing', tag: 'business', group: 'realestate',
+    level: 'B2', minutes: 9,
+    blurb: '아파트 투어 현장. 관리비·주차·역 거리·계약 조건을 확인하는 실전 상담.',
+    patterns: [
+      { en: 'How much is the maintenance fee, and what does it include?', ko: '관리비는 얼마이고 어떤 항목이 포함되나요?' },
+      { en: 'How far is the subway station from here, on foot?', ko: '여기서 지하철역까지 걸어서 얼마나 걸리나요?' }
+    ],
+    qa: [
+      ['What is your budget?', 'Around 600 million won, but I’m flexible for the right apartment.'],
+      ['Are there any parking spaces included?', 'Yes — is one parking space included in the price?'],
+      ['When can we move in?', 'We’d like to move in by February, if the contract allows it.']
+    ],
+    keywords: ['maintenance', 'fee', 'parking', 'station', 'walk', 'contract', 'price', 'square', 'floor'],
+    script: [
+      { ai: 'Welcome! This is the unit I mentioned — 24 pyeong, south-facing. What do you think?', ko: '어서 오세요. 말씀드린 24평 남향 세대입니다. 어떠세요?', k: ['nice', 'good', 'big', 'bright', 'like'] },
+      { ai: 'Great. Do you have any questions about the building or the fees?', ko: '좋습니다. 건물이나 관리비에 대해 궁금한 점 있으세요?', k: ['maintenance', 'fee', 'parking', 'how much'] },
+      { ai: 'The maintenance fee is about 180,000 won a month, and it includes heating and security.', ko: '관리비는 월 18만 원 정도이고, 난방과 경비가 포함됩니다.', k: ['ok', 'reasonable', 'understand', 'including', 'thank'] },
+      { ai: 'And the station is a seven-minute walk. Would you like to see the parking area before you decide?', ko: '역까지는 걸어서 7분입니다. 결정하시기 전에 주차장도 보시겠어요?', k: ['yes', 'sure', 'parking', 'no', 'thank'] }
+    ],
+    freeTalk: [
+      'What matters most to you when choosing a home?',
+      'Would you rather live near work or in a quieter area?',
+      'Describe your dream apartment.'
+    ]
+  },
+  {
+    id: 'izakaya', emoji: '🍶', ko: '삿포로 이자카야', en: 'Sapporo Izakaya', tag: 'food', group: 'sapporo',
+    level: 'B1+', minutes: 8,
+    blurb: '삿포로 골목 이자카야. 자리 요청, 추천 안주, 건배 표현까지 여행 밤의 필수 회화.',
+    patterns: [
+      { en: 'What kind of beer do you have?', ko: '어떤 맥주가 있나요?' },
+      { en: 'Two of us — do you have seats at the counter?', ko: '두 명인데, 카운터 자리 있나요?' },
+      { en: 'What would you recommend with this sake?', ko: '이 사케에 뭐가 잘 어울릴까요?' }
+    ],
+    qa: [
+      ['How many people are in your party?', 'Two, please. We’re happy to sit at the counter.'],
+      ['Have you been to Sapporo before?', 'Yes, twice — but this is my first time in this neighborhood.'],
+      ['Do you want the course menu or à la carte?', 'À la carte, please. We’d like to try several small dishes.']
+    ],
+    keywords: ['two', 'counter', 'seat', 'recommend', 'sake', 'beer', 'dish', 'spicy', 'order'],
+    script: [
+      { ai: 'Irasshaimase! How many in your party tonight?', ko: '어서 오세요! 오늘 몇 분이세요?', k: ['two', 'three', 'people', 'party', 'just'] },
+      { ai: 'We have two seats at the counter. Is that okay for you?', ko: '카운터에 두 자리 있습니다. 괜찮으세요?', k: ['yes', 'ok', 'fine', 'sure', 'counter'] },
+      { ai: 'Great. Would you like to start with drinks? We have Sapporo draft, bottled beer, and hot sake.', ko: '좋습니다. 음료부터 시작하시겠어요? 삿포로 생맥주, 병맥주, 따뜻한 사케가 있습니다.', k: ['kind', 'beer', 'sake', 'draft', 'bottled', 'please', 'start'] },
+      { ai: 'Nice choice. What would you recommend trying with the sake? I mean — what would you like to eat?', ko: '좋은 선택이에요. 사케와 함께 뭘 드셔 보시겠어요?', k: ['recommend', 'fish', 'sashimi', 'grilled', 'anything'] }
+    ],
+    freeTalk: [
+      'What is the best local food you have tried while traveling?',
+      'Do you prefer a quiet dinner or a lively one?',
+      'How do you usually celebrate a good day?'
+    ]
+  },
+  {
+    id: 'dutyfree', emoji: '🛍️', ko: '면세점 쇼핑', en: 'Duty-free Shopping', tag: 'travel', group: 'sapporo',
+    level: 'B1', minutes: 6,
+    blurb: '출국 전 면세점. 재고 확인, 세금 환급, 기내 반입 규정을 묻는 상황.',
+    patterns: [
+      { en: 'Do you have this in a larger size, and is it tax-free?', ko: '이거 더 큰 사이즈 있나요? 그리고 면세되나요?' },
+      { en: 'Can I bring this on board, or does it need to be checked in?', ko: '이거 기내에 가지고 탈 수 있나요, 아니면 부쳐야 하나요?' }
+    ],
+    qa: [
+      ['Can I help you find something?', 'Yes, I’m looking for a bottle of Japanese whisky under 20,000 yen.'],
+      ['Do you need a receipt for the tax refund?', 'Yes, please. Do I need to show my passport?'],
+      ['Would you like this gift-wrapped?', 'Yes, please — it’s a gift for my family.']
+    ],
+    keywords: ['size', 'tax', 'refund', 'passport', 'whisky', 'gift', 'receipt', 'card', 'bag'],
+    script: [
+      { ai: 'Good morning! Are you looking for something in particular?', ko: '안녕하세요! 특별히 찾으시는 게 있나요?', k: ['looking', 'whisky', 'gift', 'yes', 'just'] },
+      { ai: 'This one is very popular. Would you like a gift box with it?', ko: '이 제품이 아주 인기입니다. 선물 포장해 드릴까요?', k: ['yes', 'gift', 'box', 'no', 'thank'] },
+      { ai: 'And are you aware of the tax refund? You’ll need your passport at the counter.', ko: '세금 환급은 알고 계신가요? 카운터에서 여권이 필요합니다.', k: ['passport', 'yes', 'have', 'where', 'refund'] },
+      { ai: 'Perfect. One last check — will you carry this on board, or check it in?', ko: '좋습니다. 마지막으로, 기내에 가지고 타시나요, 부치시나요?', k: ['carry', 'on board', 'check', 'bag', 'liquid'] }
+    ],
+    freeTalk: [
+      'What do you usually buy at duty-free shops?',
+      'Do you buy gifts for family when you travel?',
+      'What is the most memorable souvenir you have bought?'
+    ]
+  },
+  {
+    id: 'taxi', emoji: '🚕', ko: '택시 이동', en: 'Taxi Ride', tag: 'travel', group: 'sapporo',
+    level: 'A2+', minutes: 5,
+    blurb: '삿포로역 앞 택시. 목적지 전달, 소요 시간, 결제 방법을 확인하는 상황.',
+    patterns: [
+      { en: 'Could you take me to this address, please?', ko: '이 주소로 가 주시겠어요?' },
+      { en: 'How long will it take with traffic?', ko: '차 막히면 얼마나 걸릴까요?' }
+    ],
+    qa: [
+      ['Where to?', 'To the Grand Hotel, please. It’s near Odori Park.'],
+      ['Do you mind if I take the expressway?', 'That’s fine, as long as it’s faster.'],
+      ['Card or cash?', 'Card, please. Could I get a receipt?']
+    ],
+    keywords: ['address', 'hotel', 'odori', 'how long', 'minutes', 'card', 'cash', 'receipt', 'stop'],
+    script: [
+      { ai: 'Good evening. Where would you like to go?', ko: '안녕하세요. 어디로 모실까요?', k: ['hotel', 'address', 'odori', 'station', 'please'] },
+      { ai: 'Sure. It should take about fifteen minutes. Is that okay?', ko: '네. 15분 정도 걸립니다. 괜찮으세요?', k: ['yes', 'ok', 'fine', 'how long', 'minutes'] },
+      { ai: 'Traffic is a little heavy tonight. Do you mind if I take the expressway?', ko: '오늘 차가 좀 막힙니다. 고속도로로 가도 괜찮으세요?', k: ['fine', 'ok', 'yes', 'no', 'faster'] },
+      { ai: 'Here we are. That’s 2,300 yen. Card or cash?', ko: '도착했습니다. 2,300엔입니다. 카드인가요, 현금인가요?', k: ['card', 'cash', 'receipt', 'here'] }
+    ],
+    freeTalk: [
+      'Do you use taxis often when you travel?',
+      'What is the strangest taxi ride you have had?',
+      'How do you usually get around your own city?'
+    ]
+  },
+  {
+    id: 'onsen', emoji: '♨️', ko: '료칸·온천', en: 'Onsen Ryokan', tag: 'travel', group: 'sapporo',
+    level: 'B1+', minutes: 8,
+    blurb: '료칸 도착. 유카타·온천 이용 시간·타투 규정·식사 시간을 확인하는 상황.',
+    patterns: [
+      { en: 'What time is the outdoor bath open until?', ko: '노천탕은 몇 시까지 이용할 수 있나요?' },
+      { en: 'I have a small tattoo — is that allowed in the bath?', ko: '작은 타투가 있는데, 탕에 들어가도 되나요?' }
+    ],
+    qa: [
+      ['Would you like dinner at 6 or 7:30?', '7:30, please. We’d like to relax first.'],
+      ['Do you need help with the yukata?', 'Could you show me how to wear it?'],
+      ['Is there anything else before you settle in?', 'Could we get extra towels for the bath?' ]
+    ],
+    keywords: ['bath', 'open', 'time', 'dinner', 'yukata', 'tattoo', 'towel', 'breakfast', 'room'],
+    script: [
+      { ai: 'Welcome to our ryokan. Please take off your shoes here. How was your trip?', ko: '료칸에 오신 것을 환영합니다. 신발은 여기서 벗어 주세요. 오시는 길은 어떠셨어요?', k: ['good', 'fine', 'long', 'tired', 'thanks'] },
+      { ai: 'I’m glad. Dinner is served in your room at 6 or 7:30. Which would you prefer?', ko: '다행이네요. 저녁은 방에서 6시나 7시 30분에 드립니다. 어느 쪽이 좋으세요?', k: ['7', 'six', 'seven', 'later', 'please'] },
+      { ai: 'Perfect. The outdoor bath is open until midnight. Do you have any questions about the onsen?', ko: '좋습니다. 노천탕은 자정까지입니다. 온천에 대해 궁금한 점 있으세요?', k: ['tattoo', 'time', 'open', 'towel', 'how'] },
+      { ai: 'Tattoos are fine in our private bath. Would you like me to reserve it for 9 p.m.?', ko: '저희 개인탕은 타투가 괜찮습니다. 9시로 예약해 드릴까요?', k: ['yes', 'please', 'nine', 'thank', 'reserve'] }
+    ],
+    freeTalk: [
+      'Do you enjoy hot springs? What do you like about them?',
+      'What is your perfect way to relax after a long trip?',
+      'Tell me about a place that felt very peaceful.'
+    ]
+  },
+  {
+    id: 'pharmacy', emoji: '💊', ko: '약국·병원', en: 'Pharmacy Visit', tag: 'daily', group: 'travel',
+    level: 'B1', minutes: 6,
+    blurb: '여행 중 몸이 안 좋을 때. 증상을 설명하고 약 복용법을 확인하는 상황.',
+    patterns: [
+      { en: 'I’ve had a sore throat since yesterday. Do you have something for it?', ko: '어제부터 목이 아픈데, 뭐 먹을 약 있을까요?' },
+      { en: 'How often should I take this, and can I drink alcohol with it?', ko: '이거 하루에 몇 번 먹어야 하고, 술이랑 같이 먹어도 되나요?' }
+    ],
+    qa: [
+      ['What are your symptoms?', 'A sore throat and a slight fever — about 37.8 degrees.'],
+      ['Are you allergic to anything?', 'Yes, I’m allergic to penicillin.'],
+      ['Do you have insurance?', 'I’m a visitor, so I’ll pay in full. Could I get a receipt for insurance?' ]
+    ],
+    keywords: ['sore', 'throat', 'fever', 'medicine', 'take', 'times', 'day', 'allergy', 'receipt'],
+    script: [
+      { ai: 'Hello! How can I help you today?', ko: '안녕하세요! 어떻게 도와드릴까요?', k: ['throat', 'fever', 'sick', 'medicine', 'pain'] },
+      { ai: 'I see. How long have you had these symptoms?', ko: '그렇군요. 증상이 얼마나 지속됐나요?', k: ['yesterday', 'two days', 'since', 'morning'] },
+      { ai: 'This should help. Take one tablet three times a day after meals.', ko: '이게 도움이 될 겁니다. 하루 세 번, 식후에 한 알 드세요.', k: ['how', 'often', 'times', 'after', 'meal'] },
+      { ai: 'And please avoid alcohol for a few days. Anything else you need?', ko: '며칠간은 술을 피해 주세요. 더 필요한 게 있으세요?', k: ['receipt', 'thank', 'no', 'insurance'] }
+    ],
+    freeTalk: [
+      'How do you take care of yourself when you get sick while traveling?',
+      'Do you usually go to a doctor right away or wait?',
+      'What do you do to stay healthy on a long trip?'
+    ]
+  },
+  {
+    id: 'business', emoji: '💼', ko: '비즈니스 스몰토크', en: 'Business Small Talk', tag: 'business', group: 'business',
+    level: 'B2', minutes: 9,
+    blurb: '미팅 전 5분. 상대 소개, 회사 소개, 일정 확인까지 자연스럽게 이어 가는 상황.',
+    patterns: [
+      { en: 'Thanks for making the time today. How has your week been?', ko: '시간 내 주셔서 감사합니다. 이번 주 어떻게 보내셨어요?' },
+      { en: 'Before we dive in, could we confirm the agenda for today?', ko: '시작하기 전에 오늘 안건을 확인해도 될까요?' }
+    ],
+    qa: [
+      ['How was your trip to Seoul?', 'Smooth, thank you. The weather was much colder than I expected.'],
+      ['What does your team do exactly?', 'We help retail brands improve their customer experience in Asia.'],
+      ['Shall we start with the numbers?', 'Sounds good. I’d like to hear your thoughts on Q4 first.' ]
+    ],
+    keywords: ['thanks', 'week', 'agenda', 'team', 'meeting', 'project', 'q4', 'agree', 'schedule'],
+    script: [
+      { ai: 'Good morning, Mr. Lee. Thanks for coming all the way in this cold. How was your week?', ko: '안녕하세요, 이 선생님. 추운데 이렇게 와 주셔서 감사합니다. 한 주 어떠셨어요?', k: ['busy', 'good', 'fine', 'thanks', 'week'] },
+      { ai: 'Good to hear. Shall we start with a quick round of introductions?', ko: '다행이네요. 가볍게 소개부터 시작할까요?', k: ['yes', 'sure', 'sounds', 'ok', 'introduce'] },
+      { ai: 'Great. Before we dive in, could you tell us a little about your team?', ko: '좋습니다. 시작하기 전에 팀에 대해 조금 말씀해 주시겠어요?', k: ['team', 'we', 'help', 'work', 'brands'] },
+      { ai: 'Thank you. I’d like to spend the first 20 minutes on Q4 results. Does that work for you?', ko: '감사합니다. 처음 20분은 4분기 실적에 쓰고 싶습니다. 괜찮으시겠어요?', k: ['yes', 'works', 'sounds', 'fine', 'agree'] }
+    ],
+    freeTalk: [
+      'What part of your job do you enjoy the most?',
+      'How do you usually prepare for an important meeting?',
+      'What is one skill you want to improve this year?'
+    ]
+  }
+];
+
+/* ---------- level test ---------- */
+var TEST_QUESTIONS = [
+  {
+    kind: 'choice', pts: 20,
+    q: '빈칸에 가장 자연스러운 표현은?<br><em>“I’m looking ___ the VIP lounge.”</em>',
+    opts: ['for', 'at', 'to'], answer: 0,
+    why: 'look for = 찾다. look at = 보다, look to = 의지하다. 라운지를 찾는다는 뜻이므로 look for가 맞습니다.'
+  },
+  {
+    kind: 'write', pts: 45,
+    q: '호텔 체크인에서 <em>조식 시간</em>을 정중하게 물어보세요. (영어로 한 문장)',
+    ph: 'Could you tell me ...',
+    keys: [['breakfast'], ['what time', 'when', 'time'], ['served', 'serve', 'start', 'open', 'available', 'begin']],
+    model: 'Could you tell me what time breakfast is served?',
+    why: 'Could you tell me + 의문사 + 주어 + 동사 어순이 핵심입니다. what time breakfast is served (○) / what time is breakfast served (의문문 어순이지만 구어에서 자주 쓰임).'
+  },
+  {
+    kind: 'choice', pts: 35,
+    q: '라운지에서 자리를 물어볼 때 가장 자연스러운 표현은?',
+    opts: ['Where is sit?', 'Could I find a seat near the window?', 'I want seat.', 'Seat where?'],
+    answer: 1,
+    why: 'Could I ~? 로 정중하게 요청하고, near the window처럼 구체적인 조건을 붙이면 원어민이 실제로 쓰는 문장이 됩니다.'
+  }
+];
+
+/* ---------- 레벨별 실력 테스트 (A1 → C1 단계) ----------
+   각 레벨 = 문법·어휘 선택 1문항 + 말하기/영작 1문항.
+   응시 결과로 판정 레벨·측정 점수·4축 점수·취약 포인트를 계산한다. */
+var LEVEL_TEST = [
+  {
+    level: 'A1', name: '입문', desc: '기초 단어·현재형·자기소개',
+    items: [
+      { kind: 'choice', tag: '기초 문법', level: 'A1',
+        q: '빈칸에 맞는 것은?<br><em>“I ___ from Korea.”</em>',
+        opts: ['am', 'is', 'are'], answer: 0,
+        why: 'I 뒤에는 am을 씁니다. (I am / you are / he is)' },
+      { kind: 'write', tag: '자기소개', level: 'A1', minWords: 5,
+        prompt: '자기소개를 영어로 해 보세요. 이름과 사는 곳을 넣어 두 문장으로.',
+        ph: 'Hi, I’m ... I live in ...',
+        keys: ["i'm", 'i am', 'my name', 'live', 'from'],
+        model: 'Hi, I’m Tuni. I live in Gwangmyeong.',
+        why: 'be동사 + 이름, live in + 도시 순서로 말하면 됩니다.' }
+    ]
+  },
+  {
+    level: 'A2', name: '초급', desc: '의문문·예약·간단한 요청',
+    items: [
+      { kind: 'choice', tag: '의문문', level: 'A2',
+        q: '빈칸에 맞는 것은?<br><em>“___ you have a table for two?”</em>',
+        opts: ['Do', 'Does', 'Are'], answer: 0,
+        why: '주어가 you이므로 Do you have ~? 입니다. (he/she일 때만 Does)' },
+      { kind: 'write', tag: '호텔 예약', level: 'A2', minWords: 8,
+        prompt: '호텔 프런트에서 예약했다고 말하고 체크인을 요청하세요. (한두 문장)',
+        ph: 'Hello, I have a reservation ...',
+        keys: ['reservation', 'have', 'name', 'check', 'booked'],
+        model: 'Hello, I have a reservation under the name Lee. I’d like to check in, please.',
+        why: 'I have a reservation under the name ~ / I’d like to check in이 기본 틀입니다.' }
+    ]
+  },
+  {
+    level: 'B1', name: '중급', desc: '과거 시제·정중한 요청',
+    items: [
+      { kind: 'choice', tag: '시제', level: 'B1',
+        q: '빈칸에 맞는 것은?<br><em>“I ___ to Sapporo last winter.”</em>',
+        opts: ['go', 'went', 'am going', 'have gone'], answer: 1,
+        why: 'last winter처럼 끝난 과거 시점에는 과거형 went를 씁니다.' },
+      { kind: 'write', tag: '정중한 요청', level: 'B1', minWords: 9,
+        prompt: '공항 라운지에서 조용한 자리가 있는지 정중하게 물어보세요. (두 문장 이내)',
+        ph: 'Is there a quiet ... Could I ...',
+        keys: ['quiet', 'seat', 'corner', 'there', 'call', 'where', 'window'],
+        model: 'Is there a quiet corner where I can take a quick call?',
+        why: 'Is there a quiet corner where I can ~? 가 가장 자연스러운 틀입니다.' }
+    ]
+  },
+  {
+    level: 'B2', name: '중상급', desc: '가정법·이유와 양보',
+    items: [
+      { kind: 'choice', tag: '가정법', level: 'B2',
+        q: '빈칸에 맞는 것은?<br><em>“If I ___ more time, I would stay one more night.”</em>',
+        opts: ['have', 'had', 'will have', 'would have'], answer: 1,
+        why: '가정법 과거는 If + 과거형, 주어 + would + 동사원형입니다.' },
+      { kind: 'write', tag: '이유·양보', level: 'B2', minWords: 14,
+        prompt: '이 호텔을 고른 이유를 이유(because)와 양보(although)를 넣어 두 문장으로 설명하세요.',
+        ph: 'I chose this hotel because ... Although ...',
+        keys: ['because', 'although', 'though', 'hotel', 'station', 'breakfast', 'price', 'location', 'room'],
+        model: 'I chose this hotel because it’s right next to the station. Although it’s a little expensive, the breakfast and the onsen make it worth it.',
+        why: 'because로 이유, although로 양보를 붙이면 B2 수준 문장이 됩니다. although 뒤에는 but을 쓰지 않습니다.' }
+    ]
+  },
+  {
+    level: 'C1', name: '실전', desc: '도치·복합 연결·설득',
+    items: [
+      { kind: 'choice', tag: '도치', level: 'C1',
+        q: '빈칸에 맞는 것은?<br><em>“Not only ___ quiet, but it also had a great view.”</em>',
+        opts: ['was the room', 'the room was', 'the room is'], answer: 0,
+        why: 'Not only가 문장 앞에 오면 주어와 동사가 도치됩니다. (Not only was the room ~)' },
+      { kind: 'write', tag: '복합 연결', level: 'C1', minWords: 18,
+        prompt: '삿포로 여행 계획을 조건(if)·이유(because)·양보(although)를 넣어 세 문장 이내로 설명하세요.',
+        ph: 'If it snows, I’d rather ... because ...',
+        keys: ['if', 'unless', 'although', 'even though', 'because', 'would', 'rather', 'snow', 'sapporo'],
+        model: 'If it snows heavily, I’d rather take the subway than a taxi, because the roads get icy. Although the trip is short, I’d like to fit in one onsen and one izakaya.',
+        why: '조건·이유·양보를 한 흐름으로 연결하면 C1 수준입니다. I’d rather A than B도 함께 써 보세요.' }
+    ]
+  }
+];
+
+var FOCUS_OPTIONS = [
+  { id: 'sapporo', emoji: '❄️', label: '삿포로 여행', tag: 'sapporo', boost: 1.7 },
+  { id: 'airport', emoji: '🛫', label: '공항·라운지', tag: 'travel', boost: 1.5 },
+  { id: 'hotel', emoji: '🏨', label: '호텔·료칸', tag: 'travel', boost: 1.35 },
+  { id: 'food', emoji: '🍽️', label: '식당·이자카야', tag: 'food', boost: 1.45 },
+  { id: 'realestate', emoji: '🏠', label: '부동산 상담', tag: 'realestate', boost: 1.6 },
+  { id: 'daily', emoji: '☕', label: '일상 회화', tag: 'daily', boost: 1.3 },
+  { id: 'business', emoji: '💼', label: '비즈니스 미팅', tag: 'business', boost: 1.55 },
+  { id: 'phone', emoji: '📞', label: '전화 영어', tag: 'phone', boost: 1.4 }
+];
+
+/* ---------- 자율 이동 · 자유 토의 (직원 6인) ---------- */
+var STAFF_HOME = {
+  principal: [5.2, 4.4],   /* 원장실 책상 앞 */
+  scenario: [7.3, 23.0],   /* 분석실 대본 데스크 */
+  tutor: [18.8, 16.9],     /* 부스 앞 아트리움 통로 */
+  analyst: [3.4, 20.0],    /* 분석실 모니터 앞 */
+  phone: [30.8, 22.6],     /* 라운지 빈백 옆 */
+  concierge: [29.2, 5.6]   /* 접견실 티테이블 옆 */
+};
+
+/* 2~3명이 모여 마주 보고 릴레이로 주고받는 토의 */
+var TALK_GROUPS = [
+  {
+    id: 'sapporo-boost', place: '🌳 바이오필릭 아트리움',
+    ids: ['principal', 'scenario'],
+    spots: [[14.2, 9.6], [17.4, 10.8]],
+    lines: [
+      ['principal', '유진 씨, 오늘 토요일 부스는 이자카야·라운지·호텔로 갑시다. 여행 D-13이에요!'],
+      ['scenario', '네 원장님. 이자카야에 “What kind of beer do you have?”를 첫 줄로 넣었습니다 ㅎㅎ'],
+      ['principal', '좋아요. 라운지에서는 “What kind of seats do you have left?”로 좌석 종류를 묻게 하죠.'],
+      ['scenario', '호텔에는 와이파이 장면을 넣었어요. “I’m having trouble connecting to the Wi-Fi.”'],
+      ['principal', '묻고 → 도움받는 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
+    ]
+  },
+  {
+    id: 'phone-nine', place: '☕ 프리토킹 라운지',
+    ids: ['tutor', 'phone'],
+    spots: [[27.3, 21.5], [30.4, 21.5]],
+    lines: [
+      ['tutor', '시우 님, 오늘 밤 전화는 “What kind of ~ do you have?”로 시작해 볼까요?'],
+      ['phone', '좋아요! 이자카야 맥주 종류 묻는 걸로 10분 맞춰 가시죠!'],
+      ['tutor', '중간에 “I’m having trouble ~ing”도 한 번 꺼내 보게 해요.'],
+      ['phone', 'ㅋㅋ 그거 좋네요. 통화 끝나고 피드백 카드 바로 돌릴게요.'],
+      ['tutor', '커피값은 제가 내죠. 대신 대본은 시우 님이 정리요.']
+    ]
+  },
+  {
+    id: 'level-b2', place: '🗣️ 커리큘럼·분석실',
+    ids: ['analyst', 'concierge'],
+    spots: [[3.2, 23.6], [6.4, 23.6]],
+    lines: [
+      ['analyst', '실장님, 이투니님 최근 6회 평균 74점까지 올라오셨어요!'],
+      ['concierge', '오, 이번 주 상담 때 원장님께 바로 말씀드려야겠네요!'],
+      ['analyst', '“I’m having trouble ~ing”처럼 긴 문장도 이제 끝까지 말하십니다.'],
+      ['concierge', '네, 상담 아젠다 맨 위로 올려 둘게요.']
+    ]
+  },
+  {
+    id: 'coffee-smalltalk', place: '☕ 프리토킹 라운지',
+    ids: ['scenario', 'tutor', 'phone'],
+    spots: [[26.8, 21.9], [30.6, 21.9], [28.7, 24.5]],
+    lines: [
+      ['phone', '커피 한 잔 하실래요? 오늘 원두 바뀌었어요.'],
+      ['tutor', '플랫화이트요. 아, 오늘 “What kind of beer” 패턴은 이자카야에서 꼭 나오게 해 주세요.'],
+      ['scenario', '저는 아이스 아메리카노. 대본 쓰다 보면 잠이 와서요 ㅋㅋ'],
+      ['phone', '그럼 통화 끝나고 여기서 5분 리뷰하죠.'],
+      ['tutor', '좋아요. “having trouble ~ing”이 실제 대화에서 나오는지 체크해요.'],
+      ['scenario', '제가 실시간으로 받아 적을게요 ㅋㅋ']
+    ]
+  },
+  {
+    id: 'booth-check', place: '🌳 아트리움 · 부스 앞',
+    ids: ['tutor', 'scenario'],
+    spots: [[14.8, 17.3], [17.8, 17.3]],
+    lines: [
+      ['tutor', '부스 3번 마이크 게인이 좀 낮은 것 같아요.'],
+      ['scenario', '호텔 와이파이 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
+      ['tutor', '네, 토요일 오전 세션 전에 한 번만 봐 주세요.'],
+      ['scenario', '그리고 라운지 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
+    ]
+  },
+  {
+    id: 'weekly-agenda', place: '🤝 VIP 접견실',
+    ids: ['principal', 'concierge'],
+    spots: [[27.3, 5.9], [30.5, 5.9]],
+    lines: [
+      ['concierge', '원장님, 이번 주 상담 아젠다 정리했습니다.'],
+      ['principal', '고마워요. “I’m having trouble ~ing”으로 길게 말하는 흐름부터 보고 싶네요.'],
+      ['concierge', '첫 항목으로 올리고, 삿포로 D-13 케이스는 두 번째로 뒀습니다.'],
+      ['principal', '좋아요. 여행 전에 자신감을 갖는 게 목표니까요.']
+    ]
+  },
+  {
+    id: 'izakaya-v2', place: '🌳 바이오필릭 아트리움',
+    ids: ['scenario', 'tutor', 'analyst'],
+    spots: [[17.9, 9.2], [21.4, 9.3], [19.4, 12.5]],
+    lines: [
+      ['scenario', '이자카야 대본 v3 다듬었는데, 한번 봐 주실래요?'],
+      ['tutor', '네. “What kind of beer do you have?” 뒤에 “I’ll take the local craft.”까지 붙였네요. 좋아요.'],
+      ['analyst', '지난주 테스트에서 종류를 묻는 질문이 약했어요. 오늘 꼭 반영하죠.'],
+      ['scenario', '그럼 오늘 부스 1번에 먼저 넣을게요.'],
+      ['tutor', '좋아요, 그리고 “Two of us — counter seats?”도 같이요.']
+    ]
+  },
+  {
+    id: 'report-curve', place: '👑 VIP 원장실',
+    ids: ['principal', 'analyst'],
+    spots: [[4.2, 5.6], [7.0, 5.6]],
+    lines: [
+      ['principal', '도현 씨, 이번 주 곡선 한번 보여 줄래요?'],
+      ['analyst', '네, 최근 6회 평균 74점이고 상승폭은 +9점입니다.'],
+      ['principal', 'B2-까지 1점이네요. 토요일 부스 난이도를 조금 올립시다.'],
+      ['analyst', '이자카야·호텔 케이스는 이미 B1+로 올려 뒀습니다.']
+    ]
+  }
+];
+
+/* 혼자 자리에서 일어나 오피스 곳곳을 도는 동선 */
+var SOLO_TRIPS = [
+  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: 'D-13. 토요일은 두 패턴만 확실히 가져가자.' },
+  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '이자카야 3번 줄, “What kind of beer”로 바꿨어.' },
+  { id: 'tutor', spot: [23.0, 18.55], place: '🎙️ 부스 3번 앞', dur: 9, say: '마이크 게인 확인하고 올게요.' },
+  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '종류를 묻는 질문이 또 걸렸네. 오늘 부스에서 잡자.' },
+  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 맥주 종류부터. 또박또박 열 번.' },
+  { id: 'concierge', spot: [15.4, 3.4], place: '🛎️ 입구 로비', dur: 9, say: '이투니님 오시면 오늘 부스 3곳부터 안내해야지.' }
+];
+
+/* ---------- 이투니님(VIP 아바타) 자율 산책 동선 ----------
+   아트리움 · 아메리칸 커피바 · 부스 앞 · 접견실 · 원장실 주변을 A* 경로로 걸으며
+   도착할 때마다 가벼운 VIP 혼잣말을 한 번 띄운다. */
+var VIP_STROLL = [
+  { place: '🌳 아트리움', spot: [13.6, 9.6], say: '오늘 부스는 뭐부터 들어가 볼까?' },
+  { place: '☕ 아메리칸 커피바', spot: [29.4, 21.9], say: '커피 한 잔 마시고 시작하자.' },
+  { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '여기서 공항 표현 한 번만 더.' },
+  { place: '🤝 VIP 접견실', spot: [31.4, 5.4], say: '이서연 실장님께 오늘 순서 물어볼까.' },
+  { place: '🌳 아트리움 북측', spot: [17.0, 9.2], say: '잠깐 서서 표현 하나만 외워 보자.' },
+  { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '부스 2번은 역할극이었지. 자신 있게.' },
+  { place: '👑 VIP 원장실', spot: [7.4, 4.6], say: '원장님 말대로 반복이 답이지.' },
+  { place: '🎙️ 부스 3 앞', spot: [23.4, 18.75], say: '3번 부스 마이크 게인은 괜찮나.' },
+  { place: '🛋️ 라운지 빈백', spot: [31.2, 23.9], say: '여기 앉아서 한 문장만 더 다듬을까.' },
+  { place: '🛎️ 입구 로비', spot: [16.2, 3.6], say: '자, 오늘도 한 번 크게 말해 보자.' }
+];
+
+/* ---------- 이투니님 자율 합류 대화 (전담 직원 6인) ----------
+   이투니님 아바타가 아트리움·아메리칸 커피바·프리토킹 라운지에서 직원과
+   마주 보고 커피를 마시며 스몰토크를 주고받는 장면.
+   ※ 실제 영어 부스 학습·레벨 테스트 진행은 여기서 건드리지 않는다(연출만).
+   lines: ['vip', 대사] 또는 [직원 id, 대사] */
+var VIP_SOCIAL = [
+  {
+    id: 'emma-coffee', place: '☕ 아메리칸 커피바', coffee: true, partner: 'tutor',
+    vipSpot: [29.2, 23.4], staffSpot: [29.2, 21.7],
+    lines: [
+      ['vip', 'Emma, 커피 한 잔 하고 오늘 부스 가죠!'],
+      ['tutor', 'Perfect! 오늘은 “What kind of beer do you have?”부터 시작해요.'],
+      ['vip', '좋아요. 막히면 “I’m having trouble ~ing”으로 도움을 청할게요.'],
+      ['tutor', 'That’s the spirit. 이자카야에서 그대로 써 먹으면 됩니다.'],
+      ['vip', '커피값은 제가 낼게요 ㅎㅎ'],
+      ['tutor', 'Deal. 오늘 패턴 두 개만 확실히 가져가요.']
+    ]
+  },
+  {
+    id: 'claire-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'concierge',
+    vipSpot: [14.6, 10.0], staffSpot: [16.2, 10.0],
+    lines: [
+      ['vip', '이서연 실장님, 오늘 추천 부스 뭐예요?'],
+      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 이자카야예요. D-13이라 실전만 골랐어요.'],
+      ['vip', '맥주 종류 묻는 거죠? 여행에서 진짜 쓸 것 같아요.'],
+      ['concierge', '네, 라운지에서 좌석 종류, 호텔에서 와이파이 트러블까지 이어집니다.'],
+      ['vip', '토요일인데 10분씩만 해도 되죠?'],
+      ['concierge', '1단계만 누르시면 나머지는 제가 옆에서 안내할게요.']
+    ]
+  },
+  {
+    id: 'james-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'principal',
+    vipSpot: [19.2, 9.4], staffSpot: [17.6, 10.2],
+    lines: [
+      ['vip', '원장님, 이번 주 상담 때 B2- 이야기 해 주세요.'],
+      ['principal', '물론이죠. 도현 씨 곡선 보니 1점만 더 오르면 B2-예요.'],
+      ['vip', '여행 13일 남았는데, 그 얘기 들으면 자신감 생길 것 같아요.'],
+      ['principal', '그럼 이번 주는 이자카야·라운지·호텔 케이스로만 갑시다.'],
+      ['vip', '좋아요. 무리하지 않고 매일 10분씩 할게요.'],
+      ['principal', '그게 제일 빠른 길입니다.']
+    ]
+  },
+  {
+    id: 'yuna-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'scenario',
+    vipSpot: [12.6, 10.6], staffSpot: [13.4, 12.0],
+    lines: [
+      ['vip', '유진 님, 이자카야 대본 잘 봤어요.'],
+      ['scenario', '감사해요! “What kind of beer do you have?”를 첫 줄로 넣었어요.'],
+      ['vip', '이번 여행에서 진짜 써먹을 것 같아요 ㅎㅎ'],
+      ['scenario', '라운지 좌석 종류, 호텔 와이파이까지 같은 난이도로 맞춰 뒀습니다.'],
+      ['vip', '좋아요, 욕심내지 말고 하루 한 케이스만요.'],
+      ['scenario', '그게 제일 오래 남더라고요.']
+    ]
+  },
+  {
+    id: 'daniel-coffee', place: '☕ 아메리칸 커피바', coffee: true, partner: 'analyst',
+    vipSpot: [30.4, 22.8], staffSpot: [30.4, 21.2],
+    lines: [
+      ['vip', '도현 님, 요즘 제 레벨 곡선 어때요?'],
+      ['analyst', '최근 6회 평균 74점, 상승폭 +9점입니다. B2-까지 1점이에요.'],
+      ['vip', '오, 커피 맛이 좋아서 그런가요 ㅋㅋ'],
+      ['analyst', 'ㅋㅋ 그럼 오늘도 한 잔 더 하시죠. 저는 숫자로 증명할게요.'],
+      ['vip', '종류를 묻는 질문만 매끄러워지면 되죠?'],
+      ['analyst', '네, “What kind of ~”와 “having trouble ~ing”만 잡으면 바로 올라갑니다.']
+    ]
+  },
+  {
+    id: 'leo-coffee', place: '☕ 프리토킹 라운지', coffee: true, partner: 'phone',
+    vipSpot: [28.4, 23.4], staffSpot: [28.4, 21.8],
+    lines: [
+      ['vip', '시우 님, 오늘 밤 전화 테스트 준비됐죠?'],
+      ['phone', '네! 오늘 주제는 이자카야 맥주 종류예요. 천천히 또박또박 10분이면 돼요.'],
+      ['vip', '못 알아들으면 한국어로 풀어 달라고 해도 되죠?'],
+      ['phone', '물론이죠. 그 한마디가 오히려 실전에 도움이 돼요.'],
+      ['vip', '좋아요. 커피 한 잔 하고 저녁에 통화해요.'],
+      ['phone', '9시에 딱 걸게요!']
+    ]
+  }
+];
+
+/* ---------- 이서연 실장의 '오늘의 학습 순서' 3단계 ---------- */
+var GUIDE_STEPS = [
+  { id: 'test', n: 1, emoji: '📊', title: '오늘의 레벨 체크', short: '레벨 체크', sub: '일일 레벨 테스트 · 3문제 약 3분' },
+  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 토요일 이자카야' },
+  { id: 'extend', n: 3, emoji: '🗣️', title: '실전 확장', short: '실전 확장', sub: '라운지·호텔 케이스 또는 프리토킹 전화' }
+];
+
+/* 이서연 실장이 이투니님 옆에서 띄우는 가이드 말풍선 */
+var GUIDE_NUDGES = [
+  '이투니님, 오늘은 “What kind of beer do you have?”부터 가실까요?',
+  '오늘 순서는 ① 레벨 체크 ② 이자카야 부스 1곳이에요. 제가 옆에 있을게요.',
+  '부스 들어가실 때 저 불러 주세요. 와이파이 트러블 장면까지 세팅해 둘게요.',
+  '여행 D-13이에요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
+];

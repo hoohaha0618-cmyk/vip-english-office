@@ -1,0 +1,150 @@
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="logo"><span>T</span></div>
+      <div class="btxt">
+        <div class="t1">TUNNI <em>VIP</em> OFFICE</div>
+        <div class="t2">1호 VIP 이투니님 전용 · 프라이빗 영어 오피스 · Seattle Campus</div>
+      </div>
+    </div>
+    <div class="topspacer"></div>
+    <div class="chip live" id="clockChip"><span class="dot"></span><span id="clockTxt">08:20</span><span class="lb" id="dateTxt">12월 12일 (토)</span></div>
+    <button class="chip btn meetchip" id="topMeetBtn"><span>🏛️</span><span class="lb">전체회의</span><span class="mlb">회의</span></button>
+    <button class="chip btn" id="topConsultBtn"><span>🤝</span><span class="lb">주간 총괄 상담</span><span class="mlb">상담</span></button>
+    <button class="chip btn mchip" id="mMemberChip"><img class="mav" id="mAvatar" alt="이투니님"><span id="mLevel">B1+</span><span class="lb" id="mScore">72점</span></button>
+    <button class="iconbtn" id="soundBtn" title="사운드">🔔</button>
+  </header>
+
+  <main id="stage">
+    <canvas id="world"></canvas>
+    <div id="streakHud">
+      <div class="skRow">
+        <div class="skFire"><span class="e">🔥</span><div class="tx"><b id="skDays">0</b><span>일 연속</span></div></div>
+        <span class="skSep"></span>
+        <div class="skMis">
+          <div class="skMisTop"><span>오늘의 3분 미션</span><b id="skMTxt">0/3</b></div>
+          <div class="skDots" id="skDots"><i></i><i></i><i></i></div>
+        </div>
+        <button class="skGo" id="skGo">3분 시작 ›</button>
+      </div>
+      <div class="skTrip" id="skTrip">❄️ 삿포로 여행 D-13 · 입국심사·호텔·이자카야</div>
+    </div>
+    <div id="viewCtl">
+      <button class="vbtn" data-zoom="in" title="확대">＋</button>
+      <button class="vbtn" data-zoom="out" title="축소">－</button>
+      <button class="vbtn" data-zoom="reset" title="전체 보기">⌂</button>
+    </div>
+    <div id="hintBar"><span>🏢 <b>방·부스·직원</b>을 눌러 보세요</span><span class="k">TIP</span><span id="hintTxt">부스는 매일 3곳이 자동 교체됩니다</span></div>
+    <div id="directorNote" class="hidden">
+      <button class="x" id="dnClose">✕</button>
+      <div class="dn-h">👑 총괄 원장 지시</div>
+      <div class="dn-b" id="dnBody"></div>
+      <div class="dn-f" id="dnFoot"></div>
+    </div>
+    <button id="proposalBadge" type="button">
+      <span class="e">✨</span>
+      <span class="tx">새 커리큘럼 제안 도착</span>
+      <span class="v" id="pbVer">v1.1</span>
+      <span class="k">결재 ›</span>
+    </button>
+    <div id="talkWrap">
+      <button id="talkFeed" type="button">
+        <span class="e">💬</span>
+        <span class="tx"><b id="talkWho">오피스 토의</b><i id="talkLine">직원들이 자리에서 일하고 있어요</i></span>
+        <span class="ck" id="talkCk">로그 ›</span>
+      </button>
+      <div id="talkLogList"></div>
+    </div>
+    <div id="boothStrip"></div>
+    <div id="meetHUD" class="hidden">
+      <div class="mh"><span class="e">🏛️</span><span class="t">전체회의 · 아트리움</span><span class="st" id="mhState">소집 중</span><button id="mhSkip">결과 보기 ›</button></div>
+      <div class="ml" id="mhLine">전담 6인이 모이고 있습니다…</div>
+      <div class="mp"><div class="fl" id="mhProg" style="width:8%"></div></div>
+    </div>
+    <div id="mQuick"></div>
+  </main>
+
+  <aside id="side">
+    <div class="vipcard" id="vipCard">
+      <img class="vc-figure" id="vcFigure" alt="" aria-hidden="true">
+      <div class="vc-top"><span>💎 VIP MEMBERSHIP</span><span class="sp"></span><span class="tier" id="vcTier">PLATINUM</span></div>
+      <div class="vc-name"><img class="vc-ph" id="vcPhoto" alt="이투니님 프로필"><span class="nm">이투니<small>님</small></span><span class="no" id="vcNo">NO. 0001</span></div>
+      <div class="vc-sub"><i id="vcEn">TUNNI</i><i>·</i><i id="vcSince">2026년 11월 가입</i></div>
+      <div class="vc-rows">
+        <div class="vc-stat"><div class="l">CEFR LEVEL</div><div class="v" id="vcLevel">B1+</div></div>
+        <div class="vc-stat"><div class="l">이번 달 수강</div><div class="v" id="vcCredits">12<small>/ 40</small></div></div>
+        <div class="vc-stat"><div class="l">연속 출석</div><div class="v" id="vcStreak">6<small>일</small></div></div>
+        <div class="vc-stat"><div class="l">최근 테스트</div><div class="v" id="vcScore">72<small>점</small></div></div>
+      </div>
+      <div class="vc-bar">
+        <div class="lab"><span>VIP 커리큘럼 진도</span><span id="vcProgTxt">68%</span></div>
+        <div class="tr"><div class="fl" id="vcProg" style="width:68%"></div></div>
+      </div>
+      <div class="vc-foot"><span>💳 VIP 플래티넘 · 월 890,000원</span><span>·</span><span>커리큘럼 <b id="vcCur">v1.0</b></span><span>·</span><span id="vcNext">다음 결제 01/01</span></div>
+    </div>
+
+    <div class="sec guideCard" id="guideCard">
+      <div class="sec-h"><span>🧭 오늘의 학습 순서 · 이서연 가이드</span><span class="sp"></span><span class="mini" id="guideMini">0/3</span></div>
+      <div class="gSteps" id="guideSteps"></div>
+    </div>
+
+    <div class="sec dayPatCard" id="dayPatCard">
+      <div class="sec-h"><span>🌅 오늘의 아침 패턴 · Day 16</span><span class="sp"></span><span class="mini" id="dpDate">12/12 (토)</span></div>
+      <div id="dayPatList"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><span>🎙️ 오늘의 롤플레잉 부스</span><span class="sp"></span><span class="mini" id="rotHint">매일 자동 교체</span></div>
+      <div id="boothList" style="margin-top:4px"></div>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <button class="btn ghost sm" id="shiftDayBtn" style="flex:1">📅 날짜 +1일 테스트</button>
+        <button class="btn ghost sm" id="refreshRotBtn" style="flex:0 0 auto">🔄</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><span>🏛️ 전담 스쿼드 6인</span><span class="sp"></span><span class="mini">1:1 전담</span></div>
+      <div class="roster" id="roster"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><span>⚡ VIP 학습 액션</span><span class="sp"></span><span class="mini" id="questHint">오늘 3개 남음</span></div>
+      <div class="quick">
+        <button class="qbtn meet" data-act="allhands"><span class="q">🏛️</span><span class="a">전체회의 소집</span><span class="b">6인 토론 · 결과 공유</span></button>
+        <button class="qbtn amber" data-act="test"><span class="q">🧪</span><span class="a">레벨별 실력 테스트</span><span class="b">A1~C1 단계 판정</span></button>
+        <button class="qbtn green" data-act="phone"><span class="q">📞</span><span class="a">프리토킹 전화</span><span class="b">언제든 통화로 연습</span></button>
+        <button class="qbtn green" data-act="assemble"><span class="q">🧩</span><span class="a">3초 문장 조립</span><span class="b">어순 → 바로 말하기</span></button>
+        <button class="qbtn" data-act="grammar"><span class="q">📚</span><span class="a">문법 패턴 연습</span><span class="b">누적 패턴 · 드릴</span></button>
+        <button class="qbtn" data-act="consult"><span class="q">🤝</span><span class="a">주간 총괄 상담</span><span class="b">원장실 주 1회</span></button>
+        <button class="qbtn" data-act="report"><span class="q">📈</span><span class="a">학습 리포트</span><span class="b">취약 표현 추적</span></button>
+        <button class="qbtn" data-act="plan"><span class="q">💳</span><span class="a">멤버십 관리</span><span class="b">플랜·결제·크레딧</span></button>
+      </div>
+    </div>
+    <div class="note" style="text-align:center;padding:0 6px">TUNNI VIP ENGLISH · 1호 VIP 이투니님 전용 오피스<br>모든 기록은 이 기기에만 저장됩니다</div>
+  </aside>
+
+  <nav id="mobileTabs">
+    <button class="mtab on" data-tab="office"><span class="i">🏢</span>오피스</button>
+    <button class="mtab" data-tab="booths"><span class="i">🎙️</span>부스</button>
+    <button class="mtab" data-tab="staff"><span class="i">🏛️</span>스쿼드</button>
+    <button class="mtab" data-tab="report"><span class="i">📈</span>리포트</button>
+    <button class="mtab" data-tab="plan"><span class="i">💎</span>멤버십</button>
+  </nav>
+</div>
+
+<div id="sheetRoot">
+  <div id="scrim"></div>
+  <div id="sheet">
+    <div class="sh-head">
+      <div class="tt">
+        <div class="sh-kicker" id="shKicker">VIP OFFICE</div>
+        <div class="sh-title" id="shTitle">제목</div>
+        <div class="sh-sub" id="shSub"></div>
+      </div>
+      <button class="sh-close" id="shClose">✕</button>
+    </div>
+    <div class="sh-body" id="shBody"></div>
+    <div class="sh-foot" id="shFoot" style="display:none"></div>
+  </div>
+</div>
+<div class="toast" id="toast"><span class="i">✅</span><span id="toastTxt"></span></div>

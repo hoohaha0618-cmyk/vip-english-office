@@ -1,0 +1,313 @@
+/* ============================================================
+   TUNNI VIP ENGLISH — grammar pattern engine
+   말하거나 입력한 문장에서 핵심 문법 패턴을 뽑아 localStorage에 누적하고,
+   반복 드릴로 숙달도를 올립니다. (서버 없음 · 이 기기에만 저장)
+   ============================================================ */
+var TPAT = (function () {
+  var KEY = 'tve_patterns_v2';
+
+  /* id · tag · 화면에 보이는 틀(label) · 뜻(ko) · 판별식(re) · 한 줄 팁(tip) · 예문(ex) */
+  var CATALOG = [
+    { id: 'could_you', tag: '요청', label: 'Could you ~?', ko: '~해 주시겠어요?', re: /\bcould you\b/i,
+      tip: 'Could you + 동사원형. 낯선 사람에게 가장 무난한 부탁입니다.', ex: 'Could you tell me where gate 24 is?' },
+    { id: 'could_i', tag: '요청', label: 'Could I ~?', ko: '제가 ~해도 될까요?', re: /\bcould (i|we)\b/i,
+      tip: 'Could I get / Could I have ~? 로 물건·자리를 요청할 때 자주 씁니다.', ex: 'Could I get a medium iced Americano?' },
+    { id: 'would_you_mind', tag: '요청', label: 'Would you mind ~ing?', ko: '~해 주시겠어요? (한 단계 더 공손)', re: /\bwould you mind\b/i,
+      tip: 'mind 뒤에는 동명사(~ing)가 옵니다. Would you mind opening the window?', ex: 'Would you mind speaking a little slower?' },
+    { id: 'would_possible', tag: '요청', label: 'Would it be possible to ~?', ko: '~하는 것이 가능할까요?', re: /\bwould it be possible\b/i,
+      tip: '호텔·항공처럼 격식 있는 자리에서 가장 부드러운 요청입니다.', ex: 'Would it be possible to get a late check-out?' },
+    { id: 'may_i', tag: '요청', label: 'May I ~?', ko: '~해도 될까요?', re: /\bmay (i|we)\b/i,
+      tip: '허락을 구할 때 쓰는 격식 표현. May I see your passport?', ex: 'May I see your boarding pass?' },
+    { id: 'can_i', tag: '요청', label: 'Can I ~?', ko: '~해도 되나요?', re: /\bcan (i|we)\b/i,
+      tip: '편한 사이에서 쓰는 허락·요청. 격식 자리에서는 Could I 로 바꾸면 좋아요.', ex: 'Can I pay by card?' },
+    { id: 'id_like', tag: '희망', label: 'I’d like to ~ / I’d like ~', ko: '~하고 싶습니다 / ~을 주세요', re: /\bi(?:'|’)?d like\b|\bi would like\b/i,
+      tip: 'I want to 보다 부드러운 주문·요청 표현입니다.', ex: 'I’d like to check in, please.' },
+    { id: 'i_want', tag: '희망', label: 'I want to ~', ko: '~하고 싶어요', re: /\bi want to\b/i,
+      tip: '틀린 문장은 아니지만 다소 직접적입니다. 서비스 상황에서는 I’d like to 가 좋아요.', ex: 'I want to change my seat.' },
+    { id: 'do_you_have', tag: '질문', label: 'Do you have ~?', ko: '~ 있나요?', re: /\bdo you have\b|\bdo we have\b/i,
+      tip: '물건·자리·시간이 있는지 물을 때 가장 빠른 틀입니다.', ex: 'Do you have a table for two?' },
+    { id: 'what_kind', tag: '질문', label: 'What kind of ~ do you have?', ko: '어떤 종류의 ~가 있나요?', re: /\bwhat kinds? of\b/i,
+      tip: '종류를 물을 때는 What kind of + 명사 + do you have? 순서입니다. 답은 “We have three kinds — draft, bottled, and local craft.”처럼 나열해 옵니다.', ex: 'What kind of beer do you have?' },
+    { id: 'is_there', tag: '질문', label: 'Is there / Are there ~?', ko: '~이 있나요?', re: /\b(is|are) there\b/i,
+      tip: '셀 수 없는 것·한 곳은 Is there, 여러 개는 Are there.', ex: 'Is there a quiet corner I can use?' },
+    { id: 'there_is', tag: '구문', label: 'There is/are ~', ko: '~이 있다', re: /\bthere (is|are|was|were)\b/i, skipIf: ['is_there'],
+      tip: '처음 언급하는 것의 존재를 말할 때 씁니다.', ex: 'There is a pharmacy around the corner.' },
+    { id: 'how_long_take', tag: '질문', label: 'How long does it take to ~?', ko: '~하는 데 얼마나 걸리나요?', re: /\bhow long does it take\b/i,
+      tip: '소요 시간을 물을 때는 does it take + to 동사원형.', ex: 'How long does it take to get to the station?' },
+    { id: 'how_long_have', tag: '시제', label: 'How long have you ~?', ko: '얼마나 ~해 오셨나요?', re: /\bhow long have\b/i,
+      tip: '현재완료로 기간을 물을 때. How long have you been here?', ex: 'How long have you been waiting?' },
+    { id: 'how_far', tag: '질문', label: 'How far is ~?', ko: '~까지 얼마나 먼가요?', re: /\bhow far\b/i,
+      tip: '거리 질문. How far is it from here?', ex: 'How far is the hotel from the station?' },
+    { id: 'how_much', tag: '질문', label: 'How much is/does ~?', ko: '얼마인가요?', re: /\bhow much (is|are|does|do|was)\b/i,
+      tip: '가격은 How much is it?, 비용이 드는 동작은 How much does it cost?', ex: 'How much is the maintenance fee?' },
+    { id: 'what_time', tag: '질문', label: 'What time does ~?', ko: '몇 시에 ~하나요?', re: /\bwhat time (does|do|is|are|will)\b/i,
+      tip: '시각을 물을 때 의문사 + 조동사 + 주어 + 동사 어순을 지키세요.', ex: 'What time does breakfast start?' },
+    { id: 'where_can', tag: '질문', label: 'Where can I ~?', ko: '어디서 ~할 수 있나요?', re: /\bwhere (can|do|is|are|should)\b/i,
+      tip: '장소를 물을 때. Where can I get a taxi?', ex: 'Where can I buy a ticket?' },
+    { id: 'have_you_ever', tag: '시제', label: 'Have you ever ~?', ko: '~해 본 적 있나요?', re: /\bhave you ever\b/i,
+      tip: '경험을 물을 때 have you ever + p.p.', ex: 'Have you ever tried hot sake?' },
+    { id: 'ive_been', tag: '시제', label: 'I’ve been ~ing / I’ve been ~', ko: '계속 ~해 왔어요', re: /\bi(?:'|’)?ve been\b|\bi have been\b/i,
+      tip: '지금까지 이어지는 상태·동작. I’ve been waiting for ten minutes.', ex: 'I’ve been waiting for about ten minutes.' },
+    { id: 'im_going_to', tag: '시제', label: 'I’m going to ~', ko: '~할 예정이에요', re: /\bi(?:'|’)?m going to\b|\bi am going to\b/i,
+      tip: '미리 정한 계획에는 be going to, 즉석 결정에는 will.', ex: 'I’m going to stay for three nights.' },
+    { id: 'used_to', tag: '시제', label: 'I used to ~', ko: '예전에는 ~했어요', re: /\bused to\b/i,
+      tip: '지금은 아닌 과거 습관. I used to live in Busan.', ex: 'I used to travel every winter.' },
+    { id: 'if_would', tag: '조건', label: 'If ~, I would ~', ko: '만약 ~라면 ~할 텐데요', re: /\bif\b[\s\S]{0,90}\bwould\b/i,
+      tip: '가정법: If + 과거형, 주어 + would + 동사원형.', ex: 'If I had more time, I would stay one more night.' },
+    { id: 'not_only', tag: '연결', label: 'not only ~ but also', ko: '~뿐만 아니라 …도', re: /\bnot only\b/i,
+      tip: '두 가지를 함께 강조할 때 씁니다.', ex: 'The room is not only quiet but also very bright.' },
+    { id: 'so_that', tag: '연결', label: 'so ~ that', ko: '너무 ~해서 …하다', re: /\bso\b\s+\w+\s+\bthat\b/i,
+      tip: '원인과 결과를 한 문장으로. It was so cold that I bought a coat.', ex: 'It was so cold that I stayed inside.' },
+    { id: 'because', tag: '연결', label: 'because ~', ko: '왜냐하면 ~', re: /\bbecause\b/i,
+      tip: '이유를 붙이면 문장이 길어지고 유창해 보입니다.', ex: 'I chose this hotel because it’s near the station.' },
+    { id: 'although', tag: '연결', label: 'although ~', ko: '비록 ~지만', re: /\b(although|even though|though)\b/i,
+      tip: 'although 뒤에는 but을 쓰지 않습니다.', ex: 'Although it was raining, we walked to the market.' },
+    { id: 'how_about', tag: '제안', label: 'How about ~ing?', ko: '~하는 게 어때요?', re: /\bhow about\b|\bwhat about\b/i,
+      tip: 'How about + 동명사. 가볍게 제안할 때 씁니다.', ex: 'How about trying the counter seats?' },
+    { id: 'lets', tag: '제안', label: 'Let’s ~', ko: '~해요', re: /\blet(?:'|’)?s\b/i,
+      tip: '함께 하자는 제안. Let’s take a taxi.', ex: 'Let’s meet at seven.' },
+    { id: 'should', tag: '조동사', label: 'should ~', ko: '~해야 해요 / ~하는 게 좋겠어요', re: /\bshould\b/i,
+      tip: '조언·권유의 조동사. 뒤에는 동사원형.', ex: 'You should try the grilled fish.' },
+    { id: 'would_rather', tag: '조동사', label: 'would rather ~', ko: '차라리 ~하겠어요', re: /\bwould rather\b/i,
+      tip: '두 선택 중 선호. would rather A than B.', ex: 'I would rather walk than take a taxi.' },
+    { id: 'must', tag: '조동사', label: 'must ~', ko: '반드시 ~해야 해요', re: /\bmust\b/i,
+      tip: '강한 의무나 확신. 규정 안내에서 자주 들립니다.', ex: 'You must show your passport at the counter.' },
+    { id: 'might', tag: '조동사', label: 'might ~', ko: '~할지도 몰라요', re: /\bmight\b/i,
+      tip: '가능성 낮은 추측. might + 동사원형.', ex: 'It might snow tonight.' },
+    { id: 'will', tag: '조동사', label: 'will ~', ko: '~할 것이다', re: /\bwill\b/i,
+      tip: '즉석 결정·약속. I’ll take it.', ex: 'I’ll take the window seat.' },
+    { id: 'looking_for', tag: '표현', label: 'I’m looking for ~', ko: '~을 찾고 있어요', re: /\b(look|looking|looked) for\b/i,
+      tip: '물건·사람을 찾을 때. look for = 찾다.', ex: 'I’m looking for a bottle of Japanese whisky.' },
+    { id: 'thank_for', tag: '표현', label: 'Thank you for ~ing', ko: '~해 주셔서 감사합니다', re: /\b(thank you|thanks) for\b/i,
+      tip: 'for 뒤에는 명사나 동명사가 옵니다.', ex: 'Thank you for your help.' },
+    { id: 'sorry_to', tag: '표현', label: 'Sorry to ~ / Sorry for ~', ko: '~해서 죄송합니다', re: /\bsorry (to|for|about)\b/i,
+      tip: 'Sorry to interrupt 처럼 to + 동사원형.', ex: 'Sorry to bother you.' },
+    { id: 'having_trouble', tag: '표현', label: 'I’m having trouble ~ing', ko: '~하는 게 잘 안 돼요', re: /\bhaving (trouble|difficulty|a hard time)\b/i,
+      tip: 'have trouble + 동명사(~ing). I can’t ~보다 부드럽고 상대가 바로 도와주기 쉬운 표현입니다.', ex: 'I’m having trouble connecting to the Wi-Fi.' },
+    { id: 'by_the_way', tag: '표현', label: 'by the way', ko: '그런데 (화제 전환)', re: /\bby the way\b/i,
+      tip: '대화를 자연스럽게 돌릴 때 씁니다.', ex: 'By the way, is breakfast included?' },
+    { id: 'i_think', tag: '의견', label: 'I think (that) ~', ko: '~라고 생각해요', re: /\bi think\b/i,
+      tip: '의견 말하기의 기본. that은 생략해도 됩니다.', ex: 'I think the second option is better.' },
+    { id: 'in_my_case', tag: '의견', label: 'In my case, ~', ko: '제 경우에는 ~', re: /\bin my case\b/i,
+      tip: '내 경험으로 말을 이어갈 때 좋은 연결어입니다.', ex: 'In my case, I always book early.' },
+    { id: 'prefer', tag: '표현', label: 'I prefer A to B', ko: 'B보다 A를 더 좋아해요', re: /\bprefer\b/i,
+      tip: '비교 대상은 to로 연결합니다. (than 아님)', ex: 'I prefer a window seat to an aisle seat.' },
+    { id: 'past_verb', tag: '시제', label: '과거형 동사 (went / took / had …)', ko: '지난 일 말하기', re: /\b(went|took|made|bought|saw|ate|had|came|got|thought|said|felt|found|kept|left|met|paid|ran|told|wrote|spent|gave|heard|slept)\b/i,
+      tip: '과거 이야기를 할 때는 동사를 과거형으로. 규칙 동사는 -ed.', ex: 'I went to Sapporo last winter.' },
+    { id: 'gerund', tag: '구문', label: '동명사 주어/목적어 (~ing)', ko: '~하는 것', re: /\b(enjoy|avoid|finish|mind|keep|suggest|recommend|practice|consider)\s+\w+ing\b/i,
+      tip: 'enjoy / avoid / finish / mind 뒤에는 동명사가 옵니다.', ex: 'I enjoy walking around new neighborhoods.' }
+  ];
+
+  var byId = {};
+  CATALOG.forEach(function (c) { byId[c.id] = c; });
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function blank() { return { v: 2, items: {}, utt: 0, recent: [], days: {} }; }
+  var D;
+  try { D = JSON.parse(localStorage.getItem(KEY) || 'null') || blank(); } catch (e) { D = blank(); }
+  if (!D || !D.items) D = blank();
+  if (!D.recent) D.recent = [];
+  if (!D.days) D.days = {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { } }
+  save();
+
+  function master(it) {
+    var ok = it.ok || 0, fix = it.fix || 0, n = it.n || 0;
+    if (!n) return 0;
+    var acc = (ok + fix) ? ok / (ok + fix) : 1;
+    var vol = Math.min(1, n / 6);
+    var m = Math.round(70 * acc + 30 * vol);
+    if (it.drillOk) m = Math.min(100, m + Math.min(8, it.drillOk));
+    return Math.max(5, Math.min(100, m));
+  }
+  function item(id, custom) {
+    var meta = byId[id];
+    if (!D.items[id]) {
+      D.items[id] = {
+        id: id, n: 0, ok: 0, fix: 0, drillOk: 0, drillFix: 0,
+        first: today(), last: null, examples: [],
+        label: meta ? meta.label : (custom && custom.label) || id,
+        ko: meta ? meta.ko : (custom && custom.ko) || '',
+        tag: meta ? meta.tag : (custom && custom.tag) || '직접 등록'
+      };
+    }
+    return D.items[id];
+  }
+
+  function normalize(t) { return String(t || '').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim(); }
+
+  function match(text) {
+    var s = normalize(text).toLowerCase();
+    if (!s) return [];
+    /* 사용자가 직접 등록한 패턴도 함께 검사 */
+    var pool = CATALOG.slice();
+    Object.keys(D.items).forEach(function (id) {
+      if (D.items[id].custom && D.items[id].re) {
+        var re = null;
+        try { re = new RegExp(D.items[id].re, 'i'); } catch (e) { re = null; }
+        if (re) pool.push({ id: id, re: re, label: D.items[id].label, ko: D.items[id].ko, tag: '직접 등록' });
+      }
+    });
+    var hit = [];
+    pool.forEach(function (c) {
+      if (!c.re) return;
+      if (c.skipIf) {
+        for (var i = 0; i < c.skipIf.length; i++) {
+          var other = byId[c.skipIf[i]];
+          if (other && other.re && other.re.test(s)) return;
+        }
+      }
+      if (c.re.test(s) && hit.indexOf(c.id) < 0) hit.push(c.id);
+      try { c.re.lastIndex = 0; } catch (e) { }
+    });
+    return hit;
+  }
+
+  /* ctx: {mode:'word'|'free'|'call'|'phone'|'test', sc, score, corrected} */
+  function record(text, ctx) {
+    ctx = ctx || {};
+    var s = normalize(text);
+    if (!s) return { ids: [], added: 0 };
+    var ids = match(s);
+    var korean = /[가-힣]/.test(s);
+    if (!ids.length) {
+      ids = ['misc'];
+      if (!D.items.misc) {
+        item('misc');
+        D.items.misc.label = '자유 문장 (기타 표현)';
+        D.items.misc.ko = '패턴에 묶이지 않은 자유 발화';
+        D.items.misc.tag = '기타';
+      }
+    }
+    var okFlag = (ctx.score == null) ? true : (ctx.score >= 78);
+    var at = today();
+    var added = 0;
+    ids.forEach(function (id) {
+      var it = item(id);
+      var wasNew = !it.n;
+      it.n++;
+      if (okFlag) it.ok++; else it.fix++;
+      it.last = at;
+      it.examples.unshift({ t: s.slice(0, 140), at: at, mode: ctx.mode || '', ok: okFlag });
+      if (it.examples.length > 5) it.examples.length = 5;
+      if (wasNew) added++;
+    });
+    D.utt++;
+    D.days[at] = D.days[at] || { n: 0, new: 0 };
+    D.days[at].n++;
+    D.days[at].new += added;
+    D.recent.unshift({ t: s.slice(0, 160), at: at, ids: ids, mode: ctx.mode || '', sc: ctx.sc || '' });
+    if (D.recent.length > 80) D.recent.length = 80;
+    save();
+    return { ids: ids, added: added, ok: okFlag, korean: korean };
+  }
+
+  function drill(id, ok, text) {
+    var it = item(id);
+    it.n++;
+    if (ok) { it.ok++; it.drillOk = (it.drillOk || 0) + 1; } else { it.fix++; it.drillFix = (it.drillFix || 0) + 1; }
+    it.last = today();
+    if (text) {
+      it.examples.unshift({ t: normalize(text).slice(0, 140), at: today(), mode: 'drill', ok: !!ok });
+      if (it.examples.length > 5) it.examples.length = 5;
+    }
+    var d = D.days[today()] = D.days[today()] || { n: 0, new: 0 };
+    d.drill = (d.drill || 0) + 1;
+    save();
+    return { mastery: master(it), item: it };
+  }
+
+  function addCustom(label, ko) {
+    label = String(label || '').trim();
+    if (!label) return null;
+    var id = 'c_' + label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 24);
+    if (!id || id === 'c_') id = 'c_' + new Date().getTime();
+    var body = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/~/g, '[\\s\\S]{0,60}?');
+    var re = '\\b' + body;
+    if (!D.items[id]) {
+      item(id);
+      D.items[id].custom = 1;
+      D.items[id].label = label;
+      D.items[id].ko = ko || '';
+      D.items[id].tag = '직접 등록';
+    } else {
+      D.items[id].label = label;
+      if (ko) D.items[id].ko = ko;
+    }
+    D.items[id].re = re;
+    save();
+    return D.items[id];
+  }
+  function removeCustom(id) {
+    if (!D.items[id] || !D.items[id].custom) return false;
+    delete D.items[id]; save(); return true;
+  }
+
+  function list() {
+    return Object.keys(D.items).filter(function (id) { return id !== 'misc'; }).map(function (id) {
+      var it = D.items[id];
+      return {
+        id: id, label: it.label, ko: it.ko, tag: it.tag, n: it.n, ok: it.ok, fix: it.fix,
+        last: it.last, examples: it.examples || [], custom: !!it.custom,
+        mastery: master(it), due: !it.n || master(it) < 60
+      };
+    }).sort(function (a, b) { return a.mastery - b.mastery || b.n - a.n; });
+  }
+  /* 카타로그 전체 + 직접 등록 패턴 (기록이 없으면 n=0) */
+  function listAll() {
+    var seen = {}, out = [];
+    CATALOG.forEach(function (c) {
+      var it = D.items[c.id];
+      seen[c.id] = 1;
+      out.push({
+        id: c.id, label: c.label, ko: c.ko, tag: c.tag, n: it ? it.n : 0, ok: it ? it.ok : 0,
+        fix: it ? it.fix : 0, last: it ? it.last : null, examples: (it && it.examples) || [],
+        custom: false, mastery: it ? master(it) : 0, due: !it || !it.n || master(it) < 60
+      });
+    });
+    Object.keys(D.items).forEach(function (id) {
+      if (seen[id] || id === 'misc') return;
+      var it = D.items[id];
+      out.push({
+        id: id, label: it.label, ko: it.ko, tag: it.tag, n: it.n, ok: it.ok, fix: it.fix,
+        last: it.last, examples: it.examples || [], custom: !!it.custom,
+        mastery: master(it), due: !it.n || master(it) < 60
+      });
+    });
+    return out;
+  }
+  function get(id) { return D.items[id] || null; }
+  function meta(id) { return byId[id] || D.items[id] || null; }
+
+  function stats() {
+    var items = list();
+    var used = items.filter(function (x) { return x.n > 0; });
+    var avg = used.length ? Math.round(used.reduce(function (a, b) { return a + b.mastery; }, 0) / used.length) : 0;
+    var d = D.days[today()] || { n: 0, new: 0, drill: 0 };
+    var customs = items.filter(function (x) { return x.custom; }).length;
+    return {
+      patterns: used.length, total: CATALOG.length + customs, utterances: D.utt || 0, avg: avg,
+      today: d.n || 0, todayNew: d.new || 0, todayDrill: d.drill || 0,
+      strong: used.filter(function (x) { return x.mastery >= 75; }).length,
+      due: used.filter(function (x) { return x.mastery < 60; }).length
+    };
+  }
+  function recent(n) { return (D.recent || []).slice(0, n || 6); }
+  function todayCount() { var d = D.days[today()]; return d ? (d.n || 0) : 0; }
+  function reset() { D = blank(); save(); }
+
+  /* 하나의 발화에서 뽑힌 패턴을 사람이 읽을 문장으로 */
+  function describe(ids) {
+    return (ids || []).map(function (id) { var m = byId[id] || D.items[id]; return m ? m.label : id; });
+  }
+
+  return {
+    CATALOG: CATALOG, match: match, record: record, drill: drill,
+    addCustom: addCustom, removeCustom: removeCustom,
+    list: list, listAll: listAll, get: get, meta: meta, stats: stats, recent: recent,
+    todayCount: todayCount, reset: reset, describe: describe, master: master
+  };
+})();
