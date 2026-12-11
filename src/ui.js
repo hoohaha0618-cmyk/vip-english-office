@@ -138,18 +138,8 @@
   /* ============================================================
      🌅 오늘의 아침 패턴 (아침 영어 패턴 → 오피스 부스 연계)
      ============================================================ */
-  function renderDailyPattern() {
-    var box = $('dayPatList'); if (!box) return;
-    var card = $('dayPatCard');
-    if (typeof DAILY === 'undefined' || !DAILY.patterns || !DAILY.patterns.length) {
-      if (card) card.style.display = 'none';
-      return;
-    }
-    if (card) card.style.display = '';
-    if ($('dpDate')) {
-      $('dpDate').textContent = (DAILY.date || '').slice(5).replace('-', '/') +
-        ' (' + (DAILY.weekday || '') + ')' + (DAILY.tripLabel ? ' · ' + DAILY.tripLabel : '');
-    }
+  function dayPatternHtml() {
+    if (typeof DAILY === 'undefined' || !DAILY.patterns || !DAILY.patterns.length) return '';
     var html = '<div class="dpTheme">' + esc(DAILY.theme || '') + '</div>';
     html += DAILY.patterns.map(function (p) {
       var ex = (p.ex || []).map(function (e) {
@@ -165,7 +155,38 @@
         return '<div class="dpPoint">' + esc(t) + '</div>';
       }).join('') + '</div>';
     }
-    box.innerHTML = html;
+    return html;
+  }
+  function openDayPattern() {
+    if (typeof DAILY === 'undefined' || !DAILY.patterns) return;
+    var b = TVS.getBooths().filter(function (x) { return x.trip; });
+    var foot = '<button class="btn" data-dpgo="' + (b[0] ? b[0].scenario.id : 'izakaya') + '">오늘 부스로 바로 가기 ›</button>';
+    show({
+      kicker: 'MORNING PATTERN',
+      title: '🌅 오늘의 아침 패턴 · Day ' + (DAILY.dayNo || ''),
+      sub: (DAILY.date || '').slice(5).replace('-', '/') + ' (' + (DAILY.weekday || '') + ')' +
+        (DAILY.tripLabel ? ' · 삿포로 ' + DAILY.tripLabel : '') + (DAILY.note ? ' · ' + DAILY.note : ''),
+      body: '<div class="dpSheet">' + dayPatternHtml() + '</div>',
+      foot: foot
+    });
+    bindSpeakBtns(shBody);
+    var go = shFoot.querySelector('[data-dpgo]');
+    if (go) go.onclick = function () { var id = go.getAttribute('data-dpgo'); close(); openBooth(TVS.getBooths().filter(function (x) { return x.scenario.id === id; })[0].booth.id); };
+  }
+
+  function renderDailyPattern() {
+    var box = $('dayPatList'); if (!box) return;
+    var card = $('dayPatCard');
+    if (typeof DAILY === 'undefined' || !DAILY.patterns || !DAILY.patterns.length) {
+      if (card) card.style.display = 'none';
+      return;
+    }
+    if (card) card.style.display = '';
+    if ($('dpDate')) {
+      $('dpDate').textContent = (DAILY.date || '').slice(5).replace('-', '/') +
+        ' (' + (DAILY.weekday || '') + ')' + (DAILY.tripLabel ? ' · ' + DAILY.tripLabel : '');
+    }
+    box.innerHTML = dayPatternHtml();
     bindSpeakBtns(box);
   }
 
@@ -205,6 +226,7 @@
 
     if ($('mQuick')) {
       $('mQuick').innerHTML = '<button class="mqCard guide" data-mguide="1"><span class="e">🧭</span><span>오늘의 학습 순서<span class="s" id="mqGuideSub">이서연 · 1단계 레벨 체크</span></span></button>' +
+        '<button class="mqCard daypat" data-mdaypat="1"><span class="e">🌅</span><span>오늘의 아침 패턴<span class="s" id="mqDayPatSub">Day ' + ((typeof DAILY !== 'undefined' && DAILY.dayNo) || '') + ' · 예문·발음</span></span></button>' +
         '<button class="mqCard" data-mroom="principal"><span class="e">👑</span><span>원장실<span class="s">주간 로드맵</span></span></button>' +
         '<button class="mqCard" data-mroom="consult"><span class="e">🤝</span><span>접견실<span class="s">주간 상담</span></span></button>' +
         '<button class="mqCard" data-mroom="analyze"><span class="e">🗣️</span><span>분석실<span class="s">레벨 리포트</span></span></button>' +
@@ -224,6 +246,8 @@
       });
       var mg = $('mQuick').querySelector('[data-mguide]');
       if (mg) mg.onclick = openGuide;
+      var md = $('mQuick').querySelector('[data-mdaypat]');
+      if (md) md.onclick = openDayPattern;
       $('mQuick').querySelectorAll('[data-mact]').forEach(function (mb) {
         mb.onclick = function () {
           var a = mb.getAttribute('data-mact');
@@ -2777,6 +2801,7 @@
     renderHud();
     try { TCOACH.syncProfile(); } catch (e) { }
     window.TVEOPEN = { room: openRoom, booth: openBooth, staff: openStaff, plan: openPlan, guide: openGuide,
+      dayPattern: openDayPattern,
       grammar: openGrammar, drill: function (k, id) { openDrill(k || 'say', id); },
       assemble: openAssemble, recap: openRecap, armory: armoryHtml, hud: renderHud, coach: (typeof TCOACH !== 'undefined' ? TCOACH : null),
       test: openTest, allHands: startAllHands, allHandsReport: openAllHandsReport,

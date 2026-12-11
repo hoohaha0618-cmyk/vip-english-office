@@ -648,6 +648,13 @@ input,textarea,select{font-family:inherit;color:inherit}
 .dpPoints{margin-top:9px;display:grid;gap:4px}
 .dpPoint{font-size:9.7px;line-height:1.45;color:#40604E;font-weight:800}
 .dpPoint:before{content:'· ';color:#2C6047}
+.dpSheet .dpTheme{font-size:12.5px;margin-top:2px}
+.dpSheet .dpItem{margin-top:10px;padding:11px 12px}
+.dpSheet .dpItem .en{font-size:13.5px}
+.dpSheet .dpEx .en{font-size:12.2px}
+.dpSheet .dpTip{font-size:10.8px}
+.dpSheet .dpPoint{font-size:11px}
+.mqCard.daypat .e{color:#2C6047}
 
 /* ---- 🧭 오늘의 학습 순서 · 이서연 가이드 ---- */
 .guideCard{background:linear-gradient(168deg,#FFFCF5 0%,#FFF6E6 100%);border-color:rgba(222,138,43,.26);
