@@ -1068,6 +1068,10 @@ input,textarea,select{font-family:inherit;color:inherit}
 .rcRow .k{flex:0 0 60px;white-space:nowrap;letter-spacing:-.03em;line-height:12px;padding:2px 4px}
 .rcRow .k.nat{letter-spacing:-.02em}
 
+/* 무기 창고 안내문이 잘리지 않게 */
+#armory .amNote{flex-wrap:wrap;line-height:1.45;white-space:normal}
+@media (max-width:520px){ #armory .amNote{font-size:9px} }
+
 </style>
 </head>
 <body>
@@ -7854,7 +7858,7 @@ var TVE = window.TVE || {};
       '<span class="e">🧰</span><span class="t">무기 창고 <small>' + esc(k.emoji + ' ' + k.label) + ' · ' + k.chips.length + '개</small></span>' +
       '<span class="sp"></span><button class="amToggle" id="amToggle">펼치기 ›</button></div>' +
       '<div class="amChips">' + chips + '</div>' +
-      '<div class="amNote"><b>말은 계속</b> · 채점은 대화가 끝난 뒤 <b>리캡</b>에서 한 번에</div></div>';
+      '<div class="amNote"><span><b>말은 계속</b> · 채점은 대화가 끝난 뒤 <b>리캡</b>에서 한 번에</span></div></div>';
   }
   function bindArmory(sc, getInput) {
     var box = $('armory'); if (!box) return;
