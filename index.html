@@ -1036,6 +1036,34 @@ input,textarea,select{font-family:inherit;color:inherit}
 }
 .mode.p5{background:linear-gradient(160deg,#FBF1E4,#FFFDF8)}
 
+/* 모바일 대화 헤더 — 이름이 두 줄로 접히지 않게 */
+@media (max-width:520px){
+  .chatTop{gap:7px;padding:9px 12px}
+  .chatTop img{width:30px;height:30px}
+  .chatTop .tx .a{font-size:11px;gap:4px;white-space:nowrap;overflow:hidden}
+  .chatTop .tx .b{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chatTop .varChip{display:none}
+  .chatTop .live{font-size:8px;padding:2px 5px}
+  .cbtnMini{width:29px;height:29px;font-size:13px;border-radius:9px}
+  .chatTop .btn.sm{height:29px;padding:0 9px;font-size:10.5px}
+}
+
+/* 🎉 미션 달성 오버레이 — 시트가 열려 있어도 축하가 보이게 */
+#missionPop{position:fixed;left:50%;top:32%;transform:translate(-50%,-50%);z-index:95;
+  padding:20px 26px 18px;border-radius:22px;text-align:center;pointer-events:none;
+  background:linear-gradient(160deg,rgba(43,32,23,.96),rgba(24,32,26,.97));
+  border:1px solid rgba(242,180,92,.5);box-shadow:0 24px 60px rgba(20,12,6,.45);
+  animation:mpIn .45s cubic-bezier(.2,.9,.25,1) both}
+@keyframes mpIn{0%{opacity:0;transform:translate(-50%,-46%) scale(.86)}60%{transform:translate(-50%,-50%) scale(1.03)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#missionPop .mpEm{font-size:34px;line-height:1}
+#missionPop .mpT{margin-top:7px;font-size:17px;font-weight:900;color:#FFE9C4;letter-spacing:-.01em}
+#missionPop .mpS{margin-top:5px;font-size:11px;color:#D9CBB4}
+#missionPop .mpS b{color:#FFC978}
+#missionPop .mpD{margin-top:10px;display:flex;gap:7px;justify-content:center}
+#missionPop .mpD span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(242,180,92,.32);filter:grayscale(.6);opacity:.6}
+#missionPop .mpD span.on{background:rgba(242,180,92,.22);filter:none;opacity:1}
+
 </style>
 </head>
 <body>
@@ -3827,6 +3855,7 @@ var TCOACH = (function () {
       if (typeof TVS !== 'undefined' && TVS.S) { TVS.S.streak = D.streak; TVS.save(); }
     } catch (e) { }
   }
+  syncProfile();
 
   /* ---------------- ④ 스트릭 · 오늘의 3분 미션 ---------------- */
   function missionToday() {
@@ -3989,7 +4018,7 @@ var TCOACH = (function () {
     if (!point) {
       point = (turn.score != null && turn.score >= 78)
         ? '교정할 곳이 없었어요. 이 표현 그대로 써도 좋습니다.'
-        : '한 가지 정보를 더 붙이면 훨씬 자연스러워집니다. (이유·시간·장소)';
+        : '문법은 통했습니다. 이유나 구체적인 정보를 한 가지 더 붙이면 원어민처럼 들립니다.';
     }
     return { n: (i || 0) + 1, raw: raw, natural: natural, point: point, score: turn.score, fromModel: fromModel, ask: turn.ask || '' };
   }
@@ -4103,13 +4132,15 @@ var TCOACH = (function () {
     };
   }
   function reset() { D = blank(); D.lastDay = dstr(addDays(today(), -1)); save(); }
+  function clear() { try { localStorage.removeItem(KEY); } catch (e) { } D = blank(); }
 
   return {
     dstr: dstr, today: today, dayNo: dayNo, mission: mission, addStep: addStep, streak: streak,
     weekDots: weekDots, weakAdd: weakAdd, weakHit: weakHit, weakList: weakList, weakDue: weakDue,
     similarity: similarity, polish: polish, recap: recap, recapItem: recapItem, follow: follow,
     kit: kit, kitKey: kitKey, drillQueue: drillQueue, blocks: blocks, expected: expected,
-    checkWord: checkWord, tokens: tokens, countDrill: countDrill, summary: summary, reset: reset
+    checkWord: checkWord, tokens: tokens, countDrill: countDrill, summary: summary, reset: reset,
+    clear: clear, syncProfile: syncProfile
   };
 })();
 
@@ -7727,8 +7758,14 @@ var TVE = window.TVE || {};
     if ($('skMTxt')) $('skMTxt').textContent = m.doneCount + '/3';
     var dots = $('skDots');
     if (dots) {
-      dots.innerHTML = m.steps.map(function (st) {
-        return '<i class="' + (st.done ? 'on' : (st.n > 0 ? 'half' : '')) + '"></i>';
+      var p1 = Math.min(1, (m.steps[0].n || 0) / 3);
+      dots.innerHTML = m.steps.map(function (st, i) {
+        if (st.done) return '<i class="on"></i>';
+        if (i === 0 && p1 > 0) {
+          var pc = Math.round(p1 * 100);
+          return '<i style="background:linear-gradient(90deg,#E8A34A 0 ' + pc + '%,rgba(120,90,50,.16) ' + pc + '% 100%)"></i>';
+        }
+        return '<i></i>';
       }).join('');
     }
     var hud = $('streakHud');
@@ -7769,9 +7806,25 @@ var TVE = window.TVE || {};
       confettiBurst();
       try { if (window.TVE && TVE.cheer) TVE.cheer(CHEER_LINES); } catch (e) { }
       toast('🔥 오늘의 3분 미션 완료! ' + TCOACH.streak() + '일 연속 학습 중입니다', '🔥');
+      try { if (sheetRoot && sheetRoot.classList.contains('on')) showMissionPop(); } catch (e) { }
       try { renderSide(); } catch (e) { }
     }
     return r;
+  }
+  /* 시트가 열린 채로 미션을 달성했을 때 — 화면 위에 축하 카드를 잠깐 띄운다 */
+  function showMissionPop() {
+    try {
+      var old = $('missionPop'); if (old && old.parentNode) old.parentNode.removeChild(old);
+      var m = TCOACH.mission();
+      var box = document.createElement('div');
+      box.id = 'missionPop';
+      box.innerHTML = '<div class="mpEm">🎉</div>' +
+        '<div class="mpT">오늘의 3분 미션 완료!</div>' +
+        '<div class="mpS"><b>🔥 ' + TCOACH.streak() + '일 연속</b> · 스쿼드 6인이 축하 인사를 보냈어요</div>' +
+        '<div class="mpD">' + m.steps.map(function (s) { return '<span class="' + (s.done ? 'on' : '') + '">' + s.emoji + '</span>'; }).join('') + '</div>';
+      document.body.appendChild(box);
+      setTimeout(function () { try { if (box.parentNode) box.parentNode.removeChild(box); } catch (e) { } }, 2900);
+    } catch (e) { }
   }
   var CHEER_LINES = [
     '축하합니다 이투니님! 오늘 미션 완료! 🎉',
@@ -7850,7 +7903,7 @@ var TVE = window.TVE || {};
       ' · 대화를 끊지 않고 끝까지 이어 갔습니다. 아래에서 원어민 표현을 그대로 따라 말해 보세요.</div></div></div>' +
       '<div class="miniH">🗣️ 문장별 리캡<span class="sp"></span><span class="x">' + r.n + '문장</span></div>' +
       '<div class="rcList">' + r.items.map(recapItemHtml).join('') + '</div>' +
-      (r.best ? '<div class="note" style="margin-top:8px">가장 좋았던 문장: “' + esc(r.best.natural) + '” (' + r.best.score + '점)</div>' : '') +
+      (r.best && r.n > 1 ? '<div class="note" style="margin-top:8px">가장 좋았던 문장: “' + esc(r.best.natural) + '” (' + r.best.score + '점)</div>' : '') +
       (r.points.length ? '<div class="miniH">🎯 이번 세션 교정 포인트</div><div class="focusChips">' +
         r.points.map(function (p) { return '<span class="fchip">🔁 ' + esc(p) + '</span>'; }).join('') + '</div>' : '') +
       '<div class="note" style="margin-top:10px">[🔊 듣기] → [🎤 따라 말하기] 순서로 한 번씩만 해도 입에 붙습니다. 마이크가 없으면 소리 내어 3번 따라 해 보세요.</div>';
@@ -9348,6 +9401,7 @@ var TVE = window.TVE || {};
       var q0 = new URLSearchParams(location.search);
       if (q0.get('reset') === '1') {
         localStorage.removeItem('tve_state_v2');
+        try { localStorage.removeItem('tve_coach_v1'); } catch (e) { }
         location.replace(location.pathname);
         return;
       }
@@ -9355,6 +9409,7 @@ var TVE = window.TVE || {};
     renderSide();
     TVE.boot();
     renderHud();
+    try { TCOACH.syncProfile(); } catch (e) { }
     window.TVEOPEN = { room: openRoom, booth: openBooth, staff: openStaff, plan: openPlan, guide: openGuide,
       grammar: openGrammar, drill: function (k, id) { openDrill(k || 'say', id); },
       assemble: openAssemble, recap: openRecap, armory: armoryHtml, hud: renderHud, coach: (typeof TCOACH !== 'undefined' ? TCOACH : null),
