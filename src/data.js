@@ -16,8 +16,8 @@ var STAFF = [
     quote: '“주 1회, 제가 직접 이투니님의 한 주를 돌아봅니다.”',
     stats: [['경력', '20년'], ['담당', 'VIP 1:1']],
     todo: [
-      ['지난주 진단 리포트 검토', '완료 · 12/11'],
-      ['토요일 부스 난이도 조정', '오늘 14:00'],
+      ['지난주 진단 리포트 검토', '완료 · 12/12'],
+      ['일요일 주간 상담 아젠다 확정', '오늘 11:00'],
       ['이투니님 주간 피드백 반영', '상담 후 즉시']
     ]
   },
@@ -29,9 +29,9 @@ var STAFF = [
     quote: '“실제로 겪을 상황만 만듭니다. 나머지는 시간 낭비니까요.”',
     stats: [['제작 케이스', '48개'], ['이번 주', '3개']],
     todo: [
-      ['이자카야 ‘맥주 종류’ 대본 v3', '오늘 11:00'],
-      ['호텔 와이파이 트러블 케이스 검수', '오늘 15:00'],
-      ['공항 라운지 좌석 종류 반영', '완료']
+      ['료칸·온천 에티켓 대본 v1', '오늘 11:00'],
+      ['이자카야 예약 필요 여부 케이스 검수', '오늘 15:00'],
+      ['호텔 조식 포함 질문 반영', '완료']
     ]
   },
   {
@@ -43,7 +43,7 @@ var STAFF = [
     stats: [['튜터링', '9년'], ['오늘 세션', '2건']],
     todo: [
       ['오늘 부스 3곳 대본 최종 확인', '진행 중'],
-      ['밤 9시 전화 테스트 사전 리허설', '20:30'],
+      ['“I was wondering if ~” 발음 교정 카드', '완료'],
       ['취약 표현 3개 복습 카드', '완료']
     ]
   },
@@ -55,9 +55,9 @@ var STAFF = [
     quote: '“느낌이 아니라 숫자로 보여 드립니다.”',
     stats: [['분석 문장', '1,284'], ['주간 리포트', '6주']],
     todo: [
-      ['12/12 주말 레벨 진단 채점', '테스트 후'],
-      ['종류 묻기 패턴 추적', '진행 중'],
-      ['주간 성장 곡선 업데이트', '금요일']
+      ['12/13 주말 레벨 진단 채점', '테스트 후'],
+      ['간접 질문·규칙 확인 패턴 추적', '진행 중'],
+      ['주간 성장 곡선 업데이트', '일요일 상담 후']
     ]
   },
   {
@@ -66,11 +66,11 @@ var STAFF = [
     tag: '밤 9시 전화 테스트 · 주제 세팅 · 사후 피드백',
     bio: '매일 밤 9시, 다니와의 전화 스피킹 테스트를 준비합니다. 그날 배운 패턴이 실제 통화에서 나오는지 확인합니다.',
     quote: '“전화는 도망갈 곳이 없어서 제일 좋습니다.”',
-    stats: [['전화 테스트', '38회'], ['오늘 주제', '맥주·좌석 종류']],
+    stats: [['전화 테스트', '38회'], ['오늘 주제', '조식 포함·예약 필요']],
     todo: [
       ['21:00 전화 테스트 주제 발송', '예약됨'],
       ['어제 통화 피드백 정리', '완료'],
-      ['주말 통화 스크립트 준비', '17:00']
+      ['일요일 통화 스크립트 준비', '17:00']
     ]
   },
   {
@@ -83,8 +83,8 @@ var STAFF = [
     quote: '“오늘 순서는 제가 정리해 둘게요. 이투니님은 1단계만 누르세요.”',
     stats: [['담당 VIP', '1명'], ['안내 단계', '3단계']],
     todo: [
-      ['토요일 학습 순서 3단계 갱신', '07:30 완료'],
-      ['레벨 체크 후 이자카야 부스 배정', '레벨 체크 직후'],
+      ['일요일 학습 순서 3단계 갱신', '07:30 완료'],
+      ['레벨 체크 후 호텔 부스 배정', '레벨 체크 직후'],
       ['주간 상담 아젠다 원장님께 전달', '완료']
     ]
   }
@@ -127,39 +127,39 @@ var TRIP = {
   }
 };
 
-/* ---------- 🌅 오늘의 브리핑 (2026-12-12 토 · Day 16 · 삿포로 D-13) ----------
-   아침 영어 패턴 2개와 토요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
+/* ---------- 🌅 오늘의 브리핑 (2026-12-13 일 · Day 17 · 삿포로 D-12) ----------
+   아침 영어 패턴 2개와 일요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
    날짜 로테이션 대신 지정 부스를 쓰고, 다른 날에는 기존 로테이션이 그대로 돈다. */
 var DAILY = {
-  date: '2026-12-12', weekday: '토', dayNo: 16, tripLabel: 'D-13',
-  theme: '주말 삿포로 리허설 — 종류 묻고, 애먹는 순간 말하기',
-  note: '토요일은 10분만. 이자카야에서 맥주 종류를 묻고, 호텔에서 와이파이가 안 될 때 도움을 청하는 두 장면을 또렷하게.',
+  date: '2026-12-13', weekday: '일', dayNo: 17, tripLabel: 'D-12',
+  theme: '일요일 조용한 실전 — 한 겹 부드럽게 묻고, 해야 할 일 확인하기',
+  note: '일요일은 10분만. 호텔에서 “I was wondering if breakfast is included.”, 료칸에서 “Do I need to take off my shoes here?” 두 장면을 또렷하게.',
   patterns: [
-    { n: 1, en: 'What kind of ~ do you have?', ko: '어떤 종류의 ~가 있나요?',
+    { n: 1, en: 'I was wondering if ~', ko: '혹시 ~인지 궁금해서요 / ~할 수 있을지 해서요',
       ex: [
-        { en: 'What kind of beer do you have?', ko: '어떤 맥주가 있나요?' },
-        { en: 'What kind of seats do you have left?', ko: '남은 좌석은 어떤 종류가 있나요?' }
+        { en: 'I was wondering if we could get a quiet room.', ko: '혹시 조용한 방으로 받을 수 있을까요?' },
+        { en: 'I was wondering if breakfast is included.', ko: '혹시 조식이 포함되어 있나요?' }
       ],
-      tip: '종류를 물을 때는 셀 수 있는 명사를 복수로(beers, seats). 대답은 “We have three kinds — draft, bottled, and local craft.”처럼 나열해 옵니다.' },
-    { n: 2, en: 'I’m having trouble ~ing', ko: '~하는 게 잘 안 돼요 / ~에 애를 먹고 있어요',
+      tip: '궁금한 것을 곧바로 묻지 않고 한 겹 부드럽게 감싸는 표현입니다. if 뒤에는 평서문 어순(주어 + 동사)을 씁니다. “if breakfast is included”(○) / “if is breakfast included”(×)' },
+    { n: 2, en: 'Do I need to ~?', ko: '제가 ~해야 하나요?',
       ex: [
-        { en: 'I’m having trouble connecting to the Wi-Fi.', ko: '와이파이 연결이 잘 안 돼요.' },
-        { en: 'I’m having trouble using this ticket machine.', ko: '발권기 사용이 잘 안 돼요.' }
+        { en: 'Do I need to book a table in advance?', ko: '예약을 미리 해야 하나요?' },
+        { en: 'Do I need to take off my shoes here?', ko: '여기서 신발을 벗어야 하나요?' }
       ],
-      tip: 'I can’t ~보다 부드럽고 상대가 바로 도와주기 쉬운 표현입니다. trouble 뒤에는 동명사(~ing), 끝에 문제 대상을 붙이면 해결이 빨라집니다.' }
+      tip: '규칙·준비물을 확인할 때 가장 빠른 틀입니다. need to 뒤에는 동사원형, 대답은 “Yes, you do.” / “No, you don’t — you’re fine.”처럼 짧게 옵니다.' }
   ],
   points: [
-    '두 패턴이 “물어보기 → 도움받기” 한 흐름이라 오늘 부스 1·2·3번에서 연달아 나옵니다.',
-    '종류를 물은 뒤에는 꼭 하나를 골라 다시 말해 보세요. “I’ll take the local craft beer, please.”까지 해야 주문이 끝납니다.'
+    '두 패턴 모두 “상대가 정해 둔 규칙을 먼저 확인하는” 질문이라 오늘 호텔·이자카야·료칸 세 곳에서 그대로 나옵니다.',
+    'I was wondering if ~로 물은 뒤 꼭 대답을 받아 적으세요. “Breakfast is included until 10.”처럼 숫자가 나오면 그 자리에서 한 번 따라 말합니다.'
   ],
   plan: {
-    '2026-12-12': {
-      theme: '주말 삿포로 리허설',
-      booths: ['izakaya', 'airport', 'hotel'],
+    '2026-12-13': {
+      theme: '일요일 조용한 실전 — 묻고 확인하기',
+      booths: ['hotel', 'izakaya', 'onsen'],
       why: {
-        izakaya: '맥주·사케 종류 묻기 — What kind of beer do you have?',
-        airport: '남은 좌석 종류 확인 — What kind of seats do you have left?',
-        hotel: '와이파이 트러블 — I’m having trouble connecting to the Wi-Fi.'
+        hotel: '조식 포함·조용한 방 — I was wondering if breakfast is included.',
+        izakaya: '예약 필요 여부 — Do I need to book a table in advance?',
+        onsen: '신발·유카타 예절 — Do I need to take off my shoes here?'
       }
     }
   }
@@ -180,13 +180,18 @@ var PHRASE_KITS = {
   ] },
   hotel: { label: '호텔 · 체크인', emoji: '🏨', chips: [
     { en: 'I’d like to check in, please.', ko: '체크인하고 싶습니다.' },
-    { en: 'What time is breakfast served?', ko: '조식은 몇 시인가요?' },
-    { en: 'I’m having trouble connecting to the Wi-Fi.', ko: '와이파이 연결이 잘 안 돼요.' }
+    { en: 'I was wondering if breakfast is included.', ko: '혹시 조식이 포함되어 있나요?' },
+    { en: 'I was wondering if we could get a quiet room.', ko: '혹시 조용한 방으로 받을 수 있을까요?' }
   ] },
   izakaya: { label: '이자카야 · 식당', emoji: '🍶', chips: [
+    { en: 'Do I need to book a table in advance?', ko: '예약을 미리 해야 하나요?' },
     { en: 'What kind of beer do you have?', ko: '어떤 맥주가 있나요?' },
-    { en: 'What would you recommend with this sake?', ko: '이 사케에 뭐가 어울릴까요?' },
-    { en: 'I’m having trouble reading the menu. Could you help me?', ko: '메뉴 읽는 게 잘 안 돼요. 도와주시겠어요?' }
+    { en: 'What would you recommend with this sake?', ko: '이 사케에 뭐가 어울릴까요?' }
+  ] },
+  onsen: { label: '료칸 · 온천', emoji: '♨️', chips: [
+    { en: 'Do I need to take off my shoes here?', ko: '여기서 신발을 벗어야 하나요?' },
+    { en: 'What time is the outdoor bath open until?', ko: '노천탕은 몇 시까지 이용할 수 있나요?' },
+    { en: 'I have a small tattoo — is that allowed in the bath?', ko: '작은 타투가 있는데, 탕에 들어가도 되나요?' }
   ] },
   food: { label: '식당 · 카페', emoji: '🍽️', chips: [
     { en: 'Do you have a table for two?', ko: '두 명 자리 있나요?' },
@@ -259,7 +264,15 @@ var DRILL_SENTENCES = [
   { id: 'beerkind', sc: 'izakaya', tag: '질문', ko: '어떤 맥주가 있나요?',
     en: 'What kind of beer do you have?', hint: '종류를 물을 때는 What kind of + 복수 명사 + do you have?입니다.' },
   { id: 'wifi', sc: 'hotel', tag: '요청', ko: '와이파이 연결이 잘 안 돼요.',
-    en: 'I’m having trouble connecting to the Wi-Fi.', hint: 'have trouble + 동명사(~ing)로 “~하는 게 잘 안 된다”를 말합니다.' }
+    en: 'I’m having trouble connecting to the Wi-Fi.', hint: 'have trouble + 동명사(~ing)로 “~하는 게 잘 안 된다”를 말합니다.' },
+  { id: 'quietroom', sc: 'hotel', tag: '질문', ko: '혹시 조용한 방으로 받을 수 있을까요?',
+    en: 'I was wondering if we could get a quiet room.', hint: 'I was wondering if + 주어 + could + 동사원형. 곧바로 묻지 않고 한 겹 감싸는 표현입니다.' },
+  { id: 'included', sc: 'hotel', tag: '질문', ko: '혹시 조식이 포함되어 있나요?',
+    en: 'I was wondering if breakfast is included.', hint: 'if 뒤에는 평서문 어순(주어 + be동사 + p.p.). is included처럼 수동태로 씁니다.' },
+  { id: 'advance', sc: 'izakaya', tag: '질문', ko: '예약을 미리 해야 하나요?',
+    en: 'Do I need to book a table in advance?', hint: '해야 할 일을 확인할 때 Do I need to + 동사원형. in advance = 미리.' },
+  { id: 'shoes', sc: 'onsen', tag: '질문', ko: '여기서 신발을 벗어야 하나요?',
+    en: 'Do I need to take off my shoes here?', hint: 'take off = 벗다. Do I need to 뒤에는 동사원형이 옵니다.' }
 ];
 
 /* ---------- scenario pool : 4 days x 3 ---------- */
@@ -350,9 +363,10 @@ var SCENARIOS = [
     level: 'B1+', minutes: 8,
     blurb: '삿포로 호텔 프런트. 예약 확인, 조식 시간, 늦은 체크아웃까지 한 번에 해결하는 상황.',
     patterns: [
-      { en: 'I’m having trouble connecting to the Wi-Fi. Could you help me?', ko: '와이파이 연결이 잘 안 돼요. 도와주시겠어요?' },
       { en: 'I have a reservation under the name Lee. I’d like to check in, please.', ko: '이(李) 이름으로 예약했는데 체크인하고 싶습니다.' },
-      { en: 'Would it be possible to get a late check-out at two?', ko: '2시 늦은 체크아웃이 가능할까요?' }
+      { en: 'I was wondering if breakfast is included.', ko: '혹시 조식이 포함되어 있나요?' },
+      { en: 'I was wondering if we could get a quiet room.', ko: '혹시 조용한 방으로 받을 수 있을까요?' },
+      { en: 'I’m having trouble connecting to the Wi-Fi. Could you help me?', ko: '와이파이 연결이 잘 안 돼요. 도와주시겠어요?' }
     ],
     qa: [
       ['May I have your name and booking number?', 'It’s under LEE, booking number 48-2210.'],
@@ -455,8 +469,9 @@ var SCENARIOS = [
     level: 'B1+', minutes: 8,
     blurb: '삿포로 골목 이자카야. 자리 요청, 추천 안주, 건배 표현까지 여행 밤의 필수 회화.',
     patterns: [
-      { en: 'What kind of beer do you have?', ko: '어떤 맥주가 있나요?' },
+      { en: 'Do I need to book a table in advance?', ko: '예약을 미리 해야 하나요?' },
       { en: 'Two of us — do you have seats at the counter?', ko: '두 명인데, 카운터 자리 있나요?' },
+      { en: 'What kind of beer do you have?', ko: '어떤 맥주가 있나요?' },
       { en: 'What would you recommend with this sake?', ko: '이 사케에 뭐가 잘 어울릴까요?' }
     ],
     qa: [
@@ -534,6 +549,7 @@ var SCENARIOS = [
     level: 'B1+', minutes: 8,
     blurb: '료칸 도착. 유카타·온천 이용 시간·타투 규정·식사 시간을 확인하는 상황.',
     patterns: [
+      { en: 'Do I need to take off my shoes here?', ko: '여기서 신발을 벗어야 하나요?' },
       { en: 'What time is the outdoor bath open until?', ko: '노천탕은 몇 시까지 이용할 수 있나요?' },
       { en: 'I have a small tattoo — is that allowed in the bath?', ko: '작은 타투가 있는데, 탕에 들어가도 되나요?' }
     ],
@@ -743,11 +759,11 @@ var TALK_GROUPS = [
     ids: ['principal', 'scenario'],
     spots: [[14.2, 9.6], [17.4, 10.8]],
     lines: [
-      ['principal', '유진 씨, 오늘 토요일 부스는 이자카야·라운지·호텔로 갑시다. 여행 D-13이에요!'],
-      ['scenario', '네 원장님. 이자카야에 “What kind of beer do you have?”를 첫 줄로 넣었습니다 ㅎㅎ'],
-      ['principal', '좋아요. 라운지에서는 “What kind of seats do you have left?”로 좌석 종류를 묻게 하죠.'],
-      ['scenario', '호텔에는 와이파이 장면을 넣었어요. “I’m having trouble connecting to the Wi-Fi.”'],
-      ['principal', '묻고 → 도움받는 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
+      ['principal', '유진 씨, 오늘 일요일 부스는 호텔·이자카야·료칸으로 갑시다. 여행 D-12예요!'],
+      ['scenario', '네 원장님. 호텔에 “I was wondering if breakfast is included.”를 첫 줄로 넣었습니다 ㅎㅎ'],
+      ['principal', '좋아요. 이자카야에서는 “Do I need to book a table in advance?”로 예약 필요 여부를 묻게 하죠.'],
+      ['scenario', '료칸에는 신발 장면을 넣었어요. “Do I need to take off my shoes here?”'],
+      ['principal', '한 겹 부드럽게 묻고 → 규칙을 확인하는 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
     ]
   },
   {
@@ -755,9 +771,9 @@ var TALK_GROUPS = [
     ids: ['tutor', 'phone'],
     spots: [[27.3, 21.5], [30.4, 21.5]],
     lines: [
-      ['tutor', '시우 님, 오늘 밤 전화는 “What kind of ~ do you have?”로 시작해 볼까요?'],
-      ['phone', '좋아요! 이자카야 맥주 종류 묻는 걸로 10분 맞춰 가시죠!'],
-      ['tutor', '중간에 “I’m having trouble ~ing”도 한 번 꺼내 보게 해요.'],
+      ['tutor', '시우 님, 오늘 밤 전화는 “I was wondering if ~”로 시작해 볼까요?'],
+      ['phone', '좋아요! 호텔 조식 포함 여부를 묻는 걸로 10분 맞춰 가시죠!'],
+      ['tutor', '중간에 “Do I need to ~?”도 한 번 꺼내 보게 해요.'],
       ['phone', 'ㅋㅋ 그거 좋네요. 통화 끝나고 피드백 카드 바로 돌릴게요.'],
       ['tutor', '커피값은 제가 내죠. 대신 대본은 시우 님이 정리요.']
     ]
@@ -768,8 +784,8 @@ var TALK_GROUPS = [
     spots: [[3.2, 23.6], [6.4, 23.6]],
     lines: [
       ['analyst', '실장님, 이투니님 최근 6회 평균 74점까지 올라오셨어요!'],
-      ['concierge', '오, 이번 주 상담 때 원장님께 바로 말씀드려야겠네요!'],
-      ['analyst', '“I’m having trouble ~ing”처럼 긴 문장도 이제 끝까지 말하십니다.'],
+      ['concierge', '오, 오늘 일요일 주간 상담 때 원장님께 바로 말씀드려야겠네요!'],
+      ['analyst', '“I was wondering if breakfast is included.”처럼 한 겹 감싸 묻는 문장도 이제 끝까지 말하십니다.'],
       ['concierge', '네, 상담 아젠다 맨 위로 올려 둘게요.']
     ]
   },
@@ -778,11 +794,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'phone'],
     spots: [[26.8, 21.9], [30.6, 21.9], [28.7, 24.5]],
     lines: [
-      ['phone', '커피 한 잔 하실래요? 오늘 원두 바뀌었어요.'],
-      ['tutor', '플랫화이트요. 아, 오늘 “What kind of beer” 패턴은 이자카야에서 꼭 나오게 해 주세요.'],
+      ['phone', '커피 한 잔 하실래요? 일요일이라 원두 바뀌었어요.'],
+      ['tutor', '플랫화이트요. 아, 오늘 “I was wondering if ~” 패턴은 호텔에서 꼭 나오게 해 주세요.'],
       ['scenario', '저는 아이스 아메리카노. 대본 쓰다 보면 잠이 와서요 ㅋㅋ'],
-      ['phone', '그럼 통화 끝나고 여기서 5분 리뷰하죠.'],
-      ['tutor', '좋아요. “having trouble ~ing”이 실제 대화에서 나오는지 체크해요.'],
+      ['phone', '그럼 상담 끝나고 여기서 5분 리뷰하죠.'],
+      ['tutor', '좋아요. “Do I need to ~?”가 실제 대화에서 나오는지 체크해요.'],
       ['scenario', '제가 실시간으로 받아 적을게요 ㅋㅋ']
     ]
   },
@@ -792,9 +808,9 @@ var TALK_GROUPS = [
     spots: [[14.8, 17.3], [17.8, 17.3]],
     lines: [
       ['tutor', '부스 3번 마이크 게인이 좀 낮은 것 같아요.'],
-      ['scenario', '호텔 와이파이 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
-      ['tutor', '네, 토요일 오전 세션 전에 한 번만 봐 주세요.'],
-      ['scenario', '그리고 라운지 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
+      ['scenario', '료칸 신발 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
+      ['tutor', '네, 일요일 오전 세션 전에 한 번만 봐 주세요.'],
+      ['scenario', '그리고 료칸 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
     ]
   },
   {
@@ -802,9 +818,9 @@ var TALK_GROUPS = [
     ids: ['principal', 'concierge'],
     spots: [[27.3, 5.9], [30.5, 5.9]],
     lines: [
-      ['concierge', '원장님, 이번 주 상담 아젠다 정리했습니다.'],
-      ['principal', '고마워요. “I’m having trouble ~ing”으로 길게 말하는 흐름부터 보고 싶네요.'],
-      ['concierge', '첫 항목으로 올리고, 삿포로 D-13 케이스는 두 번째로 뒀습니다.'],
+      ['concierge', '원장님, 오늘 일요일 주간 상담 아젠다 정리했습니다.'],
+      ['principal', '고마워요. “I was wondering if ~”로 길게 말하는 흐름부터 보고 싶네요.'],
+      ['concierge', '첫 항목으로 올리고, 삿포로 D-12 케이스는 두 번째로 뒀습니다.'],
       ['principal', '좋아요. 여행 전에 자신감을 갖는 게 목표니까요.']
     ]
   },
@@ -813,11 +829,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'analyst'],
     spots: [[17.9, 9.2], [21.4, 9.3], [19.4, 12.5]],
     lines: [
-      ['scenario', '이자카야 대본 v3 다듬었는데, 한번 봐 주실래요?'],
-      ['tutor', '네. “What kind of beer do you have?” 뒤에 “I’ll take the local craft.”까지 붙였네요. 좋아요.'],
-      ['analyst', '지난주 테스트에서 종류를 묻는 질문이 약했어요. 오늘 꼭 반영하죠.'],
-      ['scenario', '그럼 오늘 부스 1번에 먼저 넣을게요.'],
-      ['tutor', '좋아요, 그리고 “Two of us — counter seats?”도 같이요.']
+      ['scenario', '이자카야 예약 케이스 다듬었는데, 한번 봐 주실래요?'],
+      ['tutor', '네. “Do I need to book a table in advance?” 뒤에 “Then two counter seats, please.”까지 붙였네요. 좋아요.'],
+      ['analyst', '지난주 테스트에서 간접 질문이 약했어요. 오늘 꼭 반영하죠.'],
+      ['scenario', '그럼 오늘 부스 2번에 먼저 넣을게요.'],
+      ['tutor', '좋아요, 그리고 “I was wondering if we could get a quiet room.”도 같이요.']
     ]
   },
   {
@@ -827,19 +843,19 @@ var TALK_GROUPS = [
     lines: [
       ['principal', '도현 씨, 이번 주 곡선 한번 보여 줄래요?'],
       ['analyst', '네, 최근 6회 평균 74점이고 상승폭은 +9점입니다.'],
-      ['principal', 'B2-까지 1점이네요. 토요일 부스 난이도를 조금 올립시다.'],
-      ['analyst', '이자카야·호텔 케이스는 이미 B1+로 올려 뒀습니다.']
+      ['principal', 'B2-까지 1점이네요. 일요일 부스 난이도를 조금 올립시다.'],
+      ['analyst', '호텔·료칸 케이스는 이미 B1+로 올려 뒀습니다.']
     ]
   }
 ];
 
 /* 혼자 자리에서 일어나 오피스 곳곳을 도는 동선 */
 var SOLO_TRIPS = [
-  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: 'D-13. 토요일은 두 패턴만 확실히 가져가자.' },
-  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '이자카야 3번 줄, “What kind of beer”로 바꿨어.' },
+  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: 'D-12. 일요일은 두 패턴만 확실히 가져가자.' },
+  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '료칸 신발 줄, “Do I need to take off my shoes?”로 바꿨어.' },
   { id: 'tutor', spot: [23.0, 18.55], place: '🎙️ 부스 3번 앞', dur: 9, say: '마이크 게인 확인하고 올게요.' },
-  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '종류를 묻는 질문이 또 걸렸네. 오늘 부스에서 잡자.' },
-  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 맥주 종류부터. 또박또박 열 번.' },
+  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '간접 질문이 또 걸렸네. 오늘 부스에서 잡자.' },
+  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 조식 포함부터. 또박또박 열 번.' },
   { id: 'concierge', spot: [15.4, 3.4], place: '🛎️ 입구 로비', dur: 9, say: '이투니님 오시면 오늘 부스 3곳부터 안내해야지.' }
 ];
 
@@ -870,9 +886,9 @@ var VIP_SOCIAL = [
     vipSpot: [29.2, 23.4], staffSpot: [29.2, 21.7],
     lines: [
       ['vip', 'Emma, 커피 한 잔 하고 오늘 부스 가죠!'],
-      ['tutor', 'Perfect! 오늘은 “What kind of beer do you have?”부터 시작해요.'],
-      ['vip', '좋아요. 막히면 “I’m having trouble ~ing”으로 도움을 청할게요.'],
-      ['tutor', 'That’s the spirit. 이자카야에서 그대로 써 먹으면 됩니다.'],
+      ['tutor', 'Perfect! 오늘은 “I was wondering if breakfast is included.”부터 시작해요.'],
+      ['vip', '좋아요. 막히면 “Do I need to ~?”로 규칙을 확인할게요.'],
+      ['tutor', 'That’s the spirit. 호텔·이자카야·료칸에서 그대로 써 먹으면 됩니다.'],
       ['vip', '커피값은 제가 낼게요 ㅎㅎ'],
       ['tutor', 'Deal. 오늘 패턴 두 개만 확실히 가져가요.']
     ]
@@ -882,10 +898,10 @@ var VIP_SOCIAL = [
     vipSpot: [14.6, 10.0], staffSpot: [16.2, 10.0],
     lines: [
       ['vip', '이서연 실장님, 오늘 추천 부스 뭐예요?'],
-      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 이자카야예요. D-13이라 실전만 골랐어요.'],
-      ['vip', '맥주 종류 묻는 거죠? 여행에서 진짜 쓸 것 같아요.'],
-      ['concierge', '네, 라운지에서 좌석 종류, 호텔에서 와이파이 트러블까지 이어집니다.'],
-      ['vip', '토요일인데 10분씩만 해도 되죠?'],
+      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 호텔이에요. D-12라 실전만 골랐어요.'],
+      ['vip', '조식 포함 여부 묻는 거죠? 여행에서 진짜 쓸 것 같아요.'],
+      ['concierge', '네, 이자카야 예약 필요 여부, 료칸 신발 예절까지 이어집니다.'],
+      ['vip', '일요일인데 10분씩만 해도 되죠?'],
       ['concierge', '1단계만 누르시면 나머지는 제가 옆에서 안내할게요.']
     ]
   },
@@ -893,10 +909,10 @@ var VIP_SOCIAL = [
     id: 'james-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'principal',
     vipSpot: [19.2, 9.4], staffSpot: [17.6, 10.2],
     lines: [
-      ['vip', '원장님, 이번 주 상담 때 B2- 이야기 해 주세요.'],
+      ['vip', '원장님, 오늘 주간 상담 때 B2- 이야기 해 주세요.'],
       ['principal', '물론이죠. 도현 씨 곡선 보니 1점만 더 오르면 B2-예요.'],
-      ['vip', '여행 13일 남았는데, 그 얘기 들으면 자신감 생길 것 같아요.'],
-      ['principal', '그럼 이번 주는 이자카야·라운지·호텔 케이스로만 갑시다.'],
+      ['vip', '여행 12일 남았는데, 그 얘기 들으면 자신감 생길 것 같아요.'],
+      ['principal', '그럼 이번 주는 호텔·이자카야·료칸 케이스로만 갑시다.'],
       ['vip', '좋아요. 무리하지 않고 매일 10분씩 할게요.'],
       ['principal', '그게 제일 빠른 길입니다.']
     ]
@@ -905,10 +921,10 @@ var VIP_SOCIAL = [
     id: 'yuna-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'scenario',
     vipSpot: [12.6, 10.6], staffSpot: [13.4, 12.0],
     lines: [
-      ['vip', '유진 님, 이자카야 대본 잘 봤어요.'],
-      ['scenario', '감사해요! “What kind of beer do you have?”를 첫 줄로 넣었어요.'],
+      ['vip', '유진 님, 료칸 대본 잘 봤어요.'],
+      ['scenario', '감사해요! “Do I need to take off my shoes here?”를 첫 줄로 넣었어요.'],
       ['vip', '이번 여행에서 진짜 써먹을 것 같아요 ㅎㅎ'],
-      ['scenario', '라운지 좌석 종류, 호텔 와이파이까지 같은 난이도로 맞춰 뒀습니다.'],
+      ['scenario', '호텔 조식 포함, 이자카야 예약 필요 여부까지 같은 난이도로 맞춰 뒀습니다.'],
       ['vip', '좋아요, 욕심내지 말고 하루 한 케이스만요.'],
       ['scenario', '그게 제일 오래 남더라고요.']
     ]
@@ -919,10 +935,10 @@ var VIP_SOCIAL = [
     lines: [
       ['vip', '도현 님, 요즘 제 레벨 곡선 어때요?'],
       ['analyst', '최근 6회 평균 74점, 상승폭 +9점입니다. B2-까지 1점이에요.'],
-      ['vip', '오, 커피 맛이 좋아서 그런가요 ㅋㅋ'],
+      ['vip', '오, 일요일 커피 맛이 좋아서 그런가요 ㅋㅋ'],
       ['analyst', 'ㅋㅋ 그럼 오늘도 한 잔 더 하시죠. 저는 숫자로 증명할게요.'],
-      ['vip', '종류를 묻는 질문만 매끄러워지면 되죠?'],
-      ['analyst', '네, “What kind of ~”와 “having trouble ~ing”만 잡으면 바로 올라갑니다.']
+      ['vip', '간접 질문만 매끄러워지면 되죠?'],
+      ['analyst', '네, “I was wondering if ~”와 “Do I need to ~?”만 잡으면 바로 올라갑니다.']
     ]
   },
   {
@@ -930,7 +946,7 @@ var VIP_SOCIAL = [
     vipSpot: [28.4, 23.4], staffSpot: [28.4, 21.8],
     lines: [
       ['vip', '시우 님, 오늘 밤 전화 테스트 준비됐죠?'],
-      ['phone', '네! 오늘 주제는 이자카야 맥주 종류예요. 천천히 또박또박 10분이면 돼요.'],
+      ['phone', '네! 오늘 주제는 호텔 조식 포함 여부예요. 천천히 또박또박 10분이면 돼요.'],
       ['vip', '못 알아들으면 한국어로 풀어 달라고 해도 되죠?'],
       ['phone', '물론이죠. 그 한마디가 오히려 실전에 도움이 돼요.'],
       ['vip', '좋아요. 커피 한 잔 하고 저녁에 통화해요.'],
@@ -942,14 +958,14 @@ var VIP_SOCIAL = [
 /* ---------- 이서연 실장의 '오늘의 학습 순서' 3단계 ---------- */
 var GUIDE_STEPS = [
   { id: 'test', n: 1, emoji: '📊', title: '오늘의 레벨 체크', short: '레벨 체크', sub: '일일 레벨 테스트 · 3문제 약 3분' },
-  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 토요일 이자카야' },
+  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 일요일 호텔' },
   { id: 'extend', n: 3, emoji: '🗣️', title: '실전 확장', short: '실전 확장', sub: '라운지·호텔 케이스 또는 프리토킹 전화' }
 ];
 
 /* 이서연 실장이 이투니님 옆에서 띄우는 가이드 말풍선 */
 var GUIDE_NUDGES = [
-  '이투니님, 오늘은 “What kind of beer do you have?”부터 가실까요?',
-  '오늘 순서는 ① 레벨 체크 ② 이자카야 부스 1곳이에요. 제가 옆에 있을게요.',
-  '부스 들어가실 때 저 불러 주세요. 와이파이 트러블 장면까지 세팅해 둘게요.',
-  '여행 D-13이에요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
+  '이투니님, 오늘은 “I was wondering if breakfast is included.”부터 가실까요?',
+  '오늘 순서는 ① 레벨 체크 ② 호텔 부스 1곳이에요. 제가 옆에 있을게요.',
+  '부스 들어가실 때 저 불러 주세요. 료칸 신발 에티켓 장면까지 세팅해 둘게요.',
+  '여행 D-12예요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
 ];
