@@ -623,7 +623,7 @@ input,textarea,select{font-family:inherit;color:inherit}
 .prOpt .ef{margin-top:8px;font-size:10.6px;font-weight:800;color:#8A5A2B}
 @media (max-width:900px){ .prOpts{grid-template-columns:1fr} }
 
-/* ---- 🌅 오늘의 아침 패턴 (Day 17 → 오늘 부스 연계) ---- */
+/* ---- 🌅 오늘의 아침 패턴 (Day 18 → 오늘 부스 연계) ---- */
 .dayPatCard{background:linear-gradient(168deg,#FBFDFB 0%,#F1F7F2 100%);border-color:rgba(44,96,71,.20);
   box-shadow:0 3px 14px rgba(44,96,71,.07)}
 .dayPatCard .sec-h{color:#2C6047}

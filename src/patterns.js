@@ -8,8 +8,10 @@ var TPAT = (function () {
 
   /* id · tag · 화면에 보이는 틀(label) · 뜻(ko) · 판별식(re) · 한 줄 팁(tip) · 예문(ex) */
   var CATALOG = [
-    { id: 'could_you', tag: '요청', label: 'Could you ~?', ko: '~해 주시겠어요?', re: /\bcould you\b/i,
+    { id: 'could_you', tag: '요청', label: 'Could you ~?', ko: '~해 주시겠어요?', re: /\bcould you\b/i, skipIf: ['could_you_show'],
       tip: 'Could you + 동사원형. 낯선 사람에게 가장 무난한 부탁입니다.', ex: 'Could you tell me where gate 24 is?' },
+    { id: 'could_you_show', tag: '요청', label: 'Could you show me ~?', ko: '~ 좀 보여 주실 수 있나요?', re: /\bcould you show me\b/i,
+      tip: 'show + 사람 + 물건 순서입니다. Could you show me the menu / on the map처럼 보여 줄 것을 그대로 붙입니다.', ex: 'Could you show me the menu with pictures?' },
     { id: 'could_i', tag: '요청', label: 'Could I ~?', ko: '제가 ~해도 될까요?', re: /\bcould (i|we)\b/i,
       tip: 'Could I get / Could I have ~? 로 물건·자리를 요청할 때 자주 씁니다.', ex: 'Could I get a medium iced Americano?' },
     { id: 'would_you_mind', tag: '요청', label: 'Would you mind ~ing?', ko: '~해 주시겠어요? (한 단계 더 공손)', re: /\bwould you mind\b/i,
@@ -86,6 +88,8 @@ var TPAT = (function () {
       tip: 'for 뒤에는 명사나 동명사가 옵니다.', ex: 'Thank you for your help.' },
     { id: 'sorry_to', tag: '표현', label: 'Sorry to ~ / Sorry for ~', ko: '~해서 죄송합니다', re: /\bsorry (to|for|about)\b/i,
       tip: 'Sorry to interrupt 처럼 to + 동사원형.', ex: 'Sorry to bother you.' },
+    { id: 'im_just', tag: '표현', label: 'I’m just ~ing', ko: '그냥 ~하는 중이에요', re: /\bi(?:'|’)?m just\s+\w+ing\b/i,
+      tip: '권유를 정중하게 끊는 표현입니다. I’m just + 동명사(~ing) 뒤에 thank you를 붙이면 부드럽습니다.', ex: 'I’m just looking around, thank you.' },
     { id: 'having_trouble', tag: '표현', label: 'I’m having trouble ~ing', ko: '~하는 게 잘 안 돼요', re: /\bhaving (trouble|difficulty|a hard time)\b/i,
       tip: 'have trouble + 동명사(~ing). I can’t ~보다 부드럽고 상대가 바로 도와주기 쉬운 표현입니다.', ex: 'I’m having trouble connecting to the Wi-Fi.' },
     { id: 'by_the_way', tag: '표현', label: 'by the way', ko: '그런데 (화제 전환)', re: /\bby the way\b/i,
