@@ -132,6 +132,7 @@ var TRIP = {
    날짜 로테이션 대신 지정 부스를 쓰고, 다른 날에는 기존 로테이션이 그대로 돈다. */
 var DAILY = {
   date: '2026-12-14', weekday: '월', dayNo: 18, tripLabel: 'D-11',
+  tripChip: '면세점·카페·택시 실전',
   theme: '월요일 짧은 실전 — 가볍게 선 긋고, 필요한 것만 보여 달라고 하기',
   note: '월요일은 10분만. 가게에서 “I’m just looking around, thank you.”, 카페에서 “Could you show me the menu with pictures?” 두 장면을 또렷하게.',
   patterns: [
