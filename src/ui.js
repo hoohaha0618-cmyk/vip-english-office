@@ -1165,7 +1165,8 @@
     var chip = $('skTrip');
     if (chip) {
       chip.style.display = tr.active ? '' : 'none';
-      chip.innerHTML = '❄️ ' + tr.city + ' 여행 ' + tr.label + ' · 입국심사·호텔·이자카야 실전';
+      chip.innerHTML = '❄️ ' + tr.city + ' 여행 ' + tr.label + ' · ' +
+        ((typeof DAILY !== 'undefined' && DAILY.tripChip) || '입국심사·호텔·이자카야 실전');
     }
   }
   function confettiBurst() {
