@@ -8,8 +8,10 @@ var TPAT = (function () {
 
   /* id · tag · 화면에 보이는 틀(label) · 뜻(ko) · 판별식(re) · 한 줄 팁(tip) · 예문(ex) */
   var CATALOG = [
-    { id: 'could_you', tag: '요청', label: 'Could you ~?', ko: '~해 주시겠어요?', re: /\bcould you\b/i, skipIf: ['could_you_show'],
+    { id: 'could_you', tag: '요청', label: 'Could you ~?', ko: '~해 주시겠어요?', re: /\bcould you\b/i, skipIf: ['could_you_show', 'could_you_give'],
       tip: 'Could you + 동사원형. 낯선 사람에게 가장 무난한 부탁입니다.', ex: 'Could you tell me where gate 24 is?' },
+    { id: 'could_you_give', tag: '요청', label: 'Could you give me ~?', ko: '~ 좀 주실 수 있나요?', re: /\bcould you give me\b/i,
+      tip: 'give + 사람 + 물건 순서입니다. Could you give me a receipt / a hand with this bag처럼 받을 것·도울 대상을 그대로 붙입니다.', ex: 'Could you give me a receipt, please?' },
     { id: 'could_you_show', tag: '요청', label: 'Could you show me ~?', ko: '~ 좀 보여 주실 수 있나요?', re: /\bcould you show me\b/i,
       tip: 'show + 사람 + 물건 순서입니다. Could you show me the menu / on the map처럼 보여 줄 것을 그대로 붙입니다.', ex: 'Could you show me the menu with pictures?' },
     { id: 'could_i', tag: '요청', label: 'Could I ~?', ko: '제가 ~해도 될까요?', re: /\bcould (i|we)\b/i,
@@ -28,6 +30,8 @@ var TPAT = (function () {
       tip: '메뉴를 정했을 때 가장 자연스러운 주문은 I’ll have + 메뉴. “아일 해브”로 붙여 말하고 메뉴 이름만 또렷하게.', ex: 'I’ll have the miso ramen, please.' },
     { id: 'which_way', tag: '질문', label: 'Which way is ~?', ko: '~은 어느 쪽인가요?', re: /\bwhich way (is|to|do)\b/i,
       tip: '방향을 물을 때는 Which way is + 장소. 출구·탑승구 이름을 통째로 붙여 말하면 대답이 짧고 정확하게 옵니다.', ex: 'Which way is the boarding gate?' },
+    { id: 'do_you_accept', tag: '질문', label: 'Do you accept ~?', ko: '~도 되나요? / ~ 받나요?', re: /\bdo (you|they) accept\b/i,
+      tip: '결제 수단·티켓·쿠폰이 통하는지 물을 때는 Do you accept + 수단. 대답은 “Yes, we do.” / “Sorry, cash only.”처럼 짧게 옵니다.', ex: 'Do you accept credit cards?' },
     { id: 'i_want', tag: '희망', label: 'I want to ~', ko: '~하고 싶어요', re: /\bi want to\b/i,
       tip: '틀린 문장은 아니지만 다소 직접적입니다. 서비스 상황에서는 I’d like to 가 좋아요.', ex: 'I want to change my seat.' },
     { id: 'do_you_have', tag: '질문', label: 'Do you have ~?', ko: '~ 있나요?', re: /\bdo you have\b|\bdo we have\b/i,
