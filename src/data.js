@@ -16,8 +16,8 @@ var STAFF = [
     quote: '“주 1회, 제가 직접 이투니님의 한 주를 돌아봅니다.”',
     stats: [['경력', '20년'], ['담당', 'VIP 1:1']],
     todo: [
-      ['지난주 진단 리포트 검토', '완료 · 12/15'],
-      ['수요일 결제·영수증 로드맵 점검', '오늘 08:00'],
+      ['지난주 진단 리포트 검토', '완료 · 12/16'],
+      ['목요일 거리·시식 로드맵 점검', '오늘 08:00'],
       ['이투니님 주간 피드백 반영', '오늘 중']
     ]
   },
@@ -29,9 +29,9 @@ var STAFF = [
     quote: '“실제로 겪을 상황만 만듭니다. 나머지는 시간 낭비니까요.”',
     stats: [['제작 케이스', '48개'], ['이번 주', '3개']],
     todo: [
-      ['면세점·택시 결제 대본 v4', '오늘 10:30'],
-      ['호텔 프런트 짐 부탁 케이스 검수', '오늘 15:00'],
-      ['“Do you accept ~?” 대본 반영', '완료']
+      ['면세점 시착·길찾기 거리 대본 v5', '오늘 10:30'],
+      ['이자카야 시식 케이스 검수', '오늘 15:00'],
+      ['“May I try ~?” 대본 반영', '완료']
     ]
   },
   {
@@ -43,7 +43,7 @@ var STAFF = [
     stats: [['튜터링', '9년'], ['오늘 세션', '2건']],
     todo: [
       ['오늘 부스 3곳 대본 최종 확인', '진행 중'],
-      ['“Could you give me ~?” 부탁 리듬 카드', '완료'],
+      ['“How far is ~?” 거리 리듬 카드', '완료'],
       ['취약 표현 3개 복습 카드', '완료']
     ]
   },
@@ -55,8 +55,8 @@ var STAFF = [
     quote: '“느낌이 아니라 숫자로 보여 드립니다.”',
     stats: [['분석 문장', '1,284'], ['주간 리포트', '6주']],
     todo: [
-      ['12/16 수요일 레벨 진단 채점', '테스트 후'],
-      ['“Do you accept ~?”·“Could you give me ~?” 추적', '진행 중'],
+      ['12/17 목요일 레벨 진단 채점', '테스트 후'],
+      ['“How far is ~?”·“May I try ~?” 추적', '진행 중'],
       ['주간 성장 곡선 업데이트', '오늘 저녁']
     ]
   },
@@ -66,11 +66,11 @@ var STAFF = [
     tag: '밤 9시 전화 테스트 · 주제 세팅 · 사후 피드백',
     bio: '매일 밤 9시, 다니와의 전화 스피킹 테스트를 준비합니다. 그날 배운 패턴이 실제 통화에서 나오는지 확인합니다.',
     quote: '“전화는 도망갈 곳이 없어서 제일 좋습니다.”',
-    stats: [['전화 테스트', '41회'], ['오늘 주제', '카드 결제·영수증']],
+    stats: [['전화 테스트', '42회'], ['오늘 주제', '거리 묻기·시식']],
     todo: [
       ['21:00 전화 테스트 주제 발송', '예약됨'],
       ['어제 통화 피드백 정리', '완료'],
-      ['수요일 통화 스크립트 준비', '17:00']
+      ['목요일 통화 스크립트 준비', '17:00']
     ]
   },
   {
@@ -83,7 +83,7 @@ var STAFF = [
     quote: '“오늘 순서는 제가 정리해 둘게요. 이투니님은 1단계만 누르세요.”',
     stats: [['담당 VIP', '1명'], ['안내 단계', '3단계']],
     todo: [
-      ['수요일 학습 순서 3단계 갱신', '08:10 완료'],
+      ['목요일 학습 순서 3단계 갱신', '08:10 완료'],
       ['레벨 체크 후 면세점 부스 배정', '레벨 체크 직후'],
       ['주간 상담 아젠다 원장님께 전달', '완료']
     ]
@@ -127,40 +127,40 @@ var TRIP = {
   }
 };
 
-/* ---------- 🌅 오늘의 브리핑 (2026-12-16 수 · Day 20 · 삿포로 D-9) ----------
-   아침 영어 패턴 2개와 수요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
+/* ---------- 🌅 오늘의 브리핑 (2026-12-17 목 · Day 21 · 삿포로 D-8) ----------
+   아침 영어 패턴 2개와 목요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
    날짜 로테이션 대신 지정 부스를 쓰고, 다른 날에는 기존 로테이션이 그대로 돈다. */
 var DAILY = {
-  date: '2026-12-16', weekday: '수', dayNo: 20, tripLabel: 'D-9',
-  tripChip: '면세점·택시·호텔 실전',
-  theme: '수요일 결제 실전 — 되는지 물어보고, 영수증·도움을 부탁하기',
-  note: '수요일은 10분만. 면세점에서 “Do you accept credit cards?”, 택시에서 “Could you give me a receipt, please?” 두 장면을 또렷하게.',
+  date: '2026-12-17', weekday: '목', dayNo: 21, tripLabel: 'D-8',
+  tripChip: '면세점·길찾기·이자카야 실전',
+  theme: '목요일 거리·체험 실전 — 얼마나 먼지 묻고, 입어보고 시식해 보기',
+  note: '목요일은 10분만. 길에서 “How far is it from here?”, 면세점에서 “May I try this on?” 두 장면을 또렷하게.',
   patterns: [
-    { n: 1, en: 'Do you accept ~?', ko: '~도 되나요? / ~ 받나요?',
+    { n: 1, en: 'How far is ~?', ko: '~까지 얼마나 먼가요?',
       ex: [
-        { en: 'Do you accept credit cards?', ko: '카드 결제도 되나요?' },
-        { en: 'Do you accept Apple Pay?', ko: '애플페이도 되나요?' }
+        { en: 'How far is it from here?', ko: '여기서 얼마나 멀어요?' },
+        { en: 'How far is the hotel from the station?', ko: '역에서 호텔까지 얼마나 멀어요?' }
       ],
-      tip: '결제 수단·쿠폰·카드가 통하는지 물을 때는 Do you accept + 수단입니다. 뒤에 명사만 붙이면 끝나고, 대답은 “Yes, we do.” / “Sorry, cash only.”처럼 짧게 옵니다. “두 유 억셉트”로 붙여 말하세요.' },
-    { n: 2, en: 'Could you give me ~?', ko: '~ 좀 주실 수 있나요?',
+      tip: '거리를 물을 때는 How far is + 장소입니다. How far is it from here?처럼 it을 넣으면 “여기서” 거리를 묻는 가장 흔한 틀. 대답은 “About a ten-minute walk.” / “Two stops on the subway.”처럼 시간·역 수로 돌아옵니다.' },
+    { n: 2, en: 'May I try ~?', ko: '~ 해봐도 될까요? / ~ 입어봐도 될까요?',
       ex: [
-        { en: 'Could you give me a receipt, please?', ko: '영수증 좀 주시겠어요?' },
-        { en: 'Could you give me a hand with this?', ko: '이거 좀 도와주시겠어요?' }
+        { en: 'May I try this on?', ko: '이거 입어봐도 될까요?' },
+        { en: 'May I try a sample?', ko: '시식해 봐도 될까요?' }
       ],
-      tip: 'give + 사람 + 물건 순서입니다. Could you give me a receipt? / a hand with this bag처럼 받을 것을 그대로 붙이세요. give me a hand는 “손을 줘”가 아니라 “도와줘”라는 뜻입니다.' }
+      tip: '허락을 구할 때는 May I try + 대상. 입어볼 때는 끝에 on을 붙여 May I try this on?이 되고, 시식은 a sample, 향수·화장품은 May I try this?입니다. 대답은 “Sure, go ahead.” / “Of course.”처럼 짧게 옵니다.' }
   ],
   points: [
-    '두 패턴 모두 “계산대와 프런트에서 한마디로 끝내는” 수요일용 표현이라 오늘 면세점·택시·호텔 세 곳에서 그대로 나옵니다.',
-    '결제는 Do you accept credit cards? 한 줄로 확인하고, 영수증은 Could you give me a receipt, please?로 받으세요. 짐이 무거우면 Could you give me a hand with this bag?까지 붙입니다.'
+    '두 패턴 모두 “가서 물어보고 직접 해 보는” 목요일용 표현이라 오늘 면세점·길찾기·이자카야 세 곳에서 그대로 나옵니다.',
+    '거리는 How far is it from here? 한 줄로 묻고, 면세점에서는 May I try this on?으로 입어 보고 이자카야에서는 May I try a sample?로 시식해 봅니다.'
   ],
   plan: {
-    '2026-12-16': {
-      theme: '수요일 결제·도움 요청 — 면세점 카드·택시 영수증·호텔 짐',
-      booths: ['dutyfree', 'taxi', 'hotel'],
+    '2026-12-17': {
+      theme: '목요일 거리·체험 — 면세점 시착·길찾기 거리·이자카야 시식',
+      booths: ['dutyfree', 'directions', 'izakaya'],
       why: {
-        dutyfree: '카드 결제 확인 — Do you accept credit cards?',
-        taxi: '영수증 요청 — Could you give me a receipt, please?',
-        hotel: '짐 도움 요청 — Could you give me a hand with this bag?'
+        dutyfree: '입어보기 허락 — May I try this on?',
+        directions: '거리 묻기 — How far is it from here?',
+        izakaya: '시식 허락 — May I try a sample?'
       }
     }
   }
@@ -185,12 +185,12 @@ var PHRASE_KITS = {
     { en: 'I was wondering if we could get a quiet room.', ko: '혹시 조용한 방으로 받을 수 있을까요?' }
   ] },
   izakaya: { label: '이자카야 · 식당', emoji: '🍶', chips: [
+    { en: 'May I try a sample?', ko: '시식해 봐도 될까요?' },
     { en: 'I’ll have the miso ramen, please.', ko: '미소 라멘으로 주세요.' },
-    { en: 'Could you show me the menu with pictures?', ko: '사진 메뉴판 좀 보여 주시겠어요?' },
     { en: 'What would you recommend with this sake?', ko: '이 사케에 뭐가 잘 어울릴까요?' }
   ] },
   directions: { label: '길 찾기 · 역', emoji: '🧭', chips: [
-    { en: 'Which way is the north exit?', ko: '북쪽 출구는 어느 쪽인가요?' },
+    { en: 'How far is it from here?', ko: '여기서 얼마나 멀어요?' },
     { en: 'Excuse me, how do I get to Sapporo Station?', ko: '실례합니다, 삿포로역까지 어떻게 가나요?' },
     { en: 'Is it within walking distance?', ko: '걸어갈 만한 거리인가요?' }
   ] },
@@ -200,8 +200,8 @@ var PHRASE_KITS = {
     { en: 'Could I get that to go, please?', ko: '포장해 주시겠어요?' }
   ] },
   dutyfree: { label: '면세점 · 쇼핑', emoji: '🛍️', chips: [
-    { en: 'Do you accept credit cards?', ko: '카드 결제도 되나요?' },
-    { en: 'Could you give me a receipt for the tax refund?', ko: '세금 환급용 영수증 좀 주시겠어요?' },
+    { en: 'May I try this on?', ko: '이거 입어봐도 될까요?' },
+    { en: 'Do you have this in a larger size?', ko: '이거 더 큰 사이즈 있나요?' },
     { en: 'Can I get this tax-free?', ko: '이거 면세로 살 수 있나요?' }
   ] },
   onsen: { label: '료칸 · 온천', emoji: '♨️', chips: [
@@ -312,7 +312,15 @@ var DRILL_SENTENCES = [
   { id: 'receipt', sc: 'taxi', tag: '요청', ko: '영수증 좀 주시겠어요?',
     en: 'Could you give me a receipt, please?', hint: 'give + 사람 + 물건 순서입니다. Could you give me 뒤에 받을 것을 붙이세요.' },
   { id: 'hand', sc: 'hotel', tag: '요청', ko: '이 가방 좀 들어 주시겠어요?',
-    en: 'Could you give me a hand with this bag?', hint: 'give me a hand = 도와주다. with + 도울 대상을 붙입니다.' }
+    en: 'Could you give me a hand with this bag?', hint: 'give me a hand = 도와주다. with + 도울 대상을 붙입니다.' },
+  { id: 'farhere', sc: 'directions', tag: '질문', ko: '여기서 얼마나 멀어요?',
+    en: 'How far is it from here?', hint: '거리는 How far is + 장소. it from here를 통째로 붙여 외워 두세요.' },
+  { id: 'farhotel', sc: 'directions', tag: '질문', ko: '역에서 호텔까지 얼마나 멀어요?',
+    en: 'How far is the hotel from the station?', hint: 'How far is A from B = B에서 A까지 얼마나 먼가요? 순서를 그대로 넣습니다.' },
+  { id: 'tryon', sc: 'dutyfree', tag: '요청', ko: '이거 입어봐도 될까요?',
+    en: 'May I try this on?', hint: '허락을 구할 때는 May I try + 대상. 입어볼 때는 끝에 on을 붙입니다.' },
+  { id: 'sample', sc: 'izakaya', tag: '요청', ko: '시식해 봐도 될까요?',
+    en: 'May I try a sample?', hint: 'May I try + 명사. sample = 시식·견본입니다.' }
 ];
 
 /* ---------- scenario pool : 4 days x 3 ---------- */
@@ -458,10 +466,11 @@ var SCENARIOS = [
   {
     id: 'directions', emoji: '🧭', ko: '길 찾기', en: 'Asking Directions', tag: 'daily', group: 'travel',
     level: 'A2+', minutes: 5,
-    blurb: '낯선 역에서 북쪽 출구와 지하철역 위치를 묻고, 걸어서 몇 분인지 확인하는 상황.',
+    blurb: '낯선 거리에서 목적지까지 거리를 묻고, 걸어갈 만한 곳인지 확인하는 상황.',
     patterns: [
+      { en: 'How far is it from here?', ko: '여기서 얼마나 멀어요?' },
+      { en: 'How far is the hotel from the station?', ko: '역에서 호텔까지 얼마나 멀어요?' },
       { en: 'Which way is the north exit?', ko: '북쪽 출구는 어느 쪽인가요?' },
-      { en: 'Excuse me, could you tell me how to get to the nearest station?', ko: '실례합니다, 가장 가까운 역까지 가는 길 알려 주시겠어요?' },
       { en: 'Is it within walking distance, or should I take a taxi?', ko: '걸어갈 만한 거리인가요, 아니면 택시를 타야 하나요?' }
     ],
     qa: [
@@ -511,12 +520,11 @@ var SCENARIOS = [
   {
     id: 'izakaya', emoji: '🍶', ko: '삿포로 이자카야', en: 'Sapporo Izakaya', tag: 'food', group: 'sapporo',
     level: 'B1+', minutes: 8,
-    blurb: '삿포로 골목 라멘집·이자카야. 미소 라멘을 주문하고, 추천 안주와 건배 표현까지 익히는 상황.',
+    blurb: '삿포로 골목 이자카야. 사케를 한 모금 시식해 봐도 되는지 묻고, 안주를 추천받는 상황.',
     patterns: [
+      { en: 'May I try a sample?', ko: '시식해 봐도 될까요?' },
       { en: 'I’ll have the miso ramen, please.', ko: '미소 라멘으로 주세요.' },
       { en: 'Do I need to book a table in advance?', ko: '예약을 미리 해야 하나요?' },
-      { en: 'Two of us — do you have seats at the counter?', ko: '두 명인데, 카운터 자리 있나요?' },
-      { en: 'What kind of beer do you have?', ko: '어떤 맥주가 있나요?' },
       { en: 'What would you recommend with this sake?', ko: '이 사케에 뭐가 잘 어울릴까요?' }
     ],
     qa: [
@@ -540,15 +548,15 @@ var SCENARIOS = [
   {
     id: 'dutyfree', emoji: '🛍️', ko: '면세점 쇼핑', en: 'Duty-free Shopping', tag: 'travel', group: 'sapporo',
     level: 'B1', minutes: 6,
-    blurb: '출국 전 면세점. 세금 환급을 확인하고, 카드가 되는지·영수증을 받을 수 있는지 묻는 상황.',
+    blurb: '출국 전 면세점. 명품 매장에서 입어 보고 써 봐도 되는지 허락을 구하는 상황.',
     patterns: [
-      { en: 'Do you accept credit cards?', ko: '카드 결제도 되나요?' },
+      { en: 'May I try this on?', ko: '이거 입어봐도 될까요?' },
+      { en: 'May I try this perfume?', ko: '이 향수 한번 써 봐도 될까요?' },
       { en: 'I’m just looking around, thank you.', ko: '그냥 둘러보는 중이에요, 괜찮습니다.' },
-      { en: 'Could you give me a receipt for the tax refund?', ko: '세금 환급용 영수증 좀 주시겠어요?' },
       { en: 'Can I get this tax-free?', ko: '이거 면세로 살 수 있나요?' }
     ],
     qa: [
-      ['Can I help you find something?', 'Yes, I’m looking for a bottle of Japanese whisky under 20,000 yen.'],
+      ['Can I help you find something?', 'Yes — may I try this on?'],
       ['Do you need a receipt for the tax refund?', 'Yes, please. Do I need to show my passport?'],
       ['Would you like this gift-wrapped?', 'Yes, please — it’s a gift for my family.']
     ],
@@ -808,11 +816,11 @@ var TALK_GROUPS = [
     ids: ['principal', 'scenario'],
     spots: [[14.2, 9.6], [17.4, 10.8]],
     lines: [
-      ['principal', '유진 씨, 오늘 수요일 부스는 면세점·택시·호텔로 갑시다. 여행 D-9이에요!'],
-      ['scenario', '네 원장님. 면세점에 “Do you accept credit cards?”를 첫 줄로 넣었습니다 ㅎㅎ'],
-      ['principal', '좋아요. 택시에서는 “Could you give me a receipt, please?”로 영수증을 받게 하죠.'],
-      ['scenario', '호텔에는 짐 부탁 장면을 넣었어요. “Could you give me a hand with this bag?”'],
-      ['principal', '된다고 확인하고 → 받을 것을 부탁하는 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
+      ['principal', '유진 씨, 오늘 목요일 부스는 면세점·길찾기·이자카야로 갑시다. 여행 D-8이에요!'],
+      ['scenario', '네 원장님. 면세점에 “May I try this on?”을 첫 줄로 넣었습니다 ㅎㅎ'],
+      ['principal', '좋아요. 길찾기에서는 “How far is it from here?”로 거리를 묻게 하죠.'],
+      ['scenario', '이자카야에는 시식 장면을 넣었어요. “May I try a sample?”'],
+      ['principal', '얼마나 먼지 묻고 → 직접 해 봐도 되는지 허락받는 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
     ]
   },
   {
@@ -820,9 +828,9 @@ var TALK_GROUPS = [
     ids: ['tutor', 'phone'],
     spots: [[27.3, 21.5], [30.4, 21.5]],
     lines: [
-      ['tutor', '시우 님, 오늘 밤 전화는 “Do you accept ~?”로 시작해 볼까요?'],
-      ['phone', '좋아요! 면세점 계산대에서 카드 되는지 묻는 상황으로 10분 맞춰 가시죠!'],
-      ['tutor', '중간에 “Could you give me ~?”도 한 번 꺼내 보게 해요.'],
+      ['tutor', '시우 님, 오늘 밤 전화는 “How far is ~?”로 시작해 볼까요?'],
+      ['phone', '좋아요! 길에서 호텔까지 거리를 묻는 상황으로 10분 맞춰 가시죠!'],
+      ['tutor', '중간에 “May I try ~?”도 한 번 꺼내 보게 해요.'],
       ['phone', 'ㅋㅋ 그거 좋네요. 통화 끝나고 피드백 카드 바로 돌릴게요.'],
       ['tutor', '커피값은 제가 내죠. 대신 대본은 시우 님이 정리요.']
     ]
@@ -833,8 +841,8 @@ var TALK_GROUPS = [
     spots: [[3.2, 23.6], [6.4, 23.6]],
     lines: [
       ['analyst', '실장님, 이투니님 최근 6회 평균 74점까지 올라오셨어요!'],
-      ['concierge', '오, 오늘 수요일 로드맵 때 원장님께 바로 말씀드려야겠네요!'],
-      ['analyst', '“Do you accept credit cards?”처럼 결제 수단을 한 줄로 확인하는 문장도 이제 매끄럽습니다.'],
+      ['concierge', '오, 오늘 목요일 로드맵 때 원장님께 바로 말씀드려야겠네요!'],
+      ['analyst', '“How far is it from here?”처럼 거리를 한 줄로 묻는 문장도 이제 매끄럽습니다.'],
       ['concierge', '네, 오늘 로드맵 맨 위로 올려 둘게요.']
     ]
   },
@@ -843,11 +851,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'phone'],
     spots: [[26.8, 21.9], [30.6, 21.9], [28.7, 24.5]],
     lines: [
-      ['phone', '커피 한 잔 하실래요? 수요일이라 원두 바뀌었어요.'],
-      ['tutor', '플랫화이트요. 아, 오늘 “Do you accept ~?” 패턴은 면세점에서 꼭 나오게 해 주세요.'],
+      ['phone', '커피 한 잔 하실래요? 목요일이라 원두 바뀌었어요.'],
+      ['tutor', '플랫화이트요. 아, 오늘 “How far is ~?” 패턴은 길찾기에서 꼭 나오게 해 주세요.'],
       ['scenario', '저는 아이스 아메리카노. 대본 쓰다 보면 잠이 와서요 ㅋㅋ'],
       ['phone', '그럼 오늘 부스 끝나고 여기서 5분 리뷰하죠.'],
-      ['tutor', '좋아요. “Could you give me ~?”가 실제 대화에서 나오는지 체크해요.'],
+      ['tutor', '좋아요. “May I try ~?”가 실제 대화에서 나오는지 체크해요.'],
       ['scenario', '제가 실시간으로 받아 적을게요 ㅋㅋ']
     ]
   },
@@ -857,8 +865,8 @@ var TALK_GROUPS = [
     spots: [[14.8, 17.3], [17.8, 17.3]],
     lines: [
       ['tutor', '부스 3번 마이크 게인이 좀 낮은 것 같아요.'],
-      ['scenario', '택시 영수증 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
-      ['tutor', '네, 수요일 오전 세션 전에 한 번만 봐 주세요.'],
+      ['scenario', '이자카야 시식 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
+      ['tutor', '네, 목요일 오전 세션 전에 한 번만 봐 주세요.'],
       ['scenario', '그리고 면세점 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
     ]
   },
@@ -867,9 +875,9 @@ var TALK_GROUPS = [
     ids: ['principal', 'concierge'],
     spots: [[27.3, 5.9], [30.5, 5.9]],
     lines: [
-      ['concierge', '원장님, 오늘 수요일 로드맵 아젠다 정리했습니다.'],
-      ['principal', '고마워요. “Could you give me ~?”로 받을 것을 또렷하게 부탁하는 흐름부터 보고 싶네요.'],
-      ['concierge', '첫 항목으로 올리고, 삿포로 D-9 케이스는 두 번째로 뒀습니다.'],
+      ['concierge', '원장님, 오늘 목요일 로드맵 아젠다 정리했습니다.'],
+      ['principal', '고마워요. “May I try ~?”로 해 봐도 되는지 허락을 구하는 흐름부터 보고 싶네요.'],
+      ['concierge', '첫 항목으로 올리고, 삿포로 D-8 케이스는 두 번째로 뒀습니다.'],
       ['principal', '좋아요. 여행 전에 자신감을 갖는 게 목표니까요.']
     ]
   },
@@ -878,11 +886,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'analyst'],
     spots: [[17.9, 9.2], [21.4, 9.3], [19.4, 12.5]],
     lines: [
-      ['scenario', '면세점 결제·택시 영수증 케이스 다듬었는데, 한번 봐 주실래요?'],
-      ['tutor', '네. “Do you accept credit cards?” 뒤에 “Could you give me a receipt, please?”까지 붙였네요. 좋아요.'],
-      ['analyst', '지난주 테스트에서 결제·부탁 표현이 약했어요. 오늘 꼭 반영하죠.'],
+      ['scenario', '면세점 시착·길찾기 거리 케이스 다듬었는데, 한번 봐 주실래요?'],
+      ['tutor', '네. “May I try this on?” 뒤에 “How far is it from here?”까지 붙였네요. 좋아요.'],
+      ['analyst', '지난주 테스트에서 거리·시도 표현이 약했어요. 오늘 꼭 반영하죠.'],
       ['scenario', '그럼 오늘 부스 1번 면세점에 먼저 넣을게요.'],
-      ['tutor', '좋아요, 그리고 “Could you give me a hand with this bag?”도 호텔에 같이요.']
+      ['tutor', '좋아요, 그리고 “May I try a sample?”도 이자카야에 같이요.']
     ]
   },
   {
@@ -892,19 +900,19 @@ var TALK_GROUPS = [
     lines: [
       ['principal', '도현 씨, 이번 주 곡선 한번 보여 줄래요?'],
       ['analyst', '네, 최근 6회 평균 74점이고 상승폭은 +9점입니다.'],
-      ['principal', 'B2-까지 1점이네요. 수요일 부스 난이도를 조금 올립시다.'],
-      ['analyst', '택시·호텔 케이스는 이미 A2+·B1+로 올려 뒀습니다.']
+      ['principal', 'B2-까지 1점이네요. 목요일 부스 난이도를 조금 올립시다.'],
+      ['analyst', '길찾기·이자카야 케이스는 이미 A2+·B1+로 올려 뒀습니다.']
     ]
   }
 ];
 
 /* 혼자 자리에서 일어나 오피스 곳곳을 도는 동선 */
 var SOLO_TRIPS = [
-  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: 'D-9. 수요일은 두 패턴만 확실히 가져가자.' },
-  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '면세점 결제 줄, “Do you accept credit cards?”로 바꿨어.' },
+  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: 'D-8. 목요일은 두 패턴만 확실히 가져가자.' },
+  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '면세점 시착 줄, “May I try this on?”로 바꿨어.' },
   { id: 'tutor', spot: [23.0, 18.55], place: '🎙️ 부스 3번 앞', dur: 9, say: '마이크 게인 확인하고 올게요.' },
-  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '결제·부탁 표현이 또 걸렸네. 오늘 부스에서 잡자.' },
-  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 카드 결제부터. 또박또박 열 번.' },
+  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '거리·시도 표현이 또 걸렸네. 오늘 부스에서 잡자.' },
+  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 거리 묻기부터. 또박또박 열 번.' },
   { id: 'concierge', spot: [15.4, 3.4], place: '🛎️ 입구 로비', dur: 9, say: '이투니님 오시면 오늘 부스 3곳부터 안내해야지.' }
 ];
 
@@ -914,10 +922,10 @@ var SOLO_TRIPS = [
 var VIP_STROLL = [
   { place: '🌳 아트리움', spot: [13.6, 9.6], say: '오늘 부스는 뭐부터 들어가 볼까?' },
   { place: '☕ 아메리칸 커피바', spot: [29.4, 21.9], say: '커피 한 잔 마시고 시작하자.' },
-  { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '여기서 “Do you accept credit cards?” 한 번만 더.' },
+  { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '여기서 “May I try this on?” 한 번만 더.' },
   { place: '🤝 VIP 접견실', spot: [31.4, 5.4], say: '이서연 실장님께 오늘 순서 물어볼까.' },
   { place: '🌳 아트리움 북측', spot: [17.0, 9.2], say: '잠깐 서서 표현 하나만 외워 보자.' },
-  { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '영수증은 “Could you give me a receipt?”로. 짧게, 또렷하게.' },
+  { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '거리는 “How far is it from here?”로. 짧게, 또렷하게.' },
   { place: '👑 VIP 원장실', spot: [7.4, 4.6], say: '원장님 말대로 반복이 답이지.' },
   { place: '🎙️ 부스 3 앞', spot: [23.4, 18.75], say: '3번 부스 마이크 게인은 괜찮나.' },
   { place: '🛋️ 라운지 빈백', spot: [31.2, 23.9], say: '여기 앉아서 한 문장만 더 다듬을까.' },
@@ -935,9 +943,9 @@ var VIP_SOCIAL = [
     vipSpot: [29.2, 23.4], staffSpot: [29.2, 21.7],
     lines: [
       ['vip', 'Emma, 커피 한 잔 하고 오늘 부스 가죠!'],
-      ['tutor', 'Perfect! 오늘은 “Do you accept credit cards?”부터 시작해요.'],
-      ['vip', '좋아요. 영수증은 “Could you give me ~?”로 받을게요.'],
-      ['tutor', 'That’s the spirit. 면세점·택시·호텔에서 그대로 써 먹으면 됩니다.'],
+      ['tutor', 'Perfect! 오늘은 “May I try this on?”부터 시작해요.'],
+      ['vip', '좋아요. 거리는 “How far is ~?”로 바로 물을게요.'],
+      ['tutor', 'That’s the spirit. 면세점·길찾기·이자카야에서 그대로 써 먹으면 됩니다.'],
       ['vip', '커피값은 제가 낼게요 ㅎㅎ'],
       ['tutor', 'Deal. 오늘 패턴 두 개만 확실히 가져가요.']
     ]
@@ -947,10 +955,10 @@ var VIP_SOCIAL = [
     vipSpot: [14.6, 10.0], staffSpot: [16.2, 10.0],
     lines: [
       ['vip', '이서연 실장님, 오늘 추천 부스 뭐예요?'],
-      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 면세점이에요. D-9라 실전만 골랐어요.'],
-      ['vip', '카드 결제 되는지 묻는 거죠? 여행에서 진짜 쓸 것 같아요.'],
-      ['concierge', '네, 택시 영수증과 호텔 짐 부탁까지 이어집니다.'],
-      ['vip', '수요일인데 10분씩만 해도 되죠?'],
+      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 면세점이에요. D-8이라 실전만 골랐어요.'],
+      ['vip', '입어봐도 되냐고 묻는 거죠? 여행에서 진짜 쓸 것 같아요.'],
+      ['concierge', '네, 길찾기 거리 묻기와 이자카야 시식까지 이어집니다.'],
+      ['vip', '목요일인데 10분씩만 해도 되죠?'],
       ['concierge', '1단계만 누르시면 나머지는 제가 옆에서 안내할게요.']
     ]
   },
@@ -960,8 +968,8 @@ var VIP_SOCIAL = [
     lines: [
       ['vip', '원장님, 오늘 로드맵에서 B2- 이야기 해 주세요.'],
       ['principal', '물론이죠. 도현 씨 곡선 보니 1점만 더 오르면 B2-예요.'],
-      ['vip', '여행 9일 남았는데, 그 얘기 들으면 자신감 생길 것 같아요.'],
-      ['principal', '그럼 이번 주는 면세점·택시·호텔 케이스로만 갑시다.'],
+      ['vip', '여행 8일 남았는데, 그 얘기 들으면 자신감 생길 것 같아요.'],
+      ['principal', '그럼 이번 주는 면세점·길찾기·이자카야 케이스로만 갑시다.'],
       ['vip', '좋아요. 무리하지 않고 매일 10분씩 할게요.'],
       ['principal', '그게 제일 빠른 길입니다.']
     ]
@@ -971,9 +979,9 @@ var VIP_SOCIAL = [
     vipSpot: [12.6, 10.6], staffSpot: [13.4, 12.0],
     lines: [
       ['vip', '유진 님, 면세점 대본 잘 봤어요.'],
-      ['scenario', '감사해요! “Do you accept credit cards?”를 첫 줄로 넣었어요.'],
+      ['scenario', '감사해요! “May I try this on?”을 첫 줄로 넣었어요.'],
       ['vip', '이번 여행에서 진짜 써먹을 것 같아요 ㅎㅎ'],
-      ['scenario', '택시 영수증, 호텔 짐 부탁까지 같은 난이도로 맞춰 뒀습니다.'],
+      ['scenario', '길찾기 거리 묻기, 이자카야 시식까지 같은 난이도로 맞춰 뒀습니다.'],
       ['vip', '좋아요, 욕심내지 말고 하루 한 케이스만요.'],
       ['scenario', '그게 제일 오래 남더라고요.']
     ]
@@ -984,10 +992,10 @@ var VIP_SOCIAL = [
     lines: [
       ['vip', '도현 님, 요즘 제 레벨 곡선 어때요?'],
       ['analyst', '최근 6회 평균 74점, 상승폭 +9점입니다. B2-까지 1점이에요.'],
-      ['vip', '오, 수요일 커피 맛이 좋아서 그런가요 ㅋㅋ'],
+      ['vip', '오, 목요일 커피 맛이 좋아서 그런가요 ㅋㅋ'],
       ['analyst', 'ㅋㅋ 그럼 오늘도 한 잔 더 하시죠. 저는 숫자로 증명할게요.'],
-      ['vip', '결제·부탁 표현만 매끄러워지면 되죠?'],
-      ['analyst', '네, “Do you accept ~?”와 “Could you give me ~?”만 잡으면 바로 올라갑니다.']
+      ['vip', '거리·시도 표현만 매끄러워지면 되죠?'],
+      ['analyst', '네, “How far is ~?”와 “May I try ~?”만 잡으면 바로 올라갑니다.']
     ]
   },
   {
@@ -995,7 +1003,7 @@ var VIP_SOCIAL = [
     vipSpot: [28.4, 23.4], staffSpot: [28.4, 21.8],
     lines: [
       ['vip', '시우 님, 오늘 밤 전화 테스트 준비됐죠?'],
-      ['phone', '네! 오늘 주제는 면세점 카드 결제·영수증 상황이에요. 천천히 또박또박 10분이면 돼요.'],
+      ['phone', '네! 오늘 주제는 길에서 호텔까지 거리 묻기·시식 상황이에요. 천천히 또박또박 10분이면 돼요.'],
       ['vip', '못 알아들으면 한국어로 풀어 달라고 해도 되죠?'],
       ['phone', '물론이죠. 그 한마디가 오히려 실전에 도움이 돼요.'],
       ['vip', '좋아요. 커피 한 잔 하고 저녁에 통화해요.'],
@@ -1007,14 +1015,14 @@ var VIP_SOCIAL = [
 /* ---------- 이서연 실장의 '오늘의 학습 순서' 3단계 ---------- */
 var GUIDE_STEPS = [
   { id: 'test', n: 1, emoji: '📊', title: '오늘의 레벨 체크', short: '레벨 체크', sub: '일일 레벨 테스트 · 3문제 약 3분' },
-  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 수요일 면세점' },
+  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 목요일 면세점' },
   { id: 'extend', n: 3, emoji: '🗣️', title: '실전 확장', short: '실전 확장', sub: '라운지·호텔 케이스 또는 프리토킹 전화' }
 ];
 
 /* 이서연 실장이 이투니님 옆에서 띄우는 가이드 말풍선 */
 var GUIDE_NUDGES = [
-  '이투니님, 오늘은 “Do you accept credit cards?”부터 가실까요?',
+  '이투니님, 오늘은 “May I try this on?”부터 가실까요?',
   '오늘 순서는 ① 레벨 체크 ② 면세점 부스 1곳이에요. 제가 옆에 있을게요.',
-  '부스 들어가실 때 저 불러 주세요. 택시 영수증·호텔 짐 부탁 장면까지 세팅해 둘게요.',
-  '여행 D-9이에요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
+  '부스 들어가실 때 저 불러 주세요. 길찾기 거리 묻기·이자카야 시식 장면까지 세팅해 둘게요.',
+  '여행 D-8이에요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
 ];
