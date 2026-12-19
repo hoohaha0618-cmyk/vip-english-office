@@ -38,7 +38,7 @@ var TDLG = (function () {
     daily: 'Hi! What can I do for you?',
     business: 'Good morning. Thanks for making the time today.',
     realestate: 'Hello! Thanks for coming out to see the place.',
-    phone: 'Hello? Emma speaking.'
+    phone: 'Hello? Kazuha speaking.'
   };
 
   var ACK = {

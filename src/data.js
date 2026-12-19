@@ -9,12 +9,12 @@ var VIP = {
 
 var STAFF = [
   {
-    id: 'principal', name: '서정원', en: 'James Seo', role: '총괄 원장', enRole: 'Director',
+    id: 'principal', name: '윤아', en: 'Yunah', role: '총괄 원장', enRole: 'Director',
     emoji: '👑', photo: 'd_principal', room: 'principal', color: '#8A5A2B',
     tag: '레벨 진단 · 주간 로드맵 총괄',
-    bio: '20년간 성인 영어 교육을 이끌어 온 원장. 이투니님의 레벨을 매주 직접 진단하고, 6인 스쿼드의 커리큘럼을 최종 승인합니다.',
+    bio: 'K-POP 무대를 이끌어 온 리더이자 총괄 원장. 이투니님의 레벨을 매주 직접 진단하고, 6인 스쿼드의 커리큘럼을 최종 승인합니다.',
     quote: '“주 1회, 제가 직접 이투니님의 한 주를 돌아봅니다.”',
-    stats: [['경력', '20년'], ['담당', 'VIP 1:1']],
+    stats: [['리더십', '스쿼드 총괄'], ['담당', 'VIP 1:1']],
     todo: [
       ['지난주 진단 리포트 검토', '완료 · 12/18'],
       ['토요일 이자카야·호텔 로드맵 점검', '오늘 08:00'],
@@ -22,7 +22,7 @@ var STAFF = [
     ]
   },
   {
-    id: 'scenario', name: '한유진', en: 'Yuna Han', role: '시나리오 설계자', enRole: 'Scenario Designer',
+    id: 'scenario', name: '모카', en: 'Moka', role: '시나리오 설계자', enRole: 'Scenario Designer',
     emoji: '🎬', photo: 's_scenario', room: 'analyze', color: '#A4682F',
     tag: '삿포로 여행 · 공항 · 호텔 · 부동산 케이스 제작',
     bio: '이투니님의 실제 일정과 관심사로 상황극을 설계합니다. 12월 삿포로 여행 동선을 그대로 영어 롤플레잉으로 옮겼습니다.',
@@ -35,12 +35,12 @@ var STAFF = [
     ]
   },
   {
-    id: 'tutor', name: 'Emma Collins', en: '에마 콜린스', role: '전담 스피킹 튜터', enRole: 'Speaking Tutor',
+    id: 'tutor', name: '카즈하', en: 'Kazuha', role: '전담 스피킹 튜터', enRole: 'Speaking Tutor',
     emoji: '🗣️', photo: 't_speaking', room: 'booths', color: '#2C6047',
     tag: '핵심 패턴 · 질문/답변 · 실시간 롤플레잉',
-    bio: '영국 출신 스피킹 전문 튜터. 부스에서 이투니님의 문장을 바로잡고, 실제 원어민이 쓰는 표현으로 업그레이드해 드립니다.',
+    bio: '발레리나처럼 정확한 발음과 리듬을 가르치는 스피킹 전문 튜터. 부스에서 이투니님의 문장을 바로잡고, 실제 원어민이 쓰는 표현으로 업그레이드해 드립니다.',
     quote: '“완벽한 문장보다, 한 번 더 입 밖으로 내는 게 낫습니다.”',
-    stats: [['튜터링', '9년'], ['오늘 세션', '2건']],
+    stats: [['전문 분야', '발음·리듬'], ['오늘 세션', '2건']],
     todo: [
       ['오늘 부스 3곳 대본 최종 확인', '진행 중'],
       ['“What’s ~ like?” 분위기 질문 리듬 카드', '완료'],
@@ -48,7 +48,7 @@ var STAFF = [
     ]
   },
   {
-    id: 'analyst', name: '김도현', en: 'Daniel Kim', role: '레벨·데이터 분석가', enRole: 'Level Analyst',
+    id: 'analyst', name: '원희', en: 'Wonhee', role: '레벨·데이터 분석가', enRole: 'Level Analyst',
     emoji: '📈', photo: 'a_data', room: 'analyze', color: '#4C6E8F',
     tag: '일일 테스트 채점 · 취약 표현 추적 · 레벨 리포트',
     bio: '매일의 테스트를 채점하고 문장 단위로 취약 표현을 쌓아 올립니다. 이투니님의 레벨 곡선을 가장 정확히 아는 사람입니다.',
@@ -61,7 +61,7 @@ var STAFF = [
     ]
   },
   {
-    id: 'phone', name: '박시우', en: 'Leo Park', role: '전화 테스트 매니저', enRole: 'Phone Test Manager',
+    id: 'phone', name: '이로하', en: 'Iroha', role: '전화 테스트 매니저', enRole: 'Phone Test Manager',
     emoji: '📞', photo: 'p_phone', room: 'lounge', color: '#B4632F',
     tag: '밤 9시 전화 테스트 · 주제 세팅 · 사후 피드백',
     bio: '매일 밤 9시, 다니와의 전화 스피킹 테스트를 준비합니다. 그날 배운 패턴이 실제 통화에서 나오는지 확인합니다.',
@@ -74,7 +74,7 @@ var STAFF = [
     ]
   },
   {
-    id: 'concierge', name: '이서연', en: 'Claire Lee', role: '상담실장 · 학습 순서 가이드',
+    id: 'concierge', name: '지젤', en: 'Giselle', role: '상담실장 · 학습 순서 가이드',
     enRole: 'Concierge & Learning Guide',
     emoji: '🤝', photo: 'c_concierge', roleNote: 'VIP 전담 학습 순서 가이드 겸 상담실장', room: 'consult', color: '#7B5A3A',
     short: '상담실장 · 가이드',
@@ -831,7 +831,7 @@ var TALK_GROUPS = [
     ids: ['principal', 'scenario'],
     spots: [[14.2, 9.6], [17.4, 10.8]],
     lines: [
-      ['principal', '유진 씨, 오늘 토요일 부스는 이자카야·호텔·길찾기로 갑시다. 여행 D-6이에요!'],
+      ['principal', '모카 씨, 오늘 토요일 부스는 이자카야·호텔·길찾기로 갑시다. 여행 D-6이에요!'],
       ['scenario', '네 원장님. 이자카야에 “What’s the ramen like here?”를 첫 줄로 넣었습니다 ㅎㅎ'],
       ['principal', '좋아요. 호텔에서는 “I need to charge my phone.”으로 급한 부탁을 하게 하죠.'],
       ['scenario', '길찾기에는 “I need to catch the next train.” 장면을 넣었어요.'],
@@ -843,11 +843,11 @@ var TALK_GROUPS = [
     ids: ['tutor', 'phone'],
     spots: [[27.3, 21.5], [30.4, 21.5]],
     lines: [
-      ['tutor', '시우 님, 오늘 밤 전화는 “What’s ~ like?”로 시작해 볼까요?'],
+      ['tutor', '이로하 님, 오늘 밤 전화는 “What’s ~ like?”로 시작해 볼까요?'],
       ['phone', '좋아요! 삿포로 날씨와 라멘 분위기를 묻는 상황으로 10분 맞춰 가시죠!'],
       ['tutor', '중간에 “I need to ~”도 한 번 꺼내 보게 해요.'],
       ['phone', 'ㅋㅋ 그거 좋네요. 통화 끝나고 피드백 카드 바로 돌릴게요.'],
-      ['tutor', '커피값은 제가 내죠. 대신 대본은 시우 님이 정리요.']
+      ['tutor', '커피값은 제가 내죠. 대신 대본은 이로하 님이 정리요.']
     ]
   },
   {
@@ -913,7 +913,7 @@ var TALK_GROUPS = [
     ids: ['principal', 'analyst'],
     spots: [[4.2, 5.6], [7.0, 5.6]],
     lines: [
-      ['principal', '도현 씨, 이번 주 곡선 한번 보여 줄래요?'],
+      ['principal', '원희 씨, 이번 주 곡선 한번 보여 줄래요?'],
       ['analyst', '네, 최근 6회 평균 74점이고 상승폭은 +9점입니다.'],
       ['principal', 'B2-까지 1점이네요. 토요일 부스 난이도를 조금 올립시다.'],
       ['analyst', '이자카야·호텔 케이스는 이미 B1+·B1+로 올려 뒀습니다.']
@@ -938,7 +938,7 @@ var VIP_STROLL = [
   { place: '🌳 아트리움', spot: [13.6, 9.6], say: '오늘 부스는 뭐부터 들어가 볼까?' },
   { place: '☕ 아메리칸 커피바', spot: [29.4, 21.9], say: '커피 한 잔 마시고 시작하자.' },
   { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '여기서 “What’s the ramen like here?” 한 번만 더.' },
-  { place: '🤝 VIP 접견실', spot: [31.4, 5.4], say: '이서연 실장님께 오늘 순서 물어볼까.' },
+  { place: '🤝 VIP 접견실', spot: [31.4, 5.4], say: '지젤 실장님께 오늘 순서 물어볼까.' },
   { place: '🌳 아트리움 북측', spot: [17.0, 9.2], say: '잠깐 서서 표현 하나만 외워 보자.' },
   { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '기차는 “I need to catch the next train.”로. 짧게, 또렷하게.' },
   { place: '👑 VIP 원장실', spot: [7.4, 4.6], say: '원장님 말대로 반복이 답이지.' },
@@ -954,10 +954,10 @@ var VIP_STROLL = [
    lines: ['vip', 대사] 또는 [직원 id, 대사] */
 var VIP_SOCIAL = [
   {
-    id: 'emma-coffee', place: '☕ 아메리칸 커피바', coffee: true, partner: 'tutor',
+    id: 'kazuha-coffee', place: '☕ 아메리칸 커피바', coffee: true, partner: 'tutor',
     vipSpot: [29.2, 23.4], staffSpot: [29.2, 21.7],
     lines: [
-      ['vip', 'Emma, 커피 한 잔 하고 오늘 부스 가죠!'],
+      ['vip', 'Kazuha, 커피 한 잔 하고 오늘 부스 가죠!'],
       ['tutor', 'Perfect! 오늘은 “What’s the ramen like here?”부터 시작해요.'],
       ['vip', '좋아요. 날씨는 “What’s the weather like in Sapporo?”로 바로 물을게요.'],
       ['tutor', 'That’s the spirit. 이자카야·호텔·길찾기에서 그대로 써 먹으면 됩니다.'],
@@ -966,10 +966,10 @@ var VIP_SOCIAL = [
     ]
   },
   {
-    id: 'claire-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'concierge',
+    id: 'giselle-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'concierge',
     vipSpot: [14.6, 10.0], staffSpot: [16.2, 10.0],
     lines: [
-      ['vip', '이서연 실장님, 오늘 추천 부스 뭐예요?'],
+      ['vip', '지젤 실장님, 오늘 추천 부스 뭐예요?'],
       ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 이자카야예요. D-6이라 실전만 골랐어요.'],
       ['vip', '라멘이 어떤지 묻는 거죠? 여행에서 진짜 쓸 것 같아요.'],
       ['concierge', '네, 호텔 휴대폰 충전과 길찾기 다음 기차까지 이어집니다.'],
@@ -978,11 +978,11 @@ var VIP_SOCIAL = [
     ]
   },
   {
-    id: 'james-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'principal',
+    id: 'yunah-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'principal',
     vipSpot: [19.2, 9.4], staffSpot: [17.6, 10.2],
     lines: [
       ['vip', '원장님, 오늘 로드맵에서 B2- 이야기 해 주세요.'],
-      ['principal', '물론이죠. 도현 씨 곡선 보니 1점만 더 오르면 B2-예요.'],
+      ['principal', '물론이죠. 원희 씨 곡선 보니 1점만 더 오르면 B2-예요.'],
       ['vip', '여행 6일 남았는데, 그 얘기 들으면 자신감 생길 것 같아요.'],
       ['principal', '그럼 이번 주는 이자카야·호텔·길찾기 케이스로만 갑시다.'],
       ['vip', '좋아요. 무리하지 않고 매일 10분씩 할게요.'],
@@ -990,10 +990,10 @@ var VIP_SOCIAL = [
     ]
   },
   {
-    id: 'yuna-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'scenario',
+    id: 'moka-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'scenario',
     vipSpot: [12.6, 10.6], staffSpot: [13.4, 12.0],
     lines: [
-      ['vip', '유진 님, 이자카야 대본 잘 봤어요.'],
+      ['vip', '모카 님, 이자카야 대본 잘 봤어요.'],
       ['scenario', '감사해요! “What’s the ramen like here?”를 첫 줄로 넣었어요.'],
       ['vip', '이번 여행에서 진짜 써먹을 것 같아요 ㅎㅎ'],
       ['scenario', '호텔 휴대폰 충전, 길찾기 다음 기차까지 같은 난이도로 맞춰 뒀습니다.'],
@@ -1002,10 +1002,10 @@ var VIP_SOCIAL = [
     ]
   },
   {
-    id: 'daniel-coffee', place: '☕ 아메리칸 커피바', coffee: true, partner: 'analyst',
+    id: 'wonhee-coffee', place: '☕ 아메리칸 커피바', coffee: true, partner: 'analyst',
     vipSpot: [30.4, 22.8], staffSpot: [30.4, 21.2],
     lines: [
-      ['vip', '도현 님, 요즘 제 레벨 곡선 어때요?'],
+      ['vip', '원희 님, 요즘 제 레벨 곡선 어때요?'],
       ['analyst', '최근 6회 평균 74점, 상승폭 +9점입니다. B2-까지 1점이에요.'],
       ['vip', '오, 토요일 커피 맛이 좋아서 그런가요 ㅋㅋ'],
       ['analyst', 'ㅋㅋ 그럼 오늘도 한 잔 더 하시죠. 저는 숫자로 증명할게요.'],
@@ -1014,10 +1014,10 @@ var VIP_SOCIAL = [
     ]
   },
   {
-    id: 'leo-coffee', place: '☕ 프리토킹 라운지', coffee: true, partner: 'phone',
+    id: 'iroha-coffee', place: '☕ 프리토킹 라운지', coffee: true, partner: 'phone',
     vipSpot: [28.4, 23.4], staffSpot: [28.4, 21.8],
     lines: [
-      ['vip', '시우 님, 오늘 밤 전화 테스트 준비됐죠?'],
+      ['vip', '이로하 님, 오늘 밤 전화 테스트 준비됐죠?'],
       ['phone', '네! 오늘 주제는 삿포로 날씨·라멘 분위기 묻기와 급한 용무 말하기 상황이에요. 천천히 또박또박 10분이면 돼요.'],
       ['vip', '못 알아들으면 한국어로 풀어 달라고 해도 되죠?'],
       ['phone', '물론이죠. 그 한마디가 오히려 실전에 도움이 돼요.'],
@@ -1027,14 +1027,14 @@ var VIP_SOCIAL = [
   }
 ];
 
-/* ---------- 이서연 실장의 '오늘의 학습 순서' 3단계 ---------- */
+/* ---------- 지젤 실장의 '오늘의 학습 순서' 3단계 ---------- */
 var GUIDE_STEPS = [
   { id: 'test', n: 1, emoji: '📊', title: '오늘의 레벨 체크', short: '레벨 체크', sub: '일일 레벨 테스트 · 3문제 약 3분' },
   { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 토요일 이자카야' },
   { id: 'extend', n: 3, emoji: '🗣️', title: '실전 확장', short: '실전 확장', sub: '라운지·호텔 케이스 또는 프리토킹 전화' }
 ];
 
-/* 이서연 실장이 이투니님 옆에서 띄우는 가이드 말풍선 */
+/* 지젤 실장이 이투니님 옆에서 띄우는 가이드 말풍선 */
 var GUIDE_NUDGES = [
   '이투니님, 오늘은 “What’s the ramen like here?”부터 가실까요?',
   '오늘 순서는 ① 레벨 체크 ② 이자카야 부스 1곳이에요. 제가 옆에 있을게요.',

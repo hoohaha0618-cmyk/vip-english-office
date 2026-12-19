@@ -1371,7 +1371,7 @@ var TVE = window.TVE || {};
     if (a.solo) { a.solo = false; a.place = null; a.path = []; a.walking = false; a.onArrive = null; }
   }
 
-  /* ---------- 이서연 실장: 이투니님 옆으로 걸어와 학습 순서 안내 ---------- */
+  /* ---------- 지젤 실장: 이투니님 옆으로 걸어와 학습 순서 안내 ---------- */
   var nudge = { cool: 16, phase: null, t: 0, lineIdx: -1 };
   var GUIDE_OFFSETS = [[1.6, 0.9], [-1.6, 0.9], [1.6, -0.9], [-1.6, -0.9], [0.2, 1.8], [0.2, -1.8]];
   var guideOff = 0;
