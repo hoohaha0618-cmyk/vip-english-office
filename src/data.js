@@ -16,8 +16,8 @@ var STAFF = [
     quote: '“주 1회, 제가 직접 이투니님의 한 주를 돌아봅니다.”',
     stats: [['리더십', '스쿼드 총괄'], ['담당', 'VIP 1:1']],
     todo: [
-      ['지난주 진단 리포트 검토', '완료 · 12/18'],
-      ['토요일 이자카야·호텔 로드맵 점검', '오늘 08:00'],
+      ['지난주 진단 리포트 검토', '완료 · 12/19'],
+      ['일요일 수프카레·온천 로드맵 점검', '오늘 08:00'],
       ['이투니님 주간 피드백 반영', '오늘 중']
     ]
   },
@@ -29,9 +29,9 @@ var STAFF = [
     quote: '“실제로 겪을 상황만 만듭니다. 나머지는 시간 낭비니까요.”',
     stats: [['제작 케이스', '48개'], ['이번 주', '3개']],
     todo: [
-      ['이자카야 라멘·날씨 대본 v7', '오늘 10:30'],
-      ['호텔 충전·길찾기 다음 기차 케이스 검수', '오늘 15:00'],
-      ['“I need to ~” 대본 반영', '완료']
+      ['수프카레집·영어 메뉴 대본 v8', '오늘 10:30'],
+      ['온천 첫 방문·호텔 첫날 케이스 검수', '오늘 15:00'],
+      ['“It’s my first time ~ing” 대본 반영', '완료']
     ]
   },
   {
@@ -43,7 +43,7 @@ var STAFF = [
     stats: [['전문 분야', '발음·리듬'], ['오늘 세션', '2건']],
     todo: [
       ['오늘 부스 3곳 대본 최종 확인', '진행 중'],
-      ['“What’s ~ like?” 분위기 질문 리듬 카드', '완료'],
+      ['“Do you happen to ~?” 공손한 질문 리듬 카드', '완료'],
       ['취약 표현 3개 복습 카드', '완료']
     ]
   },
@@ -55,8 +55,8 @@ var STAFF = [
     quote: '“느낌이 아니라 숫자로 보여 드립니다.”',
     stats: [['분석 문장', '1,284'], ['주간 리포트', '6주']],
     todo: [
-      ['12/19 토요일 레벨 진단 채점', '테스트 후'],
-      ['“What’s ~ like?”·“I need to ~?” 추적', '진행 중'],
+      ['12/20 일요일 레벨 진단 채점', '테스트 후'],
+      ['“Do you happen to ~?”·“It’s my first time ~ing?” 추적', '진행 중'],
       ['주간 성장 곡선 업데이트', '오늘 저녁']
     ]
   },
@@ -66,11 +66,11 @@ var STAFF = [
     tag: '밤 9시 전화 테스트 · 주제 세팅 · 사후 피드백',
     bio: '매일 밤 9시, 다니와의 전화 스피킹 테스트를 준비합니다. 그날 배운 패턴이 실제 통화에서 나오는지 확인합니다.',
     quote: '“전화는 도망갈 곳이 없어서 제일 좋습니다.”',
-    stats: [['전화 테스트', '44회'], ['오늘 주제', '날씨·분위기·급한 용무']],
+    stats: [['전화 테스트', '45회'], ['오늘 주제', '혹시~있나요·첫 방문']],
     todo: [
       ['21:00 전화 테스트 주제 발송', '예약됨'],
       ['어제 통화 피드백 정리', '완료'],
-      ['토요일 통화 스크립트 준비', '17:00']
+      ['일요일 통화 스크립트 준비', '17:00']
     ]
   },
   {
@@ -83,8 +83,8 @@ var STAFF = [
     quote: '“오늘 순서는 제가 정리해 둘게요. 이투니님은 1단계만 누르세요.”',
     stats: [['담당 VIP', '1명'], ['안내 단계', '3단계']],
     todo: [
-      ['토요일 학습 순서 3단계 갱신', '08:10 완료'],
-      ['레벨 체크 후 이자카야 부스 배정', '레벨 체크 직후'],
+      ['일요일 학습 순서 3단계 갱신', '08:10 완료'],
+      ['레벨 체크 후 수프카레 부스 배정', '레벨 체크 직후'],
       ['주간 상담 아젠다 원장님께 전달', '완료']
     ]
   }
@@ -127,40 +127,40 @@ var TRIP = {
   }
 };
 
-/* ---------- 🌅 오늘의 브리핑 (2026-12-19 토 · Day 23 · 삿포로 D-6) ----------
-   아침 영어 패턴 2개와 토요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
+/* ---------- 🌅 오늘의 브리핑 (2026-12-20 일 · Day 24 · 삿포로 D-5) ----------
+   아침 영어 패턴 2개와 일요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
    날짜 로테이션 대신 지정 부스를 쓰고, 다른 날에는 기존 로테이션이 그대로 돈다. */
 var DAILY = {
-  date: '2026-12-19', weekday: '토', dayNo: 23, tripLabel: 'D-6',
-  tripChip: '이자카야·호텔·길찾기 실전',
-  theme: '토요일 삿포로 실전 — 분위기 묻고, 해야 할 일 말하기',
-  note: '토요일은 10분만. 이자카야에서 “What’s the ramen like here?”, 길에서 “I need to catch the next train.” 두 장면을 또렷하게.',
+  date: '2026-12-20', weekday: '일', dayNo: 24, tripLabel: 'D-5',
+  tripChip: '수프카레·온천·호텔 실전',
+  theme: '일요일 삿포로 실전 — 혹시 있나요 묻고, 처음이라고 말하기',
+  note: '일요일은 10분만. 수프카레집에서 “Do you happen to have an English menu?”, 온천에서 “It’s my first time visiting an onsen.” 두 장면을 또렷하게.',
   patterns: [
-    { n: 1, en: 'What’s ~ like?', ko: '~은 어떤가요? / 어때요?',
+    { n: 1, en: 'Do you happen to ~?', ko: '혹시 ~하시나요? / 혹시 ~ 있나요?',
       ex: [
-        { en: 'What’s the weather like in Sapporo?', ko: '삿포로 날씨는 어때요?' },
-        { en: 'What’s the ramen like here?', ko: '여기 라멘은 어떤가요?' }
+        { en: 'Do you happen to have an English menu?', ko: '혹시 영어 메뉴 있나요?' },
+        { en: 'Do you happen to know where the exit is?', ko: '혹시 출구가 어디인지 아시나요?' }
       ],
-      tip: '날씨·맛·분위기를 물을 때는 What’s + 대상 + like? 어순입니다. like를 맨 앞에 두지 말고 끝에 붙여 “와츠 더 웨더 라잇”처럼 약하게 이어 말하세요. 대답은 It’s cold and snowy. / It’s rich and salty.처럼 It’s + 형용사로 받습니다.' },
-    { n: 2, en: 'I need to ~', ko: '~해야 해요',
+      tip: '곧바로 묻기 부담스러울 때 동사 앞에 happen to를 끼워 “혹시 ~하시나요?”로 부드럽게 묻습니다. Do you happen to + 동사원형 뒤에 have·know가 자연스럽게 이어집니다. “두 유 해픈 투”를 한 호흡으로 붙여 말하세요.' },
+    { n: 2, en: 'It’s my first time ~ing', ko: '~하는 건 처음이에요',
       ex: [
-        { en: 'I need to charge my phone.', ko: '휴대폰을 충전해야 해요.' },
-        { en: 'I need to catch the next train.', ko: '다음 기차를 타야 해요.' }
+        { en: 'It’s my first time visiting Sapporo.', ko: '삿포로는 처음이에요.' },
+        { en: 'It’s my first time trying soup curry.', ko: '수프카레는 처음이에요.' }
       ],
-      tip: '꼭 해야 할 일을 말할 때는 I need to + 동사원형입니다. have to보다 “지금 꼭 필요하다”는 느낌이 강해 여행 중 급한 용무를 말하기 좋아요. 부정은 I don’t need to ~입니다.' }
+      tip: '처음 해 보는 일은 It’s my first time + 동명사(~ing)로 말합니다. visit → visiting, try → trying처럼 -ing를 붙이고 뒤에 대상을 이어 붙입니다. “잇츠 마이 퍼스트 타임”은 붙여 말하고 동명사에 힘을 주세요.' }
   ],
   points: [
-    '두 패턴 모두 “이건 어떤가요? → 이걸 꼭 해야 해요”라는 토요일 실전 표현이라 오늘 이자카야·호텔·길찾기 세 곳에서 그대로 나옵니다.',
-    '이자카야에서는 What’s the ramen like here? / What’s the weather like in Sapporo?로 분위기를 묻고, 호텔·길찾기에서는 I need to charge my phone. / I need to catch the next train.로 급한 일을 말합니다.'
+    '두 패턴 모두 “혹시 ~ 있나요? → 나는 처음이에요”라는 첫 방문 여행 표현이라 오늘 수프카레집·온천·호텔 세 곳에서 그대로 나옵니다.',
+    '수프카레집에서는 Do you happen to have an English menu? / It’s my first time trying soup curry.로 묻고 답하고, 온천·호텔에서는 It’s my first time visiting an onsen. / It’s my first time visiting Sapporo.로 첫 방문을 알립니다.'
   ],
   plan: {
-    '2026-12-19': {
-      theme: '토요일 삿포로 실전 — 이자카야 라멘·날씨 분위기, 호텔 충전, 다음 기차',
-      booths: ['izakaya', 'hotel', 'directions'],
+    '2026-12-20': {
+      theme: '일요일 삿포로 실전 — 수프카레 첫 주문, 온천 첫 방문, 호텔 첫날 안내',
+      booths: ['restaurant', 'onsen', 'hotel'],
       why: {
-        izakaya: '라멘·날씨 분위기 — What’s the ramen like here?',
-        hotel: '휴대폰 충전 급한 부탁 — I need to charge my phone.',
-        directions: '다음 기차 타기 — I need to catch the next train.'
+        restaurant: '수프카레 첫 주문 — Do you happen to have an English menu? · It’s my first time trying soup curry.',
+        onsen: '온천 첫 방문 체험 — It’s my first time visiting an onsen.',
+        hotel: '호텔 첫날 안내 질문 — Do you happen to have a charger I could borrow?'
       }
     }
   }
@@ -180,9 +180,9 @@ var PHRASE_KITS = {
     { en: 'Which way is the boarding gate?', ko: '탑승구는 어느 쪽인가요?' }
   ] },
   hotel: { label: '호텔 · 체크인', emoji: '🏨', chips: [
-    { en: 'I need to charge my phone.', ko: '휴대폰을 충전해야 해요.' },
-    { en: 'I’d like to check in, please.', ko: '체크인하고 싶습니다.' },
-    { en: 'Could you give me a hand with this bag?', ko: '이 가방 좀 들어 주시겠어요?' }
+    { en: 'It’s my first time visiting Sapporo.', ko: '삿포로는 처음이에요.' },
+    { en: 'Do you happen to have a charger I could borrow?', ko: '혹시 빌릴 수 있는 충전기가 있나요?' },
+    { en: 'I’d like to check in, please.', ko: '체크인하고 싶습니다.' }
   ] },
   izakaya: { label: '이자카야 · 식당', emoji: '🍶', chips: [
     { en: 'What’s the ramen like here?', ko: '여기 라멘은 어떤가요?' },
@@ -205,14 +205,14 @@ var PHRASE_KITS = {
     { en: 'Can I get this tax-free?', ko: '이거 면세로 살 수 있나요?' }
   ] },
   onsen: { label: '료칸 · 온천', emoji: '♨️', chips: [
-    { en: 'Do I need to take off my shoes here?', ko: '여기서 신발을 벗어야 하나요?' },
-    { en: 'What time is the outdoor bath open until?', ko: '노천탕은 몇 시까지 이용할 수 있나요?' },
-    { en: 'I have a small tattoo — is that allowed in the bath?', ko: '작은 타투가 있는데, 탕에 들어가도 되나요?' }
+    { en: 'It’s my first time visiting an onsen.', ko: '온천은 처음이에요.' },
+    { en: 'Do you happen to have a towel I can rent?', ko: '혹시 빌릴 수 있는 수건이 있나요?' },
+    { en: 'Do I need to take off my shoes here?', ko: '여기서 신발을 벗어야 하나요?' }
   ] },
   food: { label: '식당 · 카페', emoji: '🍽️', chips: [
-    { en: 'Do you have a table for two?', ko: '두 명 자리 있나요?' },
-    { en: 'Could you recommend something not too spicy?', ko: '너무 맵지 않은 걸 추천해 주세요.' },
-    { en: 'Could I get that to go, please?', ko: '포장해 주시겠어요?' }
+    { en: 'Do you happen to have an English menu?', ko: '혹시 영어 메뉴 있나요?' },
+    { en: 'It’s my first time trying soup curry.', ko: '수프카레는 처음이에요.' },
+    { en: 'What would you recommend?', ko: '뭘 추천하시나요?' }
   ] },
   taxi: { label: '택시 · 이동', emoji: '🚕', chips: [
     { en: 'Could you take me to this address, please?', ko: '이 주소로 가 주시겠어요?' },
@@ -336,7 +336,19 @@ var DRILL_SENTENCES = [
   { id: 'needcharge', sc: 'hotel', tag: '해야 할 일', ko: '휴대폰을 충전해야 해요.',
     en: 'I need to charge my phone.', hint: '해야 할 일은 I need to + 동사원형. charge = 충전하다.' },
   { id: 'needtrain', sc: 'directions', tag: '해야 할 일', ko: '다음 기차를 타야 해요.',
-    en: 'I need to catch the next train.', hint: 'I need to + 동사원형. catch a train = 기차를 타다.' }
+    en: 'I need to catch the next train.', hint: 'I need to + 동사원형. catch a train = 기차를 타다.' },
+  { id: 'happenmenu', sc: 'restaurant', tag: '질문', ko: '혹시 영어 메뉴 있나요?',
+    en: 'Do you happen to have an English menu?', hint: '“혹시 ~하시나요?”는 Do you happen to + 동사원형. have를 뒤에 붙이면 한결 부드러운 질문이 됩니다.' },
+  { id: 'firstcurry', sc: 'restaurant', tag: '표현', ko: '수프카레는 처음이에요.',
+    en: 'It’s my first time trying soup curry.', hint: 'It’s my first time + 동명사(~ing). try → trying으로 바뀝니다.' },
+  { id: 'firstonsen', sc: 'onsen', tag: '표현', ko: '온천은 처음이에요.',
+    en: 'It’s my first time visiting an onsen.', hint: 'It’s my first time + 동명사(~ing). visit → visiting. onsen은 그대로 붙입니다.' },
+  { id: 'happentowel', sc: 'onsen', tag: '질문', ko: '혹시 빌릴 수 있는 수건이 있나요?',
+    en: 'Do you happen to have a towel I can rent?', hint: 'Do you happen to have + 명사 + I can rent? “혹시 빌릴 수 있는 ~ 있나요?” 순서입니다.' },
+  { id: 'firstsapporo', sc: 'hotel', tag: '표현', ko: '삿포로는 처음이에요.',
+    en: 'It’s my first time visiting Sapporo.', hint: 'It’s my first time + 동명사(~ing). 처음 방문을 알릴 때 가장 짧은 문장입니다.' },
+  { id: 'happencharger', sc: 'hotel', tag: '질문', ko: '혹시 빌릴 수 있는 충전기가 있나요?',
+    en: 'Do you happen to have a charger I could borrow?', hint: 'Do you happen to have + 명사 + I could borrow? “혹시 빌릴 수 있는 ~ 있나요?” 정중한 부탁입니다.' }
 ];
 
 /* ---------- scenario pool : 4 days x 3 ---------- */
@@ -398,24 +410,26 @@ var SCENARIOS = [
     ]
   },
   {
-    id: 'restaurant', emoji: '🍽️', ko: '현지 식당', en: 'Local Restaurant', tag: 'food', group: 'travel',
+    id: 'restaurant', emoji: '🍛', ko: '삿포로 수프카레', en: 'Sapporo Soup Curry', tag: 'food', group: 'sapporo',
     level: 'B1', minutes: 7,
-    blurb: '저녁 식당 입구. 예약 없이 두 명 자리를 요청하고, 추천 메뉴와 알레르기를 확인하는 상황.',
+    blurb: '삿포로 수프카레 전문점. 처음 왔다고 말하고, 혹시 영어 메뉴·추천 메뉴가 있는지 묻는 상황.',
     patterns: [
-      { en: 'We don’t have a reservation. Do you have a table for two?', ko: '예약은 안 했는데, 두 명 자리 있을까요?' },
-      { en: 'Could you recommend something not too spicy? I’m allergic to shellfish.', ko: '너무 맵지 않은 걸 추천해 주시겠어요? 조개류 알레르기가 있어요.' }
+      { en: 'Do you happen to have an English menu?', ko: '혹시 영어 메뉴 있나요?' },
+      { en: 'It’s my first time trying soup curry.', ko: '수프카레는 처음이에요.' },
+      { en: 'What would you recommend?', ko: '뭘 추천하시나요?' },
+      { en: 'Could you recommend something not too spicy?', ko: '너무 맵지 않은 걸 추천해 주시겠어요?' }
     ],
     qa: [
-      ['Do you have a reservation?', 'No, we don’t. Would it be possible to wait for a table for two?'],
-      ['Are you ready to order?', 'Yes — could we start with the grilled fish, and one glass of white wine?'],
-      ['How would you like the steak?', 'Medium, please. And could we get the sauce on the side?']
+      ['Welcome! Have you had soup curry before?', 'No — it’s my first time trying soup curry. Do you happen to have an English menu?'],
+      ['Of course, here you are. What spice level would you like?', 'What would you recommend? I’d rather not go too spicy.'],
+      ['Do you want chicken or vegetables on top?', 'Could you recommend something not too spicy with vegetables?']
     ],
-    keywords: ['table', 'two', 'reservation', 'menu', 'recommend', 'spicy', 'order', 'fish', 'wine', 'allergy'],
+    keywords: ['first', 'time', 'soup', 'curry', 'menu', 'english', 'happen', 'recommend', 'spicy', 'spice'],
     script: [
-      { ai: 'Good evening. Do you have a reservation with us tonight?', ko: '안녕하세요. 오늘 예약하셨나요?', k: ['no', 'reservation', 'yes', 'two', 'table'] },
-      { ai: 'No problem — I can seat you at the bar in ten minutes. Is that all right?', ko: '괜찮습니다. 10분 뒤 바 자리로 안내해 드릴 수 있어요. 괜찮으실까요?', k: ['yes', 'fine', 'ok', 'wait', 'sure'] },
-      { ai: 'Great. While you wait, can I get you something to drink?', ko: '좋습니다. 기다리시는 동안 마실 것 좀 드릴까요?', k: ['water', 'beer', 'wine', 'please', 'drink'] },
-      { ai: 'Here is the menu. Our grilled fish is very popular tonight — would you like to try it?', ko: '메뉴입니다. 오늘 구운 생선이 인기인데, 드셔 보시겠어요?', k: ['yes', 'recommend', 'fish', 'order', 'sure'] }
+      { ai: 'Welcome to our soup curry shop! Is this your first time trying soup curry?', ko: '수프카레집에 오신 걸 환영합니다! 수프카레는 처음이신가요?', k: ['yes', 'first', 'time', 'no', 'before'] },
+      { ai: 'Great. Do you happen to need an English menu?', ko: '좋아요. 혹시 영어 메뉴가 필요하신가요?', k: ['yes', 'menu', 'english', 'please', 'no', 'thank'] },
+      { ai: 'Here you are. What spice level would you like — 1 to 10?', ko: '여기 있습니다. 맵기는 1부터 10까지 중에 어떻게 하시겠어요?', k: ['recommend', 'spicy', 'one', 'two', 'mild', 'level', 'medium'] },
+      { ai: 'Good choice. Would you like chicken or vegetables on top?', ko: '좋은 선택이에요. 위에 닭고기와 채소 중 어떤 걸 올릴까요?', k: ['chicken', 'vegetables', 'recommend', 'both', 'please'] }
     ],
     freeTalk: [
       'What is your favorite food when you travel?',
@@ -426,24 +440,24 @@ var SCENARIOS = [
   {
     id: 'hotel', emoji: '🏨', ko: '호텔 체크인', en: 'Hotel Check-in', tag: 'travel', group: 'sapporo',
     level: 'B1+', minutes: 8,
-    blurb: '삿포로 호텔 프런트. 체크인을 마치고 휴대폰 충전 같은 급한 부탁과 호텔 시설을 묻는 상황.',
+    blurb: '삿포로 호텔 프런트. 삿포로는 처음이라고 말하고, 혹시 주변 지도·충전기를 빌릴 수 있는지 묻는 상황.',
     patterns: [
-      { en: 'I need to charge my phone. Do you have a charger I could borrow?', ko: '휴대폰을 충전해야 해요. 빌릴 수 있는 충전기가 있나요?' },
+      { en: 'It’s my first time visiting Sapporo. Do you happen to have a map of the area?', ko: '삿포로는 처음이에요. 혹시 주변 지도 있나요?' },
+      { en: 'Do you happen to have a charger I could borrow?', ko: '혹시 빌릴 수 있는 충전기가 있나요?' },
       { en: 'I have a reservation under the name Lee. I’d like to check in, please.', ko: '이(李) 이름으로 예약했는데 체크인하고 싶습니다.' },
-      { en: 'I was wondering if breakfast is included.', ko: '혹시 조식이 포함되어 있나요?' },
-      { en: 'I’m having trouble connecting to the Wi-Fi. Could you help me?', ko: '와이파이 연결이 잘 안 돼요. 도와주시겠어요?' }
+      { en: 'I was wondering if breakfast is included.', ko: '혹시 조식이 포함되어 있나요?' }
     ],
     qa: [
-      ['May I have your name and booking number?', 'It’s under LEE, booking number 48-2210.'],
-      ['Is there anything you’d like to know about the hotel?', 'Yes — I need to charge my phone. Do you have a charger I could borrow?'],
-      ['Breakfast is from 6:30 to 10:00 on the second floor. Is everything all right with the Wi-Fi?', 'Actually, I’m having trouble connecting to the Wi-Fi. Could you help me?']
+      ['Welcome to the Sapporo Grand Hotel. May I have your name and booking number?', 'It’s under LEE, booking number 48-2210. It’s my first time visiting Sapporo.'],
+      ['Is there anything you’d like to know about the hotel?', 'Yes — do you happen to have a map of the area?'],
+      ['Breakfast is from 6:30 to 10:00 on the second floor. Anything else?', 'Do you happen to have a charger I could borrow?']
     ],
-    keywords: ['reservation', 'check', 'in', 'name', 'breakfast', 'charge', 'phone', 'charger', 'wifi', 'room'],
+    keywords: ['reservation', 'check', 'in', 'name', 'first', 'time', 'sapporo', 'map', 'charger', 'breakfast'],
     script: [
       { ai: 'Good evening, welcome to the Sapporo Grand Hotel. How may I help you?', ko: '안녕하세요, 삿포로 그랜드 호텔입니다. 무엇을 도와드릴까요?', k: ['check', 'in', 'reservation', 'room', 'yes'] },
-      { ai: 'Certainly. May I have your name and booking number?', ko: '네. 성함과 예약 번호를 말씀해 주시겠어요?', k: ['lee', 'booking', 'number', 'it', 'is'] },
-      { ai: 'Thank you, Mr. Lee. You’re in room 1208. Is there anything you’d like to know about the hotel?', ko: '감사합니다, 이 선생님. 1208호입니다. 호텔에 대해 궁금한 점 있으신가요?', k: ['breakfast', 'time', 'where', 'wifi', 'trouble', 'charge', 'phone', 'charger', 'onsen'] },
-      { ai: 'Breakfast is from 6:30 to 10:00 on the second floor. Is there anything else you need tonight?', ko: '조식은 2층에서 6시 30분부터 10시까지입니다. 오늘 밤 더 필요한 게 있으신가요?', k: ['charge', 'phone', 'charger', 'wifi', 'trouble', 'no', 'yes', 'thank'] }
+      { ai: 'Certainly. May I have your name and booking number?', ko: '네. 성함과 예약 번호를 말씀해 주시겠어요?', k: ['lee', 'booking', 'number', 'it', 'is', 'first'] },
+      { ai: 'Thank you, Mr. Lee. You’re in room 1208. Is this your first time in Sapporo?', ko: '감사합니다, 이 선생님. 1208호입니다. 삿포로는 처음이신가요?', k: ['first', 'time', 'yes', 'no', 'before', 'map'] },
+      { ai: 'Our front desk has city maps. Is there anything else you need tonight?', ko: '프런트에 시내 지도가 있습니다. 오늘 밤 더 필요한 게 있으신가요?', k: ['charger', 'phone', 'map', 'wifi', 'breakfast', 'no', 'yes', 'thank'] }
     ],
     freeTalk: [
       'What do you check first when you enter a hotel room?',
@@ -619,22 +633,23 @@ var SCENARIOS = [
   {
     id: 'onsen', emoji: '♨️', ko: '료칸·온천', en: 'Onsen Ryokan', tag: 'travel', group: 'sapporo',
     level: 'B1+', minutes: 8,
-    blurb: '료칸 도착. 유카타·온천 이용 시간·타투 규정·식사 시간을 확인하는 상황.',
+    blurb: '삿포로 근교 료칸 첫 방문. 온천이 처음이라고 말하고, 유카타·수건 대여·노천탕 이용법을 묻는 상황.',
     patterns: [
+      { en: 'It’s my first time visiting an onsen. Do you happen to have an English guide?', ko: '온천은 처음이에요. 혹시 영어 안내서 있나요?' },
+      { en: 'Do you happen to have a towel I can rent?', ko: '혹시 빌릴 수 있는 수건이 있나요?' },
       { en: 'Do I need to take off my shoes here?', ko: '여기서 신발을 벗어야 하나요?' },
-      { en: 'What time is the outdoor bath open until?', ko: '노천탕은 몇 시까지 이용할 수 있나요?' },
-      { en: 'I have a small tattoo — is that allowed in the bath?', ko: '작은 타투가 있는데, 탕에 들어가도 되나요?' }
+      { en: 'What time is the outdoor bath open until?', ko: '노천탕은 몇 시까지 이용할 수 있나요?' }
     ],
     qa: [
-      ['Would you like dinner at 6 or 7:30?', '7:30, please. We’d like to relax first.'],
-      ['Do you need help with the yukata?', 'Could you show me how to wear it?'],
-      ['Is there anything else before you settle in?', 'Could we get extra towels for the bath?' ]
+      ['Welcome! Is this your first time visiting an onsen?', 'Yes, it’s my first time visiting an onsen. Do you happen to have an English guide?'],
+      ['Of course. Do you have any questions about the bath or the yukata?', 'Do you happen to have a towel I can rent? And how do I wear the yukata?'],
+      ['The outdoor bath is open until midnight. Is there anything else?', 'Do I need to take off my shoes here?']
     ],
-    keywords: ['bath', 'open', 'time', 'dinner', 'yukata', 'tattoo', 'towel', 'breakfast', 'room'],
+    keywords: ['first', 'time', 'onsen', 'guide', 'towel', 'rent', 'yukata', 'bath', 'shoes', 'tattoo'],
     script: [
-      { ai: 'Welcome to our ryokan. Please take off your shoes here. How was your trip?', ko: '료칸에 오신 것을 환영합니다. 신발은 여기서 벗어 주세요. 오시는 길은 어떠셨어요?', k: ['good', 'fine', 'long', 'tired', 'thanks'] },
-      { ai: 'I’m glad. Dinner is served in your room at 6 or 7:30. Which would you prefer?', ko: '다행이네요. 저녁은 방에서 6시나 7시 30분에 드립니다. 어느 쪽이 좋으세요?', k: ['7', 'six', 'seven', 'later', 'please'] },
-      { ai: 'Perfect. The outdoor bath is open until midnight. Do you have any questions about the onsen?', ko: '좋습니다. 노천탕은 자정까지입니다. 온천에 대해 궁금한 점 있으세요?', k: ['tattoo', 'time', 'open', 'towel', 'how'] },
+      { ai: 'Welcome to our ryokan. Is this your first time visiting an onsen?', ko: '료칸에 오신 것을 환영합니다. 온천은 처음이신가요?', k: ['yes', 'first', 'time', 'no', 'before'] },
+      { ai: 'Wonderful. Do you happen to have any questions before you go in?', ko: '좋습니다. 들어가시기 전에 혹시 궁금한 점 있으세요?', k: ['towel', 'yukata', 'tattoo', 'bath', 'shoes', 'where', 'guide'] },
+      { ai: 'Towels are free at the front desk, and the outdoor bath is open until midnight.', ko: '수건은 프런트에서 무료로 드리고, 노천탕은 자정까지입니다.', k: ['thank', 'time', 'open', 'outdoor', 'shoes', 'take'] },
       { ai: 'Tattoos are fine in our private bath. Would you like me to reserve it for 9 p.m.?', ko: '저희 개인탕은 타투가 괜찮습니다. 9시로 예약해 드릴까요?', k: ['yes', 'please', 'nine', 'thank', 'reserve'] }
     ],
     freeTalk: [
@@ -831,11 +846,11 @@ var TALK_GROUPS = [
     ids: ['principal', 'scenario'],
     spots: [[14.2, 9.6], [17.4, 10.8]],
     lines: [
-      ['principal', '모카 씨, 오늘 토요일 부스는 이자카야·호텔·길찾기로 갑시다. 여행 D-6이에요!'],
-      ['scenario', '네 원장님. 이자카야에 “What’s the ramen like here?”를 첫 줄로 넣었습니다 ㅎㅎ'],
-      ['principal', '좋아요. 호텔에서는 “I need to charge my phone.”으로 급한 부탁을 하게 하죠.'],
-      ['scenario', '길찾기에는 “I need to catch the next train.” 장면을 넣었어요.'],
-      ['principal', '분위기를 묻고 → 꼭 해야 할 일을 말하는 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
+      ['principal', '모카 씨, 오늘 일요일 부스는 수프카레·온천·호텔로 갑시다. 여행 D-5예요!'],
+      ['scenario', '네 원장님. 수프카레집에 “Do you happen to have an English menu?”를 첫 줄로 넣었습니다 ㅎㅎ'],
+      ['principal', '좋아요. 수프카레 주문에서는 “It’s my first time trying soup curry.”로 첫 방문을 말하게 하죠.'],
+      ['scenario', '온천에는 “It’s my first time visiting an onsen.”, 호텔에는 “Do you happen to have a charger I could borrow?”를 넣었어요.'],
+      ['principal', '혹시 있나요 묻고 → 처음이라고 말하는 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
     ]
   },
   {
@@ -843,9 +858,9 @@ var TALK_GROUPS = [
     ids: ['tutor', 'phone'],
     spots: [[27.3, 21.5], [30.4, 21.5]],
     lines: [
-      ['tutor', '이로하 님, 오늘 밤 전화는 “What’s ~ like?”로 시작해 볼까요?'],
-      ['phone', '좋아요! 삿포로 날씨와 라멘 분위기를 묻는 상황으로 10분 맞춰 가시죠!'],
-      ['tutor', '중간에 “I need to ~”도 한 번 꺼내 보게 해요.'],
+      ['tutor', '이로하 님, 오늘 밤 전화는 “Do you happen to ~?”로 시작해 볼까요?'],
+      ['phone', '좋아요! 수프카레집에서 영어 메뉴를 부탁하는 상황으로 10분 맞춰 가시죠!'],
+      ['tutor', '중간에 “It’s my first time ~ing”도 한 번 꺼내 보게 해요.'],
       ['phone', 'ㅋㅋ 그거 좋네요. 통화 끝나고 피드백 카드 바로 돌릴게요.'],
       ['tutor', '커피값은 제가 내죠. 대신 대본은 이로하 님이 정리요.']
     ]
@@ -856,8 +871,8 @@ var TALK_GROUPS = [
     spots: [[3.2, 23.6], [6.4, 23.6]],
     lines: [
       ['analyst', '실장님, 이투니님 최근 6회 평균 74점까지 올라오셨어요!'],
-      ['concierge', '오, 오늘 토요일 로드맵 때 원장님께 바로 말씀드려야겠네요!'],
-      ['analyst', '“What’s the weather like in Sapporo?”처럼 분위기를 묻는 문장도 이제 매끄럽습니다.'],
+      ['concierge', '오, 오늘 일요일 로드맵 때 원장님께 바로 말씀드려야겠네요!'],
+      ['analyst', '“Do you happen to have an English menu?”처럼 공손하게 묻는 문장도 이제 매끄럽습니다.'],
       ['concierge', '네, 오늘 로드맵 맨 위로 올려 둘게요.']
     ]
   },
@@ -866,11 +881,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'phone'],
     spots: [[26.8, 21.9], [30.6, 21.9], [28.7, 24.5]],
     lines: [
-      ['phone', '커피 한 잔 하실래요? 토요일이라 원두 바뀌었어요.'],
-      ['tutor', '플랫화이트요. 아, 오늘 “What’s ~ like?” 패턴은 이자카야에서 꼭 나오게 해 주세요.'],
+      ['phone', '커피 한 잔 하실래요? 일요일이라 원두 바뀌었어요.'],
+      ['tutor', '플랫화이트요. 아, 오늘 “Do you happen to ~?” 패턴은 수프카레집에서 꼭 나오게 해 주세요.'],
       ['scenario', '저는 아이스 아메리카노. 대본 쓰다 보면 잠이 와서요 ㅋㅋ'],
       ['phone', '그럼 오늘 부스 끝나고 여기서 5분 리뷰하죠.'],
-      ['tutor', '좋아요. “I need to ~”가 실제 대화에서 나오는지 체크해요.'],
+      ['tutor', '좋아요. “It’s my first time ~ing”가 실제 대화에서 나오는지 체크해요.'],
       ['scenario', '제가 실시간으로 받아 적을게요 ㅋㅋ']
     ]
   },
@@ -880,9 +895,9 @@ var TALK_GROUPS = [
     spots: [[14.8, 17.3], [17.8, 17.3]],
     lines: [
       ['tutor', '부스 3번 마이크 게인이 좀 낮은 것 같아요.'],
-      ['scenario', '길찾기 기차 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
-      ['tutor', '네, 토요일 오전 세션 전에 한 번만 봐 주세요.'],
-      ['scenario', '그리고 호텔 충전 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
+      ['scenario', '온천 첫 방문 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
+      ['tutor', '네, 일요일 오전 세션 전에 한 번만 봐 주세요.'],
+      ['scenario', '그리고 수프카레 주문 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
     ]
   },
   {
@@ -890,9 +905,9 @@ var TALK_GROUPS = [
     ids: ['principal', 'concierge'],
     spots: [[27.3, 5.9], [30.5, 5.9]],
     lines: [
-      ['concierge', '원장님, 오늘 토요일 로드맵 아젠다 정리했습니다.'],
-      ['principal', '고마워요. “I need to ~”로 꼭 해야 할 일을 말하는 흐름부터 보고 싶네요.'],
-      ['concierge', '첫 항목으로 올리고, 삿포로 D-6 케이스는 두 번째로 뒀습니다.'],
+      ['concierge', '원장님, 오늘 일요일 로드맵 아젠다 정리했습니다.'],
+      ['principal', '고마워요. “It’s my first time ~ing”로 첫 방문을 말하는 흐름부터 보고 싶네요.'],
+      ['concierge', '첫 항목으로 올리고, 삿포로 D-5 케이스는 두 번째로 뒀습니다.'],
       ['principal', '좋아요. 여행 전에 자신감을 갖는 게 목표니까요.']
     ]
   },
@@ -901,11 +916,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'analyst'],
     spots: [[17.9, 9.2], [21.4, 9.3], [19.4, 12.5]],
     lines: [
-      ['scenario', '이자카야 라멘·호텔 충전 케이스 다듬었는데, 한번 봐 주실래요?'],
-      ['tutor', '네. “What’s the ramen like here?” 뒤에 “I need to charge my phone.”까지 붙였네요. 좋아요.'],
-      ['analyst', '지난주 테스트에서 분위기 질문·급한 용무 표현이 약했어요. 오늘 꼭 반영하죠.'],
-      ['scenario', '그럼 오늘 부스 1번 이자카야에 먼저 넣을게요.'],
-      ['tutor', '좋아요, 그리고 “I need to catch the next train.”도 길찾기에 같이요.']
+      ['scenario', '수프카레집·온천 첫 방문 케이스 다듬었는데, 한번 봐 주실래요?'],
+      ['tutor', '네. “Do you happen to have an English menu?” 뒤에 “It’s my first time trying soup curry.”까지 붙였네요. 좋아요.'],
+      ['analyst', '지난주 테스트에서 공손한 질문·첫 경험 표현이 약했어요. 오늘 꼭 반영하죠.'],
+      ['scenario', '그럼 오늘 부스 1번 수프카레집에 먼저 넣을게요.'],
+      ['tutor', '좋아요, 그리고 “It’s my first time visiting an onsen.”도 온천에 같이요.']
     ]
   },
   {
@@ -915,19 +930,19 @@ var TALK_GROUPS = [
     lines: [
       ['principal', '원희 씨, 이번 주 곡선 한번 보여 줄래요?'],
       ['analyst', '네, 최근 6회 평균 74점이고 상승폭은 +9점입니다.'],
-      ['principal', 'B2-까지 1점이네요. 토요일 부스 난이도를 조금 올립시다.'],
-      ['analyst', '이자카야·호텔 케이스는 이미 B1+·B1+로 올려 뒀습니다.']
+      ['principal', 'B2-까지 1점이네요. 일요일 부스 난이도를 조금 올립시다.'],
+      ['analyst', '수프카레·온천 케이스는 이미 B1·B1+로 올려 뒀습니다.']
     ]
   }
 ];
 
 /* 혼자 자리에서 일어나 오피스 곳곳을 도는 동선 */
 var SOLO_TRIPS = [
-  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: 'D-6. 토요일은 두 패턴만 확실히 가져가자.' },
-  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '이자카야 라멘 줄, “What’s the ramen like here?”로 바꿨어.' },
+  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: 'D-5. 일요일은 두 패턴만 확실히 가져가자.' },
+  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '수프카레집 영어 메뉴 줄, “Do you happen to have an English menu?”로 바꿨어.' },
   { id: 'tutor', spot: [23.0, 18.55], place: '🎙️ 부스 3번 앞', dur: 9, say: '마이크 게인 확인하고 올게요.' },
-  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '분위기 질문·급한 용무 표현이 또 걸렸네. 오늘 부스에서 잡자.' },
-  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 삿포로 날씨 묻기부터. 또박또박 열 번.' },
+  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '공손한 질문·첫 경험 표현이 또 걸렸네. 오늘 부스에서 잡자.' },
+  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 수프카레 주문부터. 또박또박 열 번.' },
   { id: 'concierge', spot: [15.4, 3.4], place: '🛎️ 입구 로비', dur: 9, say: '이투니님 오시면 오늘 부스 3곳부터 안내해야지.' }
 ];
 
@@ -937,10 +952,10 @@ var SOLO_TRIPS = [
 var VIP_STROLL = [
   { place: '🌳 아트리움', spot: [13.6, 9.6], say: '오늘 부스는 뭐부터 들어가 볼까?' },
   { place: '☕ 아메리칸 커피바', spot: [29.4, 21.9], say: '커피 한 잔 마시고 시작하자.' },
-  { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '여기서 “What’s the ramen like here?” 한 번만 더.' },
+  { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '여기서 “Do you happen to have an English menu?” 한 번만 더.' },
   { place: '🤝 VIP 접견실', spot: [31.4, 5.4], say: '지젤 실장님께 오늘 순서 물어볼까.' },
   { place: '🌳 아트리움 북측', spot: [17.0, 9.2], say: '잠깐 서서 표현 하나만 외워 보자.' },
-  { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '기차는 “I need to catch the next train.”로. 짧게, 또렷하게.' },
+  { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '온천은 “It’s my first time visiting an onsen.”로. 짧게, 또렷하게.' },
   { place: '👑 VIP 원장실', spot: [7.4, 4.6], say: '원장님 말대로 반복이 답이지.' },
   { place: '🎙️ 부스 3 앞', spot: [23.4, 18.75], say: '3번 부스 마이크 게인은 괜찮나.' },
   { place: '🛋️ 라운지 빈백', spot: [31.2, 23.9], say: '여기 앉아서 한 문장만 더 다듬을까.' },
@@ -958,9 +973,9 @@ var VIP_SOCIAL = [
     vipSpot: [29.2, 23.4], staffSpot: [29.2, 21.7],
     lines: [
       ['vip', 'Kazuha, 커피 한 잔 하고 오늘 부스 가죠!'],
-      ['tutor', 'Perfect! 오늘은 “What’s the ramen like here?”부터 시작해요.'],
-      ['vip', '좋아요. 날씨는 “What’s the weather like in Sapporo?”로 바로 물을게요.'],
-      ['tutor', 'That’s the spirit. 이자카야·호텔·길찾기에서 그대로 써 먹으면 됩니다.'],
+      ['tutor', 'Perfect! 오늘은 “Do you happen to have an English menu?”부터 시작해요.'],
+      ['vip', '좋아요. 수프카레는 “It’s my first time trying soup curry.”로 바로 말할게요.'],
+      ['tutor', 'That’s the spirit. 수프카레집·온천·호텔에서 그대로 써 먹으면 됩니다.'],
       ['vip', '커피값은 제가 낼게요 ㅎㅎ'],
       ['tutor', 'Deal. 오늘 패턴 두 개만 확실히 가져가요.']
     ]
@@ -970,10 +985,10 @@ var VIP_SOCIAL = [
     vipSpot: [14.6, 10.0], staffSpot: [16.2, 10.0],
     lines: [
       ['vip', '지젤 실장님, 오늘 추천 부스 뭐예요?'],
-      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 이자카야예요. D-6이라 실전만 골랐어요.'],
-      ['vip', '라멘이 어떤지 묻는 거죠? 여행에서 진짜 쓸 것 같아요.'],
-      ['concierge', '네, 호텔 휴대폰 충전과 길찾기 다음 기차까지 이어집니다.'],
-      ['vip', '토요일인데 10분씩만 해도 되죠?'],
+      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 수프카레집이에요. D-5라 실전만 골랐어요.'],
+      ['vip', '영어 메뉴 있는지 물어보는 거죠? 여행에서 진짜 쓸 것 같아요.'],
+      ['concierge', '네, 온천 첫 방문과 호텔 충전기 부탁까지 이어집니다.'],
+      ['vip', '일요일인데 10분씩만 해도 되죠?'],
       ['concierge', '1단계만 누르시면 나머지는 제가 옆에서 안내할게요.']
     ]
   },
@@ -983,8 +998,8 @@ var VIP_SOCIAL = [
     lines: [
       ['vip', '원장님, 오늘 로드맵에서 B2- 이야기 해 주세요.'],
       ['principal', '물론이죠. 원희 씨 곡선 보니 1점만 더 오르면 B2-예요.'],
-      ['vip', '여행 6일 남았는데, 그 얘기 들으면 자신감 생길 것 같아요.'],
-      ['principal', '그럼 이번 주는 이자카야·호텔·길찾기 케이스로만 갑시다.'],
+      ['vip', '여행 5일 남았는데, 그 얘기 들으면 자신감 생길 것 같아요.'],
+      ['principal', '그럼 이번 주는 수프카레·온천·호텔 케이스로만 갑시다.'],
       ['vip', '좋아요. 무리하지 않고 매일 10분씩 할게요.'],
       ['principal', '그게 제일 빠른 길입니다.']
     ]
@@ -993,10 +1008,10 @@ var VIP_SOCIAL = [
     id: 'moka-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'scenario',
     vipSpot: [12.6, 10.6], staffSpot: [13.4, 12.0],
     lines: [
-      ['vip', '모카 님, 이자카야 대본 잘 봤어요.'],
-      ['scenario', '감사해요! “What’s the ramen like here?”를 첫 줄로 넣었어요.'],
+      ['vip', '모카 님, 수프카레집 대본 잘 봤어요.'],
+      ['scenario', '감사해요! “Do you happen to have an English menu?”를 첫 줄로 넣었어요.'],
       ['vip', '이번 여행에서 진짜 써먹을 것 같아요 ㅎㅎ'],
-      ['scenario', '호텔 휴대폰 충전, 길찾기 다음 기차까지 같은 난이도로 맞춰 뒀습니다.'],
+      ['scenario', '온천 첫 방문, 호텔 첫날 안내까지 같은 난이도로 맞춰 뒀습니다.'],
       ['vip', '좋아요, 욕심내지 말고 하루 한 케이스만요.'],
       ['scenario', '그게 제일 오래 남더라고요.']
     ]
@@ -1007,10 +1022,10 @@ var VIP_SOCIAL = [
     lines: [
       ['vip', '원희 님, 요즘 제 레벨 곡선 어때요?'],
       ['analyst', '최근 6회 평균 74점, 상승폭 +9점입니다. B2-까지 1점이에요.'],
-      ['vip', '오, 토요일 커피 맛이 좋아서 그런가요 ㅋㅋ'],
+      ['vip', '오, 일요일 커피 맛이 좋아서 그런가요 ㅋㅋ'],
       ['analyst', 'ㅋㅋ 그럼 오늘도 한 잔 더 하시죠. 저는 숫자로 증명할게요.'],
-      ['vip', '분위기 질문·급한 용무 표현만 매끄러워지면 되죠?'],
-      ['analyst', '네, “What’s ~ like?”와 “I need to ~”만 잡으면 바로 올라갑니다.']
+      ['vip', '공손한 질문·첫 경험 표현만 매끄러워지면 되죠?'],
+      ['analyst', '네, “Do you happen to ~?”와 “It’s my first time ~ing”만 잡으면 바로 올라갑니다.']
     ]
   },
   {
@@ -1018,7 +1033,7 @@ var VIP_SOCIAL = [
     vipSpot: [28.4, 23.4], staffSpot: [28.4, 21.8],
     lines: [
       ['vip', '이로하 님, 오늘 밤 전화 테스트 준비됐죠?'],
-      ['phone', '네! 오늘 주제는 삿포로 날씨·라멘 분위기 묻기와 급한 용무 말하기 상황이에요. 천천히 또박또박 10분이면 돼요.'],
+      ['phone', '네! 오늘 주제는 수프카레집에서 영어 메뉴 부탁하기와 첫 방문 말하기 상황이에요. 천천히 또박또박 10분이면 돼요.'],
       ['vip', '못 알아들으면 한국어로 풀어 달라고 해도 되죠?'],
       ['phone', '물론이죠. 그 한마디가 오히려 실전에 도움이 돼요.'],
       ['vip', '좋아요. 커피 한 잔 하고 저녁에 통화해요.'],
@@ -1030,14 +1045,14 @@ var VIP_SOCIAL = [
 /* ---------- 지젤 실장의 '오늘의 학습 순서' 3단계 ---------- */
 var GUIDE_STEPS = [
   { id: 'test', n: 1, emoji: '📊', title: '오늘의 레벨 체크', short: '레벨 체크', sub: '일일 레벨 테스트 · 3문제 약 3분' },
-  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 토요일 이자카야' },
+  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 일요일 수프카레' },
   { id: 'extend', n: 3, emoji: '🗣️', title: '실전 확장', short: '실전 확장', sub: '라운지·호텔 케이스 또는 프리토킹 전화' }
 ];
 
 /* 지젤 실장이 이투니님 옆에서 띄우는 가이드 말풍선 */
 var GUIDE_NUDGES = [
-  '이투니님, 오늘은 “What’s the ramen like here?”부터 가실까요?',
-  '오늘 순서는 ① 레벨 체크 ② 이자카야 부스 1곳이에요. 제가 옆에 있을게요.',
-  '부스 들어가실 때 저 불러 주세요. 호텔 휴대폰 충전·길찾기 다음 기차 장면까지 세팅해 둘게요.',
-  '여행 D-6이에요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
+  '이투니님, 오늘은 “Do you happen to have an English menu?”부터 가실까요?',
+  '오늘 순서는 ① 레벨 체크 ② 수프카레 부스 1곳이에요. 제가 옆에 있을게요.',
+  '부스 들어가실 때 저 불러 주세요. 온천 첫 방문·호텔 첫날 안내 장면까지 세팅해 둘게요.',
+  '여행 D-5예요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
 ];
