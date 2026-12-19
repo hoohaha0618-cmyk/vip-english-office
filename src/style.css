@@ -656,7 +656,7 @@ input,textarea,select{font-family:inherit;color:inherit}
 .dpSheet .dpPoint{font-size:11px}
 .mqCard.daypat .e{color:#2C6047}
 
-/* ---- 🧭 오늘의 학습 순서 · 이서연 가이드 ---- */
+/* ---- 🧭 오늘의 학습 순서 · 지젤 가이드 ---- */
 .guideCard{background:linear-gradient(168deg,#FFFCF5 0%,#FFF6E6 100%);border-color:rgba(222,138,43,.26);
   box-shadow:0 3px 14px rgba(222,138,43,.10);cursor:pointer}
 .guideCard .sec-h{color:#7A4A1C}

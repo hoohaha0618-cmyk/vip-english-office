@@ -225,7 +225,7 @@
     }).join('');
 
     if ($('mQuick')) {
-      $('mQuick').innerHTML = '<button class="mqCard guide" data-mguide="1"><span class="e">🧭</span><span>오늘의 학습 순서<span class="s" id="mqGuideSub">이서연 · 1단계 레벨 체크</span></span></button>' +
+      $('mQuick').innerHTML = '<button class="mqCard guide" data-mguide="1"><span class="e">🧭</span><span>오늘의 학습 순서<span class="s" id="mqGuideSub">지젤 · 1단계 레벨 체크</span></span></button>' +
         '<button class="mqCard daypat" data-mdaypat="1"><span class="e">🌅</span><span>오늘의 아침 패턴<span class="s" id="mqDayPatSub">Day ' + ((typeof DAILY !== 'undefined' && DAILY.dayNo) || '') + ' · 예문·발음</span></span></button>' +
         '<button class="mqCard" data-mroom="principal"><span class="e">👑</span><span>원장실<span class="s">주간 로드맵</span></span></button>' +
         '<button class="mqCard" data-mroom="consult"><span class="e">🤝</span><span>접견실<span class="s">주간 상담</span></span></button>' +
@@ -281,7 +281,7 @@
   $('dnClose').onclick = function () { $('directorNote').classList.add('hidden'); };
 
   /* ============================================================
-     🧭 오늘의 학습 순서 · 이서연 실장 가이드 (1-2-3)
+     🧭 오늘의 학습 순서 · 지젤 실장 가이드 (1-2-3)
      ============================================================ */
   function guideData() {
     var st = TVS.guideSteps();
@@ -312,7 +312,7 @@
       if ($('guideMini')) $('guideMini').textContent = g.done + '/3' + (g.current ? ' · ' + g.current.n + '단계 진행' : ' · 완료');
     }
     if ($('mqGuideSub')) {
-      $('mqGuideSub').textContent = '이서연 · ' + (g.current ? g.current.n + '단계 ' + (g.current.short || g.current.title) : '3단계 완료 ✅');
+      $('mqGuideSub').textContent = '지젤 · ' + (g.current ? g.current.n + '단계 ' + (g.current.short || g.current.title) : '3단계 완료 ✅');
     }
   }
   function bindGuide(root) {
@@ -339,9 +339,9 @@
     var g = guideData();
     show({
       view: 'guide', kicker: 'TODAY’S LEARNING ORDER',
-      title: '🧭 오늘의 학습 순서', sub: '이서연 상담실장 · 학습 순서 가이드 · ' + g.done + '/3 완료',
-      body: '<div class="staffHero" style="margin-bottom:10px"><img src="' + PORTRAITS['c_concierge'] + '" alt="이서연">' +
-        '<div class="tx"><div class="r">상담실장 · 학습 순서 가이드</div><div class="n">이서연<em>Claire Lee</em></div>' +
+      title: '🧭 오늘의 학습 순서', sub: '지젤 상담실장 · 학습 순서 가이드 · ' + g.done + '/3 완료',
+      body: '<div class="staffHero" style="margin-bottom:10px"><img src="' + PORTRAITS['c_concierge'] + '" alt="지젤">' +
+        '<div class="tx"><div class="r">상담실장 · 학습 순서 가이드</div><div class="n">지젤<em>Giselle</em></div>' +
         '<div class="b">' + (g.current ? '오늘은 이 3단계만 하시면 됩니다. 지금은 <b>' + g.current.n + '단계 · ' + esc(g.current.title) + '</b> 차례예요.' : '오늘 3단계를 모두 마쳤습니다. 내일 다시 정리해 둘게요.') + '</div></div></div>' +
         '<div class="gSteps big">' + guideStepsHtml(g) + '</div>' +
         '<div class="note" style="margin-top:10px">2·3단계는 조금 더 해도 좋습니다. 완료 표시는 이 기기의 저장 기록으로 자동으로 바뀝니다.</div>',
@@ -370,7 +370,7 @@
       return {
         title: '👑 VIP 원장실', sub: '이투니님의 한 주를 총괄 원장이 직접 봅니다.',
         body: '<div class="placeHero"><div class="em">👑</div><div class="tx"><div class="k">DIRECTOR’S SUITE</div>' +
-          '<div class="a">서정원 원장 <em>James Seo</em></div><div class="b">레벨 진단과 주간 로드맵을 총괄합니다. 상담 내용은 즉시 커리큘럼과 부스 추천에 반영됩니다.</div></div></div>' +
+          '<div class="a">윤아 원장 <em>Yunah</em></div><div class="b">레벨 진단과 주간 로드맵을 총괄합니다. 상담 내용은 즉시 커리큘럼과 부스 추천에 반영됩니다.</div></div></div>' +
           '<div class="kv" style="margin-top:12px">' +
           '<div class="c"><div class="l">이번 주 평균</div><div class="v">' + w.avg + '<small>점</small></div><div class="d">' + (w.delta >= 0 ? '+' : '') + w.delta + '점 상승</div></div>' +
           '<div class="c"><div class="l">현재 레벨</div><div class="v">' + S.cefr + '</div><div class="d">최근 테스트 ' + S.score + '점</div></div></div>' +
@@ -389,7 +389,7 @@
       var sw = TVS.weekSummary();
       return {
         title: '🗣️ 커리큘럼·분석실', sub: '시나리오 설계자와 레벨·데이터 분석가의 작업 공간',
-        body: '<div class="placeHero"><div class="em">📈</div><div class="tx"><div class="k">CURRICULUM & DATA LAB</div><div class="a">한유진 · 김도현</div>' +
+        body: '<div class="placeHero"><div class="em">📈</div><div class="tx"><div class="k">CURRICULUM & DATA LAB</div><div class="a">모카 · 원희</div>' +
           '<div class="b">이투니님의 실제 일정으로 케이스를 만들고, 매일의 테스트를 문장 단위로 분석합니다.</div></div></div>' +
           '<div class="bars">' + [['말하기 유창성', 74], ['표현 정확도', 68], ['여행 어휘', 81], ['비즈니스', 62]].map(function (b) {
             return '<div class="barRow"><div class="lb">' + b[0] + '</div><div class="tr"><div class="fl" style="width:' + b[1] + '%"></div></div><div class="vl">' + b[1] + '</div></div>';
@@ -402,7 +402,7 @@
     if (id === 'lounge') {
       return {
         title: '☕ 프리토킹 라운지', sub: '아메리칸 커피 바 · 빈백 존 · 자유 대화',
-        body: '<div class="placeHero"><div class="em">☕</div><div class="tx"><div class="k">FREE-TALK LOUNGE</div><div class="a">박시우 전화 테스트 매니저</div>' +
+        body: '<div class="placeHero"><div class="em">☕</div><div class="tx"><div class="k">FREE-TALK LOUNGE</div><div class="a">이로하 전화 테스트 매니저</div>' +
           '<div class="b">정해진 대본 없이 편하게 영어로 이야기하는 공간입니다. 밤 9시 전화 테스트 주제도 여기서 세팅됩니다.</div></div></div>' +
           '<div class="miniH">오늘의 프리토킹 주제<span class="sp"></span><span class="x">자유 주제</span></div>' +
           '<div class="qa">' + TVS.getBooths().map(function (b) {
@@ -585,7 +585,7 @@
   function chatTopHtml(sc, sess, mode) {
     var tutor = staffById('tutor');
     return '<div class="chatTop"><img src="' + PORTRAITS[tutor.photo] + '" alt="">' +
-      '<div class="tx"><div class="a">Emma Collins <span class="live">LIVE</span>' +
+      '<div class="tx"><div class="a">카즈하 <span class="live">LIVE</span>' +
       '<span class="varChip">변주 ' + ((sess.variant % 9) + 1) + '</span></div>' +
       '<div class="b">' + sc.ko + ' · ' + (mode === 'free' ? '자유 대화' : sc.en) + '</div></div>' +
       '<button class="cbtnMini" id="chatRecap" title="오늘의 스피킹 리캡">📋<b id="chatRecapN" style="font-size:9px;margin-left:1px">0</b></button>' +
@@ -805,10 +805,10 @@
       title: '📞 ' + (isFree ? '프리토킹 전화' : sc.ko + ' · 전화 스피킹'), sub: '', bodyClass: 'chatBody',
       body: '<div class="chatShell"><div class="callStage">' +
         '<div class="callOrb" id="callOrb"><img src="' + PORTRAITS[tutor.photo] + '" alt=""></div>' +
-        '<div class="callWho">Emma Collins</div>' +
+        '<div class="callWho">카즈하</div>' +
         '<div class="callSub">전담 스피킹 튜터 · ' + subLine + '</div>' +
         '<div class="callTimer" id="callTimer">00:00</div>' +
-        '<div class="callLine" id="callLine">📞 <b>통화 시작</b>을 누르면 Emma가 먼저 말을 겁니다<span class="k">마이크가 없어도 아래에 영어로 입력하면 통화가 그대로 이어집니다</span></div>' +
+        '<div class="callLine" id="callLine">📞 <b>통화 시작</b>을 누르면 Kazuha가 먼저 말을 겁니다<span class="k">마이크가 없어도 아래에 영어로 입력하면 통화가 그대로 이어집니다</span></div>' +
         '<div class="callStatus"><span class="pill" id="micPill">🎙️ 마이크 대기</span><span class="pill soft" id="ttsPill">🔊 음성 준비</span><span class="pill soft" id="callRecapPill">📋 리캡 0</span></div>' +
         '<div class="wave" id="wave" style="visibility:hidden"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
         '<div class="callBtns">' +
@@ -887,7 +887,7 @@
     function setTtsPill(state) {
       var p = $('ttsPill'); if (!p) return;
       p.className = 'pill soft ' + state;
-      p.textContent = state === 'speaking' ? '🔊 Emma 말하는 중' : state === 'mute' ? '🔇 음성 꺼짐' : '🔊 음성 준비';
+      p.textContent = state === 'speaking' ? '🔊 Kazuha 말하는 중' : state === 'mute' ? '🔇 음성 꺼짐' : '🔊 음성 준비';
     }
     function addLog(text, me, ko) {
       var el = document.createElement('div');
@@ -984,7 +984,7 @@
       if (!text) return;
       call.count++;
       addLog(text, true);
-      /* ① 끊지 않는 통화 — 점수·교정 창을 띄우지 않고 Emma의 다음 말로 바로 이어 간다 */
+      /* ① 끊지 않는 통화 — 점수·교정 창을 띄우지 않고 Kazuha의 다음 말로 바로 이어 간다 */
       var ask = askOf(call.sess);
       var res = TVS.analyze(text, sc, call.sess.turn, { ask: ask });
       var rec = TPAT.record(text, { mode: isFree ? 'phone' : 'call', sc: sc.id, score: res.score });
@@ -1099,7 +1099,7 @@
       show({
         view: 'call-report', cls: 'narrow', kicker: 'CALL REPORT',
         title: '📞 ' + (isFree ? '프리토킹 전화' : sc.ko) + ' 리포트',
-        sub: TVS.dateLabel() + ' · Emma Collins · ' + (reason === 'script' ? '상황 마무리' : '통화 종료'),
+        sub: TVS.dateLabel() + ' · 카즈하 · ' + (reason === 'script' ? '상황 마무리' : '통화 종료'),
         body: '<div class="callRepHero"><div class="em">📞</div><div class="tx"><div class="a">평균 ' + avg + '점</div>' +
           '<div class="b">' + esc(closing) + '</div></div></div>' +
           '<div class="kv" style="margin-top:11px">' +
@@ -1636,7 +1636,7 @@
      ============================================================ */
   function consultRoomView() {
     return {
-      title: '🤝 VIP 접견실 · 주간 총괄 상담', sub: '상담실장 이서연 · 주 1회 총괄 원장 피드백',
+      title: '🤝 VIP 접견실 · 주간 총괄 상담', sub: '상담실장 지젤 · 주 1회 총괄 원장 피드백',
       body: '<div id="consultBody"></div>',
       foot: '',
       after: function () { renderConsult(); }
@@ -1645,9 +1645,9 @@
   function openConsult() {
     show({
       view: 'consult', cls: 'wide', kicker: 'WEEKLY VIP SESSION',
-      title: '🤝 주간 총괄 상담 &amp; 피드백', sub: '상담실장 이서연이 접수하고, 서정원 총괄 원장이 직접 답합니다.',
+      title: '🤝 주간 총괄 상담 &amp; 피드백', sub: '상담실장 지젤이 접수하고, 윤아 총괄 원장이 직접 답합니다.',
       body: '<div class="staffHero" style="margin-bottom:6px"><img src="' + PORTRAITS['c_concierge'] + '" alt="">' +
-        '<div class="tx"><div class="r">상담실장 · VIP 컨시어지 겸 상담실장</div><div class="n">이서연<em>Claire Lee</em></div>' +
+        '<div class="tx"><div class="r">상담실장 · VIP 컨시어지 겸 상담실장</div><div class="n">지젤<em>Giselle</em></div>' +
         '<div class="b">이번 주 기록을 정리해 두었습니다. 집중하고 싶은 상황만 골라 주시면 원장님께 바로 올립니다.</div></div></div>' +
         '<div id="consultBody"></div>',
       foot: '',
@@ -1685,7 +1685,7 @@
       '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button class="btn green" id="saveFeedback" style="flex:1">👑 총괄 원장에게 주간 피드백 남기기</button>' +
       '<a class="btn ghost" id="consultCall" href="pickle://call" style="flex:0 0 auto">📞 주간 상담 전화</a></div>' +
-      '<div class="note" style="margin-top:7px">* 저장하면 서정원 원장이 커리큘럼과 오늘의 부스 추천 가중치를 즉시 수정합니다.</div>' +
+      '<div class="note" style="margin-top:7px">* 저장하면 윤아 원장이 커리큘럼과 오늘의 부스 추천 가중치를 즉시 수정합니다.</div>' +
       '<div id="reactionBox"></div>' +
       '<div class="miniH" style="margin-top:16px">🗂 상담 로그<span class="sp"></span><span class="x">' + S.feedback.length + '건</span></div>' +
       '<div class="consultLog">' + logHtml + '</div>';
@@ -1708,7 +1708,7 @@
       TVE.refresh();
       var names = ids.slice(0, 2).map(function (id) { var m = TVS.focusMeta(id); return m ? m.label : id; }).join(' · ');
       $('reactionBox').innerHTML = '<div class="reaction"><div class="em">👑</div><div class="tx">' +
-        '<div class="a">총괄 원장 · 서정원</div><div class="b">“' + esc(names) + ' 비중을 상향 반영했습니다. 이번 주 커리큘럼과 오늘의 부스 추천을 바로 수정했어요. 목요일 저녁에 짧게 통화로 확인하시죠.”</div>' +
+        '<div class="a">총괄 원장 · 윤아</div><div class="b">“' + esc(names) + ' 비중을 상향 반영했습니다. 이번 주 커리큘럼과 오늘의 부스 추천을 바로 수정했어요. 목요일 저녁에 짧게 통화로 확인하시죠.”</div>' +
         '<div class="b" style="color:#8FC0A4;margin-top:5px">✓ ' + esc(entry.reaction) + '</div></div></div>';
       toast('👑 원장님이 커리큘럼·부스 추천을 즉시 수정했습니다', '✅');
       var lg = box.querySelector('.consultLog');
@@ -1731,7 +1731,7 @@
   function flashDirectorNote(entry) {
     var box = $('directorNote');
     $('dnBody').innerHTML = '<b>' + esc(entry.reaction) + '</b><br>오늘의 부스 추천을 다시 계산했습니다. 원장 추천 부스를 확인해 보세요.';
-    $('dnFoot').innerHTML = '👑 서정원 총괄 원장 · 방금';
+    $('dnFoot').innerHTML = '👑 윤아 총괄 원장 · 방금';
     box.classList.remove('hidden');
     box.style.transform = 'translateY(6px) scale(.98)';
     setTimeout(function () { box.style.transform = ''; }, 380);
@@ -1763,7 +1763,7 @@
     show({
       view: 'proposal', cls: 'wide', kicker: 'CURRICULUM UPGRADE · 결재 요청',
       title: '✨ 커리큘럼 업그레이드 제안 <em style="font-style:normal;font-size:13px;color:var(--amber)">' + p.ver + '</em>',
-      sub: '서정원 원장 · 전담 스쿼드 6인 토론 요약 · 이투니님 결재 대기',
+      sub: '윤아 원장 · 전담 스쿼드 6인 토론 요약 · 이투니님 결재 대기',
       body:
         '<div class="prSummary"><div class="h">🗒️ 스쿼드 토론 요약</div><div class="b">' + esc(p.summary) + '</div></div>' +
         '<div class="kv" style="margin-top:11px">' +
@@ -1812,7 +1812,7 @@
       view: 'proposal-done', cls: 'wide', kicker: 'CURRICULUM APPLIED',
       title: '✅ 커리큘럼 ' + res.ver + ' 적용 완료',
       sub: res.from + ' → ' + res.ver + ' · 선택한 안: ' + res.option.name,
-      body: '<div class="prSummary ok"><div class="h">👑 서정원 총괄 원장</div><div class="b">“' + esc(res.option.short) + ' 방향으로 바로 반영했습니다. 오늘 부스 추천을 다시 계산했으니, 아래에서 확인해 보세요.”</div></div>' +
+      body: '<div class="prSummary ok"><div class="h">👑 윤아 총괄 원장</div><div class="b">“' + esc(res.option.short) + ' 방향으로 바로 반영했습니다. 오늘 부스 추천을 다시 계산했으니, 아래에서 확인해 보세요.”</div></div>' +
         '<div class="miniH" style="margin-top:13px">🎙️ 새로 바뀐 오늘의 부스<span class="sp"></span><span class="x">' + (changed ? changed + '곳 교체' : '구성 유지 · 추천 갱신') + '</span></div>' +
         '<div class="qa">' + bl.map(function (b) {
           return '<div class="row"><div class="av a">' + b.scenario.emoji + '</div><div class="tx"><div class="e">부스 ' + b.booth.n + ' · ' + b.scenario.ko +
@@ -2167,7 +2167,7 @@
     show({
       view: 'test', cls: 'narrow', kicker: 'LEVEL PLACEMENT TEST',
       title: '🧪 레벨별 실력 테스트',
-      sub: '김도현 레벨·데이터 분석가 · ' + st.level + ' 단계 (' + (quiz.results.length + 1) + '번째 단계)',
+      sub: '원희 레벨·데이터 분석가 · ' + st.level + ' 단계 (' + (quiz.results.length + 1) + '번째 단계)',
       body: body,
       foot: '<button class="btn ghost" id="lvQuit">그만하기</button><button class="btn amber" style="flex:1" id="gradeBtn">이 단계 채점하고 ' + (quiz.idx === LEVELS.length - 1 ? '판정' : '다음') + '</button>',
       after: bindTestStage
@@ -2310,7 +2310,7 @@
       '<div class="note" style="margin-top:8px">복사·메일·문자는 브라우저에서 기본 앱을 열어 보냅니다. 실제 발송은 직접 확인 후 눌러 주세요.</div>';
     show({
       view: 'test-result', cls: 'narrow', kicker: 'LEVEL REPORT', title: '📈 레벨 판정 리포트',
-      sub: TVS.dateLabel() + ' · 김도현 레벨·데이터 분석가 · 판정 ' + judged + ' (' + score + '점)',
+      sub: TVS.dateLabel() + ' · 원희 레벨·데이터 분석가 · 판정 ' + judged + ' (' + score + '점)',
       body: body,
       foot: '<button class="btn ghost" id="lvAgain">↺ 다시 테스트</button><button class="btn amber" style="flex:1" id="lvBooth">🎙️ 부스로 연습</button>',
       after: function () {
@@ -2406,7 +2406,7 @@
     show({
       view: 'allhands', cls: 'wide', kicker: 'ALL-HANDS MEETING',
       title: '🏛️ 전체회의 결과 리포트',
-      sub: '서정원 원장 주재 · ' + plan.at + ' · 6인 전담 스쿼드',
+      sub: '윤아 원장 주재 · ' + plan.at + ' · 6인 전담 스쿼드',
       body: body,
       foot: '<button class="btn ghost" id="ahAgain">↺ 다시 소집</button><button class="btn amber" style="flex:1" id="ahClose">확인</button>',
       after: function () {
@@ -2437,7 +2437,7 @@
     var w = TVS.weekSummary();
     var tests = S.tests.slice(-6);
     show({
-      view: 'report', cls: 'wide', kicker: 'LEVEL & DATA REPORT', title: '📈 학습 리포트', sub: '김도현 레벨·데이터 분석가 · 최근 6회 테스트 기준',
+      view: 'report', cls: 'wide', kicker: 'LEVEL & DATA REPORT', title: '📈 학습 리포트', sub: '원희 레벨·데이터 분석가 · 최근 6회 테스트 기준',
       body: '<div class="resultHero"><div class="ring"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="#EEE3D0" stroke-width="9"></circle>' +
         '<circle cx="52" cy="52" r="44" fill="none" stroke="url(#gg2)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (2 * Math.PI * 44) + '" stroke-dashoffset="' + (2 * Math.PI * 44 * (1 - S.score / 100)) + '"></circle>' +
         '<defs><linearGradient id="gg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C79A68"/><stop offset="1" stop-color="#DE8A2B"/></linearGradient></defs></svg>' +
@@ -2517,7 +2517,7 @@
         '<div class="note" style="margin-top:10px">이 화면은 시연용입니다. 실제 결제·플랜 변경은 이루어지지 않습니다.</div>',
       foot: '<button class="btn ghost" style="flex:1" id="changePlan">플랜 변경 요청</button><button class="btn amber" id="receipt">영수증 보기</button>',
       after: function () {
-        $('changePlan').onclick = function () { toast('상담실장 이서연이 플랜 변경을 접수했습니다 (시연)', '🤝'); };
+        $('changePlan').onclick = function () { toast('상담실장 지젤이 플랜 변경을 접수했습니다 (시연)', '🤝'); };
         $('receipt').onclick = function () { toast('영수증은 메일로 발송됩니다 (시연)', '🧾'); };
       }
     });

@@ -38,13 +38,13 @@ var TVS = (function () {
       sessions: 41, msgCount: 268, xp: 1840,
       lastBoothDay: null,
       completedTestDate: null,
-      /* 오늘의 학습 순서(이서연 가이드) 3단계 완료 기록 — 날짜만 저장 */
+      /* 오늘의 학습 순서(지젤 가이드) 3단계 완료 기록 — 날짜만 저장 */
       practice: { word: null, call: null, free: null, phone: null },
       curriculum: { version: 'v1.0', applied: [], updatedAt: '2026-11-26' },
       pendingProposal: null,
       placement: null,
       allHands: null,
-      lastReaction: { text: '삿포로 여행 · 식당 비중 상향 반영 완료 (+20%p)', at: '2026-11-27', by: '서정원 원장' }
+      lastReaction: { text: '삿포로 여행 · 식당 비중 상향 반영 완료 (+20%p)', at: '2026-11-27', by: '윤아 원장' }
     };
   }
 
@@ -261,7 +261,7 @@ var TVS = (function () {
     var reaction = names.slice(0, 2).join(' · ') + ' 비중 상향 반영 완료 (+' + pct + '%p)';
     var entry = { d: dstr(today()), focus: focusIds.slice(), note: note || '', reaction: reaction, booths: getBooths().map(function (b) { return b.scenario.id; }) };
     S.feedback.push(entry);
-    S.lastReaction = { text: reaction, at: dstr(today()), by: '서정원 원장' };
+    S.lastReaction = { text: reaction, at: dstr(today()), by: '윤아 원장' };
     S.consultBooked = true;
     touch(); save();
     return entry;
@@ -320,7 +320,7 @@ var TVS = (function () {
     S.curriculum.version = p.ver;
     S.curriculum.updatedAt = dstr(today());
     S.curriculum.applied = (S.curriculum.applied || []).concat([{ ver: p.ver, option: opt.id, name: opt.name, at: dstr(today()), reason: p.reason }]);
-    S.lastReaction = { text: '커리큘럼 ' + p.ver + ' 적용 · ' + opt.short, at: dstr(today()), by: '서정원 원장' };
+    S.lastReaction = { text: '커리큘럼 ' + p.ver + ' 적용 · ' + opt.short, at: dstr(today()), by: '윤아 원장' };
     S.pendingProposal = null;
     touch(); save();
     return { ver: p.ver, option: opt, from: p.from };
@@ -746,7 +746,7 @@ var TVS = (function () {
     var t = dstr(today()), p = S.practice || {};
     return { word: p.word === t, call: p.call === t, free: p.free === t, phone: p.phone === t };
   }
-  /* 이서연 가이드 3단계 — 실제 완료 상태(localStorage)에서 계산 */
+  /* 지젤 가이드 3단계 — 실제 완료 상태(localStorage)에서 계산 */
   function guideSteps() {
     var p = practiceToday();
     var done = { test: S.completedTestDate === dstr(today()), booth: p.word || p.call, extend: p.free || p.phone };
@@ -879,7 +879,7 @@ var TVS = (function () {
     S.curriculum.updatedAt = dstr(today());
     S.curriculum.applied = (S.curriculum.applied || []).concat([{ ver: ver, option: opt.id, name: opt.name, at: dstr(today()), reason: 'all-hands' }]);
     ah.pick = opt.id; ah.pickedAt = dstr(today()); ah.pickVer = ver;
-    S.lastReaction = { text: '전체회의 결재 · ' + opt.short + ' (' + ver + ')', at: dstr(today()), by: '서정원 원장' };
+    S.lastReaction = { text: '전체회의 결재 · ' + opt.short + ' (' + ver + ')', at: dstr(today()), by: '윤아 원장' };
     touch(); save();
     return { option: opt, ver: ver };
   }
@@ -927,7 +927,7 @@ var TVS = (function () {
     L.push('');
     L.push('[취약 포인트] ' + ((p.weak && p.weak.length) ? p.weak.join(' · ') : '없음'));
     L.push('');
-    L.push('— 김도현 레벨·데이터 분석가');
+    L.push('— 원희 레벨·데이터 분석가');
     return L.join('\n');
   }
 
