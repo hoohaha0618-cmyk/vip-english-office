@@ -16,8 +16,8 @@ var STAFF = [
     quote: '“주 1회, 제가 직접 이투니님의 한 주를 돌아봅니다.”',
     stats: [['리더십', '스쿼드 총괄'], ['담당', 'VIP 1:1']],
     todo: [
-      ['지난주 진단 리포트 검토', '완료 · 12/21'],
-      ['화요일 공항·방한·식당 대기 로드맵 점검', '오늘 08:00'],
+      ['지난주 진단 리포트 검토', '완료 · 12/22'],
+      ['수요일 공항·호텔·카페 D-2 로드맵 점검', '오늘 08:00'],
       ['이투니님 주간 피드백 반영', '오늘 중']
     ]
   },
@@ -29,9 +29,9 @@ var STAFF = [
     quote: '“실제로 겪을 상황만 만듭니다. 나머지는 시간 낭비니까요.”',
     stats: [['제작 케이스', '48개'], ['이번 주', '3개']],
     todo: [
-      ['공항·삿포로행 열차·눈 대비 대본 v10', '오늘 10:30'],
-      ['방한용품점·식당 대기 케이스 검수', '오늘 15:00'],
-      ['“I’d better ~”·“It looks like ~” 대본 반영', '완료']
+      ['공항 체크인·호텔·카페 대본 v11', '오늘 10:30'],
+      ['방한 스카프·카페 한 잔 케이스 검수', '오늘 15:00'],
+      ['“Just in case ~”·“Let me know if ~” 대본 반영', '완료']
     ]
   },
   {
@@ -43,7 +43,7 @@ var STAFF = [
     stats: [['전문 분야', '발음·리듬'], ['오늘 세션', '2건']],
     todo: [
       ['오늘 부스 3곳 대본 최종 확인', '진행 중'],
-      ['“I’d better ~” 미리 챙기기 리듬 카드', '완료'],
+      ['“Just in case ~” 만약을 대비해 리듬 카드', '완료'],
       ['취약 표현 3개 복습 카드', '완료']
     ]
   },
@@ -55,8 +55,8 @@ var STAFF = [
     quote: '“느낌이 아니라 숫자로 보여 드립니다.”',
     stats: [['분석 문장', '1,284'], ['주간 리포트', '6주']],
     todo: [
-      ['12/22 화요일 레벨 진단 채점', '테스트 후'],
-      ['“I’d better ~”·“It looks like ~” 추적', '진행 중'],
+      ['12/23 수요일 레벨 진단 채점', '테스트 후'],
+      ['“Just in case ~”·“Let me know if ~” 추적', '진행 중'],
       ['주간 성장 곡선 업데이트', '오늘 저녁']
     ]
   },
@@ -66,11 +66,11 @@ var STAFF = [
     tag: '밤 9시 전화 테스트 · 주제 세팅 · 사후 피드백',
     bio: '매일 밤 9시, 다니와의 전화 스피킹 테스트를 준비합니다. 그날 배운 패턴이 실제 통화에서 나오는지 확인합니다.',
     quote: '“전화는 도망갈 곳이 없어서 제일 좋습니다.”',
-    stats: [['전화 테스트', '47회'], ['오늘 주제', '날씨 대비·대기 상황']],
+    stats: [['전화 테스트', '48회'], ['오늘 주제', '만약을 대비·미리 알려주기']],
     todo: [
       ['21:00 전화 테스트 주제 발송', '예약됨'],
       ['어제 통화 피드백 정리', '완료'],
-      ['화요일 통화 스크립트 준비', '17:00']
+      ['수요일 통화 스크립트 준비', '17:00']
     ]
   },
   {
@@ -83,8 +83,8 @@ var STAFF = [
     quote: '“오늘 순서는 제가 정리해 둘게요. 이투니님은 1단계만 누르세요.”',
     stats: [['담당 VIP', '1명'], ['안내 단계', '3단계']],
     todo: [
-      ['화요일 학습 순서 3단계 갱신', '08:10 완료'],
-      ['레벨 체크 후 공항·삿포로행 열차 부스 배정', '레벨 체크 직후'],
+      ['수요일 학습 순서 3단계 갱신', '08:10 완료'],
+      ['레벨 체크 후 공항·체크인 부스 배정', '레벨 체크 직후'],
       ['주간 상담 아젠다 원장님께 전달', '완료']
     ]
   }
@@ -127,40 +127,40 @@ var TRIP = {
   }
 };
 
-/* ---------- 🌅 오늘의 브리핑 (2026-12-22 화 · Day 26 · 삿포로 D-3) ----------
-   아침 영어 패턴 2개와 화요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
+/* ---------- 🌅 오늘의 브리핑 (2026-12-23 수 · Day 27 · 삿포로 D-2) ----------
+   아침 영어 패턴 2개와 수요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
    날짜 로테이션 대신 지정 부스를 쓰고, 다른 날에는 기존 로테이션이 그대로 돈다. */
 var DAILY = {
-  date: '2026-12-22', weekday: '화', dayNo: 26, tripLabel: 'D-3',
-  tripChip: '공항·방한·식당 대기 실전',
-  theme: '화요일 삿포로 실전 — 미리 챙기고, 변화를 읽기',
-  note: '화요일은 10분만. 공항에서 “I’d better leave early to catch the train.”, 거리에서 “It looks like it’s going to snow tonight.” 두 장면을 또렷하게.',
+  date: '2026-12-23', weekday: '수', dayNo: 27, tripLabel: 'D-2',
+  tripChip: '출국 준비·공항·호텔·카페 실전',
+  theme: '수요일 삿포로 실전 — 만약을 대비하고, 변하면 알려 주기',
+  note: '수요일은 10분만. 공항에서 “Let me know if we need to check in earlier.”, 호텔·거리에서 “I brought a warm scarf just in case it gets cold.” 두 장면을 또렷하게.',
   patterns: [
-    { n: 1, en: 'I’d better ~', ko: '~하는 게 좋겠어요',
+    { n: 1, en: 'Just in case ~', ko: '혹시 몰라서 ~ / 만약을 대비해 ~',
       ex: [
-        { en: 'I’d better leave early to catch the train.', ko: '기차를 타려면 일찍 나서는 게 좋겠어요.' },
-        { en: 'I’d better wear a warmer jacket today.', ko: '오늘은 더 따뜻한 재킷을 입는 게 좋겠어요.' }
+        { en: 'I brought a warm scarf just in case it gets cold.', ko: '추워질까 봐 혹시 몰라서 따뜻한 스카프를 챙겼어요.' },
+        { en: 'Let’s leave early just in case there’s a line.', ko: '줄이 있을까 봐 혹시 몰라서 일찍 출발하자.' }
       ],
-      tip: 'I had better의 줄임말로 “~하는 게 좋겠다”는 판단을 말합니다. I’d better + 동사원형 순서이고, 이유는 to catch the train / today처럼 뒤에 붙입니다. “아이드 베터”를 한 호흡으로 붙여 말하세요.' },
-    { n: 2, en: 'It looks like ~', ko: '~인 것 같아요 / ~할 것 같아요',
+      tip: 'Just in case + 주어 + 동사(또는 명사)로 “혹시 몰라서 ~”를 말합니다. 일이 벌어지기 전에 미리 대비할 때 쓰고, I brought ~ / Let’s leave early처럼 먼저 챙기는 동작을 앞에 둡니다.' },
+    { n: 2, en: 'Let me know if ~', ko: '~하면 알려 주세요 / ~있으면 말해 주세요',
       ex: [
-        { en: 'It looks like it’s going to snow tonight.', ko: '오늘 밤 눈이 올 것 같아요.' },
-        { en: 'It looks like this place is full.', ko: '여기 자리가 다 찬 것 같아요.' }
+        { en: 'Let me know if we need to check in earlier.', ko: '더 일찍 체크인해야 하면 알려 주세요.' },
+        { en: 'Let me know if you want to grab some coffee.', ko: '커피 한 잔 하고 싶으면 말해 주세요.' }
       ],
-      tip: '눈으로 보고 짐작할 때는 It looks like + 문장(주어+동사) 또는 명사입니다. 눈이 올 것 같으면 it’s going to snow, 자리가 다 찼으면 this place is full처럼 상황을 통째로 붙입니다.' }
+      tip: 'Let me know + if + 평서문 어순입니다. if 뒤는 질문 어순이 아니라 주어+동사 그대로(we need ~, you want ~)를 씁니다. “렛 미 노우 이프”를 한 호흡으로 이어 말하세요.' }
   ],
   points: [
-    '두 패턴 모두 “미리 챙기는 I’d better ~ → 눈앞의 상황을 읽는 It looks like ~”라는 실전 표현이라 오늘 공항·방한용품점·식당 세 곳에서 그대로 나옵니다.',
-    '공항에서는 I’d better leave early to catch the train. / It looks like it’s going to snow tonight.으로 움직이고, 방한용품점에서는 I’d better wear a warmer jacket today. / I’d better buy a warmer jacket.으로 옷을 고르고, 식당에서는 It looks like this place is full. / I’d better put my name on the list.으로 대기합니다.'
+    '두 패턴 모두 “만약을 대비해 미리 챙기는 Just in case ~ → 바뀌면 서로 알려 주는 Let me know if ~”라는 여행 준비 표현이라 오늘 공항·호텔·카페 세 곳에서 그대로 나옵니다.',
+    '공항에서는 Let me know if we need to check in earlier. / Let’s leave early just in case there’s a line.으로 움직이고, 호텔에서는 I brought a warm scarf just in case it gets cold. / Let me know if we need to check in earlier.로 체크인하고, 카페에서는 Let me know if you want to grab some coffee. / I brought a warm scarf just in case it gets cold.로 한 잔 합니다.'
   ],
   plan: {
-    '2026-12-22': {
-      theme: '화요일 삿포로 실전 — 공항 출발 준비, 방한·눈 대비, 식당 만석 대기',
-      booths: ['airport', 'dutyfree', 'restaurant'],
+    '2026-12-23': {
+      theme: '수요일 삿포로 실전 — 출국 D-2, 공항 체크인·호텔 체크인·카페 한 잔',
+      booths: ['airport', 'hotel', 'cafe'],
       why: {
-        airport: '공항·삿포로행 열차 — I’d better leave early to catch the train. · It looks like it’s going to snow tonight.',
-        dutyfree: '방한·눈 대비 쇼핑 — I’d better wear a warmer jacket today. · It looks like it’s going to snow tonight.',
-        restaurant: '삿포로 식당 만석 대기 — It looks like this place is full. · I’d better put my name on the list.'
+        airport: '공항 체크인·삿포로행 열차 — Let me know if we need to check in earlier. · Let’s leave early just in case there’s a line.',
+        hotel: '호텔 체크인·따뜻한 스카프 — I brought a warm scarf just in case it gets cold. · Let me know if we need to check in earlier.',
+        cafe: '삿포로 카페 한 잔 — Let me know if you want to grab some coffee. · I brought a warm scarf just in case it gets cold.'
       }
     }
   }
@@ -174,14 +174,14 @@ var PHRASE_KITS = {
     { en: 'I’m staying for five days.', ko: '5일 머뭅니다.' },
     { en: 'I’m staying at the Sapporo Grand Hotel.', ko: '삿포로 그랜드 호텔에 묵습니다.' }
   ] },
-  airport: { label: '공항 · 열차', emoji: '🛬', chips: [
-    { en: 'I’d better leave early to catch the train.', ko: '기차를 타려면 일찍 나서는 게 좋겠어요.' },
-    { en: 'It looks like it’s going to snow tonight.', ko: '오늘 밤 눈이 올 것 같아요.' },
+  airport: { label: '공항 · 체크인', emoji: '🛬', chips: [
+    { en: 'Let me know if we need to check in earlier.', ko: '더 일찍 체크인해야 하면 알려 주세요.' },
+    { en: 'Let’s leave early just in case there’s a line.', ko: '줄이 있을까 봐 혹시 몰라서 일찍 출발하자.' },
     { en: 'Where do I catch the train to Sapporo?', ko: '삿포로 가는 기차는 어디서 타나요?' }
   ] },
   hotel: { label: '호텔 · 체크인', emoji: '🏨', chips: [
-    { en: 'How do I use the heater in the room?', ko: '방 난방은 어떻게 사용하나요?' },
-    { en: 'Do you mind if I open the window?', ko: '창문을 열어도 괜찮을까요?' },
+    { en: 'I brought a warm scarf just in case it gets cold.', ko: '추워질까 봐 혹시 몰라서 따뜻한 스카프를 챙겼어요.' },
+    { en: 'Let me know if we need to check in earlier.', ko: '더 일찍 체크인해야 하면 알려 주세요.' },
     { en: 'I’d like to check in, please.', ko: '체크인하고 싶습니다.' }
   ] },
   izakaya: { label: '이자카야 · 식당', emoji: '🍶', chips: [
@@ -195,9 +195,9 @@ var PHRASE_KITS = {
     { en: 'Excuse me, how do I get to Sapporo Station?', ko: '실례합니다, 삿포로역까지 어떻게 가나요?' }
   ] },
   cafe: { label: '카페 · 픽업', emoji: '☕', chips: [
-    { en: 'I’d rather sit inside.', ko: '차라리 안에 앉을게요.' },
-    { en: 'Where do I pick up my order?', ko: '주문한 건 어디서 찾나요?' },
-    { en: 'I’m just picking up my order.', ko: '그냥 주문한 것만 찾으러 왔어요.' }
+    { en: 'Let me know if you want to grab some coffee.', ko: '커피 한 잔 하고 싶으면 말해 주세요.' },
+    { en: 'Let’s leave early just in case there’s a line.', ko: '줄이 있을까 봐 혹시 몰라서 일찍 출발하자.' },
+    { en: 'I’d rather sit inside.', ko: '차라리 안에 앉을게요.' }
   ] },
   dutyfree: { label: '방한용품 · 면세점', emoji: '🧥', chips: [
     { en: 'I’d better wear a warmer jacket today.', ko: '오늘은 더 따뜻한 재킷을 입는 게 좋겠어요.' },
@@ -374,7 +374,15 @@ var DRILL_SENTENCES = [
   { id: 'bettername', sc: 'restaurant', tag: '조언', ko: '이름을 적어 두는 게 좋겠어요.',
     en: 'I’d better put my name on the list.', hint: 'put one’s name on the list = 대기 명단에 이름을 적다.' },
   { id: 'betterinside', sc: 'restaurant', tag: '조언', ko: '눈이 오니 안에서 기다리는 게 좋겠어요.',
-    en: 'I’d better wait inside.', hint: 'I’d better + 동사원형. inside = 안에서.' }
+    en: 'I’d better wait inside.', hint: 'I’d better + 동사원형. inside = 안에서.' },
+  { id: 'scarfcase', sc: 'hotel', tag: '대비', ko: '추워질까 봐 혹시 몰라서 따뜻한 스카프를 챙겼어요.',
+    en: 'I brought a warm scarf just in case it gets cold.', hint: 'just in case + 주어 + 동사. “혹시 몰라서”는 통째로 외우고, 앞에는 미리 챙긴 동작(I brought ~)을 둡니다.' },
+  { id: 'earlyline', sc: 'airport', tag: '대비', ko: '줄이 있을까 봐 혹시 몰라서 일찍 출발하자.',
+    en: 'Let’s leave early just in case there’s a line.', hint: 'Let’s + 동사원형 + just in case + there’s + 명사. there’s는 there is의 줄임말입니다.' },
+  { id: 'earliercheckin', sc: 'airport', tag: '알림', ko: '더 일찍 체크인해야 하면 알려 주세요.',
+    en: 'Let me know if we need to check in earlier.', hint: 'Let me know + if + 주어 + 동사. if 뒤에는 질문 어순이 아니라 평서문 어순(we need ~)입니다.' },
+  { id: 'knowcoffee', sc: 'cafe', tag: '알림', ko: '커피 한 잔 하고 싶으면 말해 주세요.',
+    en: 'Let me know if you want to grab some coffee.', hint: 'Let me know if + you want to + 동사원형. grab some coffee = 커피 한 잔 하다.' }
 ];
 
 /* ---------- scenario pool : 4 days x 3 ---------- */
@@ -382,29 +390,29 @@ var SCENARIOS = [
   {
     id: 'airport', emoji: '🛬', ko: '공항·삿포로행 열차', en: 'Airport Train to Sapporo', tag: 'travel', group: 'sapporo',
     level: 'B1', minutes: 7,
-    blurb: '신치토세 공항 지하 JR 승강장. 눈이 올 것 같아 일찍 움직이고, 삿포로행 쾌속 열차를 타는 상황.',
+    blurb: '출국 D-2. 신치토세 공항 체크인 카운터에서 일찍 체크인할지 묻고, 줄이 있을까 봐 미리 움직이는 상황.',
     patterns: [
-      { en: 'I’d better leave early to catch the train.', ko: '기차를 타려면 일찍 나서는 게 좋겠어요.' },
-      { en: 'It looks like it’s going to snow tonight.', ko: '오늘 밤 눈이 올 것 같아요.' },
+      { en: 'Let me know if we need to check in earlier.', ko: '더 일찍 체크인해야 하면 알려 주세요.' },
+      { en: 'Let’s leave early just in case there’s a line.', ko: '줄이 있을까 봐 혹시 몰라서 일찍 출발하자.' },
       { en: 'Where do I catch the train to Sapporo?', ko: '삿포로 가는 기차는 어디서 타나요?' },
-      { en: 'I’d better buy a ticket before the train leaves.', ko: '기차가 떠나기 전에 표를 사는 게 좋겠어요.' }
+      { en: 'I brought a warm scarf just in case it gets cold.', ko: '추워질까 봐 혹시 몰라서 따뜻한 스카프를 챙겼어요.' }
     ],
     qa: [
-      ['Welcome to New Chitose Airport. Where are you heading today?', 'To Sapporo Station. I’d better leave early to catch the train.'],
-      ['The JR train leaves from the basement level. Have you seen the weather?', 'Yes — it looks like it’s going to snow tonight.'],
-      ['It’s snowing hard in Sapporo. Do you need a seat reservation?', 'No, thank you. I’d better hurry to the platform.']
+      ['Welcome to New Chitose Airport. Where are you heading today?', 'To Sapporo Station. Let’s leave early just in case there’s a line.'],
+      ['The check-in counter opens at six. Do you want to check in now?', 'Let me know if we need to check in earlier.'],
+      ['It’s snowing hard in Sapporo. Do you have everything warm?', 'Yes — I brought a warm scarf just in case it gets cold.']
     ],
-    keywords: ['leave', 'early', 'catch', 'train', 'snow', 'tonight', 'looks', 'better', 'platform', 'sapporo'],
+    keywords: ['check', 'earlier', 'leave', 'early', 'line', 'case', 'scarf', 'warm', 'cold', 'sapporo'],
     script: [
       { ai: 'Good afternoon! Are you taking the JR train to Sapporo?', ko: '안녕하세요! 삿포로 가는 JR 열차를 타시나요?', k: ['yes', 'sapporo', 'train', 'station', 'maybe'] },
-      { ai: 'The next Rapid Airport train leaves in ten minutes from platform 2.', ko: '다음 쾌속 에어포트 열차는 10분 뒤 2번승강장에서 출발합니다.', k: ['thank', 'ok', 'better', 'early', 'hurry', 'platform'] },
-      { ai: 'By the way, it’s going to snow tonight. Do you have a warm jacket?', ko: '그런데 오늘 밤 눈이 올 거예요. 따뜻한 재킷 있으세요?', k: ['looks', 'snow', 'jacket', 'yes', 'no', 'wear', 'better'] },
-      { ai: 'Good. You’d better get to the platform now — the doors close on time.', ko: '좋아요. 지금 승강장으로 가시는 게 좋겠어요. 문은 정시에 닫힙니다.', k: ['thank', 'yes', 'ok', 'platform', 'better', 'hurry'] }
+      { ai: 'The next Rapid Airport train leaves in ten minutes from platform 2.', ko: '다음 쾌속 에어포트 열차는 10분 뒤 2번승강장에서 출발합니다.', k: ['thank', 'ok', 'early', 'leave', 'hurry', 'platform'] },
+      { ai: 'The check-in line is long today. Do you want to check in earlier?', ko: '오늘 체크인 줄이 깁니다. 일찍 체크인하시겠어요?', k: ['let', 'know', 'earlier', 'check', 'yes', 'no', 'line', 'case'] },
+      { ai: 'Good. It’s freezing in Sapporo — did you pack something warm?', ko: '좋아요. 삿포로는 몹시 춥습니다. 따뜻한 것 챙기셨어요?', k: ['scarf', 'warm', 'cold', 'case', 'brought', 'yes', 'jacket'] }
     ],
     freeTalk: [
       'Do you get cold easily in winter? How do you stay warm?',
-      'Do you prefer taking the train or a bus from the airport? Why?',
-      'What do you check before leaving for a winter trip?'
+      'What do you always pack just in case on a winter trip?',
+      'How early do you usually leave for the airport? Why?'
     ]
   },
   {
@@ -466,56 +474,58 @@ var SCENARIOS = [
   {
     id: 'hotel', emoji: '🏨', ko: '호텔 체크인', en: 'Hotel Check-in', tag: 'travel', group: 'sapporo',
     level: 'B1+', minutes: 8,
-    blurb: '삿포로 호텔 객실. 난방기·창문 사용법을 묻고, 방 사용에 양해를 구하는 상황.',
+    blurb: '삿포로 호텔 체크인. 더 일찍 체크인해야 하는지 알려 달라고 하고, 추위에 대비해 챙긴 스카프 이야기를 나누는 상황.',
     patterns: [
-      { en: 'How do I use the heater in the room?', ko: '방 난방은 어떻게 사용하나요?' },
-      { en: 'Do you mind if I open the window?', ko: '창문을 열어도 괜찮을까요?' },
+      { en: 'Let me know if we need to check in earlier.', ko: '더 일찍 체크인해야 하면 알려 주세요.' },
+      { en: 'I brought a warm scarf just in case it gets cold.', ko: '추워질까 봐 혹시 몰라서 따뜻한 스카프를 챙겼어요.' },
       { en: 'I have a reservation under the name Lee. I’d like to check in, please.', ko: '이(李) 이름으로 예약했는데 체크인하고 싶습니다.' },
       { en: 'I was wondering if breakfast is included.', ko: '혹시 조식이 포함되어 있나요?' }
     ],
     qa: [
       ['Welcome to the Sapporo Grand Hotel. May I have your name and booking number?', 'It’s under LEE, booking number 48-2210. I’d like to check in, please.'],
-      ['Is there anything you’d like to know about the room?', 'Yes — how do I use the heater in the room?'],
+      ['Your room is ready at three. Do you want to check in earlier?', 'Let me know if we need to check in earlier.'],
+      ['It’s snowing outside. Did you bring warm clothes?', 'Yes — I brought a warm scarf just in case it gets cold.'],
       ['Breakfast is from 6:30 to 10:00 on the second floor. Anything else?', 'Do you mind if I open the window at night?']
     ],
-    keywords: ['reservation', 'check', 'in', 'name', 'heater', 'room', 'window', 'use', 'breakfast', 'open'],
+    keywords: ['reservation', 'check', 'in', 'name', 'earlier', 'know', 'scarf', 'warm', 'cold', 'case'],
     script: [
       { ai: 'Good evening, welcome to the Sapporo Grand Hotel. How may I help you?', ko: '안녕하세요, 삿포로 그랜드 호텔입니다. 무엇을 도와드릴까요?', k: ['check', 'in', 'reservation', 'room', 'yes'] },
       { ai: 'Certainly. May I have your name and booking number?', ko: '네. 성함과 예약 번호를 말씀해 주시겠어요?', k: ['lee', 'booking', 'number', 'it', 'is'] },
-      { ai: 'Thank you, Mr. Lee. You’re in room 1208. Is there anything you’d like to know about the room?', ko: '감사합니다, 이 선생님. 1208호입니다. 방에 대해 궁금한 점 있으신가요?', k: ['heater', 'how', 'use', 'room', 'window', 'breakfast'] },
-      { ai: 'The heater is on the wall — you just turn the dial. Is there anything else you need tonight?', ko: '난방기는 벽에 있고 다이얼을 돌리시면 됩니다. 오늘 밤 더 필요한 게 있으신가요?', k: ['window', 'mind', 'open', 'charger', 'wifi', 'no', 'thank'] }
+      { ai: 'Thank you, Mr. Lee. Your room is ready at three — let me know if you need an earlier check-in.', ko: '감사합니다, 이 선생님. 객실은 3시에 준비됩니다. 일찍 체크인하셔야 하면 알려 주세요.', k: ['let', 'know', 'earlier', 'check', 'yes', 'please', 'no'] },
+      { ai: 'It’s snowing hard outside. Did you bring something warm just in case?', ko: '밖에 눈이 많이 옵니다. 혹시 몰라 따뜻한 것 챙기셨어요?', k: ['scarf', 'warm', 'cold', 'case', 'brought', 'yes', 'jacket'] }
     ],
     freeTalk: [
       'What do you check first when you enter a hotel room?',
       'Do you prefer hotels or Airbnb when you travel?',
-      'Tell me about a hotel that surprised you.'
+      'What do you always pack just in case when it snows?'
     ]
   },
   {
     id: 'cafe', emoji: '☕', ko: '카페 주문', en: 'Coffee Order', tag: 'daily', group: 'daily',
     level: 'A2+', minutes: 5,
-    blurb: '동네 카페. 자리 선호를 말하고, 주문한 커피를 어디서 찾는지 확인하는 상황.',
+    blurb: '삿포로 카페. 커피 한 잔 하자며 먼저 말을 걸고, 줄이 있을까 봐 미리 서두르는 상황.',
     patterns: [
+      { en: 'Let me know if you want to grab some coffee.', ko: '커피 한 잔 하고 싶으면 말해 주세요.' },
+      { en: 'I brought a warm scarf just in case it gets cold.', ko: '추워질까 봐 혹시 몰라서 따뜻한 스카프를 챙겼어요.' },
       { en: 'I’d rather sit inside.', ko: '차라리 안에 앉을게요.' },
-      { en: 'Where do I pick up my order?', ko: '주문한 건 어디서 찾나요?' },
       { en: 'Could I get a medium iced Americano, please?', ko: '아이스 아메리카노 미디엄으로 주세요.' }
     ],
     qa: [
+      ['Hi! What can I get for you today?', 'Let me know if you want to grab some coffee. I’ll have a hot latte, please.'],
       ['For here or to go?', 'For here, please. I’d rather sit inside.'],
-      ['What size would you like?', 'A medium, please. And could I get an extra shot?'],
-      ['Would you like anything to eat with that?', 'No, thank you. Just the coffee.']
+      ['It’s really cold out today. Did you bring a scarf?', 'Yes — I brought a warm scarf just in case it gets cold.']
     ],
-    keywords: ['medium', 'iced', 'americano', 'latte', 'to go', 'size', 'shot', 'please', 'card'],
+    keywords: ['coffee', 'know', 'want', 'grab', 'latte', 'medium', 'iced', 'scarf', 'warm', 'inside'],
     script: [
       { ai: 'Hi there! What can I get started for you today?', ko: '안녕하세요! 오늘 뭐 드릴까요?', k: ['americano', 'latte', 'coffee', 'tea', 'could', 'get'] },
       { ai: 'Sure. What size — small, medium, or large?', ko: '네. 사이즈는 스몰, 미디엄, 라지 중에 어떻게 해 드릴까요?', k: ['medium', 'small', 'large', 'size'] },
-      { ai: 'Iced or hot? And for here or to go?', ko: '아이스로 드릴까요, 핫으로 드릴까요? 그리고 매장에서 드시나요, 포장인가요?', k: ['iced', 'hot', 'go', 'here', 'take'] },
-      { ai: 'You got it. That’s 5,800 won. How would you like to pay?', ko: '네. 5,800원입니다. 결제는 어떻게 하시겠어요?', k: ['card', 'cash', 'pay', 'here'] }
+      { ai: 'Iced or hot? It’s freezing today.', ko: '아이스로 드릴까요, 핫으로 드릴까요? 오늘 몹시 춥네요.', k: ['hot', 'iced', 'cold', 'scarf', 'case', 'warm', 'brought'] },
+      { ai: 'Good choice. It’s 5,800 won. How would you like to pay?', ko: '좋은 선택이에요. 5,800원입니다. 결제는 어떻게 하시겠어요?', k: ['card', 'cash', 'pay', 'here'] }
     ],
     freeTalk: [
       'How do you usually start your morning?',
       'What is your go-to coffee order?',
-      'Do you work better in a cafe or at home?'
+      'What do you pack just in case when you go out in winter?'
     ]
   },
   {
@@ -872,11 +882,11 @@ var TALK_GROUPS = [
     ids: ['principal', 'scenario'],
     spots: [[14.2, 9.6], [17.4, 10.8]],
     lines: [
-      ['principal', '모카 씨, 오늘 화요일 부스는 공항·방한용품점·식당으로 갑시다. 여행 D-3이에요!'],
-      ['scenario', '네 원장님. 신치토세 공항 열차 케이스에 “I’d better leave early to catch the train.”을 첫 줄로 넣었습니다 ㅎㅎ'],
-      ['principal', '좋아요. 거리에서는 “It looks like it’s going to snow tonight.”으로 날씨를 읽게 하죠.'],
-      ['scenario', '방한용품점에는 “I’d better wear a warmer jacket today.”, 식당에는 “It looks like this place is full.”와 “I’d better put my name on the list.”을 넣었어요.'],
-      ['principal', '미리 챙기고 → 상황 읽는 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
+      ['principal', '모카 씨, 오늘 수요일 부스는 공항·호텔·카페로 갑시다. 여행 D-2예요!'],
+      ['scenario', '네 원장님. 공항 체크인 케이스에 “Let me know if we need to check in earlier.”를 첫 줄로 넣었습니다 ㅎㅎ'],
+      ['principal', '좋아요. 카페에서는 “Let me know if you want to grab some coffee.”로 먼저 말을 걸게 하죠.'],
+      ['scenario', '호텔에는 “I brought a warm scarf just in case it gets cold.”, 공항에는 “Let’s leave early just in case there’s a line.”을 넣었어요.'],
+      ['principal', '만약을 대비하고 → 서로 알려 주는 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
     ]
   },
   {
@@ -884,9 +894,9 @@ var TALK_GROUPS = [
     ids: ['tutor', 'phone'],
     spots: [[27.3, 21.5], [30.4, 21.5]],
     lines: [
-      ['tutor', '이로하 님, 오늘 밤 전화는 “I’d better ~”로 시작해 볼까요?'],
-      ['phone', '좋아요! 눈 오는 날 공항에서 출발하는 상황으로 10분 맞춰 가시죠!'],
-      ['tutor', '중간에 “It looks like ~”도 한 번 꺼내 보게 해요.'],
+      ['tutor', '이로하 님, 오늘 밤 전화는 “Just in case ~”로 시작해 볼까요?'],
+      ['phone', '좋아요! 출국 이틀 전, 공항 체크인·짐 챙기는 상황으로 10분 맞춰 가시죠!'],
+      ['tutor', '중간에 “Let me know if ~”도 한 번 꺼내 보게 해요.'],
       ['phone', 'ㅋㅋ 그거 좋네요. 통화 끝나고 피드백 카드 바로 돌릴게요.'],
       ['tutor', '커피값은 제가 내죠. 대신 대본은 이로하 님이 정리요.']
     ]
@@ -897,8 +907,8 @@ var TALK_GROUPS = [
     spots: [[3.2, 23.6], [6.4, 23.6]],
     lines: [
       ['analyst', '실장님, 이투니님 최근 6회 평균 74점까지 올라오셨어요!'],
-      ['concierge', '오, 오늘 화요일 로드맵 때 원장님께 바로 말씀드려야겠네요!'],
-      ['analyst', '“I’d better leave early to catch the train.”처럼 미리 챙기는 문장도 이제 매끄럽습니다.'],
+      ['concierge', '오, 오늘 수요일 로드맵 때 원장님께 바로 말씀드려야겠네요!'],
+      ['analyst', '“I brought a warm scarf just in case it gets cold.”처럼 미리 대비하는 문장도 이제 매끄럽습니다.'],
       ['concierge', '네, 오늘 로드맵 맨 위로 올려 둘게요.']
     ]
   },
@@ -907,11 +917,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'phone'],
     spots: [[26.8, 21.9], [30.6, 21.9], [28.7, 24.5]],
     lines: [
-      ['phone', '커피 한 잔 하실래요? 화요일이라 원두 바뀌었어요.'],
-      ['tutor', '플랫화이트요. 아, 오늘 “I’d better ~” 패턴은 공항에서 꼭 나오게 해 주세요.'],
+      ['phone', '커피 한 잔 하실래요? 수요일이라 원두 바뀌었어요.'],
+      ['tutor', '플랫화이트요. 아, 오늘 “Just in case ~” 패턴은 공항에서 꼭 나오게 해 주세요.'],
       ['scenario', '저는 아이스 아메리카노. 대본 쓰다 보면 잠이 와서요 ㅋㅋ'],
       ['phone', '그럼 오늘 부스 끝나고 여기서 5분 리뷰하죠.'],
-      ['tutor', '좋아요. “It looks like ~”가 실제 대화에서 나오는지 체크해요.'],
+      ['tutor', '좋아요. “Let me know if ~”가 실제 대화에서 나오는지 체크해요.'],
       ['scenario', '제가 실시간으로 받아 적을게요 ㅋㅋ']
     ]
   },
@@ -921,9 +931,9 @@ var TALK_GROUPS = [
     spots: [[14.8, 17.3], [17.8, 17.3]],
     lines: [
       ['tutor', '부스 3번 마이크 게인이 좀 낮은 것 같아요.'],
-      ['scenario', '공항 열차 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
-      ['tutor', '네, 화요일 오전 세션 전에 한 번만 봐 주세요.'],
-      ['scenario', '그리고 방한용품점 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
+      ['scenario', '공항 체크인 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
+      ['tutor', '네, 수요일 오전 세션 전에 한 번만 봐 주세요.'],
+      ['scenario', '그리고 카페 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
     ]
   },
   {
@@ -931,9 +941,9 @@ var TALK_GROUPS = [
     ids: ['principal', 'concierge'],
     spots: [[27.3, 5.9], [30.5, 5.9]],
     lines: [
-      ['concierge', '원장님, 오늘 화요일 로드맵 아젠다 정리했습니다.'],
-      ['principal', '고마워요. “It looks like ~”로 날씨를 읽는 흐름부터 보고 싶네요.'],
-      ['concierge', '첫 항목으로 올리고, 삿포로 D-3 케이스는 두 번째로 뒀습니다.'],
+      ['concierge', '원장님, 오늘 수요일 로드맵 아젠다 정리했습니다.'],
+      ['principal', '고마워요. “Let me know if ~”로 미리 알려 주는 흐름부터 보고 싶네요.'],
+      ['concierge', '첫 항목으로 올리고, 삿포로 D-2 케이스는 두 번째로 뒀습니다.'],
       ['principal', '좋아요. 여행 전에 자신감을 갖는 게 목표니까요.']
     ]
   },
@@ -942,11 +952,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'analyst'],
     spots: [[17.9, 9.2], [21.4, 9.3], [19.4, 12.5]],
     lines: [
-      ['scenario', '공항·방한용품점 케이스 다듬었는데, 한번 봐 주실래요?'],
-      ['tutor', '네. “I’d better leave early to catch the train.” 뒤에 “It looks like it’s going to snow tonight.”까지 붙였네요. 좋아요.'],
-      ['analyst', '지난주 테스트에서 미리 챙기기·상황 추측 표현이 약했어요. 오늘 꼭 반영하죠.'],
-      ['scenario', '그럼 오늘 부스 1번 공항·열차에 먼저 넣을게요.'],
-      ['tutor', '좋아요, 그리고 “It looks like this place is full.”도 식당에 같이요.']
+      ['scenario', '공항·호텔 케이스 다듬었는데, 한번 봐 주실래요?'],
+      ['tutor', '네. “Let me know if we need to check in earlier.” 뒤에 “I brought a warm scarf just in case it gets cold.”까지 붙였네요. 좋아요.'],
+      ['analyst', '지난주 테스트에서 미리 대비하기·알려 주기 표현이 약했어요. 오늘 꼭 반영하죠.'],
+      ['scenario', '그럼 오늘 부스 1번 공항·체크인에 먼저 넣을게요.'],
+      ['tutor', '좋아요, 그리고 “Let me know if you want to grab some coffee.”도 카페에 같이요.']
     ]
   },
   {
@@ -956,19 +966,19 @@ var TALK_GROUPS = [
     lines: [
       ['principal', '원희 씨, 이번 주 곡선 한번 보여 줄래요?'],
       ['analyst', '네, 최근 6회 평균 74점이고 상승폭은 +9점입니다.'],
-      ['principal', 'B2-까지 1점이네요. 화요일 부스 난이도를 조금 올립시다.'],
-      ['analyst', '공항·방한·식당 대기 케이스는 이미 B1로 올려 뒀습니다.']
+      ['principal', 'B2-까지 1점이네요. 수요일 부스 난이도를 조금 올립시다.'],
+      ['analyst', '공항·호텔·카페 케이스는 이미 B1로 올려 뒀습니다.']
     ]
   }
 ];
 
 /* 혼자 자리에서 일어나 오피스 곳곳을 도는 동선 */
 var SOLO_TRIPS = [
-  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: 'D-3. 화요일은 두 패턴만 확실히 가져가자.' },
-  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '공항 열차 줄, “I’d better leave early to catch the train.”으로 바꿨어.' },
+  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: 'D-2. 수요일은 두 패턴만 확실히 가져가자.' },
+  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '공항 체크인 줄, “Let me know if we need to check in earlier.”로 바꿨어.' },
   { id: 'tutor', spot: [23.0, 18.55], place: '🎙️ 부스 3번 앞', dur: 9, say: '마이크 게인 확인하고 올게요.' },
-  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '미리 챙기기·상황 추측 표현이 또 걸렸네. 오늘 부스에서 잡자.' },
-  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 눈 오는 날 공항에서 출발하기부터. 또박또박 열 번.' },
+  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '미리 대비하기·알려 주기 표현이 또 걸렸네. 오늘 부스에서 잡자.' },
+  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 출국 이틀 전 공항 체크인부터. 또박또박 열 번.' },
   { id: 'concierge', spot: [15.4, 3.4], place: '🛎️ 입구 로비', dur: 9, say: '이투니님 오시면 오늘 부스 3곳부터 안내해야지.' }
 ];
 
@@ -978,10 +988,10 @@ var SOLO_TRIPS = [
 var VIP_STROLL = [
   { place: '🌳 아트리움', spot: [13.6, 9.6], say: '오늘 부스는 뭐부터 들어가 볼까?' },
   { place: '☕ 아메리칸 커피바', spot: [29.4, 21.9], say: '커피 한 잔 마시고 시작하자.' },
-  { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '여기서 “I’d better leave early to catch the train.” 한 번만 더.' },
+  { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '여기서 “Let me know if we need to check in earlier.” 한 번만 더.' },
   { place: '🤝 VIP 접견실', spot: [31.4, 5.4], say: '지젤 실장님께 오늘 순서 물어볼까.' },
   { place: '🌳 아트리움 북측', spot: [17.0, 9.2], say: '잠깐 서서 표현 하나만 외워 보자.' },
-  { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '방한용품점은 “I’d better wear a warmer jacket today.”로. 짧게, 또렷하게.' },
+  { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '호텔은 “I brought a warm scarf just in case it gets cold.”로. 짧게, 또렷하게.' },
   { place: '👑 VIP 원장실', spot: [7.4, 4.6], say: '원장님 말대로 반복이 답이지.' },
   { place: '🎙️ 부스 3 앞', spot: [23.4, 18.75], say: '3번 부스 마이크 게인은 괜찮나.' },
   { place: '🛋️ 라운지 빈백', spot: [31.2, 23.9], say: '여기 앉아서 한 문장만 더 다듬을까.' },
@@ -999,9 +1009,9 @@ var VIP_SOCIAL = [
     vipSpot: [29.2, 23.4], staffSpot: [29.2, 21.7],
     lines: [
       ['vip', 'Kazuha, 커피 한 잔 하고 오늘 부스 가죠!'],
-      ['tutor', 'Perfect! 오늘은 “I’d better leave early to catch the train.”부터 시작해요.'],
-      ['vip', '좋아요. 거리에서는 “It looks like it’s going to snow tonight.”으로 바로 말할게요.'],
-      ['tutor', 'That’s the spirit. 공항·방한용품점·식당에서 그대로 써 먹으면 됩니다.'],
+      ['tutor', 'Perfect! 오늘은 “Let me know if we need to check in earlier.”부터 시작해요.'],
+      ['vip', '좋아요. 호텔에서는 “I brought a warm scarf just in case it gets cold.”으로 바로 말할게요.'],
+      ['tutor', 'That’s the spirit. 공항·호텔·카페에서 그대로 써 먹으면 됩니다.'],
       ['vip', '커피값은 제가 낼게요 ㅎㅎ'],
       ['tutor', 'Deal. 오늘 패턴 두 개만 확실히 가져가요.']
     ]
@@ -1011,10 +1021,10 @@ var VIP_SOCIAL = [
     vipSpot: [14.6, 10.0], staffSpot: [16.2, 10.0],
     lines: [
       ['vip', '지젤 실장님, 오늘 추천 부스 뭐예요?'],
-      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 신치토세 공항·삿포로행 열차예요. D-3라 실전만 골랐어요.'],
-      ['vip', '눈이 올 것 같으니 미리 움직이자는 거죠? 여행에서 진짜 쓸 것 같아요.'],
-      ['concierge', '네, 방한용품점과 식당 만석 대기까지 이어집니다.'],
-      ['vip', '화요일인데 10분씩만 해도 되죠?'],
+      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 공항·체크인·삿포로행 열차예요. D-2라 실전만 골랐어요.'],
+      ['vip', '줄이 있을까 봐 일찍 나서고, 체크인도 미리 알자는 거죠? 여행에서 진짜 쓸 것 같아요.'],
+      ['concierge', '네, 호텔 체크인과 카페 한 잔까지 이어집니다.'],
+      ['vip', '수요일인데 10분씩만 해도 되죠?'],
       ['concierge', '1단계만 누르시면 나머지는 제가 옆에서 안내할게요.']
     ]
   },
@@ -1024,8 +1034,8 @@ var VIP_SOCIAL = [
     lines: [
       ['vip', '원장님, 오늘 로드맵에서 B2- 이야기 해 주세요.'],
       ['principal', '물론이죠. 원희 씨 곡선 보니 1점만 더 오르면 B2-예요.'],
-      ['vip', '여행 3일 남았는데, 그 얘기 들으면 자신감 생길 것 같아요.'],
-      ['principal', '그럼 이번 주는 공항·방한·식당 대기 케이스로만 갑시다.'],
+      ['vip', '여행 2일 남았는데, 그 얘기 들으면 자신감 생길 것 같아요.'],
+      ['principal', '그럼 이번 주는 공항·호텔·카페 케이스로만 갑시다.'],
       ['vip', '좋아요. 무리하지 않고 매일 10분씩 할게요.'],
       ['principal', '그게 제일 빠른 길입니다.']
     ]
@@ -1034,10 +1044,10 @@ var VIP_SOCIAL = [
     id: 'moka-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'scenario',
     vipSpot: [12.6, 10.6], staffSpot: [13.4, 12.0],
     lines: [
-      ['vip', '모카 님, 공항 열차 대본 잘 봤어요.'],
-      ['scenario', '감사해요! “I’d better leave early to catch the train.”을 첫 줄로 넣었어요.'],
+      ['vip', '모카 님, 공항 체크인 대본 잘 봤어요.'],
+      ['scenario', '감사해요! “Let me know if we need to check in earlier.”을 첫 줄로 넣었어요.'],
       ['vip', '이번 여행에서 진짜 써먹을 것 같아요 ㅎㅎ'],
-      ['scenario', '방한용품점, 식당 대기까지 같은 난이도로 맞춰 뒀습니다.'],
+      ['scenario', '호텔 체크인, 카페까지 같은 난이도로 맞춰 뒀습니다.'],
       ['vip', '좋아요, 욕심내지 말고 하루 한 케이스만요.'],
       ['scenario', '그게 제일 오래 남더라고요.']
     ]
@@ -1048,10 +1058,10 @@ var VIP_SOCIAL = [
     lines: [
       ['vip', '원희 님, 요즘 제 레벨 곡선 어때요?'],
       ['analyst', '최근 6회 평균 74점, 상승폭 +9점입니다. B2-까지 1점이에요.'],
-      ['vip', '오, 화요일 커피 맛이 좋아서 그런가요 ㅋㅋ'],
+      ['vip', '오, 수요일 커피 맛이 좋아서 그런가요 ㅋㅋ'],
       ['analyst', 'ㅋㅋ 그럼 오늘도 한 잔 더 하시죠. 저는 숫자로 증명할게요.'],
-      ['vip', '미리 챙기기·상황 추측 표현만 매끄러워지면 되죠?'],
-      ['analyst', '네, “I’d better ~”와 “It looks like ~”만 잡으면 바로 올라갑니다.']
+      ['vip', '대비하기·알려 주기 표현만 매끄러워지면 되죠?'],
+      ['analyst', '네, “Just in case ~”와 “Let me know if ~”만 잡으면 바로 올라갑니다.']
     ]
   },
   {
@@ -1059,7 +1069,7 @@ var VIP_SOCIAL = [
     vipSpot: [28.4, 23.4], staffSpot: [28.4, 21.8],
     lines: [
       ['vip', '이로하 님, 오늘 밤 전화 테스트 준비됐죠?'],
-      ['phone', '네! 오늘 주제는 눈 오는 날 공항에서 출발 준비하기와 식당 만석 대기 상황이에요. 천천히 또박또박 10분이면 돼요.'],
+      ['phone', '네! 오늘 주제는 출국 이틀 전 공항 체크인 준비와 카페에서 커피 한 잔 권하기예요. 천천히 또박또박 10분이면 돼요.'],
       ['vip', '못 알아들으면 한국어로 풀어 달라고 해도 되죠?'],
       ['phone', '물론이죠. 그 한마디가 오히려 실전에 도움이 돼요.'],
       ['vip', '좋아요. 커피 한 잔 하고 저녁에 통화해요.'],
@@ -1071,14 +1081,14 @@ var VIP_SOCIAL = [
 /* ---------- 지젤 실장의 '오늘의 학습 순서' 3단계 ---------- */
 var GUIDE_STEPS = [
   { id: 'test', n: 1, emoji: '📊', title: '오늘의 레벨 체크', short: '레벨 체크', sub: '일일 레벨 테스트 · 3문제 약 3분' },
-  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 화요일 공항·열차' },
+  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 수요일 공항·체크인' },
   { id: 'extend', n: 3, emoji: '🗣️', title: '실전 확장', short: '실전 확장', sub: '라운지·호텔 케이스 또는 프리토킹 전화' }
 ];
 
 /* 지젤 실장이 이투니님 옆에서 띄우는 가이드 말풍선 */
 var GUIDE_NUDGES = [
-  '이투니님, 오늘은 “I’d better leave early to catch the train.”부터 가실까요?',
-  '오늘 순서는 ① 레벨 체크 ② 공항·삿포로행 열차 부스 1곳이에요. 제가 옆에 있을게요.',
-  '부스 들어가실 때 저 불러 주세요. 방한용품점·식당 대기 장면까지 세팅해 둘게요.',
-  '여행 D-3이에요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
+  '이투니님, 오늘은 “Let me know if we need to check in earlier.”부터 가실까요?',
+  '오늘 순서는 ① 레벨 체크 ② 공항·체크인 부스 1곳이에요. 제가 옆에 있을게요.',
+  '부스 들어가실 때 저 불러 주세요. 호텔 체크인·카페 한 잔 장면까지 세팅해 둘게요.',
+  '여행 D-2예요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
 ];

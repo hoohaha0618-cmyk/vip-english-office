@@ -79,7 +79,7 @@ print('신규 4대 UX 검증')
 
 # ---------------- ④ 여행 실전 부스 ----------------
 print('\n[삿포로 여행 실전 배치]')
-check('tripInfo D-3', "TVS.tripInfo().label", 'D-3')
+check('tripInfo D-2', "TVS.tripInfo().label", 'D-2')
 check('trip active', "TVS.tripInfo().active", True)
 check('입국심사 시나리오', "!!TVS.scenarioById('immigration')", True)
 check('여행 케이스 2곳 이상', "TVS.getBooths().filter(function(b){return b.scenario.group==='sapporo';}).length >= 2", True)
@@ -150,7 +150,7 @@ check('롤플레잉 → 2/3', "TCOACH.addStep('roleplay').mission.doneCount", 2)
 check('리캡 따라말하기 → 3/3', "TCOACH.addStep('recap').mission.doneCount", 3)
 check('HUD 일수', "TVEOPEN.hud(); String(document.getElementById('skDays').textContent)", '7')
 check('HUD 미션 표시', "document.getElementById('skMTxt').textContent", '3/3')
-check('HUD 여행 배지', "document.getElementById('skTrip').innerHTML.indexOf('D-3') > 0", True)
+check('HUD 여행 배지', "document.getElementById('skTrip').innerHTML.indexOf('D-2') > 0", True)
 check('스쿼드 축하 호출', "TVE.cheer(['축하합니다!'])", 6)
 check('프로필 연속출석 동기화', "TVS.S.streak", 7)
 
