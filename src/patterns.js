@@ -8,7 +8,7 @@ var TPAT = (function () {
 
   /* id · tag · 화면에 보이는 틀(label) · 뜻(ko) · 판별식(re) · 한 줄 팁(tip) · 예문(ex) */
   var CATALOG = [
-    { id: 'could_you', tag: '요청', label: 'Could you ~?', ko: '~해 주시겠어요?', re: /\bcould you\b/i, skipIf: ['could_you_show', 'could_you_give'],
+    { id: 'could_you', tag: '요청', label: 'Could you ~?', ko: '~해 주시겠어요?', re: /\bcould you\b/i, skipIf: ['could_you_show', 'could_you_give', 'could_you_make_it'],
       tip: 'Could you + 동사원형. 낯선 사람에게 가장 무난한 부탁입니다.', ex: 'Could you tell me where gate 24 is?' },
     { id: 'could_you_give', tag: '요청', label: 'Could you give me ~?', ko: '~ 좀 주실 수 있나요?', re: /\bcould you give me\b/i,
       tip: 'give + 사람 + 물건 순서입니다. Could you give me a receipt / a hand with this bag처럼 받을 것·도울 대상을 그대로 붙입니다.', ex: 'Could you give me a receipt, please?' },
@@ -38,6 +38,10 @@ var TPAT = (function () {
       tip: '일이 벌어지기 전에 “혹시 몰라서” 미리 대비할 때는 just in case + 주어 + 동사(또는 명사). I brought a warm scarf just in case it gets cold / Let’s leave early just in case there’s a line처럼 앞에 미리 챙기는 동작을 두고 뒤에 대비하는 상황을 붙입니다.', ex: 'I brought a warm scarf just in case it gets cold.' },
     { id: 'let_me_know_if', tag: '알림', label: 'Let me know if ~', ko: '~하면 알려 주세요 / ~있으면 말해 주세요', re: /\blet me know if\b/i,
       tip: '“~하면 알려 주세요”는 Let me know + if + 주어 + 동사 순서입니다. if 뒤에는 질문 어순이 아니라 평서문 어순(we need ~, you want ~)을 씁니다. “렛 미 노우 이프”를 한 호흡으로 이어 말하세요.', ex: 'Let me know if we need to check in earlier.' },
+    { id: 'could_you_make_it', tag: '요청', label: 'Could you make it ~?', ko: '~로 해 주실 수 있을까요? (조건 바꿀 때)', re: /\bcould you make it\b/i,
+      tip: '이미 잡아 둔 시간·인원·포장 같은 조건을 바꿔 달라고 할 때는 Could you make it + 바꿀 조건. Could you make it for two at 7?(7시에 두 명으로) / Could you make it to go?(포장으로)처럼 바꿀 부분을 그대로 붙입니다.', ex: 'Could you make it for two at 7?' },
+    { id: 'im_about_to', tag: '예정', label: 'I’m about to ~', ko: '막 ~하려던 참이에요 / 이제 곧 ~해요', re: /\bi(?:'|’)?m about to\b|\bi am about to\b/i,
+      tip: '바로 지금 하려는 동작은 I’m about to + 동사원형. board the plane(비행기에 타다), head to the station(역으로 향하다)처럼 동작을 통째로 붙이고 “아임 어바웃 투”를 한 호흡으로 말합니다.', ex: 'I’m about to board the plane.' },
     { id: 'id_like', tag: '희망', label: 'I’d like to ~ / I’d like ~', ko: '~하고 싶습니다 / ~을 주세요', re: /\bi(?:'|’)?d like\b|\bi would like\b/i,
       tip: 'I want to 보다 부드러운 주문·요청 표현입니다.', ex: 'I’d like to check in, please.' },
     { id: 'ill_have', tag: '주문', label: 'I’ll have ~', ko: '~로 할게요 / ~ 주세요', re: /\bi(?:'|’)?ll have\b/i,
