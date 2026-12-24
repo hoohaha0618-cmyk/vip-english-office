@@ -1708,7 +1708,7 @@
       TVE.refresh();
       var names = ids.slice(0, 2).map(function (id) { var m = TVS.focusMeta(id); return m ? m.label : id; }).join(' · ');
       $('reactionBox').innerHTML = '<div class="reaction"><div class="em">👑</div><div class="tx">' +
-        '<div class="a">총괄 원장 · 윤아</div><div class="b">“' + esc(names) + ' 비중을 상향 반영했습니다. 이번 주 커리큘럼과 오늘의 부스 추천을 바로 수정했어요. 목요일 저녁에 짧게 통화로 확인하시죠.”</div>' +
+        '<div class="a">총괄 원장 · 윤아</div><div class="b">“' + esc(names) + ' 비중을 상향 반영했습니다. 이번 주 커리큘럼과 오늘의 부스 추천을 바로 수정했어요. 금요일 저녁에 짧게 통화로 확인하시죠.”</div>' +
         '<div class="b" style="color:#8FC0A4;margin-top:5px">✓ ' + esc(entry.reaction) + '</div></div></div>';
       toast('👑 원장님이 커리큘럼·부스 추천을 즉시 수정했습니다', '✅');
       var lg = box.querySelector('.consultLog');
