@@ -16,8 +16,8 @@ var STAFF = [
     quote: '“주 1회, 제가 직접 이투니님의 한 주를 돌아봅니다.”',
     stats: [['리더십', '스쿼드 총괄'], ['담당', 'VIP 1:1']],
     todo: [
-      ['지난주 진단 리포트 검토', '완료 · 12/25'],
-      ['토요일 라멘·기념품점·카페 여행 2일차 로드맵 점검', '오늘 08:00'],
+      ['지난주 진단 리포트 검토', '완료 · 12/26'],
+      ['일요일 면세점·호텔·식당 여행 3일차 로드맵 점검', '오늘 08:00'],
       ['이투니님 주간 피드백 반영', '오늘 중']
     ]
   },
@@ -29,9 +29,9 @@ var STAFF = [
     quote: '“실제로 겪을 상황만 만듭니다. 나머지는 시간 낭비니까요.”',
     stats: [['제작 케이스', '48개'], ['이번 주', '3개']],
     todo: [
-      ['라멘 메뉴 비교·기념품점·카페 대본 v14', '오늘 10:30'],
-      ['미소 vs 매운 미소·사이즈 차이·두 상자 케이스 검수', '오늘 15:00'],
-      ['“What’s the difference ~?”·“I’ll take ~” 대본 반영', '완료']
+      ['면세·선물 포장·호텔 오타루·점심 세트 대본 v15', '오늘 10:30'],
+      ['면세 쇼핑·선물 포장·오타루 당일 여행·점심 세트 케이스 검수', '오늘 15:00'],
+      ['“Do you offer ~?”·“I’m planning to ~” 대본 반영', '완료']
     ]
   },
   {
@@ -43,7 +43,7 @@ var STAFF = [
     stats: [['전문 분야', '발음·리듬'], ['오늘 세션', '2건']],
     todo: [
       ['오늘 부스 3곳 대본 최종 확인', '진행 중'],
-      ['“What’s the difference ~?” 차이 묻기 리듬 카드', '완료'],
+      ['“Do you offer ~?” 서비스 묻기 리듬 카드', '완료'],
       ['취약 표현 3개 복습 카드', '완료']
     ]
   },
@@ -55,8 +55,8 @@ var STAFF = [
     quote: '“느낌이 아니라 숫자로 보여 드립니다.”',
     stats: [['분석 문장', '1,284'], ['주간 리포트', '6주']],
     todo: [
-      ['12/26 토요일 레벨 진단 채점', '테스트 후'],
-      ['“What’s the difference ~?”·“I’ll take ~” 추적', '진행 중'],
+      ['12/27 일요일 레벨 진단 채점', '테스트 후'],
+      ['“Do you offer ~?”·“I’m planning to ~” 추적', '진행 중'],
       ['주간 성장 곡선 업데이트', '오늘 저녁']
     ]
   },
@@ -66,11 +66,11 @@ var STAFF = [
     tag: '밤 9시 전화 테스트 · 주제 세팅 · 사후 피드백',
     bio: '매일 밤 9시, 다니와의 전화 스피킹 테스트를 준비합니다. 그날 배운 패턴이 실제 통화에서 나오는지 확인합니다.',
     quote: '“전화는 도망갈 곳이 없어서 제일 좋습니다.”',
-    stats: [['전화 테스트', '48회'], ['오늘 주제', '차이 묻기·고르기']],
+    stats: [['전화 테스트', '48회'], ['오늘 주제', '서비스 묻기·계획 말하기']],
     todo: [
       ['21:00 전화 테스트 주제 발송', '예약됨'],
       ['어제 통화 피드백 정리', '완료'],
-      ['토요일 통화 스크립트 준비', '17:00']
+      ['일요일 통화 스크립트 준비', '17:00']
     ]
   },
   {
@@ -83,8 +83,8 @@ var STAFF = [
     quote: '“오늘 순서는 제가 정리해 둘게요. 이투니님은 1단계만 누르세요.”',
     stats: [['담당 VIP', '1명'], ['안내 단계', '3단계']],
     todo: [
-      ['토요일 학습 순서 3단계 갱신', '08:10 완료'],
-      ['레벨 체크 후 라멘·메뉴 비교 부스 배정', '레벨 체크 직후'],
+      ['일요일 학습 순서 3단계 갱신', '08:10 완료'],
+      ['레벨 체크 후 면세·선물 포장 부스 배정', '레벨 체크 직후'],
       ['주간 상담 아젠다 원장님께 전달', '완료']
     ]
   }
@@ -127,40 +127,40 @@ var TRIP = {
   }
 };
 
-/* ---------- 🌅 오늘의 브리핑 (2026-12-26 토 · Day 30 · 삿포로 여행 2일차) ----------
-   아침 영어 패턴 2개와 토요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
+/* ---------- 🌅 오늘의 브리핑 (2026-12-27 일 · Day 31 · 삿포로 여행 3일차) ----------
+   아침 영어 패턴 2개와 일요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
    날짜 로테이션 대신 지정 부스를 쓰고, 다른 날에는 기존 로테이션이 그대로 돈다. */
 var DAILY = {
-  date: '2026-12-26', weekday: '토', dayNo: 30, tripLabel: '여행 2일차',
-  tripChip: '삿포로 여행 2일차·라멘 메뉴 비교·기념품 쇼핑 계산·카페 디저트 주문 실전',
-  theme: '토요일 삿포로 2일차 — 메뉴 차이를 묻고, 이걸로 고르기',
-  note: '토요일은 여행 2일차 10분만. 라멘집에서 “What’s the difference between the miso ramen and the spicy miso?”, 기념품점·카페에서 “What’s the difference between these two sizes?”와 “I’ll take this one, please.” 세 장면을 또렷하게.',
+  date: '2026-12-27', weekday: '일', dayNo: 31, tripLabel: '여행 3일차',
+  tripChip: '삿포로 여행 3일차·면세 쇼핑·선물 포장·오타루 당일 여행 계획 실전',
+  theme: '일요일 삿포로 3일차 — 면세·포장 서비스를 묻고, 오타루 여행 계획 말하기',
+  note: '일요일은 여행 3일차 10분만. 면세점에서 “Do you offer tax-free shopping?”과 “Do you offer gift wrapping?”, 호텔·식당에서 “I’m planning to go to Otaru today.”와 “I’m planning to stay until Tuesday.” 세 장면을 또렷하게.',
   patterns: [
-    { n: 1, en: 'What’s the difference between ~ and ...?', ko: '~랑 ...의 차이가 뭐예요?',
+    { n: 1, en: 'Do you offer ~?', ko: '~도 해 주시나요? / ~ 서비스가 있나요?',
       ex: [
-        { en: 'What’s the difference between the miso ramen and the spicy miso?', ko: '미소 라멘과 매운 미소의 차이가 뭐예요?' },
-        { en: 'What’s the difference between these two sizes?', ko: '이 두 사이즈의 차이가 뭐예요?' }
+        { en: 'Do you offer tax-free shopping?', ko: '면세 쇼핑도 해 주시나요?' },
+        { en: 'Do you offer gift wrapping?', ko: '선물 포장도 해 주시나요?' }
       ],
-      tip: '두 가지 차이를 물을 때는 What’s the difference between A and B? 순서입니다. between 뒤에 비교할 두 대상을 and로 이어 붙이고, “와츠 더 디퍼런스 비트윈”을 한 호흡으로 이어 말하세요.' },
-    { n: 2, en: 'I’ll take ~', ko: '이걸로 할게요 / ~로 살게요',
+      tip: '서비스·혜택이 있는지 물을 때는 Do you offer + 서비스입니다. tax-free shopping(면세 쇼핑), gift wrapping(선물 포장)처럼 서비스 이름을 그대로 붙이고 “두 유 오퍼”를 한 호흡으로 말하세요.' },
+    { n: 2, en: 'I’m planning to ~', ko: '~할 계획이에요 / ~하려고 해요',
       ex: [
-        { en: 'I’ll take this one, please.', ko: '이걸로 할게요.' },
-        { en: 'I’ll take two boxes of these.', ko: '이거 두 상자로 할게요.' }
+        { en: 'I’m planning to go to Otaru today.', ko: '오늘 오타루에 갈 계획이에요.' },
+        { en: 'I’m planning to stay until Tuesday.', ko: '화요일까지 머물 계획이에요.' }
       ],
-      tip: '여러 옵션 중 하나를 골라 정할 때는 I’ll take + 고른 것. this one(이걸로), two boxes of these(이거 두 상자)처럼 고른 대상을 그대로 붙이고, “아일 테이크”를 한 호흡으로 말하세요.' }
+      tip: '미리 세워 둔 계획을 말할 때는 I’m planning to + 동사원형입니다. go to Otaru(오타루에 가다), stay until Tuesday(화요일까지 머물다)처럼 계획한 동작을 그대로 붙이고 “아임 플래닝 투”를 한 호흡으로 말하세요.' }
   ],
   points: [
-    '두 패턴 모두 “메뉴·사이즈 차이를 묻는 What’s the difference between ~ and ...? → 마음에 드는 걸 고르는 I’ll take ~”라는 여행 2일차 쇼핑·주문 표현이라 오늘 라멘집·기념품점·카페 세 곳에서 그대로 나옵니다.',
-    '라멘집에서는 What’s the difference between the miso ramen and the spicy miso? / I’ll take the spicy miso, please.로 주문하고, 기념품점에서는 What’s the difference between these two sizes? / I’ll take two boxes of these.로 계산하고, 카페에서는 What’s the difference between the two cakes? / I’ll take this one, please.로 고릅니다.'
+    '두 패턴 모두 “매장에서 면세·포장 같은 서비스를 묻는 Do you offer ~? → 오늘 오타루 여행 계획을 밝히는 I’m planning to ~”라는 여행 3일차 쇼핑·일정 표현이라 오늘 면세점·호텔·식당 세 곳에서 그대로 나옵니다.',
+    '면세점에서는 Do you offer tax-free shopping? / Do you offer gift wrapping?으로 쇼핑하고, 호텔 프런트에서는 I’m planning to go to Otaru today. / I’m planning to stay until Tuesday.로 일정을 알리고, 식당에서는 Do you offer a lunch set? / I’m planning to try the seafood bowl.로 주문합니다.'
   ],
   plan: {
-    '2026-12-26': {
-      theme: '토요일 삿포로 여행 2일차 — 라멘 메뉴 비교·기념품 쇼핑 계산·카페 디저트 주문',
-      booths: ['restaurant', 'dutyfree', 'cafe'],
+    '2026-12-27': {
+      theme: '일요일 삿포로 여행 3일차 — 쇼핑 면세·선물 포장·호텔 오타루 여행 계획·점심 세트 안내',
+      booths: ['dutyfree', 'hotel', 'restaurant'],
       why: {
-        restaurant: '삿포로 라멘·메뉴 비교 — What’s the difference between the miso ramen and the spicy miso? · I’ll take the spicy miso, please.',
-        dutyfree: '삿포로 기념품·쇼핑 계산 — What’s the difference between these two sizes? · I’ll take two boxes of these.',
-        cafe: '삿포로 카페·디저트 주문 — What’s the difference between the two cakes? · I’ll take this one, please.'
+        dutyfree: '삿포로 면세·선물 포장 — Do you offer tax-free shopping? · Do you offer gift wrapping?',
+        hotel: '호텔 프런트·오타루 당일 여행 계획 — I’m planning to go to Otaru today. · I’m planning to stay until Tuesday.',
+        restaurant: '삿포로 식당·점심 세트 안내 — Do you offer a lunch set? · I’m planning to try the seafood bowl.'
       }
     }
   }
@@ -179,10 +179,10 @@ var PHRASE_KITS = {
     { en: 'Could you make it to go, please?', ko: '포장으로 해 주실 수 있을까요?' },
     { en: 'Where do I catch the train to Sapporo?', ko: '삿포로 가는 기차는 어디서 타나요?' }
   ] },
-  hotel: { label: '호텔 · 체크인', emoji: '🏨', chips: [
-    { en: 'Is breakfast included?', ko: '조식은 포함돼 있나요?' },
-    { en: 'Is tax included in the price?', ko: '가격에 세금이 포함돼 있나요?' },
-    { en: 'Can I pay by card?', ko: '카드로 결제할 수 있나요?' }
+  hotel: { label: '호텔 · 프런트·여행 계획', emoji: '🏨', chips: [
+    { en: 'I’m planning to go to Otaru today.', ko: '오늘 오타루에 갈 계획이에요.' },
+    { en: 'I’m planning to stay until Tuesday.', ko: '화요일까지 머물 계획이에요.' },
+    { en: 'Do you offer luggage storage?', ko: '짐 보관 서비스도 해 주시나요?' }
   ] },
   izakaya: { label: '이자카야 · 식당', emoji: '🍶', chips: [
     { en: 'What’s the ramen like here?', ko: '여기 라멘은 어떤가요?' },
@@ -199,9 +199,9 @@ var PHRASE_KITS = {
     { en: 'I’ll take this one, please.', ko: '이걸로 할게요.' },
     { en: 'Could I get a hot latte, please?', ko: '따뜻한 라떼 한 잔 주세요.' }
   ] },
-  dutyfree: { label: '기념품점 · 쇼핑 계산', emoji: '🛍️', chips: [
-    { en: 'What’s the difference between these two sizes?', ko: '이 두 사이즈의 차이가 뭐예요?' },
-    { en: 'I’ll take two boxes of these.', ko: '이거 두 상자로 할게요.' },
+  dutyfree: { label: '면세점 · 면세·선물 포장', emoji: '🛍️', chips: [
+    { en: 'Do you offer tax-free shopping?', ko: '면세 쇼핑도 해 주시나요?' },
+    { en: 'Do you offer gift wrapping?', ko: '선물 포장도 해 주시나요?' },
     { en: 'Can I pay by card?', ko: '카드로 결제할 수 있나요?' }
   ] },
   onsen: { label: '료칸 · 온천', emoji: '♨️', chips: [
@@ -209,10 +209,10 @@ var PHRASE_KITS = {
     { en: 'Do you happen to have a towel I can rent?', ko: '혹시 빌릴 수 있는 수건이 있나요?' },
     { en: 'Do I need to take off my shoes here?', ko: '여기서 신발을 벗어야 하나요?' }
   ] },
-  food: { label: '식당 · 메뉴 비교·주문', emoji: '🍽️', chips: [
-    { en: 'What’s the difference between the miso ramen and the spicy miso?', ko: '미소 라멘과 매운 미소의 차이가 뭐예요?' },
-    { en: 'I’ll take the spicy miso, please.', ko: '매운 미소로 할게요.' },
-    { en: 'Could you recommend something not too spicy?', ko: '너무 맵지 않은 걸 추천해 주세요.' }
+  food: { label: '식당 · 점심 세트·메뉴 안내', emoji: '🍽️', chips: [
+    { en: 'Do you offer a lunch set?', ko: '점심 세트도 해 주시나요?' },
+    { en: 'I’m planning to try the seafood bowl.', ko: '해산물 덮밥을 먹어 볼 계획이에요.' },
+    { en: 'What do you recommend for lunch?', ko: '점심으로 뭐 추천해 주시나요?' }
   ] },
   taxi: { label: '택시 · 이동', emoji: '🚕', chips: [
     { en: 'Could you take me to this address, please?', ko: '이 주소로 가 주시겠어요?' },
@@ -406,7 +406,19 @@ var DRILL_SENTENCES = [
   { id: 'takethis', sc: 'cafe', tag: '주문', ko: '이걸로 할게요.',
     en: 'I’ll take this one, please.', hint: '여러 옵션 중 고를 때는 I’ll take + 고른 것. this one = 이걸로. “아일 테이크”로 붙여 말합니다.' },
   { id: 'takeboxes', sc: 'dutyfree', tag: '주문', ko: '이거 두 상자로 할게요.',
-    en: 'I’ll take two boxes of these.', hint: 'I’ll take + 수량 + boxes of these. 두 상자는 two boxes of these로 말합니다.' }
+    en: 'I’ll take two boxes of these.', hint: 'I’ll take + 수량 + boxes of these. 두 상자는 two boxes of these로 말합니다.' },
+  { id: 'offertaxfree', sc: 'dutyfree', tag: '질문', ko: '면세 쇼핑도 해 주시나요?',
+    en: 'Do you offer tax-free shopping?', hint: '서비스가 있는지 물을 때는 Do you offer + 서비스. tax-free shopping = 면세 쇼핑입니다.' },
+  { id: 'offergiftwrap', sc: 'dutyfree', tag: '질문', ko: '선물 포장도 해 주시나요?',
+    en: 'Do you offer gift wrapping?', hint: 'Do you offer + 서비스. gift wrapping = 선물 포장. “두 유 오퍼”를 한 호흡으로 말합니다.' },
+  { id: 'offerlunchset', sc: 'restaurant', tag: '질문', ko: '점심 세트도 해 주시나요?',
+    en: 'Do you offer a lunch set?', hint: 'Do you offer + a lunch set? lunch set = 점심 세트(구성 메뉴)입니다.' },
+  { id: 'offerluggage', sc: 'hotel', tag: '질문', ko: '짐 보관 서비스도 해 주시나요?',
+    en: 'Do you offer luggage storage?', hint: 'Do you offer + 서비스. luggage storage = 짐 보관 서비스입니다.' },
+  { id: 'planotaru', sc: 'hotel', tag: '표현', ko: '오늘 오타루에 갈 계획이에요.',
+    en: 'I’m planning to go to Otaru today.', hint: '계획은 I’m planning to + 동사원형. go to + 장소, today = 오늘.' },
+  { id: 'planstay', sc: 'hotel', tag: '표현', ko: '화요일까지 머물 계획이에요.',
+    en: 'I’m planning to stay until Tuesday.', hint: 'I’m planning to + 동사원형. until + 요일 = ~요일까지.' }
 ];
 
 /* ---------- scenario pool : 4 days x 3 ---------- */
@@ -468,67 +480,68 @@ var SCENARIOS = [
     ]
   },
   {
-    id: 'restaurant', emoji: '🍜', ko: '삿포로 라멘·메뉴 비교', en: 'Sapporo Ramen Menu', tag: 'food', group: 'sapporo',
+    id: 'restaurant', emoji: '🍜', ko: '삿포로 식당·점심 메뉴 안내', en: 'Sapporo Lunch Menu', tag: 'food', group: 'sapporo',
     level: 'B1', minutes: 7,
-    blurb: '여행 2일차. 삿포로 라멘집에서 미소 라멘과 매운 미소의 차이를 묻고, 두 사이즈 중 고른 걸로 주문하는 상황.',
+    blurb: '여행 3일차. 삿포로 식당에서 점심 세트·영어 메뉴가 있는지 묻고, 오타루에서 먹어 볼 해산물 덮밥 계획을 말하는 상황.',
     patterns: [
-      { en: 'What’s the difference between the miso ramen and the spicy miso?', ko: '미소 라멘과 매운 미소의 차이가 뭐예요?' },
-      { en: 'I’ll take the spicy miso, please.', ko: '매운 미소로 할게요.' },
-      { en: 'What’s the difference between these two sizes?', ko: '이 두 사이즈의 차이가 뭐예요?' },
-      { en: 'Could you recommend something not too spicy?', ko: '너무 맵지 않은 걸 추천해 주세요.' }
+      { en: 'Do you offer a lunch set?', ko: '점심 세트도 해 주시나요?' },
+      { en: 'I’m planning to try the seafood bowl.', ko: '해산물 덮밥을 먹어 볼 계획이에요.' },
+      { en: 'Do you offer an English menu?', ko: '영어 메뉴도 있나요?' },
+      { en: 'What do you recommend for lunch?', ko: '점심으로 뭐 추천해 주시나요?' }
     ],
     qa: [
-      ['Welcome to Sapporo Ramen! Are you ready to order?', 'Yes — what’s the difference between the miso ramen and the spicy miso?'],
-      ['The miso ramen is rich and mild, and the spicy miso has chili oil and garlic. Which one would you like?', 'I’ll take the spicy miso, please.'],
-      ['Sure. We have a regular or a large size. Any questions?', 'What’s the difference between these two sizes?'],
-      ['The large has extra noodles and one more slice of pork. It’s 300 yen more.', 'I’ll take the large one, please.']
+      ['Welcome! Are you here for lunch?', 'Yes — do you offer a lunch set?'],
+      ['Yes, we do. It comes with a small salad and miso soup. It’s 1,500 yen.', 'That sounds great. What do you recommend for lunch?'],
+      ['Our seafood bowl is very popular — fresh salmon and salmon roe from Hokkaido.', 'I’m planning to try the seafood bowl.'],
+      ['Great choice. Anything to drink with that?', 'Just water, please.']
     ],
-    keywords: ['difference', 'between', 'miso', 'spicy', 'ramen', 'sizes', 'take', 'large', 'regular', 'chili'],
+    keywords: ['offer', 'lunch', 'set', 'planning', 'try', 'seafood', 'bowl', 'recommend', 'menu', 'salmon'],
     script: [
-      { ai: 'Welcome to Sapporo Ramen! Are you ready to order?', ko: '삿포로 라멘에 오신 것을 환영합니다! 주문하시겠어요?', k: ['difference', 'between', 'miso', 'spicy', 'ramen', 'what'] },
-      { ai: 'The miso ramen is rich and mild, and the spicy miso has chili oil and garlic. Which one would you like?', ko: '미소 라멘은 진하고 순하며, 매운 미소에는 칠리 오일과 마늘이 들어갑니다. 어느 쪽으로 하시겠어요?', k: ['take', 'spicy', 'miso', 'please', 'will', 'one'] },
-      { ai: 'Great choice. We have a regular or a large size. Anything else?', ko: '좋은 선택이에요. 보통 크기와 큰 크기가 있습니다. 더 필요한 건 없으세요?', k: ['difference', 'between', 'sizes', 'what', 'how', 'large'] },
-      { ai: 'The large has extra noodles and one more slice of pork. So, what will it be?', ko: '큰 사이즈는 면이 더 들어가고 차슈가 한 장 더 있습니다. 그럼 어떻게 할까요?', k: ['take', 'large', 'will', 'please', 'one'] }
+      { ai: 'Welcome! Are you here for lunch?', ko: '어서 오세요! 점심 드시러 오셨나요?', k: ['offer', 'lunch', 'set', 'yes', 'menu'] },
+      { ai: 'Yes, we offer a lunch set with salad and miso soup. It’s 1,500 yen.', ko: '네, 샐러드와 미소국이 나오는 점심 세트가 있습니다. 1,500엔입니다.', k: ['sound', 'great', 'recommend', 'take', 'please', 'offer'] },
+      { ai: 'Our seafood bowl is very popular — fresh salmon and salmon roe from Hokkaido.', ko: '저희 해산물 덮밥이 아주 인기입니다. 홋카이도산 생연어와 연어알이 들어가요.', k: ['planning', 'try', 'seafood', 'bowl', 'will'] },
+      { ai: 'Great choice. Anything to drink with that?', ko: '좋은 선택이에요. 마실 건 뭘로 드릴까요?', k: ['water', 'tea', 'please', 'no', 'thank'] }
     ],
     freeTalk: [
-      'What’s the difference between miso ramen and shoyu ramen in your country?',
-      'Do you prefer spicy food or mild food? Why?',
-      'What do you always order at a ramen shop?'
+      'What is your favorite Japanese dish? Why?',
+      'Do you prefer a light lunch or a big lunch when you travel?',
+      'What food would you like to try in Otaru?'
     ]
   },
   {
-    id: 'hotel', emoji: '🏨', ko: '호텔 체크인', en: 'Hotel Check-in', tag: 'travel', group: 'sapporo',
+    id: 'hotel', emoji: '🏨', ko: '호텔 프런트·오타루 여행 계획', en: 'Hotel Front Desk & Otaru Plan', tag: 'travel', group: 'sapporo',
     level: 'B1+', minutes: 8,
-    blurb: '삿포로 여행 실전. 삿포로 호텔 프런트에서 체크인하며 조식·세금 포함 여부를 묻고, 카드 결제가 되는지 확인하는 상황.',
+    blurb: '여행 3일차. 호텔 프런트에서 오늘 오타루로 떠날 계획과 화요일까지 머문다는 일정을 알리고, 짐 보관·늦은 체크아웃 서비스가 있는지 묻는 상황.',
     patterns: [
-      { en: 'Is breakfast included?', ko: '조식은 포함돼 있나요?' },
-      { en: 'Is tax included in the price?', ko: '가격에 세금이 포함돼 있나요?' },
-      { en: 'Can I pay by card?', ko: '카드로 결제할 수 있나요?' },
-      { en: 'I have a reservation under the name Lee. I’d like to check in, please.', ko: '이(李) 이름으로 예약했는데 체크인하고 싶습니다.' }
+      { en: 'I’m planning to go to Otaru today.', ko: '오늘 오타루에 갈 계획이에요.' },
+      { en: 'I’m planning to stay until Tuesday.', ko: '화요일까지 머물 계획이에요.' },
+      { en: 'Do you offer luggage storage?', ko: '짐 보관 서비스도 해 주시나요?' },
+      { en: 'Do you offer late check-out?', ko: '늦은 체크아웃도 해 주시나요?' }
     ],
     qa: [
-      ['Welcome to the Sapporo Grand Hotel. May I have your name and booking number?', 'It’s under LEE, booking number 48-2210. I’d like to check in, please.'],
-      ['Your room is ready now. Breakfast is served on the second floor. Any questions?', 'Is breakfast included?'],
-      ['Yes, breakfast is included. The city tax is separate, though — 200 yen per night.', 'Is tax included in the price?'],
-      ['You can pay the city tax at check-out. How would you like to pay?', 'Can I pay by card?']
+      ['Good morning! How can I help you today?', 'Good morning — I’m planning to go to Otaru today. Do you offer luggage storage?'],
+      ['Yes, we offer free luggage storage for guests until 8 p.m. How long will you stay in Sapporo?', 'I’m planning to stay until Tuesday.'],
+      ['You’re booked until the 29th, so that works. Anything else I can help with?', 'Yes — do you offer late check-out on the last day?'],
+      ['Yes, late check-out is available until 1 p.m. for an extra fee.', 'Perfect, thank you.']
     ],
-    keywords: ['reservation', 'check', 'in', 'name', 'breakfast', 'included', 'tax', 'price', 'pay', 'card'],
+    keywords: ['planning', 'go', 'otaru', 'today', 'stay', 'until', 'tuesday', 'offer', 'luggage', 'check-out'],
     script: [
-      { ai: 'Good afternoon, welcome to the Sapporo Grand Hotel. How may I help you?', ko: '안녕하세요, 삿포로 그랜드 호텔입니다. 무엇을 도와드릴까요?', k: ['check', 'in', 'reservation', 'room', 'yes'] },
-      { ai: 'Certainly. May I have your name and booking number?', ko: '네. 성함과 예약 번호를 말씀해 주시겠어요?', k: ['lee', 'booking', 'number', 'it', 'is'] },
-      { ai: 'Thank you, Mr. Lee. Your room is ready now. Breakfast is served on the second floor, and the city tax is separate.', ko: '감사합니다, 이 선생님. 객실은 지금 바로 준비됐습니다. 조식은 2층에서 나오고, 도시세는 별도입니다.', k: ['breakfast', 'included', 'is', 'tax', 'price', 'could', 'question'] },
-      { ai: 'Yes — breakfast is included in the room rate, and the city tax is paid at check-out. How would you like to pay?', ko: '네, 조식은 객실 요금에 포함돼 있고 도시세는 체크아웃 때 냅니다. 어떻게 결제하시겠어요?', k: ['card', 'pay', 'can', 'by', 'cash', 'please'] }
+      { ai: 'Good morning! How can I help you today?', ko: '좋은 아침입니다! 오늘 무엇을 도와드릴까요?', k: ['planning', 'otaru', 'today', 'luggage', 'offer', 'question'] },
+      { ai: 'Otaru is a lovely day trip. The JR train from Sapporo Station takes about 40 minutes.', ko: '오타루는 당일치기로 아주 좋습니다. 삿포로역에서 JR 열차로 40분쯤 걸립니다.', k: ['offer', 'luggage', 'storage', 'keep', 'bag'] },
+      { ai: 'Yes, we offer free luggage storage for guests until 8 p.m. How long will you stay in Sapporo?', ko: '네, 저녁 8시까지 무료 짐 보관 서비스가 있습니다. 삿포로에 얼마나 머무르시나요?', k: ['stay', 'tuesday', 'planning', 'until', 'days'] },
+      { ai: 'Understood — you’re staying until Tuesday. Do you need anything else?', ko: '알겠습니다, 화요일까지 머무르시는군요. 더 필요한 건 없으세요?', k: ['offer', 'late', 'check-out', 'checkout', 'thank'] },
+      { ai: 'Yes, we offer late check-out until 1 p.m. for an extra fee.', ko: '네, 추가 요금으로 오후 1시까지 늦은 체크아웃도 가능합니다.', k: ['thank', 'great', 'perfect', 'sure', 'yes'] }
     ],
     freeTalk: [
-      'What do you check first when you enter a hotel room?',
-      'Do you prefer hotels or Airbnb when you travel?',
-      'Is breakfast important when you choose a hotel? Why?'
+      'Do you prefer day trips or staying in one city for the whole trip?',
+      'What would you do on a day trip to Otaru?',
+      'What do you usually ask the hotel front desk?'
     ]
   },
   {
     id: 'cafe', emoji: '☕', ko: '삿포로 카페·디저트 주문', en: 'Cafe & Dessert', tag: 'daily', group: 'daily',
     level: 'A2+', minutes: 5,
-    blurb: '여행 2일차. 삿포로 카페에서 케이크 두 가지 차이를 묻고, 마음에 드는 걸 골라 주문하는 상황.',
+    blurb: '삿포로 카페. 케이크 두 가지 차이를 묻고, 마음에 드는 걸 골라 주문하는 상황.',
     patterns: [
       { en: 'What’s the difference between the two cakes?', ko: '케이크 두 개의 차이가 뭐예요?' },
       { en: 'I’ll take this one, please.', ko: '이걸로 할게요.' },
@@ -637,32 +650,33 @@ var SCENARIOS = [
     ]
   },
   {
-    id: 'dutyfree', emoji: '🛍️', ko: '삿포로 기념품·쇼핑 계산', en: 'Souvenir Shop', tag: 'travel', group: 'sapporo',
+    id: 'dutyfree', emoji: '🛍️', ko: '삿포로 면세·선물 포장', en: 'Tax-Free & Gift Wrapping', tag: 'travel', group: 'sapporo',
     level: 'B1', minutes: 6,
-    blurb: '여행 2일차. 삿포로 기념품점에서 두 사이즈의 차이를 묻고, 고른 기념품 두 상자를 카드로 계산하는 상황.',
+    blurb: '여행 3일차. 삿포로 백화점·면세점에서 면세 쇼핑과 선물 포장이 되는지 묻고, 오타루로 떠나기 전 선물을 사는 상황.',
     patterns: [
-      { en: 'What’s the difference between these two sizes?', ko: '이 두 사이즈의 차이가 뭐예요?' },
-      { en: 'I’ll take two boxes of these.', ko: '이거 두 상자로 할게요.' },
+      { en: 'Do you offer tax-free shopping?', ko: '면세 쇼핑도 해 주시나요?' },
+      { en: 'Do you offer gift wrapping?', ko: '선물 포장도 해 주시나요?' },
       { en: 'Is tax included in the price?', ko: '가격에 세금이 포함돼 있나요?' },
       { en: 'Can I pay by card?', ko: '카드로 결제할 수 있나요?' }
     ],
     qa: [
-      ['Welcome! Are you looking for souvenirs?', 'Yes — what’s the difference between these two sizes?'],
-      ['The small box has twelve pieces, and the large box has twenty-four. The large one is only 400 yen more.', 'Then I’ll take two boxes of these.'],
-      ['Great choice. Tax is included in the price. Anything else?', 'Perfect. Can I pay by card?'],
-      ['Of course. Could I see your passport for tax-free shopping?', 'Here it is. Thank you.']
+      ['Welcome! Are you looking for souvenirs today?', 'Yes — do you offer tax-free shopping?'],
+      ['Yes, we do. Please show me your passport. Are these gifts?', 'Yes — do you offer gift wrapping?'],
+      ['Of course. It’s free and takes about five minutes. Would you like them wrapped separately?', 'Yes, please. That would be great.'],
+      ['Here you go. Tax is included in the price. How would you like to pay?', 'Can I pay by card?']
     ],
-    keywords: ['difference', 'between', 'sizes', 'take', 'boxes', 'tax', 'included', 'pay', 'card', 'passport'],
+    keywords: ['offer', 'tax-free', 'shopping', 'gift', 'wrapping', 'passport', 'included', 'price', 'pay', 'card'],
     script: [
-      { ai: 'Welcome! Are you looking for souvenirs?', ko: '어서 오세요! 기념품 찾으시나요?', k: ['difference', 'between', 'sizes', 'looking', 'souvenir', 'what'] },
-      { ai: 'This Hokkaido chocolate box comes in two sizes. The small has twelve pieces, and the large has twenty-four.', ko: '이 홋카이도 초콜릿 세트는 두 가지 사이즈가 있습니다. 작은 건 12개, 큰 건 24개입니다.', k: ['difference', 'between', 'how many', 'pieces', 'size'] },
-      { ai: 'The large one is only 400 yen more. How many would you like?', ko: '큰 건 400엔밖에 더 안 비쌉니다. 몇 개 드릴까요?', k: ['take', 'two', 'boxes', 'large', 'please', 'will'] },
-      { ai: 'Sure. The price includes tax. How would you like to pay?', ko: '네. 가격에 세금이 포함돼 있습니다. 어떻게 결제하시겠어요?', k: ['card', 'pay', 'can', 'cash', 'by', 'please'] }
+      { ai: 'Welcome! Are you looking for souvenirs today?', ko: '어서 오세요! 오늘 기념품 찾으시나요?', k: ['offer', 'tax-free', 'shopping', 'gift', 'wrapping', 'yes'] },
+      { ai: 'Yes, we offer tax-free shopping. May I see your passport, please?', ko: '네, 면세 쇼핑도 됩니다. 여권을 보여 주시겠어요?', k: ['passport', 'here', 'yes', 'sure', 'thank'] },
+      { ai: 'Thank you. These are lovely gifts. Do you need anything else?', ko: '감사합니다. 좋은 선물이네요. 더 필요한 게 있으세요?', k: ['offer', 'gift', 'wrapping', 'wrap', 'please', 'yes'] },
+      { ai: 'Yes, we offer free gift wrapping. Would you like them wrapped separately?', ko: '네, 무료 선물 포장도 해 드립니다. 따로따로 포장해 드릴까요?', k: ['yes', 'separately', 'together', 'please', 'thank'] },
+      { ai: 'All wrapped. The price includes tax. How would you like to pay?', ko: '모두 포장했습니다. 가격에 세금이 포함돼 있습니다. 어떻게 결제하시겠어요?', k: ['card', 'pay', 'can', 'cash', 'by', 'please'] }
     ],
     freeTalk: [
-      'What is the best souvenir you have bought for your family?',
-      'Do you compare sizes and prices before you buy? Why?',
-      'What do you usually buy at a souvenir shop in Japan?'
+      'Do you like buying souvenirs for family and friends? Why?',
+      'Do you prefer to wrap gifts yourself or ask the shop?',
+      'What is the best souvenir you have bought in Japan?'
     ]
   },
   {
@@ -909,11 +923,11 @@ var TALK_GROUPS = [
     ids: ['principal', 'scenario'],
     spots: [[14.2, 9.6], [17.4, 10.8]],
     lines: [
-      ['principal', '모카 씨, 오늘 토요일 부스는 라멘집·기념품점·카페로 갑시다. 여행 2일차예요!'],
-      ['scenario', '네 원장님. 라멘 메뉴 비교 케이스에 “What’s the difference between the miso ramen and the spicy miso?”를 첫 줄로 넣었습니다 ㅎㅎ'],
-      ['principal', '좋아요. 기념품점에서는 “What’s the difference between these two sizes?”로 사이즈 차이를 묻게 하죠.'],
-      ['scenario', '기념품점에는 “I’ll take two boxes of these.”, 카페에는 “I’ll take this one, please.”를 넣었어요.'],
-      ['principal', '차이를 묻고 → 마음에 드는 걸 고르는 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
+      ['principal', '모카 씨, 오늘 일요일 부스는 면세점·호텔·식당으로 갑시다. 여행 3일차예요!'],
+      ['scenario', '네 원장님. 면세·선물 포장 케이스에 “Do you offer tax-free shopping?”과 “Do you offer gift wrapping?”을 첫 줄로 넣었습니다 ㅎㅎ'],
+      ['principal', '좋아요. 호텔에서는 “I’m planning to go to Otaru today.”로 오타루 당일 여행 계획을 말하게 하죠.'],
+      ['scenario', '호텔에는 “I’m planning to stay until Tuesday.”, 식당에는 “Do you offer a lunch set?”을 넣었어요.'],
+      ['principal', '서비스가 있는지 묻고 → 오늘 여행 계획을 밝히는 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
     ]
   },
   {
@@ -921,9 +935,9 @@ var TALK_GROUPS = [
     ids: ['tutor', 'phone'],
     spots: [[27.3, 21.5], [30.4, 21.5]],
     lines: [
-      ['tutor', '이로하 님, 오늘 밤 전화는 “What’s the difference between ~ and ...?”로 시작해 볼까요?'],
-      ['phone', '좋아요! 여행 2일차, 라멘 메뉴 비교와 기념품 가게 사이즈 묻기 상황으로 10분 맞춰 가시죠!'],
-      ['tutor', '중간에 “I’ll take ~”도 한 번 꺼내 보게 해요.'],
+      ['tutor', '이로하 님, 오늘 밤 전화는 “Do you offer ~?”로 시작해 볼까요?'],
+      ['phone', '좋아요! 여행 3일차, 면세점 면세·선물 포장 묻기와 오타루 당일 여행 계획 상황으로 10분 맞춰 가시죠!'],
+      ['tutor', '중간에 “I’m planning to ~”도 한 번 꺼내 보게 해요.'],
       ['phone', 'ㅋㅋ 그거 좋네요. 통화 끝나고 피드백 카드 바로 돌릴게요.'],
       ['tutor', '커피값은 제가 내죠. 대신 대본은 이로하 님이 정리요.']
     ]
@@ -934,8 +948,8 @@ var TALK_GROUPS = [
     spots: [[3.2, 23.6], [6.4, 23.6]],
     lines: [
       ['analyst', '실장님, 이투니님 최근 6회 평균 74점까지 올라오셨어요!'],
-      ['concierge', '오, 오늘 토요일 로드맵 때 원장님께 바로 말씀드려야겠네요!'],
-      ['analyst', '“What’s the difference between these two sizes?”처럼 차이를 묻는 문장도 이제 매끄럽습니다.'],
+      ['concierge', '오, 오늘 일요일 로드맵 때 원장님께 바로 말씀드려야겠네요!'],
+      ['analyst', '“Do you offer tax-free shopping?”처럼 서비스가 있는지 묻는 문장도 이제 매끄럽습니다.'],
       ['concierge', '네, 오늘 로드맵 맨 위로 올려 둘게요.']
     ]
   },
@@ -944,11 +958,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'phone'],
     spots: [[26.8, 21.9], [30.6, 21.9], [28.7, 24.5]],
     lines: [
-      ['phone', '커피 한 잔 하실래요? 토요일이라 원두 바뀌었어요.'],
-      ['tutor', '플랫화이트요. 아, 오늘 “What’s the difference ~?” 패턴은 라멘집에서 꼭 나오게 해 주세요.'],
+      ['phone', '커피 한 잔 하실래요? 일요일이라 원두 바뀌었어요.'],
+      ['tutor', '플랫화이트요. 아, 오늘 “Do you offer ~?” 패턴은 면세점에서 꼭 나오게 해 주세요.'],
       ['scenario', '저는 아이스 아메리카노. 대본 쓰다 보면 잠이 와서요 ㅋㅋ'],
       ['phone', '그럼 오늘 부스 끝나고 여기서 5분 리뷰하죠.'],
-      ['tutor', '좋아요. “I’ll take ~”가 실제 대화에서 나오는지 체크해요.'],
+      ['tutor', '좋아요. “I’m planning to ~”가 실제 대화에서 나오는지 체크해요.'],
       ['scenario', '제가 실시간으로 받아 적을게요 ㅋㅋ']
     ]
   },
@@ -958,9 +972,9 @@ var TALK_GROUPS = [
     spots: [[14.8, 17.3], [17.8, 17.3]],
     lines: [
       ['tutor', '부스 3번 마이크 게인이 좀 낮은 것 같아요.'],
-      ['scenario', '라멘 메뉴 비교 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
-      ['tutor', '네, 토요일 오전 세션 전에 한 번만 봐 주세요.'],
-      ['scenario', '그리고 기념품점 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
+      ['scenario', '면세·선물 포장 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
+      ['tutor', '네, 일요일 오전 세션 전에 한 번만 봐 주세요.'],
+      ['scenario', '그리고 호텔 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
     ]
   },
   {
@@ -968,9 +982,9 @@ var TALK_GROUPS = [
     ids: ['principal', 'concierge'],
     spots: [[27.3, 5.9], [30.5, 5.9]],
     lines: [
-      ['concierge', '원장님, 오늘 토요일 로드맵 아젠다 정리했습니다.'],
-      ['principal', '고마워요. “I’ll take ~”로 고른 걸 말하는 흐름부터 보고 싶네요.'],
-      ['concierge', '첫 항목으로 올리고, 삿포로 여행 2일차 케이스는 두 번째로 뒀습니다.'],
+      ['concierge', '원장님, 오늘 일요일 로드맵 아젠다 정리했습니다.'],
+      ['principal', '고마워요. “I’m planning to ~”로 여행 계획을 말하는 흐름부터 보고 싶네요.'],
+      ['concierge', '첫 항목으로 올리고, 삿포로 여행 3일차 케이스는 두 번째로 뒀습니다.'],
       ['principal', '좋아요. 여행지에서 자신감을 갖는 게 목표니까요.']
     ]
   },
@@ -979,11 +993,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'analyst'],
     spots: [[17.9, 9.2], [21.4, 9.3], [19.4, 12.5]],
     lines: [
-      ['scenario', '라멘·기념품점 케이스 다듬었는데, 한번 봐 주실래요?'],
-      ['tutor', '네. “What’s the difference between the miso ramen and the spicy miso?” 뒤에 “I’ll take this one, please.”까지 붙였네요. 좋아요.'],
-      ['analyst', '지난주 테스트에서 차이 묻기·고르기 표현이 약했어요. 오늘 꼭 반영하죠.'],
-      ['scenario', '그럼 오늘 부스 1번 라멘·메뉴 비교에 먼저 넣을게요.'],
-      ['tutor', '좋아요, 그리고 “What’s the difference between these two sizes?”도 기념품점에 같이요.']
+      ['scenario', '면세·호텔·식당 케이스 다듬었는데, 한번 봐 주실래요?'],
+      ['tutor', '네. “Do you offer tax-free shopping?” 뒤에 “Do you offer gift wrapping?”까지 붙였네요. 좋아요.'],
+      ['analyst', '지난주 테스트에서 서비스 묻기·계획 말하기 표현이 약했어요. 오늘 꼭 반영하죠.'],
+      ['scenario', '그럼 오늘 부스 1번 면세·선물 포장에 먼저 넣을게요.'],
+      ['tutor', '좋아요, 그리고 “I’m planning to go to Otaru today.”도 호텔에 같이요.']
     ]
   },
   {
@@ -993,19 +1007,19 @@ var TALK_GROUPS = [
     lines: [
       ['principal', '원희 씨, 이번 주 곡선 한번 보여 줄래요?'],
       ['analyst', '네, 최근 6회 평균 74점이고 상승폭은 +9점입니다.'],
-      ['principal', 'B2-까지 1점이네요. 토요일 부스 난이도를 조금 올립시다.'],
-      ['analyst', '라멘·기념품점·카페 케이스는 이미 B1로 올려 뒀습니다.']
+      ['principal', 'B2-까지 1점이네요. 일요일 부스 난이도를 조금 올립시다.'],
+      ['analyst', '면세·호텔·식당 케이스는 이미 B1로 올려 뒀습니다.']
     ]
   }
 ];
 
 /* 혼자 자리에서 일어나 오피스 곳곳을 도는 동선 */
 var SOLO_TRIPS = [
-  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: '여행 2일차. 토요일은 두 패턴만 확실히 가져가자.' },
-  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '라멘 메뉴 비교, “What’s the difference between the miso ramen and the spicy miso?”로 바꿨어.' },
+  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: '여행 3일차. 일요일은 두 패턴만 확실히 가져가자.' },
+  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '면세·선물 포장, “Do you offer tax-free shopping?”으로 바꿨어.' },
   { id: 'tutor', spot: [23.0, 18.55], place: '🎙️ 부스 3번 앞', dur: 9, say: '마이크 게인 확인하고 올게요.' },
-  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '차이 묻기·고르기 표현이 또 걸렸네. 오늘 부스에서 잡자.' },
-  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 여행 2일차 라멘 메뉴 비교부터. 또박또박 열 번.' },
+  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '서비스 묻기·계획 말하기 표현이 또 걸렸네. 오늘 부스에서 잡자.' },
+  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 여행 3일차 면세·선물 포장부터. 또박또박 열 번.' },
   { id: 'concierge', spot: [15.4, 3.4], place: '🛎️ 입구 로비', dur: 9, say: '이투니님 오시면 오늘 부스 3곳부터 안내해야지.' }
 ];
 
@@ -1015,10 +1029,10 @@ var SOLO_TRIPS = [
 var VIP_STROLL = [
   { place: '🌳 아트리움', spot: [13.6, 9.6], say: '오늘 부스는 뭐부터 들어가 볼까?' },
   { place: '☕ 아메리칸 커피바', spot: [29.4, 21.9], say: '커피 한 잔 마시고 시작하자.' },
-  { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '여기서 “What’s the difference between the miso ramen and the spicy miso?” 한 번만 더.' },
+  { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '여기서 “Do you offer tax-free shopping?” 한 번만 더.' },
   { place: '🤝 VIP 접견실', spot: [31.4, 5.4], say: '지젤 실장님께 오늘 순서 물어볼까.' },
   { place: '🌳 아트리움 북측', spot: [17.0, 9.2], say: '잠깐 서서 표현 하나만 외워 보자.' },
-  { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '기념품점은 “I’ll take two boxes of these.”로. 짧게, 또렷하게.' },
+  { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '호텔은 “I’m planning to go to Otaru today.”로. 짧게, 또렷하게.' },
   { place: '👑 VIP 원장실', spot: [7.4, 4.6], say: '원장님 말대로 반복이 답이지.' },
   { place: '🎙️ 부스 3 앞', spot: [23.4, 18.75], say: '3번 부스 마이크 게인은 괜찮나.' },
   { place: '🛋️ 라운지 빈백', spot: [31.2, 23.9], say: '여기 앉아서 한 문장만 더 다듬을까.' },
@@ -1036,9 +1050,9 @@ var VIP_SOCIAL = [
     vipSpot: [29.2, 23.4], staffSpot: [29.2, 21.7],
     lines: [
       ['vip', 'Kazuha, 커피 한 잔 하고 오늘 부스 가죠!'],
-      ['tutor', 'Perfect! 오늘은 “What’s the difference between ~ and ...?”부터 시작해요.'],
-      ['vip', '좋아요. 기념품점에서는 “I’ll take two boxes of these.”로 바로 말할게요.'],
-      ['tutor', 'That’s the spirit. 라멘집·기념품점·카페에서 그대로 써 먹으면 됩니다.'],
+      ['tutor', 'Perfect! 오늘은 “Do you offer ~?”부터 시작해요.'],
+      ['vip', '좋아요. 면세점에서는 “Do you offer gift wrapping?”으로 바로 말할게요.'],
+      ['tutor', 'That’s the spirit. 면세점·호텔·식당에서 그대로 써 먹으면 됩니다.'],
       ['vip', '커피값은 제가 낼게요 ㅎㅎ'],
       ['tutor', 'Deal. 오늘 패턴 두 개만 확실히 가져가요.']
     ]
@@ -1048,10 +1062,10 @@ var VIP_SOCIAL = [
     vipSpot: [14.6, 10.0], staffSpot: [16.2, 10.0],
     lines: [
       ['vip', '지젤 실장님, 오늘 추천 부스 뭐예요?'],
-      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 라멘·메뉴 비교예요. 여행 2일차라 실전만 골랐어요.'],
-      ['vip', '메뉴랑 사이즈 차이를 묻고, 마음에 드는 걸 고르는 거죠? 여행에서 진짜 쓸 것 같아요.'],
-      ['concierge', '네, 기념품점 계산과 카페 디저트 주문까지 이어집니다.'],
-      ['vip', '토요일인데 10분씩만 해도 되죠?'],
+      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 면세·선물 포장이에요. 여행 3일차라 실전만 골랐어요.'],
+      ['vip', '면세 쇼핑이랑 선물 포장이 되는지 묻고, 오타루 여행 계획도 말하는 거죠? 여행에서 진짜 쓸 것 같아요.'],
+      ['concierge', '네, 호텔 프런트 오타루 계획과 식당 점심 세트 안내까지 이어집니다.'],
+      ['vip', '일요일인데 10분씩만 해도 되죠?'],
       ['concierge', '1단계만 누르시면 나머지는 제가 옆에서 안내할게요.']
     ]
   },
@@ -1061,8 +1075,8 @@ var VIP_SOCIAL = [
     lines: [
       ['vip', '원장님, 오늘 로드맵에서 B2- 이야기 해 주세요.'],
       ['principal', '물론이죠. 원희 씨 곡선 보니 1점만 더 오르면 B2-예요.'],
-      ['vip', '여행 2일차인데, 그 얘기 들으면 자신감 생길 것 같아요.'],
-      ['principal', '그럼 이번 주는 라멘·기념품점·카페 케이스로만 갑시다.'],
+      ['vip', '여행 3일차인데, 그 얘기 들으면 자신감 생길 것 같아요.'],
+      ['principal', '그럼 이번 주는 면세점·호텔·식당 케이스로만 갑시다.'],
       ['vip', '좋아요. 무리하지 않고 매일 10분씩 할게요.'],
       ['principal', '그게 제일 빠른 길입니다.']
     ]
@@ -1071,10 +1085,10 @@ var VIP_SOCIAL = [
     id: 'moka-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'scenario',
     vipSpot: [12.6, 10.6], staffSpot: [13.4, 12.0],
     lines: [
-      ['vip', '모카 님, 라멘 메뉴 비교 대본 잘 봤어요.'],
-      ['scenario', '감사해요! “What’s the difference between the miso ramen and the spicy miso?”를 첫 줄로 넣었어요.'],
+      ['vip', '모카 님, 면세·선물 포장 대본 잘 봤어요.'],
+      ['scenario', '감사해요! “Do you offer tax-free shopping?”을 첫 줄로 넣었어요.'],
       ['vip', '이번 여행에서 진짜 써먹을 것 같아요 ㅎㅎ'],
-      ['scenario', '기념품점, 카페까지 같은 난이도로 맞춰 뒀습니다.'],
+      ['scenario', '호텔, 식당까지 같은 난이도로 맞춰 뒀습니다.'],
       ['vip', '좋아요, 욕심내지 말고 하루 한 케이스만요.'],
       ['scenario', '그게 제일 오래 남더라고요.']
     ]
@@ -1085,10 +1099,10 @@ var VIP_SOCIAL = [
     lines: [
       ['vip', '원희 님, 요즘 제 레벨 곡선 어때요?'],
       ['analyst', '최근 6회 평균 74점, 상승폭 +9점입니다. B2-까지 1점이에요.'],
-      ['vip', '오, 토요일 커피 맛이 좋아서 그런가요 ㅋㅋ'],
+      ['vip', '오, 일요일 커피 맛이 좋아서 그런가요 ㅋㅋ'],
       ['analyst', 'ㅋㅋ 그럼 오늘도 한 잔 더 하시죠. 저는 숫자로 증명할게요.'],
-      ['vip', '차이 묻기·고르기 표현만 매끄러워지면 되죠?'],
-      ['analyst', '네, “What’s the difference ~?”와 “I’ll take ~”만 잡으면 바로 올라갑니다.']
+      ['vip', '서비스 묻기·계획 말하기 표현만 매끄러워지면 되죠?'],
+      ['analyst', '네, “Do you offer ~?”와 “I’m planning to ~”만 잡으면 바로 올라갑니다.']
     ]
   },
   {
@@ -1096,7 +1110,7 @@ var VIP_SOCIAL = [
     vipSpot: [28.4, 23.4], staffSpot: [28.4, 21.8],
     lines: [
       ['vip', '이로하 님, 오늘 밤 전화 테스트 준비됐죠?'],
-      ['phone', '네! 오늘 주제는 여행 2일차 라멘 메뉴 비교와 기념품 가게에서 사이즈 묻기예요. 천천히 또박또박 10분이면 돼요.'],
+      ['phone', '네! 오늘 주제는 여행 3일차 면세 쇼핑·선물 포장 묻기와 오타루 당일 여행 계획이에요. 천천히 또박또박 10분이면 돼요.'],
       ['vip', '못 알아들으면 한국어로 풀어 달라고 해도 되죠?'],
       ['phone', '물론이죠. 그 한마디가 오히려 실전에 도움이 돼요.'],
       ['vip', '좋아요. 커피 한 잔 하고 저녁에 통화해요.'],
@@ -1108,14 +1122,14 @@ var VIP_SOCIAL = [
 /* ---------- 지젤 실장의 '오늘의 학습 순서' 3단계 ---------- */
 var GUIDE_STEPS = [
   { id: 'test', n: 1, emoji: '📊', title: '오늘의 레벨 체크', short: '레벨 체크', sub: '일일 레벨 테스트 · 3문제 약 3분' },
-  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 토요일 라멘·메뉴 비교' },
+  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 일요일 면세·선물 포장' },
   { id: 'extend', n: 3, emoji: '🗣️', title: '실전 확장', short: '실전 확장', sub: '라운지·호텔 케이스 또는 프리토킹 전화' }
 ];
 
 /* 지젤 실장이 이투니님 옆에서 띄우는 가이드 말풍선 */
 var GUIDE_NUDGES = [
-  '이투니님, 오늘은 “What’s the difference between the miso ramen and the spicy miso?”부터 가실까요?',
-  '오늘 순서는 ① 레벨 체크 ② 라멘·메뉴 비교 부스 1곳이에요. 제가 옆에 있을게요.',
-  '부스 들어가실 때 저 불러 주세요. 기념품점 계산·카페 디저트 장면까지 세팅해 둘게요.',
-  '여행 2일차예요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
+  '이투니님, 오늘은 “Do you offer tax-free shopping?”부터 가실까요?',
+  '오늘 순서는 ① 레벨 체크 ② 면세·선물 포장 부스 1곳이에요. 제가 옆에 있을게요.',
+  '부스 들어가실 때 저 불러 주세요. 호텔 오타루 여행 계획·식당 점심 세트 장면까지 세팅해 둘게요.',
+  '여행 3일차예요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
 ];

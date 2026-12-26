@@ -150,7 +150,7 @@ check('롤플레잉 → 2/3', "TCOACH.addStep('roleplay').mission.doneCount", 2)
 check('리캡 따라말하기 → 3/3', "TCOACH.addStep('recap').mission.doneCount", 3)
 check('HUD 일수', "TVEOPEN.hud(); String(document.getElementById('skDays').textContent)", '7')
 check('HUD 미션 표시', "document.getElementById('skMTxt').textContent", '3/3')
-check('HUD 여행 배지', "document.getElementById('skTrip').innerHTML.indexOf('여행 2일차') > 0", True)
+check('HUD 여행 배지', "document.getElementById('skTrip').innerHTML.indexOf('여행 3일차') > 0", True)
 check('스쿼드 축하 호출', "TVE.cheer(['축하합니다!'])", 6)
 check('프로필 연속출석 동기화', "TVS.S.streak", 7)
 
