@@ -5,7 +5,7 @@
 2) 무기 창고 : 상황별 핵심 표현 3개가 붙고, 칩을 누르면 입력창에 들어간다.
 3) 3초 문장 조립 : 섞인 단어 블록을 어순대로 눌러야 통과하고, 오답은 약점으로 저장된다.
 4) 스트릭 · 3분 미션 : 3문제/롤플레잉 1판이면 오늘 미션이 달성되고 스트릭이 오른다.
-+ 삿포로 여행(12/25~29) 실전 케이스가 첫 화면 부스에 배치되는지, 본명이 0건인지.
++ 삿포로 여행(12/25~29) 종료 후 귀국 이튿날 일상 부스가 지정대로 배치되는지, 본명이 0건인지.
 
 Run: python3 tools/ux_test.py
 """
@@ -77,14 +77,22 @@ def check(name, js, want=True, detail=None):
 
 print('신규 4대 UX 검증')
 
-# ---------------- ④ 여행 실전 부스 ----------------
-print('\n[삿포로 여행 실전 배치]')
-check('tripInfo 여행 중', "TVS.tripInfo().label", '여행 중')
-check('trip active', "TVS.tripInfo().active", True)
+# ---------------- ④ 여행 실전 부스 → 귀국 이튿날 일상 배치 ----------------
+print('\n[삿포로 여행 종료 → 귀국 이튿날 일상 배치]')
+check('tripInfo 여행 종료', "TVS.tripInfo().active", False)
+check('tripInfo 라벨', "TVS.tripInfo().label", '여행 완료')
 check('입국심사 시나리오', "!!TVS.scenarioById('immigration')", True)
-check('여행 케이스 2곳 이상', "TVS.getBooths().filter(function(b){return b.scenario.group==='sapporo';}).length >= 2", True)
-check('여행 배지', "TVS.getBooths().filter(function(b){return b.trip;}).length >= 2", True)
+check('오늘 지정 부스 3곳', "TVS.getBooths().map(function(b){return b.scenario.id;}).join(',')", 'cafe,business,pharmacy')
+check('오늘 여행 배지 없음', "TVS.getBooths().filter(function(b){return b.trip;}).length", 0)
 check('추천 부스 1곳', "TVS.getBooths().filter(function(b){return b.rec;}).length", 1)
+check('오늘 아침 패턴 Day 34', "DAILY.dayNo + ':' + DAILY.date", '34:2026-12-30')
+check('오늘 패턴 1', "DAILY.patterns[0].en", 'I ended up ~ing')
+check('오늘 패턴 2', "DAILY.patterns[1].en", 'I’m glad I ~')
+check('패턴 인식(ended up)', "TPAT.match('I ended up taking a taxi home.').indexOf('ended_up') >= 0", True)
+check('패턴 인식(glad I)', "TPAT.match('I’m glad I brought a warm coat.').indexOf('im_glad_i') >= 0", True)
+check('오늘 부스 드릴(cafe)', "TCOACH.drillQueue(TVS.scenarioById('cafe'),3).some(function(d){return d.sc==='cafe';})", True)
+check('오늘 부스 드릴(business)', "TCOACH.drillQueue(TVS.scenarioById('business'),3).some(function(d){return d.sc==='business';})", True)
+check('오늘 부스 드릴(pharmacy)', "TCOACH.drillQueue(TVS.scenarioById('pharmacy'),3).some(function(d){return d.sc==='pharmacy';})", True)
 
 # ---------------- ② 무기 창고 ----------------
 print('\n[무기 창고 — 상황별 3개]')
@@ -150,7 +158,7 @@ check('롤플레잉 → 2/3', "TCOACH.addStep('roleplay').mission.doneCount", 2)
 check('리캡 따라말하기 → 3/3', "TCOACH.addStep('recap').mission.doneCount", 3)
 check('HUD 일수', "TVEOPEN.hud(); String(document.getElementById('skDays').textContent)", '7')
 check('HUD 미션 표시', "document.getElementById('skMTxt').textContent", '3/3')
-check('HUD 여행 배지', "document.getElementById('skTrip').innerHTML.indexOf('여행 5일차') > 0", True)
+check('HUD 여행 배지 숨김(귀국 후)', "document.getElementById('skTrip').style.display", 'none')
 check('스쿼드 축하 호출', "TVE.cheer(['축하합니다!'])", 6)
 check('프로필 연속출석 동기화', "TVS.S.streak", 7)
 

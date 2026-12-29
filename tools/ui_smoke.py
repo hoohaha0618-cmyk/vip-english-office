@@ -95,8 +95,9 @@ step('allhands:state', "TVE.allHandsState().staff.filter(function(s){return s.gr
 
 print('\n[신규 4대 UX]')
 step('trip:info', "JSON.stringify(TVS.tripInfo())")
-step('trip:booths', "JSON.stringify(TVS.getBooths().map(function(b){return b.scenario.id+(b.trip?'*':'');}))")
-step('trip:sapporo>=2', "TVS.getBooths().filter(function(b){return b.scenario.group==='sapporo';}).length >= 2")
+step('trip:booths', "JSON.stringify(TVS.getBooths().map(function(b){return b.scenario.id+(b.rec?'*':'')+(b.trip?'!':'');}))")
+step('plan:today', "TVS.getBooths().map(function(b){return b.scenario.id;}).join(',')")
+step('plan:rec', "TVS.getBooths().filter(function(b){return b.rec;}).length")
 step('kit:immigration', "TCOACH.kit(TVS.scenarioById('immigration')).chips.length")
 step('kit:fallback', "TCOACH.kit(TVS.scenarioById('business')).label")
 step('drillQueue', "TCOACH.drillQueue(TVS.scenarioById('hotel'),3).map(function(d){return d.id;}).join(',')")

@@ -107,7 +107,7 @@ var TVS = (function () {
     return {
       start: TRIP_START, end: TRIP_END, toStart: toStart, toEnd: toEnd,
       active: toStart <= 14 && toEnd >= 0,
-      label: toStart > 0 ? 'D-' + toStart : toStart === 0 ? 'D-DAY' : '여행 중',
+      label: toStart > 0 ? 'D-' + toStart : toStart === 0 ? 'D-DAY' : (toEnd >= 0 ? '여행 중' : '여행 완료'),
       city: (typeof TRIP !== 'undefined' && TRIP.city) || '삿포로',
       cases: (typeof TRIP !== 'undefined' && TRIP.cases) || ['immigration', 'hotel', 'izakaya']
     };
@@ -131,7 +131,8 @@ var TVS = (function () {
   /* returns [{ booth, scenario, rec, trip }] */
   function getBooths() {
     var day = dayNo();
-    var picks = (plannedBooths() || pickFor(day)).slice();
+    var planned = plannedBooths();
+    var picks = (planned || pickFor(day)).slice();
     while (picks.length < BOOTHS.length) picks.push(pickFor(day)[picks.length]);
     var tag = topFocus();
     var recId = null;
@@ -139,7 +140,7 @@ var TVS = (function () {
       var inPicks = picks.filter(function (p) { return p.group === tag || p.tag === tag; });
       if (inPicks.length) {
         recId = inPicks[0].id;
-      } else {
+      } else if (!planned) {
         /* swap the lowest-weight pick with a focused scenario */
         var cand = null;
         for (var i = 0; i < SCENARIOS.length; i++) {
@@ -153,6 +154,8 @@ var TVS = (function () {
         }
       }
     }
+    /* 오늘 지정 부스(DAILY.plan)가 있으면 그 3곳을 그대로 두고, 관심 가중치가 하나도 안 맞으면 첫 부스를 원장 추천으로 */
+    if (planned && !recId) recId = picks[0].id;
 
     /* 여행 전 2주: 현지 실전 케이스 최소 2곳 보장 + 여행 케이스에 배지 */
     var trip = tripInfo(), tripIds = {};
@@ -280,20 +283,20 @@ var TVS = (function () {
     var weak0 = (S.weak && S.weak[0]) || '전치사 구분';
     var latestTag = latest ? (TAG_NAMES[latest.tag] || latest.tag) : '여행';
     var ver = bumpVersion(curVersion());
-    var summary = '오늘은 삿포로 여행 5일차 화요일, 귀국일입니다. ' + weak0 + '은 좋아졌고, 이제 보조배터리·간식을 기내에 들고 타도 되는지 묻는 표현(Can I bring ~ on board?)과 탑승 전 시간 여유를 묻는 표현(Do I have time to ~?)이 남았습니다. 지난 테스트(' + latestTag + ') 흐름과 이투니님 관심사(삿포로·부동산)를 함께 반영했습니다.';
+    var summary = '오늘은 삿포로에서 돌아온 수요일, 귀국 이튿날입니다. ' + weak0 + '은 좋아졌고, 이제 예정과 달라진 결과를 말하는 표현(I ended up ~ing)과 잘한 선택을 돌아보는 표현(I’m glad I ~)이 남았습니다. 지난 테스트(' + latestTag + ') 흐름과 이투니님 관심사(삿포로·부동산)를 함께 반영했습니다.';
     var discussion = [
       ['analyst', '최근 6회 평균 ' + w.avg + '점, 상승폭 ' + (w.delta >= 0 ? '+' : '') + w.delta + '점입니다. ' + weak0 + ' 쪽이 확실히 좋아졌어요.'],
-      ['tutor', '오늘 아침 패턴 두 개 — 기내 반입 묻기와 탑승 전 시간 여유 묻기 — 를 오늘 부스에서 바로 확인하죠.'],
-      ['scenario', '공항·면세점·카페 케이스를 오늘 부스에 넣었습니다. 여행 5일차 귀국일이라 실전만 골랐어요.'],
-      ['concierge', '화요일 아침은 15분이 한계니, 부스 1곳과 전화 1회로 묶어 제가 안내하겠습니다.'],
+      ['tutor', '오늘 아침 패턴 두 개 — 결과 말하기와 잘한 선택 말하기 — 를 오늘 부스에서 바로 확인하죠.'],
+      ['scenario', '카페·직장 스몰토크·약국 케이스를 오늘 부스에 넣었습니다. 귀국 이튿날이라 일상 회화로 골랐어요.'],
+      ['concierge', '수요일 아침은 15분이 한계니, 부스 1곳과 전화 1회로 묶어 제가 안내하겠습니다.'],
       ['principal', '두 안으로 정리해 이투니님께 올립니다. 선택과 결재는 이투니님이 하십니다.']
     ];
     var options = [
-      { id: 'A', emoji: '❄️', name: '삿포로·귀국일·공항 실전 집중 업그레이드', short: '삿포로·귀국일 실전',
-        desc: '여행 5일차 귀국일. 신치토세 체크인·면세점·탑승 게이트 카페 케이스를 부스에 배치하고, 기내 반입 묻기(Can I bring ~ on board?)·시간 여유 묻기(Do I have time to ~?) 표현을 계속 꺼내 씁니다.',
-        weights: { sapporo: 2.5, travel: 2.3, food: 1.95 },
-        focus: ['❄️ 삿포로 여행', '🛫 공항·라운지', '☕ 일상 회화'],
-        effect: '부스 추천이 여행·공항 중심으로 바뀝니다 (가중치 2.5)' },
+      { id: 'A', emoji: '☕', name: '일상·여행 후기 회화 집중 업그레이드', short: '일상·여행 후기 집중',
+        desc: '귀국 이튿날. 동네 카페 여행 후기·직장 스몰토크·약국 컨디션 케이스를 부스에 배치하고, 결과 말하기(I ended up ~ing)·잘한 선택 말하기(I’m glad I ~) 표현을 계속 꺼내 씁니다.',
+        weights: { daily: 1.95, business: 1.55, travel: 1.35 },
+        focus: ['☕ 일상 회화', '💼 비즈니스 미팅', '🍽️ 식당·이자카야'],
+        effect: '부스 추천이 일상·직장 스몰토크 중심으로 바뀝니다 (가중치 1.95)' },
       { id: 'B', emoji: '💼', name: '비즈니스·부동산 심화 업그레이드', short: '비즈니스·부동산 심화',
         desc: '미팅 스몰토크와 부동산 상담(B2) 케이스로 난이도를 끌어올려 B2 진입을 앞당깁니다.',
         weights: { business: 1.75, realestate: 1.7, daily: 1.25 },
@@ -817,19 +820,19 @@ var TVS = (function () {
         weights: { daily: 1.45, food: 1.35, travel: 1.3 },
         focus: ['☕ 일상 회화', '🍽️ 식당·이자카야'],
         effect: '부스 추천이 일상·식당 중심으로 바뀌고, 피드백 카드에 시제 교정이 먼저 나옵니다.' },
-      { id: 'B', emoji: '❄️', name: '삿포로 실전 몰입 — 12/29 여행 5일차 귀국일 1일 스퍼트', short: '삿포로 실전 몰입',
-        desc: '신치토세 체크인·면세점·탑승 게이트 카페 케이스를 부스에 배치하고, 기내 반입 묻기와 탑승 전 시간 여유 묻기를 상황 안에서 바로 연습합니다.',
-        weights: { sapporo: 2.0, travel: 1.85, food: 1.55 },
-        focus: ['❄️ 삿포로 여행', '🛫 공항·라운지'],
-        effect: '부스 추천이 삿포로·공항 중심으로 바뀝니다 (가중치 2.0).' }
+      { id: 'B', emoji: '☕', name: '일상·여행 후기 몰입 — 12/30 귀국 이튿날 1일 스퍼트', short: '일상·여행 후기 몰입',
+        desc: '동네 카페 여행 후기·직장 스몰토크·약국 컨디션 케이스를 부스에 배치하고, 결과 말하기(I ended up ~ing)와 잘한 선택 말하기(I’m glad I ~)를 상황 안에서 바로 연습합니다.',
+        weights: { daily: 2.0, business: 1.7, travel: 1.4 },
+        focus: ['☕ 일상 회화', '💼 비즈니스 미팅'],
+        effect: '부스 추천이 일상·직장 스몰토크 중심으로 바뀝니다 (가중치 2.0).' }
     ];
 
     var opinions = [
       { id: 'analyst', line: '최근 6회 평균 ' + w.avg + '점, 상승폭 ' + delta + '점입니다. 4축은 문법 ' + areas.grammar + ' · 어휘 ' + areas.vocabulary + ' · 유창성 ' + areas.fluency + ' · 맥락 ' + areas.context + '. 감점은 주로 ' + w0 + '에서 나왔습니다.' },
       { id: 'tutor', line: '채점을 엄격하게 바꾼 뒤로 대충 답하면 50점 아래로 내려갑니다. 이제 실제 약점이 보여요. ' + (weakPats[0] ? '‘' + weakPats[0].label + '’ 숙달도 ' + weakPats[0].mastery + '%부터 잡겠습니다.' : '기본 요청 패턴부터 다시 잡겠습니다.') },
-      { id: 'scenario', line: '삿포로 공항·면세점·카페 케이스에 ‘' + w0 + '’' + josa(w0, '을', '를') + ' 넣어 대본을 다시 씁니다. 여행 중에 세 번 반복하면 몸에 붙습니다.' },
+      { id: 'scenario', line: '카페·직장 스몰토크·약국 케이스에 ‘' + w0 + '’' + josa(w0, '을', '를') + ' 넣어 대본을 다시 씁니다. 여행 후 일상에서 세 번 반복하면 몸에 붙습니다.' },
       { id: 'phone', line: '밤 9시 통화 첫 3분은 과거형 문장 5개로 워밍업하고, 마지막에 같은 질문을 다시 물어 향상폭을 확인하겠습니다.' },
-      { id: 'concierge', line: '오늘 순서는 ①레벨 테스트 ②신치토세 체크인 부스 ③전화 테스트입니다. 화요일 아침은 15분씩만 잡아 뒀습니다.' },
+      { id: 'concierge', line: '오늘 순서는 ①레벨 테스트 ②동네 카페 여행 후기 부스 ③전화 테스트입니다. 수요일 아침은 15분씩만 잡아 뒀습니다.' },
       { id: 'principal', line: '결론은 두 갈래입니다. A안 ' + options[0].short + ', B안 ' + options[1].short + '. 고르시면 오늘 부스부터 바로 반영합니다.' }
     ];
 
@@ -845,17 +848,17 @@ var TVS = (function () {
       { k: '4축 진단', v: '문법 ' + areas.grammar + ' · 어휘 ' + areas.vocabulary + ' · 유창성 ' + areas.fluency + ' · 맥락 ' + areas.context },
       { k: '누적 문법 패턴', v: pats.patterns + '개 분석 · 평균 숙달 ' + pats.avg + '% · 복습 대상 ' + pats.due + '개' },
       { k: '취약 포인트', v: weak.join(' · ') },
-      { k: '다음 일정', v: '12/25~29 삿포로 여행 (여행 5일차 · 귀국일) · 밤 9시 전화 테스트' }
+      { k: '다음 일정', v: '12/25~29 삿포로 여행 종료 (12/29 귀국) · 매일 아침 패턴 · 밤 9시 전화 테스트' }
     ];
 
     var lines = [
       ['principal', '전원 모였습니다. 오늘 안건은 이투니님 판정 레벨 ' + lv + '와 4축 진단입니다.'],
       ['analyst', '평균 ' + w.avg + '점, 상승폭 ' + delta + '. 문법 ' + areas.grammar + ' · 어휘 ' + areas.vocabulary + ' · 유창성 ' + areas.fluency + ' · 맥락 ' + areas.context + '입니다.'],
       ['tutor', '엄격 채점으로 바뀌어서 대충 답하면 50점 아래로 내려갑니다. ' + w0 + '가 제일 자주 걸립니다.'],
-      ['scenario', '여행 케이스 대본에 ‘' + w0 + '’' + josa(w0, '을', '를') + ' 넣어 다시 쓰겠습니다.'],
+      ['scenario', '여행 후 케이스 대본에 ‘' + w0 + '’' + josa(w0, '을', '를') + ' 넣어 다시 쓰겠습니다.'],
       ['phone', '밤 9시 통화 첫 3분은 과거형 문장으로 워밍업하겠습니다.'],
-      ['concierge', '오늘 순서는 레벨 테스트 → 신치토세 체크인 부스 → 전화. 화요일이라 15분씩만 잡았습니다.'],
-      ['analyst', 'A안은 문법 보강, B안은 삿포로 실전 몰입으로 정리했습니다.'],
+      ['concierge', '오늘 순서는 레벨 테스트 → 동네 카페 여행 후기 부스 → 전화. 수요일이라 15분씩만 잡았습니다.'],
+      ['analyst', 'A안은 문법 보강, B안은 일상·여행 후기 몰입으로 정리했습니다.'],
       ['tutor', 'A안이면 드릴 5문장, B안이면 상황극 3판으로 진행합니다.'],
       ['principal', '정리했습니다. 두 안 모두 오늘 부스에 반영합니다. 선택은 이투니님이 하십니다.']
     ];
