@@ -604,7 +604,7 @@ def run_mobile(browser):
     st = sub_state(page)
     r = rt(page)
     exp = expected_cue(page, 'peppa-swim', 39)
-    check('모바일 한국어 모드 39초 → "페파, 조지, 아빠가 팔에 오리발 끼워 줄게." (EN 숨김)',
+    check('모바일 한국어 모드 39초 → "페파, 조지, 아빠가 팔 튜브 끼워 줄게." (EN 숨김)',
           r['activeCue'] == exp['idx'] == 12 and st['en'] == exp['en'] and st['ko'] == exp['ko'] and not st['enVis'], (r['activeCue'], (st['ko'] or '')[:44]))
     check('모바일: 자막 전환 내내 mountCount 1 · iframe load 0', rt(page)['mountCount'] == 1 and iframe_info(page)['loads'] == 0)
     check('모바일: 플레이어 위 오버레이 없음(#vtSub 미존재 · #vtPlayer 안 자막 박스 없음)', page.locator('#vtSub').count() == 0 and page.evaluate("!document.getElementById('vtPlayer').querySelector('#vtSubBox')"))

@@ -77,22 +77,22 @@ def check(name, js, want=True, detail=None):
 
 print('신규 4대 UX 검증')
 
-# ---------------- ④ 여행 실전 부스 → 귀국 이튿날 일상 배치 ----------------
-print('\n[삿포로 여행 종료 → 귀국 이튿날 일상 배치]')
+# ---------------- ④ 여행 실전 부스 → 연말 마지막 날 일상 배치 ----------------
+print('\n[삿포로 여행 종료 → 2026년 마지막 날 연말 일상 배치]')
 check('tripInfo 여행 종료', "TVS.tripInfo().active", False)
 check('tripInfo 라벨', "TVS.tripInfo().label", '여행 완료')
 check('입국심사 시나리오', "!!TVS.scenarioById('immigration')", True)
-check('오늘 지정 부스 3곳', "TVS.getBooths().map(function(b){return b.scenario.id;}).join(',')", 'cafe,business,pharmacy')
+check('오늘 지정 부스 3곳', "TVS.getBooths().map(function(b){return b.scenario.id;}).join(',')", 'restaurant,cafe,taxi')
 check('오늘 여행 배지 없음', "TVS.getBooths().filter(function(b){return b.trip;}).length", 0)
 check('추천 부스 1곳', "TVS.getBooths().filter(function(b){return b.rec;}).length", 1)
-check('오늘 아침 패턴 Day 34', "DAILY.dayNo + ':' + DAILY.date", '34:2026-12-30')
-check('오늘 패턴 1', "DAILY.patterns[0].en", 'I ended up ~ing')
-check('오늘 패턴 2', "DAILY.patterns[1].en", 'I’m glad I ~')
-check('패턴 인식(ended up)', "TPAT.match('I ended up taking a taxi home.').indexOf('ended_up') >= 0", True)
-check('패턴 인식(glad I)', "TPAT.match('I’m glad I brought a warm coat.').indexOf('im_glad_i') >= 0", True)
-check('오늘 부스 드릴(cafe)', "TCOACH.drillQueue(TVS.scenarioById('cafe'),3).some(function(d){return d.sc==='cafe';})", True)
-check('오늘 부스 드릴(business)', "TCOACH.drillQueue(TVS.scenarioById('business'),3).some(function(d){return d.sc==='business';})", True)
-check('오늘 부스 드릴(pharmacy)', "TCOACH.drillQueue(TVS.scenarioById('pharmacy'),3).some(function(d){return d.sc==='pharmacy';})", True)
+check('오늘 아침 패턴 Day 35', "DAILY.dayNo + ':' + DAILY.date", '35:2026-12-31')
+check('오늘 패턴 1', "DAILY.patterns[0].en", 'It turns out ~')
+check('오늘 패턴 2', "DAILY.patterns[1].en", 'I can’t believe ~')
+check('패턴 인식(turns out)', "TPAT.match('It turns out the café is closed today.').indexOf('it_turns_out') >= 0", True)
+check('패턴 인식(can’t believe)', "TPAT.match('I can’t believe it’s already the last day of the year.').indexOf('i_cant_believe') >= 0", True)
+check('오늘 부스 드릴(restaurant)', "TCOACH.drillQueue(TVS.scenarioById('restaurant'),3).every(function(d){return d.sc==='restaurant';})", True)
+check('오늘 부스 드릴(cafe)', "TCOACH.drillQueue(TVS.scenarioById('cafe'),3).every(function(d){return d.sc==='cafe'||d.sc==='daily';})", True)
+check('오늘 부스 드릴(taxi)', "TCOACH.drillQueue(TVS.scenarioById('taxi'),3).every(function(d){return d.sc==='taxi';})", True)
 
 # ---------------- ② 무기 창고 ----------------
 print('\n[무기 창고 — 상황별 3개]')
