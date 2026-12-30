@@ -1135,13 +1135,8 @@ input,textarea,select{font-family:inherit;color:inherit}
 .vtFallback .fbBox{line-height:1.6}
 .vtFallback a{color:#F2B45C;font-weight:900}
 .vtFallback .sm{font-size:10px;color:#CDBBA6}
-.vtSub{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 50px;display:none;pointer-events:none;text-align:center;
-  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.58) 72%);z-index:2}
-.vtSub.on{display:block}
-.vtSub .vtSubTag{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.04em;color:#FFE9C4;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:999px;margin-bottom:4px}
-.vtSub .en{font-size:19px;font-weight:900;color:#fff;line-height:1.28;text-shadow:0 2px 8px rgba(0,0,0,.7);letter-spacing:-.01em}
-.vtSub .ko{font-size:13px;font-weight:700;color:#FFE7BF;margin-top:3px;text-shadow:0 1px 6px rgba(0,0,0,.7);line-height:1.35}
-.vtSub .hint{font-size:11px;color:#E9DDCB;font-weight:700}
+/* 영상 위에는 오버레이를 덮지 않는다 — 실시간 자막은 YouTube 자체 CC가 맡고,
+   우리 연습 카드는 플레이어 밖(#vtCapNote · #vtCueRow)에만 둔다. */
 
 /* --- 컨트롤 --- */
 .vtCtl{margin-top:9px;display:flex;flex-direction:column;gap:7px}
@@ -1157,7 +1152,12 @@ input,textarea,select{font-family:inherit;color:inherit}
 .vtCueRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .vtBadge{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:linear-gradient(180deg,#2B2F35,#20242A);color:#FFF6E7;font-size:9.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
 .vtNowCue{font-size:10.5px;color:var(--ink2);font-weight:700;min-width:0;flex:1 1 180px;line-height:1.4}
+.vtNowCue.on{color:#2A1E14}
+.vtCueTag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:#FFF1D9;color:#8A5A2B;border:1px solid rgba(222,138,43,.28);font-size:8.5px;font-weight:900;white-space:nowrap}
 .vtSrcTag{font-size:9px;color:var(--muted);font-weight:800;white-space:nowrap;margin-left:auto}
+.vtCapNote{font-size:10px;font-weight:800;line-height:1.45;padding:6px 9px;border-radius:10px;background:#F1F6F1;color:#2C6047;border:1px solid rgba(44,96,71,.18)}
+.vtCapNote.off{background:#F7F2E8;color:#7A6A58;border-color:rgba(120,90,50,.12);font-weight:700}
+.vtCapNote.warn{background:#FFF4DF;color:#7A4A1E;border-color:rgba(222,138,43,.32)}
 
 /* --- 학습 스크립트 문장 목록 --- */
 .vtLines{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 10px 8px;box-shadow:var(--sh1)}
@@ -1261,9 +1261,6 @@ input,textarea,select{font-family:inherit;color:inherit}
   .vtVideos::-webkit-scrollbar{display:none}
   .vtVid{flex:0 0 74%;min-width:0}
   .vtGrid{grid-template-columns:1fr;gap:10px}
-  .vtSub{padding:18px 10px 42px}
-  .vtSub .en{font-size:15px}
-  .vtSub .ko{font-size:12px}
   .vtLoopBtn{margin-left:0}
   .vtLineTx .en{font-size:12px}
   .vtDrEn{font-size:18px}

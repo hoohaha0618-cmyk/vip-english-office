@@ -81,7 +81,7 @@ def check(name, js, want=True):
 print('🎬 영상 쉐도잉 시어터 — 데이터·상태 검증')
 
 print('\n[1) VIDEO_THEATER 데이터]')
-check('버전', "VIDEO_THEATER.version", 'v1.0')
+check('버전', "VIDEO_THEATER.version", 'v1.1')
 check('영상 3개', "VIDEO_THEATER.videos.length", 3)
 check('슬롯 구성', "VIDEO_THEATER.videos.map(function(v){return v.slot;}).join(',')", '입문,초급~중급,실전 확장')
 check('유튜브 ID 11자', "VIDEO_THEATER.videos.every(function(v){return /^[A-Za-z0-9_-]{11}$/.test(v.youtubeId);})", True)
@@ -99,6 +99,9 @@ check('Friends 인용문 실제 내용', "VIDEO_THEATER.videos[1].lines[0].en.in
 check('실전 영상 자막 안내 문구', "VIDEO_THEATER.videos[2].notice.indexOf('자막')>=0", True)
 check('Peppa 공식 설명 근거', "VIDEO_THEATER.videos[0].transcript.note.indexOf('swimming together')>=0", True)
 check('Easy English 설명 근거', "VIDEO_THEATER.videos[2].transcript.note.indexOf('York')>=0", True)
+check('모든 영상 transcript.label = 연습 카드(원문 자막 아님)', "VIDEO_THEATER.videos.every(function(v){return v.transcript.label.indexOf('연습 카드')>=0 && v.transcript.label.indexOf('원문 자막 아님')>=0;})", True)
+check('모든 영상 note 에 YouTube 자체 CC 안내', "VIDEO_THEATER.videos.every(function(v){return v.transcript.note.indexOf('YouTube 자체 CC')>=0;})", True)
+check('2단계 코스 설명 = YouTube 영어 CC', "VIDEO_THEATER.steps[1].desc.indexOf('YouTube 영어 CC')>=0", True)
 
 print('\n[2) 30분 4단계 코스]')
 check('단계 4개', "VIDEO_THEATER.steps.length", 4)
@@ -119,10 +122,11 @@ check('다시 저장 → 1개', "TVS.theaterSaved().length", 1)
 check('상한(60개) 로직 존재', "typeof TVS.theaterBookmark === 'function'", True)
 
 print('\n[4) 오늘 진행(단계 완료·누적 초) — 날짜 바뀌면 초기화]')
-check('오늘 진행 초기값', "JSON.stringify(TVS.theaterProgress())", '{"date":"2026-12-30","steps":[false,false,false,false],"sec":0}')
+today = ctx.eval('TVS.dstr(TVS.today())')
+check('오늘 진행 초기값', "JSON.stringify(TVS.theaterProgress())", '{"date":"' + today + '","steps":[false,false,false,false],"sec":0}')
 ctx.eval("__p = TVS.theaterProgress(); __p.steps[0] = true; __p.sec = 123; TVS.theaterSaveProgress(__p);")
 check('진행 저장 유지', "JSON.stringify(TVS.theaterProgress().steps) + ':' + TVS.theaterProgress().sec", '[true,false,false,false]:123')
-check('다른 날짜 → 새로 시작', "TVS.theaterProgress('2026-12-31').steps[0] + ':' + TVS.theaterProgress('2026-12-31').sec", 'false:0')
+check('다른 날짜 → 새로 시작', "TVS.theaterProgress('2099-01-01').steps[0] + ':' + TVS.theaterProgress('2099-01-01').sec", 'false:0')
 
 print('\n[5) 따라 말하기 채점 (TVS.grade · 마침표 무감점)')
 # sameSentence 와 같은 규칙: 소문자화 + 끝 구두점 제거 후 비교

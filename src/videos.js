@@ -34,14 +34,14 @@
    }
    ============================================================ */
 var VIDEO_THEATER = {
-  version: 'v1.0',
-  updatedAt: '2026-12-30',
+  version: 'v1.1',
+  updatedAt: '2026-12-31',
   courseTitle: '30분 코스',
   steps: [
-    { n: 1, id: 'watch',  title: '무자막 보기',               short: '무자막',    minutes: 5,  subMode: 'none', emoji: '👀', desc: '자막 없이 귀로만 — 표정과 상황으로 전체 흐름을 먼저 잡습니다.' },
-    { n: 2, id: 'en',     title: '영어 자막 + 핵심 표현 체크', short: '영어 자막', minutes: 10, subMode: 'en',   emoji: '🔤', desc: '영어 자막을 켜고 핵심 표현(⭐)을 짚으며 봅니다.' },
-    { n: 3, id: 'both',   title: '영+한 이중 자막 확인',      short: '영+한',     minutes: 5,  subMode: 'both', emoji: '🀄', desc: '영어·한국어를 함께 놓고 뜻을 정확히 확인합니다.' },
-    { n: 4, id: 'shadow', title: '따라 말하기 / 쉐도잉',      short: '쉐도잉',    minutes: 10, subMode: 'both', emoji: '🎤', desc: '문장을 눌러 구간 반복 → 따라 말하고 채점·무기 창고 저장.' }
+    { n: 1, id: 'watch',  title: '무자막 보기',               short: '무자막',    minutes: 5,  subMode: 'none', emoji: '👀', desc: 'YouTube 자막을 끄고 귀로만 — 표정과 상황으로 전체 흐름을 먼저 잡습니다.' },
+    { n: 2, id: 'en',     title: '영어 자막 + 핵심 표현 체크', short: '영어 자막', minutes: 10, subMode: 'en',   emoji: '🔤', desc: 'YouTube 영어 CC(실시간 자막)를 켜고, 아래 연습 카드(⭐)로 핵심 표현을 짚으며 봅니다.' },
+    { n: 3, id: 'both',   title: '영+한 이중 자막 확인',      short: '영+한',     minutes: 5,  subMode: 'both', emoji: '🀄', desc: 'YouTube 영어 CC를 보며, 플레이어 아래 연습 큐 바에서 한국어 뜻을 함께 확인합니다.' },
+    { n: 4, id: 'shadow', title: '따라 말하기 / 쉐도잉',      short: '쉐도잉',    minutes: 10, subMode: 'both', emoji: '🎤', desc: '연습 카드를 눌러 구간 반복 → 따라 말하고 채점·무기 창고 저장.' }
   ],
   videos: [
     /* ---------- 1. 입문 · Peppa Pig (공식) ---------- */
@@ -65,8 +65,8 @@ var VIDEO_THEATER = {
       embed: { oembed: 200, playableInEmbed: true, checkedAt: '2026-12-30' },
       transcript: {
         basis: 'curated',
-        label: '핵심 따라 말하기 표현 · 학습 스크립트',
-        note: '공식 영상 설명 “Peppa and George have fun swimming together!”와 제목을 바탕으로, 이 물놀이 장면에 어울리는 A1 표현을 교육용으로 정리했습니다. 원문 자막을 그대로 옮긴 것이 아니며, 타임코드(≈)는 연습할 이동 위치입니다.'
+        label: '핵심 따라 말하기 표현 · 연습 카드 (원문 자막 아님)',
+        note: '공식 영상 설명 “Peppa and George have fun swimming together!”와 제목을 바탕으로, 이 물놀이 장면에 어울리는 A1 표현을 교육용으로 정리했습니다. 원문 자막을 그대로 옮긴 것이 아니며, 타임코드(≈)는 연습할 이동 위치입니다. 화면 속 실시간 자막은 YouTube 자체 CC가 맡습니다.'
       },
       notice: '',
       lines: [
@@ -104,8 +104,8 @@ var VIDEO_THEATER = {
       embed: { oembed: 200, playableInEmbed: true, checkedAt: '2026-12-30' },
       transcript: {
         basis: 'curated',
-        label: '핵심 따라 말하기 표현 · 학습 스크립트',
-        note: '공식 Friends 채널 영상 설명에 실제로 인용된 대사 “I just don’t want to be thirty and still work here.”(시즌 3화 10 ‘The One Where Rachel Quits’)를 포함해, 이 장면에 어울리는 표현을 교육용으로 정리했습니다. 그 밖의 문장은 원문 자막이 아닌 큐레이션 표현이며, 타임코드(≈)는 연습할 이동 위치입니다.'
+        label: '핵심 따라 말하기 표현 · 연습 카드 (원문 자막 아님)',
+        note: '공식 Friends 채널 영상 설명에 실제로 인용된 대사 “I just don’t want to be thirty and still work here.”(시즌 3화 10 ‘The One Where Rachel Quits’)를 포함해, 이 장면에 어울리는 표현을 교육용으로 정리했습니다. 그 밖의 문장은 원문 자막이 아닌 큐레이션 표현이며, 타임코드(≈)는 연습할 이동 위치입니다. 화면 속 실시간 자막은 YouTube 자체 CC가 맡습니다.'
       },
       notice: '',
       lines: [
@@ -143,10 +143,10 @@ var VIDEO_THEATER = {
       embed: { oembed: 200, playableInEmbed: true, checkedAt: '2026-12-30' },
       transcript: {
         basis: 'curated',
-        label: '핵심 따라 말하기 표현 · 학습 스크립트',
-        note: '공식 영상 설명 “Ben and students of Friedensschule Münster find out what people in York are about to do today!”를 바탕으로, 길거리 인터뷰에서 가장 자주 나오는 ‘오늘의 계획’ 표현을 교육용으로 정리했습니다. 원문 자막이 아닌 큐레이션 표현이며, 타임코드(≈)는 연습할 이동 위치입니다.'
+        label: '핵심 따라 말하기 표현 · 연습 카드 (원문 자막 아님)',
+        note: '공식 영상 설명 “Ben and students of Friedensschule Münster find out what people in York are about to do today!”를 바탕으로, 길거리 인터뷰에서 가장 자주 나오는 ‘오늘의 계획’ 표현을 교육용으로 정리했습니다. 원문 자막이 아닌 큐레이션 표현이며, 타임코드(≈)는 연습할 이동 위치입니다. 화면 속 실시간 자막은 YouTube 자체 CC가 맡습니다.'
       },
-      notice: 'ℹ️ 이 영상은 원본에 영어·현지어 자막이 영상 안에 들어 있어요. 무자막 단계에서도 원본 자막이 보일 수 있습니다.',
+      notice: 'ℹ️ 이 영상은 원본에 영어·현지어 자막이 영상 안에 들어 있어요(YouTube CC와 별개). 무자막 단계에서도 원본 자막이 보일 수 있습니다.',
       lines: [
         { t: 5,   en: 'What are you doing today?',              ko: '오늘 뭐 해요?',                  tip: 'be + -ing 로 오늘의 계획 묻기',            key: 'What are you doing today?', keys: ['doing', 'today'],        d: 4.5 },
         { t: 20,  en: "I'm going to work.",                     ko: '일하러 가요.',                    tip: 'be going to + 장소/동사',                key: "I'm going to",             keys: ['going', 'work'],         d: 4 },

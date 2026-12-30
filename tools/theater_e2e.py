@@ -3,7 +3,9 @@
 index.html 을 로컬 http 서버(localhost)로 띄워 실제 브라우저에서 확인한다.
   · 데스크톱 1280×800 / 모바일 390×844
   · 시어터 탭 진입 · 3개 영상 전환 + 실제 YouTube iframe 임베드(IFrame API onReady)
-  · 자막 모드(무자막/영어/영+한/한국어) · 속도(0.75/1.0/1.25x) · 문장 반복
+  · 자막 모드(무자막/영어/영+한/한국어) — YouTube 자체 CC를 playerVars/ setOption 으로 연동
+    (플레이어 위 큐레이션 오버레이는 없고, 연습 큐 바는 플레이어 밖)
+  · 속도(0.75/1.0/1.25x) · 문장 반복
   · 30분 4단계 코스 시작/일시정지/단계 전환/자동 전환 + 자막 모드 자동 변경
   · 따라 말하기 드로어 → TVS.grade() 채점(마침표 무감점) → 무기 창고 저장
   · 가로 넘침·겹침 확인, 스크린샷은 browser/vip-v2-*.png 로 저장(저장소 커밋 제외)
@@ -76,6 +78,40 @@ def yt_frame_text(page):
     return ''
 
 
+def wait_cc(page, pref, timeout=25000):
+    """iframe 이 cc_load_policy=1 · cc_lang_pref=<pref> 로 다시 장착되고 ready 될 때까지."""
+    try:
+        page.wait_for_function(
+            """(function(pref){
+              var r = window.TVEOPEN && window.TVEOPEN.theaterRuntime && window.TVEOPEN.theaterRuntime();
+              if (!r || !r.ready) return false;
+              var f = document.querySelector('#vtPlayer iframe'); if (!f) return false;
+              var s = f.src || '';
+              return s.indexOf('cc_load_policy=1') >= 0 && s.indexOf('cc_lang_pref=' + pref) >= 0;
+            })""", arg=pref, timeout=timeout)
+        return True
+    except Exception:
+        return False
+
+
+def iframe_src(page):
+    return page.get_attribute('#vtPlayer iframe', 'src') or ''
+
+
+def cap_text(page):
+    try:
+        return page.inner_text('#vtCapNote')
+    except Exception:
+        return ''
+
+
+def cue_text(page):
+    try:
+        return page.inner_text('#vtCue')
+    except Exception:
+        return ''
+
+
 def sheet_metrics(page):
     return page.evaluate("""(function(){
       var b = document.getElementById('shBody');
@@ -108,35 +144,78 @@ def run_desktop(browser):
     ready = wait_ready(page, 30000)
     check('YouTube IFrame API onReady (Peppa)', ready, json.dumps(rt(page), ensure_ascii=False)[:160])
     src = page.get_attribute('#vtPlayer iframe', 'src') or ''
-    check('iframe src = 공식 Peppa 영상 ID + enablejsapi', ('youtube.com/embed/' + VID_PEPPA) in src and 'enablejsapi=1' in src, src[:120])
+    check('iframe src = 공식 Peppa 영상 ID + enablejsapi + cc_load_policy=0', ('youtube.com/embed/' + VID_PEPPA) in src and 'enablejsapi=1' in src and 'cc_load_policy=0' in src, src[-120:])
     ftxt = yt_frame_text(page)
     check('iframe 에 "Video unavailable" 없음', ftxt and 'unavailable' not in ftxt.lower() and 'ERR' not in ftxt[:3], ftxt[:120])
     page.wait_for_timeout(600)
     page.screenshot(path=str(SHOTS / 'vip-v2-desktop-theater-open.png'))
 
-    # ---- 자막 모드 ----
+    # ---- 자막 모드: YouTube 자체 CC 연동 (플레이어 위 오버레이 없음) ----
     page.click('.vtLine[data-line="1"] [data-line-play="1"]')
     page.wait_for_timeout(700)
     r = rt(page)
     check('문장 탭 → activeLine 1 · 구간 이동', r and r['activeLine'] == 1, r and r['activeLine'])
-    check('기본 자막 모드 none(무자막) → 오버레이 숨김', page.evaluate("!document.getElementById('vtSub').classList.contains('on') && document.getElementById('vtSub').innerHTML === ''"))
+    check('플레이어 위 큐레이션 오버레이 제거 (#vtSub 없음)', page.locator('#vtSub').count() == 0)
+    cue = cue_text(page)
+    check('연습 큐 바(플레이어 밖)에 현재 문장 EN 표시 · 무자막에선 KO 없음', 'Look at me!' in cue and '나 좀 봐' not in cue, cue)
+    check('큐 바 라벨 = 연습 표현 큐 · 원문 자막 아님', '원문 자막 아님' in page.inner_text('.vtCueTag'), page.inner_text('.vtCueTag'))
+    check('기본 무자막: 안내 = YouTube 자막 꺼짐', 'YouTube 자막 꺼짐' in cap_text(page), cap_text(page))
+    check('플레이어 영역 안에는 자막 안내·큐 바가 없음', page.evaluate("(function(){var p=document.getElementById('vtPlayer'); return !!p && !p.querySelector('#vtCapNote') && !p.querySelector('#vtCue');})()"))
+
+    # 영어 → YouTube 영어 CC ON (headless 에선 재생이 막혀 있어 재장착 경로로 playerVars 확인)
     page.click('.vtSubBtn[data-sub="en"]')
-    t_en = page.inner_text('#vtSub')
-    check('영어 자막: EN 표시 · KO 없음', 'Look at me!' in t_en and '나 좀 봐' not in t_en, t_en.replace('\n', ' / '))
-    page.click('.vtSubBtn[data-sub="both"]')
-    t_both = page.inner_text('#vtSub')
-    check('영+한 자막: EN+KO 표시', 'Look at me!' in t_both and '나 좀 봐' in t_both, t_both.replace('\n', ' / '))
-    page.click('.vtSubBtn[data-sub="ko"]')
-    t_ko = page.inner_text('#vtSub')
-    check('한국어 자막: KO만 표시', '나 좀 봐' in t_ko and 'Look at me!' not in t_ko, t_ko.replace('\n', ' / '))
-    check('오버레이 data-mode 반영', page.get_attribute('#vtSub', 'data-mode') == 'ko')
-    page.click('.vtSubBtn[data-sub="both"]')
+    ok_en = wait_cc(page, 'en', 25000)
+    check('영어 → iframe 이 cc_load_policy=1 · cc_lang_pref=en 으로 재장착', ok_en, iframe_src(page)[-120:])
+    page.wait_for_timeout(2800)
+    r = rt(page)
+    check('영어: 런타임 subMode=en · playerMode=en · ready', r['subMode'] == 'en' and r['playerMode'] == 'en' and r['ready'], (r['subMode'], r['playerMode'], r['capState']))
+    page.evaluate('TVEOPEN.theaterPlayLine(1)')
     page.wait_for_timeout(300)
+    check('영어: 큐 바는 EN 만 표시', 'Look at me!' in cue_text(page) and '나 좀 봐' not in cue_text(page), cue_text(page))
+    ct_en = cap_text(page)
+    check('영어: 안내 = YouTube 영어 CC 또는 정직한 경고', ('YouTube 영어 CC' in ct_en) or ('확인하지 못했어요' in ct_en), ct_en)
+    page.evaluate("document.getElementById('shBody').scrollTop = 0")
+    page.wait_for_timeout(250)
+    page.screenshot(path=str(SHOTS / 'vip-v21-desktop-cc-en.png'))
+
+    # 영+한 → YouTube 영어 CC + 큐 바에 한국어 뜻
+    page.click('.vtSubBtn[data-sub="both"]')
+    page.wait_for_timeout(2800)
+    page.evaluate('TVEOPEN.theaterPlayLine(1)')
+    page.wait_for_timeout(300)
+    cue = cue_text(page)
+    check('영+한: 큐 바에 EN + KO 함께', 'Look at me!' in cue and '나 좀 봐' in cue, cue)
+    src_both = iframe_src(page)
+    check('영+한: YouTube 영어 CC 유지(cc_load_policy=1 · cc_lang_pref=en)', 'cc_load_policy=1' in src_both and 'cc_lang_pref=en' in src_both, src_both[-100:])
+    check('영+한: 안내 문구', ('YouTube 영어 CC' in cap_text(page)) or ('확인하지 못했어요' in cap_text(page)), cap_text(page))
+    check('플레이어 위에는 어떤 오버레이도 없음(연습 카드·자막 안내 모두 밖)', page.evaluate("(function(){var p=document.getElementById('vtPlayer'); return p.children.length <= 2 && !p.querySelector('#vtSub') && !p.querySelector('#vtCapNote') && !p.querySelector('#vtCue');})()"))
+
+    # 한국어 → cc_lang_pref=ko
+    page.click('.vtSubBtn[data-sub="ko"]')
+    ok_ko = wait_cc(page, 'ko', 25000)
+    check('한국어 → iframe cc_load_policy=1 · cc_lang_pref=ko 로 재장착', ok_ko, iframe_src(page)[-120:])
+    page.wait_for_timeout(2800)
+    page.evaluate('TVEOPEN.theaterPlayLine(1)')
+    page.wait_for_timeout(300)
+    cue = cue_text(page)
+    check('한국어: 큐 바에 한국어 뜻 포함', '나 좀 봐' in cue, cue)
+    check('한국어: 안내 문구에 한국어/자동번역', '한국어' in cap_text(page), cap_text(page))
+    page.screenshot(path=str(SHOTS / 'vip-v21-desktop-cc-ko.png'))
+
+    # 영+한 복귀
+    page.click('.vtSubBtn[data-sub="both"]')
+    ok_b2 = wait_cc(page, 'en', 25000)
+    check('영+한 복귀 → iframe cc_lang_pref=en', ok_b2, iframe_src(page)[-120:])
+    page.wait_for_timeout(2800)
+    page.evaluate('TVEOPEN.theaterPlayLine(1)')
+    page.wait_for_timeout(400)
     page.evaluate("document.getElementById('shBody').scrollTop = 0")
     page.wait_for_timeout(250)
     page.screenshot(path=str(SHOTS / 'vip-v2-desktop-theater.png'))
+
     page.click('.vtSubBtn[data-sub="none"]')
-    check('무자막으로 되돌리면 오버레이 비움', page.evaluate("!document.getElementById('vtSub').classList.contains('on')"))
+    page.wait_for_timeout(400)
+    check('무자막으로 되돌리면 안내 off · 큐 바에서 KO 사라짐', rt(page)['capState'] == 'off' and '꺼짐' in cap_text(page) and '나 좀 봐' not in cue_text(page), (rt(page)['capState'], cap_text(page), cue_text(page)))
 
     # ---- 속도 ----
     page.click('.vtRateBtn[data-rate="0.75"]')
@@ -196,7 +275,11 @@ def run_desktop(browser):
     check('타이머 0 → 자동 2단계 전환 + 자막 모드 영어 자동 변경', r['stepIndex'] == 1 and r['subMode'] == 'en' and r['running'] is True and abs(r['remaining'] - 600) < 2, (r['stepIndex'], r['subMode'], round(r['remaining'], 1)))
     check('자동 전환 토스트', '2단계' in page.inner_text('#toastTxt'), page.inner_text('#toastTxt'))
     page.click('#vtCoursePlay')  # pause
-    check('바뀐 자막 모드가 오버레이에 반영(영어)', (lambda t: 'Look at me!' in t and '나 좀 봐' not in t)(page.inner_text('#vtSub')))
+    page.evaluate('TVEOPEN.theaterPlayLine(1)')
+    page.wait_for_timeout(300)
+    check('바뀐 자막 모드가 큐 바에 반영(영어 · KO 없음)', (lambda t: 'Look at me!' in t and '나 좀 봐' not in t)(cue_text(page)), cue_text(page))
+    page.evaluate("document.getElementById('shBody').scrollTop = 0")
+    page.wait_for_timeout(250)
     page.screenshot(path=str(SHOTS / 'vip-v2-desktop-course-step2.png'))
 
     # ---- 따라 말하기 드로어 ----
@@ -332,11 +415,23 @@ def run_mobile(browser):
     # 자막 모드 (모바일)
     page.tap('.vtLine[data-line="4"] [data-line-play="4"]')
     page.wait_for_timeout(600)
+    cue0 = cue_text(page)
+    check('모바일: 큐 바(플레이어 밖)에 현재 문장 · 무자막에선 KO 없음', "It's your turn, George." in cue0 and '조지, 이제 네 차례야.' not in cue0, cue0)
     page.tap('.vtSubBtn[data-sub="both"]')
-    t = page.inner_text('#vtSub')
-    check('모바일 영+한 자막 표시', "It's your turn, George." in t and '조지, 이제 네 차례야.' in t, t.replace('\n', ' / '))
+    page.wait_for_timeout(300)
+    t = cue_text(page)
+    check('모바일 영+한: 큐 바에 EN+KO 표시', "It's your turn, George." in t and '조지, 이제 네 차례야.' in t, t.replace('\n', ' / '))
+    ok_m_cc = wait_cc(page, 'en', 25000)
+    check('모바일 영+한: iframe cc_load_policy=1 · cc_lang_pref=en', ok_m_cc, iframe_src(page)[-110:])
+    page.wait_for_timeout(2800)
+    check('모바일: 플레이어 위 오버레이 없음(#vtSub 미존재)', page.locator('#vtSub').count() == 0)
+    page.evaluate('TVEOPEN.theaterPlayLine(4)')
+    page.wait_for_timeout(350)
     page.evaluate("document.getElementById('shBody').scrollTop = 0")
     page.wait_for_timeout(300)
+    page.screenshot(path=str(SHOTS / 'vip-v21-mobile-cc.png'))
+    page.evaluate("document.getElementById('shBody').scrollTop = 0")
+    page.wait_for_timeout(200)
     page.screenshot(path=str(SHOTS / 'vip-v2-mobile-theater.png'))
 
     # 따라 말하기 드로어 (모바일)
