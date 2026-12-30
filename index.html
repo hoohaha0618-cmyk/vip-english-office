@@ -1160,15 +1160,17 @@ input,textarea,select{font-family:inherit;color:inherit}
 .vtLoopBtn b{font-size:9px;background:#fff;padding:1px 5px;border-radius:6px;color:#8B7C6C}
 .vtLoopBtn.on{background:#E7F2EA;color:#245040}
 .vtLoopBtn.on b{background:#2C6047;color:#EFFFF5}
-.vtCueRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .vtBadge{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:linear-gradient(180deg,#2B2F35,#20242A);color:#FFF6E7;font-size:9.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
-.vtNowCue{font-size:10.5px;color:var(--ink2);font-weight:700;min-width:0;flex:1 1 180px;line-height:1.4}
-.vtNowCue.on{color:#2A1E14}
-.vtCueTag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:#FFF1D9;color:#8A5A2B;border:1px solid rgba(222,138,43,.28);font-size:8.5px;font-weight:900;white-space:nowrap}
-.vtSrcTag{font-size:9px;color:var(--muted);font-weight:800;white-space:nowrap;margin-left:auto}
-.vtCapNote{font-size:10px;font-weight:800;line-height:1.45;padding:6px 9px;border-radius:10px;background:#F1F6F1;color:#2C6047;border:1px solid rgba(44,96,71,.18)}
-.vtCapNote.off{background:#F7F2E8;color:#7A6A58;border-color:rgba(120,90,50,.12);font-weight:700}
-.vtCapNote.warn{background:#FFF4DF;color:#7A4A1E;border-color:rgba(222,138,43,.32)}
+/* --- 실시간 자막 박스(플레이어 바로 아래 · iframe 밖 · 높이 고정으로 레이아웃 안 흔들림) --- */
+.vtSubBox{margin-top:8px;min-height:116px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 12px 11px;border-radius:16px;border:1px solid rgba(222,138,43,.3);background:linear-gradient(160deg,#FFFDF8,#FFF6E7 70%,#FFF1D9);box-shadow:0 4px 14px rgba(80,50,15,.06)}
+.vtSubTop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px}
+.vtSubTag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:#FFF1D9;color:#8A5A2B;border:1px solid rgba(222,138,43,.28);font-size:8.5px;font-weight:900;white-space:nowrap}
+.vtSubTime{margin-left:auto;font-size:10px;font-weight:900;color:#8A5A2B;font-variant-numeric:tabular-nums}
+.vtSubEn{display:none;font-size:19px;font-weight:900;color:#231A12;line-height:1.3;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+.vtSubKo{display:none;font-size:13px;font-weight:700;color:#6A5642;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.vtSubEmpty{display:block;font-size:12.5px;font-weight:800;color:#8A7660;line-height:1.45}
+.vtSubBox[data-sub="en"] .vtSubEmpty,.vtSubBox[data-sub="both"] .vtSubEmpty,.vtSubBox[data-sub="ko"] .vtSubEmpty{display:none}
+.vtSubHint{font-size:9px;font-weight:700;color:#9B8A76;line-height:1.4}
 
 /* --- 학습 스크립트 문장 목록 --- */
 .vtLines{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 10px 8px;box-shadow:var(--sh1)}
@@ -1188,6 +1190,17 @@ input,textarea,select{font-family:inherit;color:inherit}
 .vtLineTx .ko{font-size:11px;color:var(--ink2);margin-top:1px;line-height:1.35}
 .vtLineTx .tip{font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.4}
 .vtDescTag{display:inline-block;font-size:8px;font-weight:900;color:#2C6047;background:#E7F2EA;padding:1px 5px;border-radius:6px;white-space:nowrap;vertical-align:middle}
+.vtPracTag{display:inline-block;font-size:8.5px;font-weight:900;color:#8A5A2B;background:#FFF1D9;border:1px solid rgba(222,138,43,.28);padding:1px 6px;border-radius:999px;margin-bottom:3px;white-space:nowrap}
+.vtLine.prac{background:linear-gradient(120deg,#FFFBF0,#FFF7E6)}
+.vtLineTx{cursor:pointer}
+.vtAct.prac{background:#FFF3E0;border-color:rgba(222,138,43,.35);color:#8A5A2B}
+.vtLineList{max-height:440px;overflow-y:auto}
+@media (max-width:900px){
+  .vtSubBox{min-height:104px}
+  .vtSubEn{font-size:16px}
+  .vtSubKo{font-size:12px}
+  .vtLineList{max-height:none}
+}
 .vtLineActs{flex:0 0 auto;display:flex;gap:4px;align-items:center}
 .vtAct{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:#fff;border:1px solid var(--line);color:#6B5641}
 .vtAct:hover{background:#FFF3E2}
@@ -2637,49 +2650,51 @@ var GUIDE_NUDGES = [
 ];
 
 /* ============================================================
-   TUNNI VIP ENGLISH — 🎬 영상 쉐도잉 시어터 (30분 코스) 데이터
+   TUNNI VIP ENGLISH — 🎬 영상 쉐도잉 시어터 (30분 코스) 데이터 · v2.0
    ------------------------------------------------------------
-   · 매일 08:15 자동 업데이트가 이 파일만 고치면 영상·표현을 교체/추가할 수 있다.
-   · 영상은 모두 "공식 채널"의 YouTube 영상이며, 아래 세 가지로 검증했다.
-       1) oEmbed 200 (제목·채널 확인)
-       2) YouTube 임베드 페이지 previewPlayabilityStatus.status === "OK"
-          · playableInEmbed === true (프로덕션 origin Referer 기준)
-       3) 브라우저에서 YouTube IFrame API onReady + 영상 길이(duration) 확인
-   · ★ 정직성 규칙 ★
-     이 환경에서는 YouTube 원문 자막(captionTracks)을 내려받을 수 없었다(서버 IP 봇 차단).
-     그래서 각 영상의 lines 는 원문 자막을 그대로 옮긴 것이 아니라
-     공식 제목·설명(description)을 근거로 이 장면에 어울리는 표현을 교육용으로 정리한
-     "핵심 따라 말하기 표현 · 학습 스크립트" 이다.
-       - transcript.basis: 'curated'   → 원문 자막 아님(큐레이션 학습 스크립트)
-       - transcript.basis: 'verified-description' → 공식 영상 설명에 실제로 수록된 대사(인용)
-     각 line 의 t(초)는 원문 자막의 정확한 타임스탬프가 아니라,
-     영상에서 그 표현을 연습할 "이동 위치(큐)" 이다. UI에도 ≈ 로 표시한다.
-   ------------------------------------------------------------
+   ★ 구조 (v2.0 — 2026-12-31 개편)
+     · 플레이어(YouTube iframe)는 영상당 딱 1번만 마운트한다.
+     · 자막은 YouTube CC 가 아니라 이 파일의 cues(줄별 타임스탬프 대본)를
+       player.getCurrentTime() 에 맞춰 앱이 직접 그린다.
+       → 무자막 / 영어 / 영+한 / 한국어 전환이 0ms · iframe 재로드 0 · 광고 0.
+     · 매일 08:15 자동 업데이트는 이 파일만 고치면 영상·대본을 교체할 수 있다.
+
+   ★ 정직성 규칙 ★
+     · cues 는 그 YouTube 영상 ID 의 실제 공개 타임스탬프 대본(Roxxem 의
+       타임스탬프 트랜스크립트 — YouTube 자동 자막 기반)을 옮긴 것이다.
+       타임코드 t(초)는 실제 자막 타이밍이며, 지어낸 값이 아니다.
+       (Roxxem 표기의 m:ss 중 ss 가 60 인 값은 m분 60초 = (m+1)분 0초로 환산)
+     · en 은 대본 원문(자동 자막 표기 그대로, 대소문자·구두점만 정리).
+       ko 는 학습용 한국어 번역.
+     · 원문 대본을 확인할 수 없는 영상은 cues 를 비워 두고 넣지 않는다.
+     · transcript.source / sourceUrl 에 근거를 그대로 남긴다.
+
    스키마:
    VIDEO_THEATER = {
      version, updatedAt, courseTitle,
      steps: [{ n, id, title, short, minutes, subMode('none'|'en'|'both'|'ko'), emoji, desc }],
      videos: [{
-       id, slot('입문'|'초급~중급'|'실전 확장'), level('A1–A2'...), emoji,
+       id, slot('입문'|'초급~중급'|'실전 확장'), level, emoji,
        title(짧은 제목), titleFull(공식 제목), channel, channelUrl,
        youtubeId, url, durationSec, durationLabel, theme, blurb,
-       gradeLevel('A1'|'A2'|'B1'), minWords,
+       gradeLevel('A1'|'B1'), minWords,
        embed: { oembed: 200, playableInEmbed: true, checkedAt: 'YYYY-MM-DD' },
-       transcript: { basis: 'curated', label, note },
+       transcript: { basis: 'verified-verbatim', label, source, sourceUrl, note },
        notice: '카드/플레이어에 띄우는 영상별 안내(선택)',
-       lines: [{ t(초), en, ko, tip, key(핵심 표현), keys:[채점 키워드], d(구간 길이 초, 선택), src('desc'=공식 설명 인용, 선택) }]
+       cues: [{ t(초), en, ko }],                        // 실시간 자막 대본 (전체 줄, t 엄격 오름차순)
+       practice: [{ t, key, tip, keys: [...] }]          // 따라 말하기 핵심 표현 — t 가 cues[i].t 와 같은 줄만 지정
      }]
    }
    ============================================================ */
 var VIDEO_THEATER = {
-  version: 'v1.1',
+  version: 'v2.0',
   updatedAt: '2026-12-31',
   courseTitle: '30분 코스',
   steps: [
-    { n: 1, id: 'watch',  title: '무자막 보기',               short: '무자막',    minutes: 5,  subMode: 'none', emoji: '👀', desc: 'YouTube 자막을 끄고 귀로만 — 표정과 상황으로 전체 흐름을 먼저 잡습니다.' },
-    { n: 2, id: 'en',     title: '영어 자막 + 핵심 표현 체크', short: '영어 자막', minutes: 10, subMode: 'en',   emoji: '🔤', desc: 'YouTube 영어 CC(실시간 자막)를 켜고, 아래 연습 카드(⭐)로 핵심 표현을 짚으며 봅니다.' },
-    { n: 3, id: 'both',   title: '영+한 이중 자막 확인',      short: '영+한',     minutes: 5,  subMode: 'both', emoji: '🀄', desc: 'YouTube 영어 CC를 보며, 플레이어 아래 연습 큐 바에서 한국어 뜻을 함께 확인합니다.' },
-    { n: 4, id: 'shadow', title: '따라 말하기 / 쉐도잉',      short: '쉐도잉',    minutes: 10, subMode: 'both', emoji: '🎤', desc: '연습 카드를 눌러 구간 반복 → 따라 말하고 채점·무기 창고 저장.' }
+    { n: 1, id: 'watch',  title: '무자막 보기',               short: '무자막',    minutes: 5,  subMode: 'none', emoji: '👀', desc: '자막을 끄고 귀로만 — 표정과 상황으로 전체 흐름을 먼저 잡습니다.' },
+    { n: 2, id: 'en',     title: '영어 자막으로 듣기',         short: '영어 자막', minutes: 10, subMode: 'en',   emoji: '🔤', desc: '실시간 영어 대본을 보며 들으세요. 핵심 표현(🎤)은 문장마다 바로 따라 말해 볼 수 있어요.' },
+    { n: 3, id: 'both',   title: '영+한 이중 자막 확인',      short: '영+한',     minutes: 5,  subMode: 'both', emoji: '🀄', desc: '영어 대본 아래에 한국어 뜻을 함께 보며 놓친 표현을 확인합니다.' },
+    { n: 4, id: 'shadow', title: '따라 말하기 / 쉐도잉',      short: '쉐도잉',    minutes: 10, subMode: 'both', emoji: '🎤', desc: '문장을 눌러 그 구간으로 이동·반복 → 따라 말하고 채점·무기 창고 저장.' }
   ],
   videos: [
     /* ---------- 1. 입문 · Peppa Pig (공식) ---------- */
@@ -2697,105 +2712,423 @@ var VIDEO_THEATER = {
       durationSec: 313,
       durationLabel: '5:13',
       theme: '수영장 · 물놀이',
-      blurb: '짧고 또박또박한 문장. 물놀이 상황에서 매일 쓰는 말을 귀로 익히기 좋아요.',
+      blurb: '짧고 또박또박한 문장. 물놀이 상황에서 매일 쓰는 말을 귀로 익히기 좋아요. 88줄 전체 대본이 실시간으로 흐릅니다.',
       gradeLevel: 'A1',
       minWords: 3,
-      embed: { oembed: 200, playableInEmbed: true, checkedAt: '2026-12-30' },
+      embed: { oembed: 200, playableInEmbed: true, checkedAt: '2026-12-31' },
       transcript: {
-        basis: 'curated',
-        label: '핵심 따라 말하기 표현 · 연습 카드 (원문 자막 아님)',
-        note: '공식 영상 설명 “Peppa and George have fun swimming together!”와 제목을 바탕으로, 이 물놀이 장면에 어울리는 A1 표현을 교육용으로 정리했습니다. 원문 자막을 그대로 옮긴 것이 아니며, 타임코드(≈)는 연습할 이동 위치입니다. 화면 속 실시간 자막은 YouTube 자체 CC가 맡습니다.'
+        basis: 'verified-verbatim',
+        label: '실시간 대본 · 외부 트랜스크립트 동기화',
+        source: 'Roxxem 타임스탬프 대본 (YouTube 자동 자막 기반)',
+        sourceUrl: 'https://app.roxxem.com/videos/6a8d3e39f5e8810f6cbe1f24/peppa-pig-full-episodes-swimming-with-peppa-and-george-family-kids-cartoon-peppa-pig-official',
+        note: '이 영상(hWdLhB2okqA)의 공개 타임스탬프 대본(Roxxem, YouTube 자동 자막 기반)을 그대로 옮긴 88줄 전체 대본입니다. 타임코드는 실제 자막 타이밍이고, 한국어는 학습용 번역입니다.'
       },
       notice: '',
-      lines: [
-        { t: 6,   en: "Let's go swimming!",        ko: '수영하러 가자!',              tip: "Let's + 동사원형 = ~하자",              key: 'go swimming',  keys: ['swimming'],             d: 4.5 },
-        { t: 28,  en: 'Look at me!',               ko: '나 좀 봐!',                   tip: 'look at + 사람/사물 = ~를 보다',        key: 'look at',      keys: ['look'],                 d: 3.5 },
-        { t: 52,  en: 'I can swim!',               ko: '나 수영할 수 있어!',            tip: 'can + 동사원형 = ~할 수 있다',          key: 'can swim',     keys: ['swim'],                 d: 3.5 },
-        { t: 78,  en: 'The water is cold!',        ko: '물이 차가워!',                 tip: '주어 + is + 형용사 = ~은 ~하다',        key: 'cold water',   keys: ['water', 'cold'],        d: 4.5 },
-        { t: 104, en: "It's your turn, George.",   ko: '조지, 이제 네 차례야.',          tip: "It's your turn = 네 차례야",           key: 'your turn',    keys: ['turn'],                 d: 4.5 },
-        { t: 132, en: 'Are you ready?',            ko: '준비됐어?',                   tip: 'Are you ~? 로 상태 묻기',              key: 'be ready',     keys: ['ready'],                d: 3.5 },
-        { t: 160, en: 'Well done!',                ko: '잘했어!',                     tip: '칭찬할 때 쓰는 한마디',                 key: 'well done',    keys: ['well', 'done'],         d: 3.5 },
-        { t: 188, en: "Don't splash me!",          ko: '물 튀기지 마!',                tip: "Don't + 동사원형 = ~하지 마",           key: 'splash',       keys: ['splash'],               d: 4.5 },
-        { t: 218, en: "Let's do it again!",        ko: '한 번 더 하자!',               tip: 'again = 다시, 한 번 더',               key: 'do it again',  keys: ['again'],                d: 4.5 },
-        { t: 256, en: 'That was fun!',             ko: '정말 재미있었어!',              tip: 'That was + 형용사 = 정말 ~했어',        key: 'That was fun', keys: ['fun'],                  d: 4.5 }
+      cues: [
+        { t: 4,   en: "I'm Peppa Pig.", ko: '나는 페파 피그야.' },
+        { t: 6,   en: 'this is my little brother, George.', ko: '이건 내 남동생 조지야.' },
+        { t: 8,   en: 'this is Mummy Pig.', ko: '이건 엄마 돼지야.' },
+        { t: 11,  en: 'and this is Daddy Pig.', ko: '그리고 이건 아빠 돼지야.' },
+        { t: 16,  en: 'Peppa Pig. Swimming.', ko: '페파 피그 — 수영 편.' },
+        { t: 19,  en: 'Peppa and her family are at the swimming pool.', ko: '페파와 가족이 수영장에 왔어요.' },
+        { t: 24,  en: 'Daddy Pig is wearing his swimming costume.', ko: '아빠 돼지는 수영복을 입고 있어요.' },
+        { t: 26,  en: 'Mummy Pig is wearing her swimming costume.', ko: '엄마 돼지는 수영복을 입고 있어요.' },
+        { t: 29,  en: 'Peppa is wearing her swimming costume.', ko: '페파는 수영복을 입고 있어요.' },
+        { t: 31,  en: 'Hurry up, George.', ko: '조지, 서둘러!' },
+        { t: 33,  en: "Everyone's waiting.", ko: '다들 기다리고 있단다.' },
+        { t: 35,  en: 'George is wearing his swimming costume.', ko: '조지는 수영복을 입고 있어요.' },
+        { t: 39,  en: 'Peppa, George, let Daddy put on your armbands.', ko: '페파, 조지, 아빠가 팔에 오리발 끼워 줄게.' },
+        { t: 48,  en: 'There, George.', ko: '자, 조지.' },
+        { t: 50,  en: 'your armbands make you look very grown up.', ko: '팔 오리발을 끼니 아주 어른스러워 보이네.' },
+        { t: 53,  en: 'Now me.', ko: '이제 나도!' },
+        { t: 58,  en: 'Good.', ko: '좋았어.' },
+        { t: 59,  en: 'Now we can go in the water.', ko: '이제 물에 들어가자.' },
+        { t: 61,  en: 'Hooray.', ko: '만세!' },
+        { t: 70,  en: "It is George's first time at the swimming pool.", ko: '조지가 수영장에 온 건 처음이에요.' },
+        { t: 73,  en: "Why don't you put just one foot into the water?", ko: '한 발만 물에 담가 볼래?' },
+        { t: 78,  en: 'Maybe you should try the other foot.', ko: '다른 발도 한번 해 볼까?' },
+        { t: 82,  en: 'Maybe George should try both feet at the same time.', ko: '조지는 두 발을 한꺼번에 넣어 봐야겠다.' },
+        { t: 86,  en: 'Good idea.', ko: '좋은 생각이야.' },
+        { t: 92,  en: 'Well done, George.', ko: '잘했어, 조지.' },
+        { t: 94,  en: "but you don't need to splash quite so much.", ko: '그렇게 많이 물을 튀길 필요는 없어.' },
+        { t: 100, en: 'Here is Rebecca Rabbit with her little brother, Richard Rabbit.', ko: '여기 토끼 레베카와 남동생 리처드가 왔어요.' },
+        { t: 104, en: 'Hello, Rebecca.', ko: '안녕, 레베카.' },
+        { t: 107, en: 'Hello, everyone.', ko: '안녕하세요, 여러분.' },
+        { t: 110, en: 'Richard, hold on to this float', ko: '리처드, 이 튜브를 꼭 잡고 있어.' },
+        { t: 112, en: 'and you can practice kicking your legs.', ko: '그리고 다리 차는 연습을 해 보렴.' },
+        { t: 116, en: 'George, would you like to try kicking your legs?', ko: '조지, 다리 차기 해 볼래?' },
+        { t: 124, en: 'Very good.', ko: '아주 좋아.' },
+        { t: 125, en: 'but try not to splash.', ko: '물은 안 튀기도록 해.' },
+        { t: 127, en: "Big children don't splash.", ko: '큰 아이들은 물을 안 튀겨.' },
+        { t: 130, en: "we're very good at swimming.", ko: '우리는 수영을 아주 잘해.' },
+        { t: 132, en: 'when George and Richard are older,', ko: '조지와 리처드가 크면,' },
+        { t: 135, en: "they'll be able to swim like us.", ko: '우리처럼 헤엄칠 수 있을 거야.' },
+        { t: 137, en: "won't they, Rebecca?", ko: '그렇지, 레베카?' },
+        { t: 139, en: 'Yes. Oh.', ko: '응. 어?' },
+        { t: 143, en: 'Richard has a toy watering can.', ko: '리처드가 장난감 물뿌리개를 가지고 있어요.' },
+        { t: 146, en: 'Stop it, Richard.', ko: '그만둬, 리처드!' },
+        { t: 149, en: 'Oh. Oh, dear.', ko: '어머, 이런.' },
+        { t: 151, en: 'Richard has dropped his watering can into the pool.', ko: '리처드가 물뿌리개를 수영장에 빠뜨렸어요.' },
+        { t: 160, en: 'Mummy.', ko: '엄마!' },
+        { t: 161, en: "Sorry, Richard, I can't reach.", ko: '미안, 리처드, 손이 안 닿아.' },
+        { t: 163, en: "it's too far down.", ko: '너무 깊이 있어.' },
+        { t: 166, en: 'Mummy.', ko: '엄마!' },
+        { t: 167, en: "I can't swim underwater.", ko: '나는 물속에서 헤엄 못 쳐.' },
+        { t: 169, en: "Even I can't swim underwater.", ko: '나도 물속에서 헤엄 못 쳐.' },
+        { t: 172, en: 'Hmm. please hold my glasses, Mummy Pig.', ko: '음. 내 안경 좀 잡아 줘, 엄마 돼지.' },
+        { t: 186, en: 'Hooray.', ko: '만세!' },
+        { t: 188, en: 'There you go.', ko: '여기 있어요.' },
+        { t: 191, en: 'Well done, Daddy Pig.', ko: '잘했어요, 아빠 돼지.' },
+        { t: 194, en: 'I am rather good at swimming underwater.', ko: '난 물속 수영을 꽤 잘한단다.' },
+        { t: 199, en: 'Huh?', ko: '어?' },
+        { t: 202, en: 'the watering can is for babies.', ko: '물뿌리개는 아기들이 쓰는 거야.' },
+        { t: 205, en: 'Can we jump off the diving boards now?', ko: '이제 다이빙대에서 뛰어내려도 돼?' },
+        { t: 208, en: 'Sorry, Peppa.', ko: '미안, 페파.' },
+        { t: 209, en: 'diving boards are only for grown-ups.', ko: '다이빙대는 어른들만 쓰는 거란다.' },
+        { t: 211, en: 'Oh. Oh.', ko: '아. 아아.' },
+        { t: 212, en: 'Cheer up, you two.', ko: '기운 내, 둘 다.' },
+        { t: 214, en: 'you can watch me dive.', ko: '나 다이빙하는 거 구경해.' },
+        { t: 216, en: 'Silly Daddy, your tummy is too big.', ko: '바보 아빠, 배가 너무 크잖아.' },
+        { t: 220, en: 'Nonsense.', ko: '말도 안 돼.' },
+        { t: 221, en: 'I won trophies for my diving when I was younger.', ko: '어릴 때 다이빙 대회에서 트로피도 땄단다.' },
+        { t: 224, en: 'that was quite a long time ago, Daddy Pig.', ko: '그건 꽤 오래전 일이야, 아빠 돼지.' },
+        { t: 227, en: "It's lucky I've kept myself so fit and strong.", ko: '내가 이렇게 건강하고 힘이 센 게 다행이지.' },
+        { t: 231, en: 'please hold my glasses, Mummy Pig.', ko: '내 안경 좀 잡아 줘, 엄마 돼지.' },
+        { t: 233, en: "you'll get a better view", ko: '더 잘 보일 거야' },
+        { t: 234, en: 'if you watch me from the side.', ko: '옆에서 보면.' },
+        { t: 236, en: "Please don't splash us with water, Daddy.", ko: '아빠, 우리한테 물 튀기지 마!' },
+        { t: 240, en: "of course I won't splash you, Peppa.", ko: '물론 안 튀길 거야, 페파.' },
+        { t: 244, en: 'I think I need a higher board.', ko: '더 높은 다이빙대가 필요하겠는데.' },
+        { t: 246, en: 'please be careful, Daddy Pig.', ko: '조심해요, 아빠 돼지.' },
+        { t: 248, en: "yes, don't splash us, Daddy.", ko: '맞아, 우리한테 물 튀기지 마, 아빠.' },
+        { t: 252, en: "Don't worry, Peppa.", ko: '걱정 마, 페파.' },
+        { t: 257, en: "don't splash us with water, Daddy.", ko: '아빠, 우리한테 물 튀기지 마!' },
+        { t: 262, en: "I told you I wouldn't splash.", ko: '안 튀긴다고 말했잖아.' },
+        { t: 265, en: 'Clever Daddy.', ko: '똑똑한 아빠.' },
+        { t: 267, en: 'Well done, Daddy Pig.', ko: '잘했어요, 아빠 돼지.' },
+        { t: 269, en: 'No need for my towel.', ko: '수건은 필요 없어.' },
+        { t: 271, en: "I've got a special way of drying myself.", ko: '나만의 특별한 몸 말리는 방법이 있거든.' },
+        { t: 275, en: 'Ew. Ew.', ko: '으악. 으악.' },
+        { t: 276, en: 'Daddy Pig has splashed everyone with water.', ko: '아빠 돼지가 모두에게 물을 튀겼어요.' },
+        { t: 279, en: 'Daddy Pig.', ko: '아빠 돼지!' },
+        { t: 281, en: 'Sorry, everyone.', ko: '미안해, 여러분.' },
+        { t: 289, en: 'Peppa Pig. Peppa Pig. Peppa Pig.', ko: '페파 피그. 페파 피그. 페파 피그.' }
+      ],
+      practice: [
+        { t: 19,  key: 'be at the swimming pool',  tip: 'be at + 장소 = ~에 있다',              keys: ['family', 'swimming'] },
+        { t: 31,  key: 'Hurry up',                 tip: 'Hurry up! = 서둘러!',                  keys: ['hurry'] },
+        { t: 39,  key: 'put on',                   tip: 'put on = (옷·장비를) 끼다/입다',         keys: ['daddy', 'put', 'on'] },
+        { t: 73,  key: "Why don't you ~?",         tip: 'Why don\'t you + 동사원형? = ~해 보지 그래?', keys: ['foot', 'water'] },
+        { t: 92,  key: 'Well done',                tip: '칭찬할 때 쓰는 한마디',                 keys: ['well', 'done'] },
+        { t: 110, key: 'hold on to',               tip: 'hold on to ~ = ~를 꼭 잡다',            keys: ['hold', 'float'] },
+        { t: 116, key: 'Would you like to ~?',     tip: 'Would you like to + 동사원형? = ~해 볼래?', keys: ['kicking', 'legs'] },
+        { t: 161, key: "can't reach",              tip: 'reach = 손이 닿다',                     keys: ['sorry', 'reach'] },
+        { t: 205, key: 'jump off',                 tip: 'jump off ~ = ~에서 뛰어내리다',          keys: ['jump', 'diving'] },
+        { t: 236, key: "don't splash",             tip: "Don't + 동사원형 = ~하지 마",           keys: ['splash', 'water'] }
       ]
     },
 
-    /* ---------- 2. 초급~중급 · Friends (공식 채널) ---------- */
+    /* ---------- 2. 초급~중급 · BBC 6 Minute English ---------- */
     {
-      id: 'friends-central-perk',
+      id: 'bbc-housework',
       slot: '초급~중급',
       level: 'B1',
-      emoji: '☕',
-      title: 'Rachel Quits Central Perk',
-      titleFull: 'Rachel Quits Central Perk | Friends',
-      channel: 'Friends',
-      channelUrl: 'https://www.youtube.com/@Friends',
-      youtubeId: '2GMtOEET7Ek',
-      url: 'https://www.youtube.com/watch?v=2GMtOEET7Ek',
-      durationSec: 130,
-      durationLabel: '2:10',
-      theme: '카페 알바 · 그만두기 · 근황',
-      blurb: '프렌즈 공식 채널의 2분 클립. 카페에서 일을 그만두는 상황의 자연스러운 반말·정중 표현.',
+      emoji: '🧹',
+      title: 'Who does the housework?',
+      titleFull: 'Who does the housework? ⏲️ 6 Minute English',
+      channel: 'BBC Learning English',
+      channelUrl: 'https://www.youtube.com/@bbclearningenglish',
+      youtubeId: 'D9jZMLm72a8',
+      url: 'https://www.youtube.com/watch?v=D9jZMLm72a8',
+      durationSec: 374,
+      durationLabel: '6:14',
+      theme: '집안일 · 분업 · 가정',
+      blurb: 'BBC Learning English 6 Minute English. 집안일을 누가 어떻게 나누는지 이야기하며 chores · fair share · pull your weight 같은 표현을 익혀요. 원본에 자막이 박혀 있지 않은 깨끗한 영상입니다.',
       gradeLevel: 'B1',
       minWords: 5,
-      embed: { oembed: 200, playableInEmbed: true, checkedAt: '2026-12-30' },
+      embed: { oembed: 200, playableInEmbed: true, checkedAt: '2026-12-31' },
       transcript: {
-        basis: 'curated',
-        label: '핵심 따라 말하기 표현 · 연습 카드 (원문 자막 아님)',
-        note: '공식 Friends 채널 영상 설명에 실제로 인용된 대사 “I just don’t want to be thirty and still work here.”(시즌 3화 10 ‘The One Where Rachel Quits’)를 포함해, 이 장면에 어울리는 표현을 교육용으로 정리했습니다. 그 밖의 문장은 원문 자막이 아닌 큐레이션 표현이며, 타임코드(≈)는 연습할 이동 위치입니다. 화면 속 실시간 자막은 YouTube 자체 CC가 맡습니다.'
+        basis: 'verified-verbatim',
+        label: '실시간 대본 · 외부 트랜스크립트 동기화',
+        source: 'Roxxem 타임스탬프 대본 (YouTube 자동 자막 기반)',
+        sourceUrl: 'https://app.roxxem.com/videos/6a9a72ca233e9386f4246b53/who-does-the-housework-6-minute-english-bbc-learning-english',
+        note: '이 영상(D9jZMLm72a8)의 공개 타임스탬프 대본(Roxxem, YouTube 자동 자막 기반)을 그대로 옮긴 109줄 전체 대본입니다. 타임코드는 실제 자막 타이밍이고, 한국어는 학습용 번역입니다.'
       },
       notice: '',
-      lines: [
-        { t: 4,   en: "I just don't want to be thirty and still work here.", ko: '서른이 돼서도 여기서 계속 일하고 싶진 않아.', tip: "don't want to + 동사원형",           key: 'still work here',         keys: ['thirty', 'work'],         d: 6,   src: 'desc' },
-        { t: 17,  en: "I'm quitting.",             ko: '나 그만둘 거야.',                   tip: "be + -ing 로 가까운 결심 말하기",         key: 'be quitting',             keys: ['quitting'],               d: 3.5 },
-        { t: 27,  en: "I've decided to quit.",     ko: '그만두기로 했어.',                  tip: 'decide to + 동사원형 = ~하기로 정하다',    key: 'decide to quit',          keys: ['decided', 'quit'],        d: 4 },
-        { t: 40,  en: 'Could I get a coffee, please?', ko: '커피 한 잔 주시겠어요?',        tip: 'Could I get ~? = 정중한 주문',           key: 'Could I get ~?',          keys: ['coffee'],                 d: 4.5 },
-        { t: 54,  en: "What's going on?",          ko: '무슨 일이야?',                      tip: "What's going on? = 무슨 일이야?",        key: "What's going on?",        keys: ['going', 'on'],            d: 3.5 },
-        { t: 66,  en: 'I need a fresh start.',     ko: '새로운 시작이 필요해.',              tip: 'a fresh start = 새로운 출발',             key: 'a fresh start',           keys: ['fresh', 'start'],         d: 4 },
-        { t: 80,  en: 'Are you serious?',          ko: '진심이야?',                        tip: 'Are you serious? = 진심이야?',           key: 'Are you serious?',        keys: ['serious'],                d: 3.5 },
-        { t: 93,  en: "It's been great working with you.", ko: '함께 일해서 정말 좋았어.',      tip: "It's been great + -ing = ~해서 좋았어",   key: "It's been great working", keys: ['great', 'working'],       d: 5 },
-        { t: 109, en: 'Good luck with your new job.', ko: '새 일자리 행운을 빌어.',         tip: 'Good luck with + 명사 = ~에 행운을',      key: 'Good luck with',          keys: ['luck', 'job'],            d: 5 },
-        { t: 121, en: "I'll see you around.",      ko: '또 보자.',                         tip: "I'll see you around = 또 보자",          key: 'see you around',          keys: ['see', 'around'],          d: 4 }
+      cues: [
+        { t: 8,   en: "hello, this is 6 minute English from BBC Learning English. I'm Neil.", ko: '안녕하세요, BBC Learning English의 6 Minute English입니다. 저는 닐이에요.' },
+        { t: 12,  en: "and I'm Pippa.", ko: '그리고 저는 피파예요.' },
+        { t: 13,  en: 'when it comes to household chores, jobs like cleaning, washing clothes', ko: '집안일, 그러니까 청소나 빨래 같은 일을 말할 때' },
+        { t: 17,  en: "or looking after the kids, it's often women who do most of the work.", ko: '아이를 돌보는 일까지, 대부분의 일은 흔히 여성들이 해요.' },
+        { t: 22,  en: 'here, two female listeners of BBC World Service programme', ko: 'BBC 월드 서비스 프로그램의 두 여성 청취자가' },
+        { t: 25,  en: 'people fixing the world share their experiences.', ko: "'피플 픽싱 더 월드'에서 경험을 나눕니다." },
+        { t: 28,  en: 'do they sound familiar to you?', ko: '익숙하게 들리시나요?' },
+        { t: 30,  en: 'I do everything. I do all the house chores,', ko: '나는 다 해요. 집안일을 전부 해요.' },
+        { t: 32,  en: 'I do the food shopping, I do all the cooking, I clean the bathroom.', ko: '장도 보고, 요리도 전부 하고, 화장실도 청소해요.' },
+        { t: 38,  en: 'are the chores done equally between me and my husband?', ko: '나와 남편이 집안일을 똑같이 나눠 하나요?' },
+        { t: 42,  en: "no, they're not done equally.", ko: '아니요, 똑같이 나누지 않아요.' },
+        { t: 44,  en: 'I do most of the chores.', ko: '대부분의 집안일은 제가 해요.' },
+        { t: 46,  en: "so, you're a family man, Neil.", ko: '그럼 닐은 가정적인 남자네요.' },
+        { t: 48,  en: 'do you do your fair share of household chores?', ko: '집안일에서 제 몫은 제대로 하시나요?' },
+        { t: 52,  en: 'I think so.', ko: '그런 것 같아요.' },
+        { t: 53,  en: 'my wife works part time and I work full time,', ko: '아내는 파트타임으로 일하고 저는 풀타임으로 일해요.' },
+        { t: 57,  en: "so when I'm not working, I do things,", ko: '그래서 일하지 않을 때는 제가 이것저것 하고,' },
+        { t: 60,  en: "and when she's not working, she does things.", ko: '아내가 일하지 않을 때는 아내가 이것저것 해요.' },
+        { t: 62,  en: "yeah, it's similar in my house, so me and my husband try to split things,", ko: '네, 우리 집도 비슷해요. 저와 남편은 일을 나누려고 노력하지만' },
+        { t: 68,  en: "but it's difficult, isn't it?", ko: '쉽지 않죠?' },
+        { t: 69,  en: 'it is.', ko: '맞아요.' },
+        { t: 70,  en: 'of course, no one enjoys cleaning the toilet or taking out the bins,', ko: '물론 화장실 청소나 쓰레기 버리기를 좋아하는 사람은 없죠.' },
+        { t: 74,  en: 'but there is a serious side to the issue.', ko: '하지만 이 문제에는 심각한 면도 있어요.' },
+        { t: 77,  en: 'figures from UN Women, an organisation promoting gender equality,', ko: '성평등을 위한 유엔 산하 기구인 UN Women의 통계에 따르면' },
+        { t: 81,  en: 'suggest that every day women around the world spend three hours more', ko: '전 세계 여성은 매일 남성보다 세 시간 더' },
+        { t: 85,  en: 'than men on unpaid care and domestic work.', ko: '무급 돌봄·가사 노동에 시간을 쓴다고 합니다.' },
+        { t: 88,  en: "so, in this episode, we'll be hearing about two projects helping husbands", ko: '이번 에피소드에서는 남편과' },
+        { t: 92,  en: 'and wives share the housework more fairly.', ko: '아내가 집안일을 더 공평하게 나누도록 돕는 두 프로젝트를 들어 볼게요.' },
+        { t: 95,  en: "and as usual, you'll find a quiz and a worksheet to go with this episode", ko: '늘 그렇듯이 이번 에피소드에 맞는 퀴즈와 학습지는' },
+        { t: 99,  en: 'on our website, bbclearningenglish.com.', ko: '저희 웹사이트 bbclearningenglish.com에서 찾을 수 있어요.' },
+        { t: 103, en: 'but now I have a question for you, Pippa.', ko: '그런데 피파, 질문이 하나 있어요.' },
+        { t: 105, en: 'according to a survey conducted by Good Housekeeping magazine earlier this year,', ko: "올해 초 '굿 하우스키핑' 잡지가 실시한 설문에 따르면" },
+        { t: 110, en: 'what is the most hated household chore in Britain?', ko: '영국에서 가장 싫어하는 집안일은 무엇일까요?' },
+        { t: 114, en: 'is it: a) deep cleaning the oven, b) scrubbing the toilet,', ko: '보기: a) 오븐 대청소, b) 변기 닦기,' },
+        { t: 120, en: 'or c) cleaning the windows?', ko: '또는 c) 창문 닦기?' },
+        { t: 122, en: "Hmm. I'm going to say deep cleaning the oven because I really hate that job.", ko: '음, 저는 오븐 대청소라고 할게요. 그 일은 정말 싫거든요.' },
+        { t: 127, en: 'I hardly ever do it.', ko: '거의 안 하기도 하고요.' },
+        { t: 130, en: "I don't like any of those,", ko: '저는 셋 다 싫어요.' },
+        { t: 131, en: "but we'll find out the answer at the end of the programme.", ko: '정답은 프로그램 끝에서 알아보죠.' },
+        { t: 135, en: "now, the first project we're going to look at is on", ko: '이제 첫 번째로 볼 프로젝트는' },
+        { t: 137, en: 'the remote Indonesian island of Rote.', ko: '인도네시아의 외딴 로테 섬에 있어요.' },
+        { t: 140, en: 'here, men traditionally work as rice farmers or fishermen,', ko: '이곳에서 남자들은 전통적으로 쌀 농사나 어업을 하고' },
+        { t: 144, en: 'while women look after the home, the children and older people.', ko: '여자들은 집과 아이들, 어른들을 돌봅니다.' },
+        { t: 148, en: 'but with few washing machines and no running water,', ko: '하지만 세탁기도 거의 없고 수돗물도 없어서' },
+        { t: 151, en: 'these domestic chores take a long time.', ko: '이런 집안일에는 시간이 오래 걸립니다.' },
+        { t: 154, en: 'the NGO ARUNGI runs a project trying to change attitudes', ko: 'NGO 아룬기가 여성의 역할에 대한' },
+        { t: 158, en: "about the role of the island's women.", ko: '인식 변화를 위한 프로젝트를 운영하고 있어요.' },
+        { t: 160, en: 'they work alongside community leaders like Mama Shilpa,', ko: '그들은 마마 실파 같은 지역 지도자들과 함께 일하며' },
+        { t: 164, en: 'who spoke with BBC World Service reporter Ade Mardiyati.', ko: 'BBC 월드 서비스 기자 아데 마르디야티와 이야기를 나눴습니다.' },
+        { t: 167, en: 'it is expected that the tasks done in the house,', ko: '집에서 하는 일들, 예를 들어 아이를 안고,' },
+        { t: 171, en: 'like holding the child, feeding the child, washing dishes, cooking,', ko: '아이에게 밥을 먹이고, 설거지하고, 요리하는 일은' },
+        { t: 176, en: 'will all be done by the mother.', ko: '모두 엄마가 해야 하는 것으로 여겨집니다.' },
+        { t: 179, en: "Shilpa tells me these are all considered women's work.", ko: "실파는 이런 것들이 모두 '여자 일'로 여겨진다고 말했어요." },
+        { t: 182, en: 'and you might be thinking, Well, the man is busy in the fields,', ko: "'남자는 밭에서 바쁘니까" },
+        { t: 187, en: "so it's just a fair division of labour.", ko: "공평한 분업일 뿐이잖아?' 하고 생각하실 수도 있어요." },
+        { t: 189, en: 'but Shilpa tells me women also help out in the fields.', ko: '하지만 실파는 여자들도 밭일을 거든다고 했어요.' },
+        { t: 194, en: 'on Rote, cleaning, cooking and sweeping', ko: '로테 섬에서는 청소, 요리, 쓸기가' },
+        { t: 197, en: "are considered women's work – a negative term", ko: "'여자 일'로 여겨지는데, 이는 여성들이 전통적으로 해 온" },
+        { t: 200, en: 'for boring and repetitive tasks which are traditionally done by women.', ko: '지루하고 반복적인 일을 가리키는 부정적인 표현입니다.' },
+        { t: 204, en: 'many cultures have a division of labour – a way of organising work', ko: "많은 문화에는 '분업', 즉 서로 다른 일을" },
+        { t: 208, en: 'where different tasks are done by different groups of people.', ko: '다른 사람들이 나눠 하는 방식이 있어요.' },
+        { t: 211, en: 'but on Rote this means women work even harder, helping out', ko: '하지만 로테에서는 여성들이 농사와 어업까지 거들어' },
+        { t: 215, en: 'with the farming and fishing too.', ko: '더 힘들게 일한다는 뜻이 됩니다.' },
+        { t: 217, en: 'you might think this only happens in traditional societies,', ko: '이런 일은 전통 사회에서만 일어난다고 생각할 수 있어요.' },
+        { t: 220, en: 'but research suggests that women in wealthy countries also spend', ko: '하지만 연구에 따르면 부유한 나라의 여성들도' },
+        { t: 225, en: 'much more time on unpaid care work than men.', ko: '남성보다 무급 돌봄 노동에 훨씬 많은 시간을 씁니다.' },
+        { t: 228, en: 'one such country is Croatia,', ko: '그런 나라 중 하나가 크로아티아예요.' },
+        { t: 231, en: 'where the NGO Status M run their Superdads project.', ko: "NGO '스타투스 M'이 '슈퍼대즈' 프로젝트를 운영합니다." },
+        { t: 235, en: 'project worker Anamarija Soča leads workshops encouraging dads', ko: '프로젝트 담당자 아나마리야 소차는 아빠와 아들이' },
+        { t: 239, en: 'and sons to take some of the pressure off mums.', ko: '엄마들의 부담을 덜도록 독려하는 워크숍을 이끕니다.' },
+        { t: 243, en: 'here, she explains the benefits of this to the BBC World Service.', ko: '그녀가 BBC 월드 서비스에 그 효과를 설명합니다.' },
+        { t: 247, en: 'mothers have, you know,', ko: '엄마들은, 있잖아요,' },
+        { t: 249, en: 'of course, more space for their careers, or hobbies,', ko: '물론 커리어나 취미를 위한 여유가 더 생기고,' },
+        { t: 253, en: 'or just simply to rest – I mean, just to take a breather.', ko: '그냥 쉴 수 있게 돼요. 말하자면 한숨 돌리는 거죠.' },
+        { t: 256, en: 'women tend to especially appreciate men who do these kinds of chores.', ko: '여성들은 이런 집안일을 하는 남성을 특히 고마워해요.' },
+        { t: 263, en: 'and when they start pulling their weight,', ko: '그리고 남성들이 제 몫을 하기 시작하면' },
+        { t: 265, en: 'then they jokingly say that, yeah, women tend to nag less.', ko: '농담 삼아, 여성이 덜 잔소리하게 된다고 말하곤 하죠.' },
+        { t: 271, en: 'sometimes mums need to take a breather – an informal way', ko: "엄마들은 가끔 '한숨 돌릴' 필요가 있는데, 이는" },
+        { t: 274, en: 'of saying stop and rest a while.', ko: '잠시 멈춰 쉬라는 구어체 표현이에요.' },
+        { t: 276, en: 'Anamarija also thinks women appreciate it', ko: '아나마리야는 여성들이 고마워한다고 생각해요' },
+        { t: 279, en: 'when their husbands pull their weight.', ko: '남편이 제 몫을 할 때 말이죠.' },
+        { t: 281, en: 'if you pull your weight, you work as hard as everyone else.', ko: "'제 몫을 한다'는 건 남들만큼 열심히 일한다는 뜻이에요." },
+        { t: 285, en: 'both these NGO projects agree about one thing – men doing more to help', ko: '두 NGO 프로젝트 모두 한 가지에는 동의해요. 남성이 집일을 더 돕는 것이' },
+        { t: 290, en: 'around the house results in happier homes,', ko: '더 행복한 가정을 만든다는 것,' },
+        { t: 292, en: 'even if that means cleaning the toilet now and then.', ko: '가끔 화장실 청소를 해야 한다 해도 말이죠.' },
+        { t: 295, en: 'and speaking of cleaning the toilet,', ko: '화장실 청소 이야기가 나왔으니,' },
+        { t: 297, en: 'what was the answer to your quiz question, Neil?', ko: '닐, 퀴즈 정답이 뭐였죠?' },
+        { t: 300, en: 'I asked you what chore is the most hated in Britain.', ko: '영국에서 가장 싫어하는 집안일이 뭐냐고 물었어요.' },
+        { t: 304, en: 'I thought it was cleaning the oven.', ko: '저는 오븐 청소라고 생각했어요.' },
+        { t: 306, en: "well, I'm afraid that's not the right answer.", ko: '글쎄요, 안타깝지만 정답이 아니에요.' },
+        { t: 309, en: 'people hate cleaning the windows even more than scrubbing the oven.', ko: '사람들은 오븐 닦기보다 창문 닦기를 더 싫어합니다.' },
+        { t: 313, en: 'apparently, 23% of the people who did the survey said cleaning the windows.', ko: '설문에 참여한 사람의 23%가 창문 닦기라고 답했대요.' },
+        { t: 319, en: "OK. let's recap the vocabulary we've learned,", ko: '좋아요. 배운 어휘를 정리해 볼까요.' },
+        { t: 321, en: "starting with 'chores' – household tasks like cleaning, washing", ko: "'chores'부터. 청소, 빨래, 다림질처럼" },
+        { t: 325, en: 'and ironing that have to be done regularly.', ko: '정기적으로 해야 하는 집안일이에요.' },
+        { t: 328, en: 'if you do your fair share of work, you do a reasonable amount.', ko: "'do your fair share of work'는 적당한 양을 한다는 뜻이에요." },
+        { t: 332, en: "'women's work' is a negative term for", ko: "'women's work'는 여성들이 전형적으로 해 온" },
+        { t: 334, en: 'the boring and repetitive tasks which are stereotypically done by women.', ko: '지루하고 반복적인 일을 가리키는 부정적인 표현입니다.' },
+        { t: 339, en: "the 'division of labour' is a way of organising work", ko: "'division of labour'는 서로 다른 일을" },
+        { t: 342, en: 'where different tasks are done by different groups of people.', ko: '다른 사람들이 나눠 하는 일의 조직 방식이에요.' },
+        { t: 345, en: "the idiom 'take a breather' means to stop what you're doing", ko: "'take a breather'는 하던 일을 멈추고" },
+        { t: 348, en: 'for a short time and rest.', ko: '잠시 쉰다는 뜻의 관용구예요.' },
+        { t: 350, en: 'and finally, if you pull your weight, you work as hard', ko: "마지막으로 'pull your weight'는 같은 일을 하는" },
+        { t: 353, en: 'as everyone else doing the same job.', ko: '다른 사람들만큼 열심히 일한다는 뜻이에요.' },
+        { t: 356, en: 'once again, our six minutes are up, but remember,', ko: '다시 한 번, 6분이 다 됐어요. 하지만 기억하세요.' },
+        { t: 358, en: 'you can find a free transcript including all the vocabulary on our website,', ko: '모든 어휘가 담긴 무료 대본은 저희 웹사이트' },
+        { t: 362, en: 'at bbclearningenglish.com.', ko: 'bbclearningenglish.com에서 찾을 수 있어요.' },
+        { t: 364, en: 'goodbye for now.', ko: '그럼 다음에 또 만나요.' },
+        { t: 365, en: 'goodbye!', ko: '안녕!' }
+      ],
+      practice: [
+        { t: 48,  key: 'fair share',          tip: 'fair share = 제 몫, 공평한 몫',              keys: ['fair', 'share'] },
+        { t: 70,  key: 'take out the bins',   tip: 'take out the bins = 쓰레기통을 비우다',        keys: ['toilet', 'bins'] },
+        { t: 105, key: 'according to',        tip: 'according to + 명사 = ~에 따르면',           keys: ['according', 'survey'] },
+        { t: 140, key: 'traditionally work as', tip: 'work as + 직업 = ~로 일하다',              keys: ['traditionally', 'farmers'] },
+        { t: 211, key: 'help out',            tip: 'help out = (일을) 거들다',                  keys: ['women', 'helping'] },
+        { t: 253, key: 'take a breather',     tip: 'take a breather = 잠시 한숨 돌리다',          keys: ['rest', 'breather'] },
+        { t: 281, key: 'pull your weight',    tip: 'pull your weight = 제 몫을 다하다',          keys: ['weight', 'work'] },
+        { t: 306, key: "I'm afraid ~",        tip: "I'm afraid ~ = 유감이지만 ~",               keys: ['afraid', 'answer'] },
+        { t: 339, key: 'division of labour',  tip: 'division of labour = 분업',                 keys: ['division', 'labour'] },
+        { t: 350, key: 'work as hard as',     tip: 'as ~ as = ~만큼',                          keys: ['weight', 'hard'] }
       ]
     },
 
-    /* ---------- 3. 실전 확장 · Easy English (실제 거리 인터뷰) ---------- */
+    /* ---------- 3. 실전 확장 · BBC 6 Minute English ---------- */
     {
-      id: 'easy-english-today',
+      id: 'bbc-ghosting',
       slot: '실전 확장',
-      level: 'A2–B1',
-      emoji: '🎧',
-      title: 'What are you doing today?',
-      titleFull: 'Easy English 8 - What are you doing today?',
-      channel: 'Easy Languages',
-      channelUrl: 'https://www.youtube.com/@easylanguages',
-      youtubeId: 'G2xWg2ckKHI',
-      url: 'https://www.youtube.com/watch?v=G2xWg2ckKHI',
-      durationSec: 214,
-      durationLabel: '3:34',
-      theme: '길거리 인터뷰 · 오늘의 계획',
-      blurb: '영국 요크 거리에서 실제 사람들에게 “오늘 뭐 해요?”를 묻는 진짜 회화. 억양·속도를 귀로 익힙니다.',
-      gradeLevel: 'A2',
-      minWords: 4,
-      embed: { oembed: 200, playableInEmbed: true, checkedAt: '2026-12-30' },
+      level: 'B1–B2',
+      emoji: '👻',
+      title: 'Ghosting hurts so much!',
+      titleFull: 'Ghosting hurts so much! ⏲️ 6 Minute English',
+      channel: 'BBC Learning English',
+      channelUrl: 'https://www.youtube.com/@bbclearningenglish',
+      youtubeId: 'f2FlKi3GNvQ',
+      url: 'https://www.youtube.com/watch?v=f2FlKi3GNvQ',
+      durationSec: 374,
+      durationLabel: '6:14',
+      theme: '연락 두절 · 관계 · 심리',
+      blurb: 'BBC Learning English 6 Minute English. 갑자기 연락이 끊기는 ghosting 의 심리를 짚어 보며 exposed · lash out · stick with you 같은 살아 있는 표현을 원어민 속도로 들어요.',
+      gradeLevel: 'B1',
+      minWords: 5,
+      embed: { oembed: 200, playableInEmbed: true, checkedAt: '2026-12-31' },
       transcript: {
-        basis: 'curated',
-        label: '핵심 따라 말하기 표현 · 연습 카드 (원문 자막 아님)',
-        note: '공식 영상 설명 “Ben and students of Friedensschule Münster find out what people in York are about to do today!”를 바탕으로, 길거리 인터뷰에서 가장 자주 나오는 ‘오늘의 계획’ 표현을 교육용으로 정리했습니다. 원문 자막이 아닌 큐레이션 표현이며, 타임코드(≈)는 연습할 이동 위치입니다. 화면 속 실시간 자막은 YouTube 자체 CC가 맡습니다.'
+        basis: 'verified-verbatim',
+        label: '실시간 대본 · 외부 트랜스크립트 동기화',
+        source: 'Roxxem 타임스탬프 대본 (YouTube 자동 자막 기반)',
+        sourceUrl: 'https://app.roxxem.com/videos/6b1e7b575c4d58acc64519c1/ghosting-hurts-so-much-6-minute-english-bbc-learning-english',
+        note: '이 영상(f2FlKi3GNvQ)의 공개 타임스탬프 대본(Roxxem, YouTube 자동 자막 기반)을 그대로 옮긴 109줄 전체 대본입니다. 타임코드는 실제 자막 타이밍이고, 한국어는 학습용 번역입니다.'
       },
-      notice: 'ℹ️ 이 영상은 원본에 영어·현지어 자막이 영상 안에 들어 있어요(YouTube CC와 별개). 무자막 단계에서도 원본 자막이 보일 수 있습니다.',
-      lines: [
-        { t: 5,   en: 'What are you doing today?',              ko: '오늘 뭐 해요?',                  tip: 'be + -ing 로 오늘의 계획 묻기',            key: 'What are you doing today?', keys: ['doing', 'today'],        d: 4.5 },
-        { t: 20,  en: "I'm going to work.",                     ko: '일하러 가요.',                    tip: 'be going to + 장소/동사',                key: "I'm going to",             keys: ['going', 'work'],         d: 4 },
-        { t: 34,  en: "I'm meeting some friends.",              ko: '친구들을 만나요.',                 tip: 'meet friends = 친구를 만나다',            key: 'meet friends',             keys: ['meeting', 'friends'],    d: 4.5 },
-        { t: 50,  en: "I'm going shopping.",                    ko: '쇼핑하러 가요.',                   tip: 'go + -ing (go shopping)',                key: 'go shopping',              keys: ['shopping'],              d: 4 },
-        { t: 66,  en: 'Nothing much, just relaxing.',           ko: '별거 없어요, 그냥 쉬어요.',           tip: 'Nothing much = 별거 없어요',              key: 'Nothing much',             keys: ['nothing', 'relaxing'],   d: 4.5 },
-        { t: 84,  en: "I'm not sure yet.",                      ko: '아직 잘 모르겠어요.',               tip: 'not ~ yet = 아직 ~하지 않다',             key: 'not sure yet',             keys: ['sure', 'yet'],           d: 4 },
-        { t: 100, en: 'What about you?',                        ko: '당신은요?',                       tip: 'What about you? = 너는?',                key: 'What about you?',          keys: ['about', 'you'],          d: 3.5 },
-        { t: 118, en: 'That sounds fun!',                       ko: '재밌겠네요!',                     tip: 'That sounds + 형용사 = ~인 것 같아',       key: 'That sounds fun',          keys: ['sounds', 'fun'],         d: 4 },
-        { t: 140, en: "I'm going to have lunch with my family.", ko: '가족과 점심을 먹을 거예요.',         tip: 'have lunch with + 사람',                  key: 'have lunch with',          keys: ['lunch', 'family'],       d: 5 },
-        { t: 172, en: 'Have a nice day!',                       ko: '좋은 하루 보내세요!',              tip: 'Have a nice day! = 좋은 하루 보내',       key: 'Have a nice day',          keys: ['nice', 'day'],           d: 4 }
+      notice: '',
+      cues: [
+        { t: 0,   en: 'hi Phil.', ko: '안녕, 필.' },
+        { t: 1,   en: 'hi Becca.', ko: '안녕, 베카.' },
+        { t: 2,   en: 'Phil, I have a question for you.', ko: '필, 질문이 하나 있어요.' },
+        { t: 4,   en: "have you ever ignored someone's message?", ko: '누군가의 메시지를 무시한 적 있나요?' },
+        { t: 7,   en: 'OK. accidentally, probably loads of times, but deliberately...', ko: '실수로는 아마 수도 없이 많았죠. 하지만 일부러는…' },
+        { t: 13,  en: "I don't think so.", ko: '아닌 것 같아요.' },
+        { t: 14,  en: "I can't remember. what about you?", ko: '기억이 안 나네요. 당신은요?' },
+        { t: 17,  en: "I might have ignored someone's message before.", ko: '저도 예전에 누군가의 메시지를 무시했을지 몰라요.' },
+        { t: 21,  en: 'well, ignoring someone and stopping communication without telling them', ko: '누군가를 무시하며 말없이 연락을 끊고' },
+        { t: 26,  en: 'or explaining why is called ghosting.', ko: '이유를 설명하지 않는 것을 고스팅이라고 해요.' },
+        { t: 29,  en: 'in the modern world, it feels like ghosting is happening more often.', ko: '현대 사회에서 고스팅은 더 자주 일어나는 것 같아요.' },
+        { t: 33,  en: "It's particularly common on dating apps and in relationships,", ko: '특히 데이팅 앱과 연인 관계에서 흔하지만' },
+        { t: 37,  en: 'but you can be ghosted by your friends too.', ko: '친구에게 고스팅당할 수도 있어요.' },
+        { t: 39,  en: 'and it hurts.', ko: '그리고 상처가 되죠.' },
+        { t: 41,  en: 'today on 6 Minute English,', ko: '오늘 6 Minute English에서는' },
+        { t: 43,  en: "we're talking about why someone might ghost you,", ko: '왜 누군가 당신에게 고스팅을 하는지,' },
+        { t: 46,  en: 'and asking the question,', ko: '그리고 이런 질문을 던집니다.' },
+        { t: 48,  en: 'is ignoring someone ever OK?', ko: '누군가를 무시하는 건 언제나 괜찮을까요?' },
+        { t: 53,  en: "right. as always, we'll start with a quiz question.", ko: '좋아요. 늘 그렇듯 퀴즈로 시작해요.' },
+        { t: 56,  en: 'according to a survey of a thousand people', ko: '천 명을 대상으로 한 설문에 따르면' },
+        { t: 59,  en: 'by the Thriving Centre of Psychology,', ko: "'스라이빙 심리 센터'가 조사했는데," },
+        { t: 62,  en: "when is the most common time to be ghosted when you're dating someone", ko: '연애 중이거나 연애하고 싶은 상대에게' },
+        { t: 67,  en: 'or want to date someone?', ko: '고스팅당하는 게 가장 흔한 때는 언제일까요?' },
+        { t: 68,  en: 'is it: a) before the first date, b) after the first one or two dates,', ko: 'a) 첫 데이트 전, b) 첫 한두 번의 데이트 후,' },
+        { t: 75,  en: 'or c) after dating for a couple of months?', ko: '아니면 c) 몇 달 사귄 후?' },
+        { t: 78,  en: "I'm going to say it's b) after one or two dates.", ko: '저는 b) 한두 번 데이트 후라고 할게요.' },
+        { t: 81,  en: "alright, Phil, we'll find out the answer later in the programme.", ko: '좋아요 필, 정답은 나중에 알아봐요.' },
+        { t: 84,  en: "now, anyone who's been ghosted before will know what it feels like,", ko: '고스팅당해 본 사람은 그 기분을 알 거예요.' },
+        { t: 89,  en: 'but why does it hurt so much?', ko: '그런데 왜 이렇게 아플까요?' },
+        { t: 93,  en: 'well, when someone ghosts you, it can feel confusing and uncertain.', ko: '고스팅을 당하면 혼란스럽고 불확실하게 느껴져요.' },
+        { t: 98,  en: "researchers believe that because in this situation, there's no big argument", ko: '연구자들은 이 상황에 큰 말다툼이나' },
+        { t: 102, en: 'or disagreement – the person just stops replying', ko: '의견 충돌이 없고, 상대가 그냥 답장을 멈추기 때문이라고 봐요.' },
+        { t: 106, en: "and people often aren't sure whether they'll ever get a response.", ko: '사람들은 답장을 받을 수 있을지 확신이 서지 않죠.' },
+        { t: 110, en: 'BBC Radio 4 programme All in the Mind', ko: "BBC 라디오 4의 '올 인 더 마인드'가" },
+        { t: 113, en: 'has been investigating the psychology of ghosting.', ko: '고스팅의 심리를 조사해 왔어요.' },
+        { t: 116, en: 'listener Steph shared her experience of being ghosted.', ko: '청취자 스텝이 고스팅당한 경험을 나눴습니다.' },
+        { t: 121, en: 'a couple I knew well and helped me settle into a new country', ko: '제가 잘 알고, 새로운 나라에 정착하도록 도와준 부부가' },
+        { t: 124, en: 'suddenly stopped talking to me.', ko: '갑자기 말을 끊었어요.' },
+        { t: 125, en: 'I thought I was in a safe space,', ko: '안전한 공간에 있다고 생각했는데' },
+        { t: 127, en: 'so the sudden ghosting for me was horrendous.', ko: '갑작스러운 고스팅은 저에게 정말 끔찍했어요.' },
+        { t: 129, en: 'I felt shamed, exposed and generally a bit rubbish.', ko: '창피하고, 속속들이 드러난 기분이고, 대체로 기분이 나빴어요.' },
+        { t: 133, en: "I've put it down to life happening that way sometimes,", ko: '그냥 인생이 그럴 때도 있다고 생각했어요.' },
+        { t: 136, en: "but it's very strange that", ko: '그런데 이상한 건' },
+        { t: 137, en: 'after all that time, this particular situation sticks with me.', ko: '그렇게 시간이 지났는데도 이 일이 계속 마음에 남는다는 거예요.' },
+        { t: 141, en: 'Steph says that when she was ghosted, she felt exposed,', ko: "스텝은 고스팅당했을 때 'exposed', 즉 드러나 보호받지 못하는" },
+        { t: 145, en: 'meaning she felt unprotected or vulnerable.', ko: '기분이었다고 말합니다.' },
+        { t: 148, en: "Steph never got any answers about the couple's behaviour.", ko: '스텝은 그 부부의 행동에 대해 어떤 답도 듣지 못했어요.' },
+        { t: 152, en: "she's put it down to life happening that way.", ko: '그냥 인생이 그런 거라고 생각했대요.' },
+        { t: 155, en: "'putting something down to' is an expression that means to think", ko: "'put something down to'는 어떤 일이 특정한 이유에서" },
+        { t: 159, en: 'something is caused or explained by a particular thing.', ko: '비롯되거나 설명된다고 생각한다는 표현이에요.' },
+        { t: 163, en: 'even though Steph is describing something that happened a long time ago,', ko: '스텝이 오래전 일을 이야기하는데도' },
+        { t: 167, en: 'she says the situation still sticks with her, meaning she remembers it well', ko: '그 상황이 계속 마음에 남는다고 하니, 잘 기억하고' },
+        { t: 173, en: 'and it still upsets her.', ko: '아직도 마음이 상한다는 뜻이에요.' },
+        { t: 175, en: 'so, Becca, if we all agree that being ghosted feels pretty rubbish,', ko: '베카, 고스팅당하는 기분이 정말 나쁘다는 데 모두 동의한다면' },
+        { t: 182, en: 'why do people still do it?', ko: '왜 사람들은 여전히 그러는 걸까요?' },
+        { t: 184, en: 'well, there are a few reasons that researchers have discovered.', ko: '연구자들이 밝혀낸 몇 가지 이유가 있어요.' },
+        { t: 188, en: 'sometimes ghosting is seen as acceptable or normal behaviour.', ko: '고스팅이 용인되는 정상적인 행동으로 여겨지기도 하죠.' },
+        { t: 192, en: 'for example, on dating apps,', ko: '예를 들어 데이팅 앱에서는' },
+        { t: 195, en: 'people might feel that ghosting someone is common or usual.', ko: '사람들이 고스팅을 흔하거나 보통 일이라고 느낄 수 있어요.' },
+        { t: 199, en: "another reason is that people often don't know what to say,", ko: '또 다른 이유는 뭐라고 말해야 할지 모를 때가 많아서' },
+        { t: 203, en: 'and so sometimes saying nothing at all is an easier option.', ko: '아무 말도 안 하는 게 더 쉬운 선택이 되기도 해요.' },
+        { t: 208, en: 'and ghosting is also a way to avoid argument or conflict.', ko: '고스팅은 말다툼이나 갈등을 피하는 방법이기도 하죠.' },
+        { t: 212, en: 'researcher Gili Freedman explained more to BBC Radio 4 programme', ko: '연구자 길리 프리드먼이 BBC 라디오 4의' },
+        { t: 216, en: 'All in the Mind.', ko: "'올 인 더 마인드'에 더 설명했습니다." },
+        { t: 219, en: "we've done some work looking at this idea that ghosting is safer.", ko: '고스팅이 더 안전하다는 생각을 연구한 적이 있어요.' },
+        { t: 223, en: "so, if you're concerned about a conflict with someone,", ko: '누군가와의 갈등이 걱정된다면,' },
+        { t: 226, en: "you're concerned they're going to lash out at you emotionally or physically,", ko: '감정적으로나 육체적으로 화를 낼까 걱정된다면' },
+        { t: 230, en: 'then keeping that distance and ghosting them can feel like the safer option', ko: '거리를 두고 고스팅하는 게 더 안전하게 느껴질 수 있어요.' },
+        { t: 234, en: "because you're not putting yourself directly in their path.", ko: '상대 앞에 직접 나서지 않으니까요.' },
+        { t: 237, en: 'Gili says people might decide to ghost someone', ko: '길리는 상대가 화를 낼까' },
+        { t: 241, en: "if they're afraid that person might lash out,", ko: '두려우면 고스팅을 선택할 수 있다고 해요.' },
+        { t: 245, en: 'and if someone lashes out, they react violently,', ko: "'lash out'은 격하게 반응하는 것," },
+        { t: 249, en: 'either physically or by saying nasty things.', ko: '육체적으로든 못된 말을 하든 말이죠.' },
+        { t: 252, en: 'right. if someone is likely to lash out,', ko: '맞아요. 상대가 화를 낼 것 같다면' },
+        { t: 255, en: 'then ghosting might feel safer than telling them', ko: '당신에게 말을 걸지 말라고 말하는 것보다' },
+        { t: 258, en: "you don't want to speak anymore and putting yourself in their path.", ko: '고스팅이 더 안전하게 느껴질 수 있어요.' },
+        { t: 262, en: "'putting yourself in someone's path' means confronting them.", ko: "'put yourself in someone's path'는 상대와 맞서는 걸 뜻해요." },
+        { t: 266, en: 'so, Becca, I can see why people might choose to ghost someone.', ko: '베카, 왜 사람들이 고스팅을 하는지 알겠어요.' },
+        { t: 271, en: 'does this mean that ghosting is OK?', ko: '그럼 고스팅은 괜찮은 걸까요?' },
+        { t: 274, en: "no, that's not what it means, Phil.", ko: '아니요, 그런 뜻이 아니에요, 필.' },
+        { t: 276, en: 'Gili explains that the uncertainty of ghosting is actually more upsetting', ko: '길리는 고스팅의 불확실성이 거절보다' },
+        { t: 281, en: 'than rejection.', ko: '더 괴롭다고 설명해요.' },
+        { t: 283, en: 'rejection does feel bad, but it might be better in the long term.', ko: '거절은 기분이 나쁘지만 장기적으로는 나을 수 있어요.' },
+        { t: 288, en: "let's hear again from Gili.", ko: '길리의 말을 다시 들어 볼게요.' },
+        { t: 290, en: 'it seems like people recover more quickly', ko: '사람들은 직접 거절당했을 때' },
+        { t: 293, en: 'from being directly rejected than from being ghosted.', ko: '고스팅당했을 때보다 더 빨리 회복하는 것 같아요.' },
+        { t: 296, en: 'so, like, the effects of ghosting seem to linger.', ko: '고스팅의 후유증은 오래 남는 것 같아요.' },
+        { t: 299, en: "right, Phil, I think it's time we answer this week's question.", ko: '좋아요 필, 이번 주 질문에 답할 시간이에요.' },
+        { t: 302, en: 'and I asked you,', ko: '제가 물었죠,' },
+        { t: 304, en: 'according to a survey by the Thriving Centre of Psychology,', ko: '스라이빙 심리 센터의 설문에 따르면' },
+        { t: 308, en: 'when are people most likely to experience ghosting?', ko: '사람들이 고스팅을 가장 많이 경험하는 때는?' },
+        { t: 311, en: 'yeah. and I said this is definitely something that happens after', ko: '네, 저는 분명 첫 한두 번의 데이트 후에' },
+        { t: 314, en: 'the first one or two dates, right?', ko: '일어나는 일이라고 했죠?' },
+        { t: 316, en: 'wrong! actually, 25% of people have experienced ghosting', ko: '틀렸어요! 실제로 25%는 첫 데이트가 시작되기도 전에' },
+        { t: 321, en: 'before the first date has even begun.', ko: '고스팅을 경험했다고 해요.' },
+        { t: 324, en: "OK. let's recap the vocabulary we learned in this programme,", ko: '좋아요. 이번 프로그램에서 배운 어휘를 정리해요.' },
+        { t: 328, en: "starting with 'ghosting', which means ignoring someone without explaining why.", ko: "'ghosting'부터. 이유를 설명하지 않고 상대를 무시하는 것이에요." },
+        { t: 333, en: 'if someone feels exposed, they feel unprotected and vulnerable.', ko: "'exposed'는 보호받지 못하고 취약하게 느끼는 것이에요." },
+        { t: 338, en: "the expression 'put something down to' means to think something is caused", ko: "'put something down to'는 어떤 일이 특정한 이유에서" },
+        { t: 343, en: 'or explained by a particular thing.', ko: '비롯되거나 설명된다고 생각하는 표현이에요.' },
+        { t: 346, en: 'if something sticks with you, you remember it', ko: "'stick with you'는 잘 기억하고" },
+        { t: 349, en: 'and still have emotions about it.', ko: '아직도 감정이 남아 있다는 뜻이에요.' },
+        { t: 351, en: "'to lash out' is to react with anger.", ko: "'lash out'은 화를 내며 반응하는 것이에요." },
+        { t: 355, en: "and 'in someone's path' means confront them.", ko: "'in someone's path'는 상대와 맞서는 것이에요." },
+        { t: 359, en: 'once again our six minutes are up.', ko: '다시 한 번 6분이 다 됐어요.' },
+        { t: 362, en: "test what you've learnt with the worksheet", ko: '배운 내용은 학습지로 확인해 보세요.' },
+        { t: 363, en: 'on our website, bbclearningenglish.com.', ko: 'bbclearningenglish.com에 있어요.' },
+        { t: 367, en: 'thanks for joining us and goodbye.', ko: '들어 주셔서 고마워요, 안녕히!' },
+        { t: 369, en: 'bye!', ko: '안녕!' }
+      ],
+      practice: [
+        { t: 21,  key: 'stop communication',  tip: 'stop communication = 연락을 끊다',        keys: ['ignoring', 'communication'] },
+        { t: 39,  key: 'it hurts',            tip: 'It hurts. = 마음이 아프다',              keys: ['hurts'] },
+        { t: 127, key: 'horrendous',           tip: 'horrendous = 끔찍한',                  keys: ['sudden', 'horrendous'] },
+        { t: 137, key: 'stick with someone',   tip: 'stick with you = 마음에 계속 남다',      keys: ['situation', 'sticks'] },
+        { t: 155, key: 'put something down to', tip: 'put A down to B = A를 B 탓으로 돌리다',   keys: ['putting', 'expression'] },
+        { t: 199, key: "don't know what to say", tip: "don't know what to say = 뭐라 말해야 할지 모르다", keys: ['reason', 'say'] },
+        { t: 234, key: "in someone's path",    tip: "in someone's path = 상대 앞에 나서는 것",   keys: ['putting', 'path'] },
+        { t: 271, key: 'does this mean ~?',    tip: 'Does this mean ~? = 그럼 ~라는 뜻인가요?',  keys: ['mean', 'ghosting'] },
+        { t: 283, key: 'in the long term',     tip: 'in the long term = 장기적으로는',          keys: ['rejection', 'long', 'term'] },
+        { t: 316, key: 'have experienced',     tip: 'experience = 경험하다',                  keys: ['people', 'experienced'] }
       ]
     }
   ]
@@ -10226,12 +10559,15 @@ var TVE = window.TVE || {};
   }
 
   /* ============================================================
-     🎬 영상 쉐도잉 시어터 (30분 코스)
-     - YouTube 공식 임베드(IFrame API) + 큐레이션 학습 스크립트(VIDEO_THEATER)
+     🎬 영상 쉐도잉 시어터 (30분 코스) — v2.0 · 단일 마운트 + 로컬 실시간 자막
+     - YouTube 공식 임베드(IFrame API)는 영상당 딱 1번만 마운트한다.
+       자막 버튼(무자막/영어/영+한/한국어)을 눌러도 iframe 재로드·광고 없음.
+     - 자막은 YouTube CC 가 아니라 src/videos.js 의 cues(줄별 타임스탬프 대본)를
+       player.getCurrentTime() 에 맞춰 0.2초마다 앱이 직접 그린다.
+       → iPhone Safari 에서도 100% 동작, 전환은 0ms.
      - 4단계 30분 코스 타이머: 무자막 5분 → 영어 10분 → 영+한 5분 → 쉐도잉 10분
-     - 자막 모드(무자막/영어/영+한/한국어) · 속도(0.75/1.0/1.25x) · 문장 반복
-     - 문장 누르면 그 구간으로 이동·반복 → 🎤 따라 말하기(STT/텍스트)
-       → TVS.grade() 엄격 채점(마침표 무감점 sameSentence) → 무기 창고 저장
+     - 속도(0.75/1.0/1.25x) · 문장 구간 반복 · 대본 줄을 누르면 그 대사로 즉시 이동
+       → 🎤 따라 말하기(STT/텍스트) → TVS.grade() 엄격 채점 → 무기 창고 저장
      ============================================================ */
   var vt = null;            /* 열려 있는 시어터 런타임 */
   var vtYTLoading = false, vtYTCbs = [];
@@ -10254,19 +10590,34 @@ var TVE = window.TVE || {};
   }
   function vtWords(s) { return String(s || '').trim().split(/\s+/).filter(Boolean).length; }
   function vtSubLabel(m) { return m === 'none' ? '무자막' : m === 'en' ? '영어 자막' : m === 'both' ? '영+한 자막' : '한국어 자막'; }
-  function vtLineId(v, i) { return v.id + '|' + ((v.lines[i] && v.lines[i].en) || i); }
-  function vtLineDur(v, i) {
-    var ls = v.lines || [], ln = ls[i];
-    if (!ln) return 4;
-    var next = ls[i + 1], d = ln.d || 4.5;
-    if (next && next.t > ln.t) d = Math.min(d, next.t - ln.t);
-    if (v.durationSec) d = Math.min(d, Math.max(2, v.durationSec - ln.t));
-    return Math.max(2, d);
+  function vtCues(v) { return (v && v.cues) || []; }
+  function vtCueId(v, i) { var c = vtCues(v)[i]; return v.id + '|' + (c ? c.t : i) + '|' + ((c && c.en) || ''); }
+  /* i번째 대사의 화면 유지 끝 시각(초): 다음 대사 시작, 마지막 대사는 +6초(또는 영상 끝) */
+  function vtCueEnd(v, i) {
+    var ls = vtCues(v), c = ls[i];
+    if (!c) return 0;
+    if (ls[i + 1]) return ls[i + 1].t;
+    var end = c.t + 6;
+    if (v.durationSec) end = Math.min(end, v.durationSec);
+    return end;
   }
-  function vtLineAt(v, ct) {
-    var ls = v.lines || [], idx = -1;
-    for (var i = 0; i < ls.length; i++) if (ls[i].t <= ct + 0.25) idx = i;
-    return idx;
+  /* 현재 재생 위치 ct(초)에 표시할 대사 인덱스. 대사 사이 공백·엔딩 구간은 -1 */
+  function vtCueAt(v, ct) {
+    var ls = vtCues(v), n = ls.length;
+    if (!n) return -1;
+    if (ct + 0.12 < ls[0].t) return -1;
+    var lo = 0, hi = n - 1, ans = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (ls[mid].t <= ct + 0.12) { ans = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    if (ans >= 0 && ans === n - 1 && ct >= vtCueEnd(v, ans)) return -1;
+    return ans;
+  }
+  function vtPracAt(v, t) {
+    var a = (v && v.practice) || [];
+    for (var i = 0; i < a.length; i++) if (a[i].t === t) return a[i];
+    return null;
   }
   function vtNowMs() { return (window.performance && performance.now) ? performance.now() : new Date().getTime(); }
 
@@ -10287,19 +10638,18 @@ var TVE = window.TVE || {};
     if (['none', 'en', 'both', 'ko'].indexOf(sub0) < 0) sub0 = steps[step0].subMode;
     vt = {
       video: v, st: st, prog: prog,
-      player: null, ready: false, ct: 0, activeLine: -1,
+      player: null, ready: false, ct: 0, activeCue: -1, pstate: -1, duration: 0,
       step: step0, remaining: steps[step0].minutes * 60, running: false, lastTs: 0, spentAcc: 0,
       loop: !!st.loop, loopStart: null, loopEnd: null,
       subMode: sub0, rate: (st.rate === 0.75 || st.rate === 1.25) ? st.rate : 1,
-      playerMode: null, capState: '', capMsg: '', capAttempt: null, capRemounts: 0,
-      mountSeq: 0, mountCount: 0,
+      mountSeq: 0, mountCount: 0, mountedId: null,
       shadowIdx: null, pendingSeek: null, timerId: null
     };
     show({
       view: 'theater', cls: 'wide vtSheet', bodyClass: 'vtBody',
       kicker: 'VIDEO THEATER · 30-MIN COURSE',
       title: '🎬 영상 쉐도잉 시어터',
-      sub: '하루 30분 · 4단계 코스 · 공식 YouTube 영상 — 페파피그부터 프렌즈·거리 인터뷰까지',
+      sub: '하루 30분 · 4단계 코스 · 공식 YouTube 영상 — 페파피그부터 BBC 6 Minute English까지',
       body: vtHtml(),
       foot: '',
       after: function () { vtAfterShow(); }
@@ -10324,7 +10674,6 @@ var TVE = window.TVE || {};
   }
   function vtTeardown() {
     if (!vt) return;
-    vtCapTok++; vt.capAttempt = null;
     try { if (vt.timerId) clearInterval(vt.timerId); } catch (e) { }
     try { vtSyncState(); } catch (e) { }
     try { if (vt.player && vt.player.destroy) vt.player.destroy(); } catch (e) { }
@@ -10358,6 +10707,16 @@ var TVE = window.TVE || {};
             '<div id="vtPlayerHost" class="vtHost"></div>' +
             '<div class="vtFallback" id="vtFallback"><div class="fbBox">플레이어를 불러오는 중…<br>오래 걸리면 <a href="' + esc(v.url) + '" target="_blank" rel="noopener">YouTube에서 열기 ›</a></div></div>' +
           '</div>' +
+          '<div class="vtSubBox" id="vtSubBox" data-sub="' + vt.subMode + '" aria-live="polite">' +
+            '<div class="vtSubTop">' +
+              '<span class="vtBadge" id="vtBadge">STEP 1 / 4 · 무자막</span>' +
+              '<span class="vtSubTag">실시간 대본 · 외부 트랜스크립트 동기화</span>' +
+              '<span class="vtSubTime" id="vtSubTime"></span>' +
+            '</div>' +
+            '<div class="vtSubEn" id="vtSubEn"></div>' +
+            '<div class="vtSubKo" id="vtSubKo"></div>' +
+            '<div class="vtSubEmpty" id="vtSubEmpty">🔇 무자막 모드 — 귀로 먼저 들어보세요</div>' +
+          '</div>' +
           '<div class="vtCtl">' +
             '<div class="vtCtlRow">' +
               '<div class="vtSeg" role="group" aria-label="자막 모드">' +
@@ -10368,14 +10727,10 @@ var TVE = window.TVE || {};
               '</div>' +
               '<button type="button" class="vtLoopBtn" id="vtLoopBtn">🔁 문장 반복 <b>OFF</b></button>' +
             '</div>' +
-            '<div class="vtCapNote off" id="vtCapNote" aria-live="polite"></div>' +
-            '<div class="vtCueRow" id="vtCueRow"><span class="vtBadge" id="vtBadge">STEP 1 / 4 · 무자막</span>' +
-              '<span class="vtCueTag">연습 표현 큐 · 원문 자막 아님</span>' +
-              '<span class="vtNowCue" id="vtCue">▶ 아래 연습 카드를 누르면 그 구간으로 이동해 반복·따라 말하기를 할 수 있어요</span>' +
-              '<span class="vtSrcTag">' + esc(v.channel) + ' · YouTube 공식</span></div>' +
+            '<div class="vtSubHint" id="vtSubHint">자막 모드를 바꿔도 영상은 다시 불러오지 않아요 — 광고 없이 즉시 바뀝니다.</div>' +
           '</div>' +
           '<div class="vtLines">' +
-            '<div class="vtLinesHd"><span class="t">🎯 <span id="vtLinesLabel">핵심 따라 말하기 표현 · 연습 카드</span></span><span class="badge">연습 카드 · 원문 자막 아님</span><span class="sp"></span><span class="n" id="vtLineCount"></span></div>' +
+            '<div class="vtLinesHd"><span class="t">🎬 실시간 대본</span><span class="badge">줄을 누르면 그 대사로 즉시 이동</span><span class="sp"></span><span class="n" id="vtLineCount"></span></div>' +
             '<div class="vtNote" id="vtNote"></div>' +
             '<div class="vtLineList" id="vtLineList"></div>' +
           '</div>' +
@@ -10402,11 +10757,11 @@ var TVE = window.TVE || {};
   }
   function vtSavedHtml() {
     var a = TVS.theaterSaved();
-    if (!a.length) return '<div class="vtEmpty">아직 저장한 표현이 없어요.<br>문장 옆 <b>☆</b> 를 누르면 여기 무기 창고에 쌓입니다.</div>';
+    if (!a.length) return '<div class="vtEmpty">아직 저장한 표현이 없어요.<br>대본의 🎤 핵심 표현 옆 <b>☆</b> 를 누르면 여기 무기 창고에 쌓입니다.</div>';
     return a.map(function (s, i) {
       return '<div class="vtSavedItem" data-saved="' + i + '">' +
         '<div class="tx"><div class="en">' + esc(s.en) + '</div><div class="ko">' + esc(s.ko) + '</div>' +
-        '<div class="from">' + esc(s.videoTitle || '') + ' · ≈' + vtFmt(s.t) + '</div></div>' +
+        '<div class="from">' + esc(s.videoTitle || '') + ' · ' + vtFmt(s.t) + '</div></div>' +
         '<div class="acts"><button type="button" data-sv-say="' + i + '" title="듣기">🔊</button>' +
         '<button type="button" data-sv-go="' + i + '" title="그 문장 따라 말하기">🎤</button>' +
         '<button type="button" data-sv-del="' + i + '" title="무기 창고에서 빼기">✕</button></div></div>';
@@ -10457,30 +10812,33 @@ var TVE = window.TVE || {};
   function vtRenderLines() {
     if (!vt) return;
     var v = vt.video, box = $('vtLineList'); if (!box) return;
-    if ($('vtLinesLabel')) $('vtLinesLabel').textContent = (v.transcript && v.transcript.label) || '핵심 따라 말하기 표현 · 학습 스크립트';
+    var tr = v.transcript || {};
     if ($('vtNote')) {
-      var noteTxt = (v.transcript && v.transcript.note) || '';
+      var noteTxt = tr.note || '';
       $('vtNote').innerHTML = esc(noteTxt) +
-        ' <span class="vtNoteLim">※ ' + (noteTxt.indexOf('YouTube') >= 0 ? '' : '화면 속 실시간 자막은 YouTube 자체 CC가 맡습니다. ') + '아래 문장은 구간 반복·따라 말하기용 연습 카드이며 원문 자막을 그대로 옮긴 것이 아닙니다.</span>';
+        ' <span class="vtNoteLim">🎤 표시된 줄은 따라 말하기 채점·무기 창고 저장을 쓸 수 있어요.</span>';
     }
     var savedMap = {};
     TVS.theaterSaved().forEach(function (s) { savedMap[s.id] = 1; });
-    box.innerHTML = (v.lines || []).map(function (ln, i) {
-      var sid = vtLineId(v, i), on = !!savedMap[sid];
-      return '<div class="vtLine' + (i === vt.activeLine ? ' on' : '') + '" data-line="' + i + '">' +
-        '<button type="button" class="vtLineTime" data-line-play="' + i + '" title="이 문장 위치로 이동">≈' + vtFmt(ln.t) + '</button>' +
-        '<div class="vtLineTx"><div class="en">' + esc(ln.en) + (ln.src === 'desc' ? ' <span class="vtDescTag">공식 설명 인용</span>' : '') + '</div>' +
+    box.innerHTML = vtCues(v).map(function (ln, i) {
+      var sid = vtCueId(v, i), on = !!savedMap[sid];
+      var pr = vtPracAt(v, ln.t);
+      return '<div class="vtLine' + (i === vt.activeCue ? ' on' : '') + (pr ? ' prac' : '') + '" data-line="' + i + '">' +
+        '<button type="button" class="vtLineTime" data-line-play="' + i + '" title="이 대사 위치로 이동">' + vtFmt(ln.t) + '</button>' +
+        '<div class="vtLineTx" data-line-play="' + i + '">' +
+          (pr ? '<div class="vtPracTag">🎤 ' + esc(pr.key || '핵심 표현') + '</div>' : '') +
+          '<div class="en">' + esc(ln.en) + '</div>' +
           '<div class="ko">' + esc(ln.ko) + '</div>' +
-          (ln.tip ? '<div class="tip">💡 ' + esc(ln.tip) + '</div>' : '') + '</div>' +
+          (pr && pr.tip ? '<div class="tip">💡 ' + esc(pr.tip) + '</div>' : '') +
+        '</div>' +
         '<div class="vtLineActs">' +
-          '<button type="button" class="vtAct vtLinePlay" data-line-play="' + i + '" title="이 구간 재생">▶</button>' +
           '<button type="button" class="vtAct vtLineStar' + (on ? ' on' : '') + '" data-line-star="' + i + '" title="무기 창고에 저장">' + (on ? '★' : '☆') + '</button>' +
-          '<button type="button" class="vtAct vtLineShadow" data-line-shadow="' + i + '" title="따라 말하기">🎤</button>' +
+          '<button type="button" class="vtAct vtLineShadow' + (pr ? ' prac' : '') + '" data-line-shadow="' + i + '" title="따라 말하기">🎤</button>' +
         '</div></div>';
     }).join('');
     if ($('vtLineCount')) {
-      var nSaved = (v.lines || []).filter(function (ln, i) { return savedMap[vtLineId(v, i)]; }).length;
-      $('vtLineCount').textContent = (v.lines || []).length + '문장 · 저장 ' + nSaved + '개';
+      var nSaved = vtCues(v).filter(function (ln, i) { return savedMap[vtCueId(v, i)]; }).length;
+      $('vtLineCount').textContent = vtCues(v).length + '줄 · 저장 ' + nSaved + '개';
     }
     vtBindLines();
   }
@@ -10513,215 +10871,45 @@ var TVE = window.TVE || {};
         var s = TVS.theaterSaved()[+b.getAttribute('data-sv-go')]; if (!s) return;
         var v = vtVideoById(s.videoId); if (!v) return;
         var idx = -1;
-        (v.lines || []).forEach(function (ln, i) { if (ln.en === s.en) idx = i; });
+        vtCues(v).forEach(function (ln, i) { if (ln.en === s.en) idx = i; });
         if (v.id !== vt.video.id) vtSelectVideo(v.id);
         if (idx >= 0) openShadow(idx);
       };
     });
   }
-  /* ---- 자막 큐 바(플레이어 밖) + YouTube CC 안내 ----
-     영상 위에는 어떤 오버레이도 덮지 않는다. 실제 대사 흐름은 YouTube 자체 CC가 맡고,
-     우리 10문장은 구간 반복·따라 말하기용 '연습 표현 큐'로만 쓴다. */
-  function vtUpdateCue() {
+
+  /* ---- 실시간 자막 박스(플레이어 바로 아래, iframe 밖) ----
+     자막 모드(none/en/both/ko)는 이 박스의 data-sub 과 표시만 바꾼다.
+     플레이어·iframe 은 절대 건드리지 않는다. */
+  function vtRenderSub() {
     if (!vt) return;
-    var mode = vt.subMode || 'none';
-    var ln = vt.video.lines[vt.activeLine];
-    var cue = $('vtCue');
-    if (cue) {
-      if (ln) {
-        var txt = '≈' + vtFmt(ln.t) + ' · “' + ln.en + '”';
-        if (mode === 'both' || mode === 'ko') txt += ' — ' + ln.ko;
-        cue.textContent = txt;
-        cue.classList.add('on');
-      } else {
-        cue.textContent = '▶ 아래 연습 카드를 누르면 그 구간으로 이동해 반복·따라 말하기를 할 수 있어요';
-        cue.classList.remove('on');
-      }
+    var box = $('vtSubBox'); if (!box) return;
+    var v = vt.video, mode = vt.subMode;
+    var c = (vt.activeCue >= 0) ? vtCues(v)[vt.activeCue] : null;
+    box.setAttribute('data-sub', mode);
+    var em = $('vtSubEmpty'), en = $('vtSubEn'), ko = $('vtSubKo'), tm = $('vtSubTime');
+    var showEn = (mode === 'en' || mode === 'both'), showKo = (mode === 'both' || mode === 'ko');
+    if (mode === 'none') {
+      if (en) en.style.display = 'none';
+      if (ko) ko.style.display = 'none';
+      if (em) { em.style.display = 'block'; em.textContent = '🔇 무자막 모드 — 귀로 먼저 들어보세요'; }
+      if (tm) tm.textContent = '';
+    } else {
+      if (em) em.style.display = 'none';
+      if (en) { en.style.display = showEn ? 'block' : 'none'; en.textContent = c ? c.en : '♪ …'; }
+      if (ko) { ko.style.display = showKo ? 'block' : 'none'; ko.textContent = c ? c.ko : '♪ …'; }
+      if (tm) tm.textContent = c ? vtFmt(c.t) : '';
     }
     var bd = $('vtBadge');
-    if (bd) bd.textContent = 'STEP ' + (vt.step + 1) + ' / ' + vtSteps().length + ' · ' + vtSubLabel(vt.subMode);
-    var row = $('vtCueRow');
-    if (row) {
-      row.classList.toggle('ko', mode === 'both' || mode === 'ko');
-      row.setAttribute('data-sub', mode);
-    }
-    vtRenderCapNote();
-  }
-
-  /* ---------------- YouTube 자막(CC) 연동 ----------------
-     · 무자막(none): YouTube CC 끔
-     · 영어(en):   YouTube 영어 CC ON — 실제 대사가 흐름대로 계속 바뀜
-     · 영+한(both): YouTube 영어 CC ON + 아래 연습 큐 바에 한국어 뜻
-     · 한국어(ko):  YouTube 한국어 CC(있으면) 또는 자동번역(translationLanguage:'ko')
-     전환 규칙: YouTube CC 프로필이 바뀔 때마다(none↔en, none↔ko, en↔ko) 횟수 제한 없이
-     현재 위치·재생 상태를 챙겨 새 호스트 div + 새 YT.Player(iframe)로 즉시 다시 붙인다.
-     en↔both 는 같은 영어 CC 프로필이라 iframe 을 그대로 두고 큐 바만 즉시 바꾼다. */
-  var vtCapTok = 0;
-  function vtCapWanted(mode) { return mode === 'en' || mode === 'both' || mode === 'ko'; }
-  function vtCapProfile(m) { return m === 'ko' ? 'ko' : ((m === 'en' || m === 'both') ? 'en' : 'none'); }
-  function vtPlayerVars(mode, startSec) {
-    var prof = vtCapProfile(mode || 'none');
-    var pv = { enablejsapi: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 1, cc_load_policy: 0 };
-    if (prof === 'en') {
-      pv.cc_load_policy = 1; pv.cc_lang_pref = 'en'; pv.hl = 'en';
-    } else if (prof === 'ko') {
-      pv.cc_load_policy = 1; pv.cc_lang_pref = 'ko'; pv.hl = 'ko';
-    } else {
-      pv.hl = 'ko';
-    }
-    if (startSec && startSec > 0.5) pv.start = Math.floor(startSec);
-    try { if (/^https?:$/.test(location.protocol)) pv.origin = location.origin; } catch (e) { }
-    return pv;
-  }
-  function vtCapMsgFor(mode) {
-    if (mode === 'en') return '🔤 실시간 자막: YouTube 영어 CC — 실제 대사가 흐름대로 계속 바뀝니다.';
-    if (mode === 'both') return '🔤 실시간 자막: YouTube 영어 CC + 아래 연습 큐 바에 한국어 뜻을 함께 표시합니다.';
-    if (mode === 'ko') return '🇰🇷 실시간 자막: YouTube 한국어 자동번역 CC(한국어 자막이 있으면 그대로 표시) — 기계 번역이라 어색할 수 있어요. 안 보이면 플레이어 ⚙ → 자막 → 자동번역 → 한국어를 눌러 주세요.';
-    return '🔇 YouTube 자막 꺼짐 — 자막 없이 봅니다. 위 버튼으로 영어/한국어 자막을 켤 수 있어요.';
-  }
-  function vtRenderCapNote() {
-    if (!vt) return;
-    var el = $('vtCapNote'); if (!el) return;
-    var m = vt.subMode;
-    if (m === 'none') { el.className = 'vtCapNote off'; el.innerHTML = vtCapMsgFor('none'); return; }
-    if (vt.capState === 'warn') { el.className = 'vtCapNote warn'; el.innerHTML = vt.capMsg || vtCapMsgFor(m); return; }
-    el.className = 'vtCapNote on';
-    el.innerHTML = vt.capMsg || vtCapMsgFor(m);
-  }
-  function vtSetCap(state, msg) {
-    if (!vt) return;
-    vt.capState = state; vt.capMsg = msg || '';
-    vtRenderCapNote();
-  }
-  function vtTrackLang(t) {
-    return String((t && (t.languageCode || t.language || t.lang)) || '').toLowerCase();
-  }
-  function vtPickTrack(tracks, lang) {
-    var best = null, asr = null;
-    (tracks || []).forEach(function (t) {
-      var lc = vtTrackLang(t);
-      if (lc !== lang && lc.indexOf(lang + '-') !== 0 && lc.indexOf(lang + '_') !== 0) return;
-      var isAsr = (t.kind === 'asr') || (t.vssId && String(t.vssId).indexOf('a.' + lang) === 0);
-      if (isAsr) { if (!asr) asr = t; } else if (!best) best = t;
-    });
-    return best || asr;
-  }
-  function vtCapTrackObj(t, translateTo) {
-    var o = { languageCode: (t && (t.languageCode || t.language)) || 'en' };
-    if (t && t.kind) o.kind = t.kind;
-    if (translateTo) o.translationLanguage = { languageCode: translateTo };
-    return o;
-  }
-  function vtTrackList() {
-    try {
-      if (!vt || !vt.player || !vt.player.getOption) return null;
-      var tl = vt.player.getOption('captions', 'tracklist');
-      return (tl && tl.length) ? tl : null;
-    } catch (e) { return null; }
-  }
-  function vtCapFlush() { if (vt && vt.capAttempt) { try { vt.capAttempt(); } catch (e) { } } }
-  function vtApplyCaptions(mode) {
-    if (!vt) return;
-    var self = vt, mySeq = vt.mountSeq;
-    var tok = ++vtCapTok;
-    vt.capAttempt = null;
-    if (!vt.ready || !vt.player) return;
-    var p = vt.player;
-    if (vtCapProfile(mode) === 'none') {
-      // 무자막: 어떤 모듈도 로드/언로드하지 않는다. 새 iframe 은 cc_load_policy:0 으로 이미 떴다.
-      // 혹시 남아 있는 자막 트랙이 있으면 끈다.
-      try { if (p.setOption && vtTrackList()) p.setOption('captions', 'track', {}); } catch (e) { }
-      vtSetCap('off', vtCapMsgFor('none'));
-      return;
-    }
-    vtSetCap('pending', '⏳ YouTube 자막을 켜는 중…');
-    try { if (p.loadModule) p.loadModule('captions'); } catch (e) { }
-    var tries = 0;
-    function live() { return vt === self && mySeq === self.mountSeq && tok === vtCapTok && vtCapProfile(mode) === vtCapProfile(self.subMode) && self.ready && self.player === p; }
-    function attempt() {
-      if (!live()) return;
-      var tl = vtTrackList();
-      if (tl) { vtApplyCaptionTrack(self.subMode, tl, mySeq); return; }
-      if (++tries < 20) { setTimeout(attempt, 260); return; }
-      vt.capAttempt = null;
-      vtCapFallback(mode, mySeq);
-    }
-    vt.capAttempt = attempt;
-    attempt();
-  }
-  function vtApplyCaptionTrack(mode, tracks, seq) {
-    if (!vt || vtCapProfile(mode) !== vtCapProfile(vt.subMode)) return;
-    if (seq != null && seq !== vt.mountSeq) return;
-    mode = vt.subMode;
-    vt.capAttempt = null;
-    var p = vt.player, opt = null, msg = '';
-    if (mode === 'ko') {
-      var kt = vtPickTrack(tracks, 'ko');
-      if (kt) { opt = vtCapTrackObj(kt); msg = '🇰🇷 실시간 자막: YouTube 한국어 CC — 실제 대사가 흐름대로 바뀝니다.'; }
-      else {
-        var src = vtPickTrack(tracks, 'en') || tracks[0];
-        if (!src) { vtCapFallback(mode); return; }
-        opt = vtCapTrackObj(src, 'ko');
-        msg = vtCapMsgFor('ko');
-      }
-    } else {
-      var et = vtPickTrack(tracks, 'en');
-      if (!et) {
-        var langs = tracks.map(function (t) { return vtTrackLang(t); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join(', ');
-        vtSetCap('warn', '⚠️ 이 영상에는 YouTube 영어 자막 트랙이 없어요' + (langs ? ' (있는 자막: ' + esc(langs) + ')' : '') + ' — 무자막으로 보거나 플레이어의 ⚙ → 자막에서 직접 골라 주세요.');
-        return;
-      }
-      opt = vtCapTrackObj(et);
-      msg = vtCapMsgFor(mode);
-    }
-    try { p.setOption('captions', 'track', opt); } catch (e) { }
-    vtSetCap('on', msg);
-  }
-  function vtCapFallback(mode) {
-    if (!vt || vtCapProfile(mode) !== vtCapProfile(vt.subMode)) return;
-    mode = vt.subMode;
-    // 이미 cc_load_policy:1 · cc_lang_pref 로 새 iframe 을 장착했으므로 다시 재마운트하지 않는다.
-    if (mode === 'ko') vtSetCap('warn', '⚠️ YouTube 자막 트랙을 확인하지 못했어요 — 자막이 안 보이면 플레이어의 ⚙ → 자막 → 자동번역 → 한국어를 직접 골라 주세요.');
-    else vtSetCap('warn', '⚠️ YouTube 자막 트랙을 확인하지 못했어요 — 자막이 안 보이면 플레이어의 CC 버튼을 한 번 눌러 주세요.');
-  }
-  /* 자막 프로필(none / en / ko)이 바뀔 때마다: 재생 위치·재생 여부를 챙기고
-     새 호스트 div + 새 YT.Player 로 즉시 다시 붙인다. 횟수 제한 없음. */
-  function vtRemountPlayer(mode) {
-    if (!vt) return;
-    var old = vt.player;
-    var t = 0, playing = false;
-    try {
-      if (old) {
-        if (old.getCurrentTime) t = old.getCurrentTime() || 0;
-        var st = (old.getPlayerState) ? old.getPlayerState() : -1;
-        playing = (st === 1 || st === 3);
-      }
-    } catch (e) { }
-    if (!(t > 0) && vt.ct > 0) t = vt.ct;
-    vt.capRemounts = (vt.capRemounts || 0) + 1;
-    vtCapTok++; vt.capAttempt = null;
-    vt.ready = false;
-    vt.player = null;
-    var box = $('vtPlayer');
-    try { if (old && old.destroy) old.destroy(); } catch (e) { }
-    vt.pendingSeek = { t: t, play: playing };
-    if (box) {
-      // 이전 호스트(iframe 포함)가 남아 있으면 모두 치우고 새 호스트 div 를 붙인다
-      var olds = box.querySelectorAll('#vtPlayerHost, iframe');
-      for (var i = 0; i < olds.length; i++) { try { olds[i].parentNode.removeChild(olds[i]); } catch (e) { } }
-      var nh = document.createElement('div');
-      nh.id = 'vtPlayerHost'; nh.className = 'vtHost';
-      box.appendChild(nh);
-    }
-    vtSetCap('pending', '⏳ ' + vtSubLabel(mode) + '으로 전환 중…');
-    vtMountPlayer();
+    if (bd) bd.textContent = 'STEP ' + (vt.step + 1) + ' / ' + vtSteps().length + ' · ' + vtSubLabel(mode);
   }
   function vtHighlightLine() {
     if (!vt) return;
     shBody.querySelectorAll('.vtLine').forEach(function (el) {
-      el.classList.toggle('on', +el.getAttribute('data-line') === vt.activeLine);
+      el.classList.toggle('on', +el.getAttribute('data-line') === vt.activeCue);
     });
     if (vt.shadowIdx != null) return;
+    if (vt.pstate !== 1) return;   /* 재생 중일 때만 부드럽게 따라 내려간다 */
     var cur = shBody.querySelector('.vtLine.on');
     if (cur && cur.scrollIntoView) {
       try {
@@ -10745,28 +10933,9 @@ var TVE = window.TVE || {};
   function vtSetSub(mode) {
     if (!vt) return;
     if (['none', 'en', 'both', 'ko'].indexOf(mode) < 0) mode = 'none';
-    var prev = vt.subMode;
-    var changed = prev !== mode;
     vt.subMode = mode; vt.st.subMode = mode; TVS.save();
     shBody.querySelectorAll('.vtSubBtn').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-sub') === mode); });
-    if (!changed) { vtUpdateCue(); return; }
-    var profChanged = vtCapProfile(prev) !== vtCapProfile(mode);
-    if (!profChanged) {
-      // 영어(en) ↔ 영+한(both): 같은 YouTube 영어 CC 프로필 — iframe 은 그대로 두고 큐 바만 즉시 바꾼다.
-      if (vt.capState === 'on') vt.capMsg = vtCapMsgFor(mode);
-      vtUpdateCue();
-      return;
-    }
-    vtCapTok++; vt.capAttempt = null;
-    vt.capState = 'pending';
-    vt.capMsg = '⏳ ' + vtSubLabel(mode) + '으로 전환 중…';
-    vtUpdateCue();
-    if (vt.player || vt.mountCount > 0) {
-      vtRemountPlayer(mode);
-    } else {
-      // 아직 첫 플레이어가 붙기 전 — 다음 마운트가 현재 subMode 를 그대로 쓴다.
-      vt.playerMode = mode;
-    }
+    vtRenderSub();     /* 즉시 · 재로드 0 · 광고 0 */
   }
   function vtSetRate(r) {
     if (!vt) return;
@@ -10778,9 +10947,9 @@ var TVE = window.TVE || {};
   function vtToggleLoop() {
     if (!vt) return;
     vt.loop = !vt.loop; vt.st.loop = vt.loop; TVS.save();
-    if (vt.loop && vt.activeLine >= 0) {
-      var ln = vt.video.lines[vt.activeLine];
-      vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(vt.video, vt.activeLine);
+    if (vt.loop && vt.activeCue >= 0) {
+      var ln = vtCues(vt.video)[vt.activeCue];
+      vt.loopStart = ln.t; vt.loopEnd = vtCueEnd(vt.video, vt.activeCue);
     }
     vtApplyLoop();
     toast(vt.loop ? '🔁 문장 반복 ON — 지금 문장 구간을 계속 반복합니다' : '문장 반복 OFF', '🔁');
@@ -10797,14 +10966,15 @@ var TVE = window.TVE || {};
   }
   function vtPlayLine(i) {
     if (!vt) return;
-    var v = vt.video, ln = v.lines[i]; if (!ln) return;
-    vt.activeLine = i;
-    vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(v, i);
+    var v = vt.video, ln = vtCues(v)[i]; if (!ln) return;
+    vt.activeCue = i;
+    vt.loopStart = ln.t; vt.loopEnd = vtCueEnd(v, i);
     vtSeek(ln.t, true);
-    vtUpdateCue(); vtHighlightLine();
+    vtRenderSub(); vtHighlightLine();
   }
   function vtOnPlayerState(s) {
-    if (!vt || !vt.player) return;
+    if (!vt) return;
+    vt.pstate = s;
     if (s === 0 && vt.loop && vt.loopEnd != null) {
       try { vt.player.seekTo(vt.loopStart, true); vt.player.playVideo(); } catch (e) { }
     }
@@ -10815,7 +10985,7 @@ var TVE = window.TVE || {};
     if (fb) {
       fb.classList.add('err');
       fb.style.display = 'flex';
-      fb.innerHTML = '<div class="fbBox">⚠️ 이 영상은 지금 임베드 재생이 막혀 있어요 (' + esc(String(code)) + ').<br><a href="' + esc(vt.video.url) + '" target="_blank" rel="noopener">YouTube에서 열기 ›</a><br><span class="sm">학습 스크립트·타이머·따라 말하기는 그대로 쓸 수 있어요.</span></div>';
+      fb.innerHTML = '<div class="fbBox">⚠️ 이 영상은 지금 임베드 재생이 막혀 있어요 (' + esc(String(code)) + ').<br><a href="' + esc(vt.video.url) + '" target="_blank" rel="noopener">YouTube에서 열기 ›</a><br><span class="sm">대본·타이머·따라 말하기는 그대로 쓸 수 있어요.</span></div>';
     }
   }
   function vtLoadYT(cb) {
@@ -10836,28 +11006,36 @@ var TVE = window.TVE || {};
     tag.onerror = function () { vtYTLoading = false; if (vt) vtOnError('api'); };
     document.head.appendChild(tag);
   }
+  /* 플레이어 변수는 늘 같다: YouTube CC 끔(cc_load_policy:0) — 자막은 앱이 직접 그린다 */
+  function vtPlayerVars(startSec) {
+    var pv = { enablejsapi: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 1, cc_load_policy: 0, hl: 'ko' };
+    if (startSec && startSec > 0.5) pv.start = Math.floor(startSec);
+    try { if (/^https?:$/.test(location.protocol)) pv.origin = location.origin; } catch (e) { }
+    return pv;
+  }
+  /* 영상당 딱 1번 마운트. 자막 모드가 바뀌어도 다시 부르지 않는다. */
   function vtMountPlayer() {
     if (!vt || sheetView !== 'theater') return;
     var host = $('vtPlayerHost'); if (!host) return;
     if (!(window.YT && window.YT.Player)) return;
     var self = vt;
     var seq = ++vt.mountSeq;
-    var mode = vt.subMode;
     var startAt = 0;
     if (vt.pendingSeek) startAt = vt.pendingSeek.t || 0;
     vt.mountCount = (vt.mountCount || 0) + 1;
-    vt.playerMode = mode;
+    vt.mountedId = vt.video.youtubeId;
     vt.ready = false;
     try {
       vt.player = new YT.Player(host, {
         width: '100%', height: '100%',
         videoId: vt.video.youtubeId,
-        playerVars: vtPlayerVars(mode, startAt),
+        playerVars: vtPlayerVars(startAt),
         events: {
           onReady: function (e) {
             if (vt !== self || seq !== self.mountSeq) return;
             if (e && e.target) self.player = e.target;
             self.ready = true;
+            try { self.duration = (e.target.getDuration && e.target.getDuration()) || 0; } catch (err) { }
             var fb = $('vtFallback'); if (fb && !fb.classList.contains('err')) fb.style.display = 'none';
             try { if (self.rate !== 1 && e.target.setPlaybackRate) e.target.setPlaybackRate(self.rate); } catch (err) { }
             if (self.pendingSeek) {
@@ -10867,10 +11045,8 @@ var TVE = window.TVE || {};
                 if (p.play && e.target.playVideo) e.target.playVideo();
               } catch (err) { }
             }
-            vtApplyCaptions(self.subMode);
-            vtUpdateCue();
+            vtRenderSub();
           },
-          onApiChange: function () { if (vt !== self || seq !== self.mountSeq) return; vtCapFlush(); },
           onStateChange: function (e) { if (vt !== self || seq !== self.mountSeq) return; vtOnPlayerState(e.data); },
           onError: function (e) { if (vt !== self || seq !== self.mountSeq) return; vtOnError(e.data); }
         }
@@ -10886,9 +11062,8 @@ var TVE = window.TVE || {};
     vtStopTicker();
     try { if (vt.player && vt.player.destroy) vt.player.destroy(); } catch (e) { }
     try { var d = $('vtDrawer'); if (d) d.parentNode.removeChild(d); } catch (e) { }
-    vtCapTok++; vt.capAttempt = null;
-    vt.player = null; vt.ready = false; vt.activeLine = -1; vt.ct = 0; vt.loopStart = null; vt.loopEnd = null; vt.pendingSeek = null; vt.shadowIdx = null;
-    vt.playerMode = null; vt.capState = ''; vt.capMsg = ''; vt.capRemounts = 0; vt.mountCount = 0;
+    vt.player = null; vt.ready = false; vt.activeCue = -1; vt.ct = 0; vt.pstate = -1; vt.duration = 0;
+    vt.loopStart = null; vt.loopEnd = null; vt.pendingSeek = null; vt.shadowIdx = null; vt.mountedId = null;
     vt.video = v;
     shBody.innerHTML = vtHtml();
     vtAfterShow();
@@ -10958,7 +11133,7 @@ var TVE = window.TVE || {};
   }
   function vtTick() {
     if (!vt) return;
-    if (sheetView !== 'theater' || !$('vtPlayerHost') && !$('vtCue')) { vtTeardown(); return; }
+    if (sheetView !== 'theater' || (!$('vtPlayerHost') && !$('vtSubBox'))) { vtTeardown(); return; }
     var now = vtNowMs();
     if (vt.running) {
       var dt = Math.max(0, Math.min(2, (now - vt.lastTs) / 1000));
@@ -10976,20 +11151,22 @@ var TVE = window.TVE || {};
     if (vt.ready && vt.player && vt.player.getCurrentTime) {
       var stt = -1, ct = 0;
       try { stt = vt.player.getPlayerState(); ct = vt.player.getCurrentTime() || 0; } catch (e) { }
+      vt.pstate = stt;
       vt.ct = ct;
       if (vt.loop && vt.loopEnd != null && stt === 1 && ct >= vt.loopEnd - 0.08) {
         try { vt.player.seekTo(vt.loopStart, true); } catch (e) { }
       }
-      var ni = vtLineAt(vt.video, ct);
-      if (ni !== vt.activeLine) { vt.activeLine = ni; vtUpdateCue(); vtHighlightLine(); }
+      var ni = vtCueAt(vt.video, ct);
+      if (ni !== vt.activeCue) { vt.activeCue = ni; vtRenderSub(); vtHighlightLine(); }
     }
   }
 
   /* ---------------- 무기 창고 저장 ---------------- */
   function vtToggleSave(i) {
     if (!vt) return false;
-    var v = vt.video, ln = v.lines[i]; if (!ln) return false;
-    var on = TVS.theaterBookmark({ id: vtLineId(v, i), videoId: v.id, videoTitle: v.title, en: ln.en, ko: ln.ko, t: ln.t, tip: ln.tip || '' });
+    var v = vt.video, ln = vtCues(v)[i]; if (!ln) return false;
+    var pr = vtPracAt(v, ln.t) || {};
+    var on = TVS.theaterBookmark({ id: vtCueId(v, i), videoId: v.id, videoTitle: v.title, en: ln.en, ko: ln.ko, t: ln.t, tip: pr.tip || '' });
     toast(on ? '⭐ 무기 창고에 저장했습니다 — 말문이 막힐 때 바로 꺼내 쓰세요' : '무기 창고에서 뺐습니다', on ? '⭐' : '📤');
     if (on) sfx('ok');
     vtRenderLines(); vtRenderSaved();
@@ -10998,21 +11175,22 @@ var TVE = window.TVE || {};
 
   /* ---------------- 따라 말하기 드로어 ---------------- */
   function vtDrawerHtml(v, i) {
-    var ln = v.lines[i], total = v.lines.length;
-    var saved = TVS.theaterIsSaved(vtLineId(v, i));
+    var ln = vtCues(v)[i], total = vtCues(v).length;
+    var pr = vtPracAt(v, ln.t) || {};
+    var saved = TVS.theaterIsSaved(vtCueId(v, i));
     return '<div class="vtDrHead">' +
         '<div class="tt"><div class="k">SHADOWING · ' + esc(v.title) + '</div>' +
         '<div class="t">🎤 따라 말하기 <span class="n">' + (i + 1) + ' / ' + total + '</span></div></div>' +
         '<button type="button" class="sh-close" id="vtShadowClose" aria-label="닫기">✕</button></div>' +
       '<div class="vtDrBody">' +
         '<div class="vtDrCard">' +
-          '<div class="vtDrTime">≈ ' + vtFmt(ln.t) + ' · 핵심 표현 <b>' + esc(ln.key || '') + '</b>' + (ln.src === 'desc' ? ' <span class="vtDescTag">공식 설명 인용</span>' : '') + '</div>' +
+          '<div class="vtDrTime">' + vtFmt(ln.t) + (pr.key ? ' · 핵심 표현 <b>' + esc(pr.key) + '</b>' : '') + '</div>' +
           '<div class="vtDrEn">' + esc(ln.en) + '</div>' +
           '<div class="vtDrKo">' + esc(ln.ko) + '</div>' +
-          (ln.tip ? '<div class="vtDrTip">💡 ' + esc(ln.tip) + '</div>' : '') +
+          (pr.tip ? '<div class="vtDrTip">💡 ' + esc(pr.tip) + '</div>' : '') +
         '</div>' +
         '<div class="vtDrPlayRow">' +
-          '<button type="button" class="btn amber sm" id="vtDrPlay">▶ 이 문장 듣기</button>' +
+          '<button type="button" class="btn amber sm" id="vtDrPlay">▶ 이 대사 듣기</button>' +
           '<button type="button" class="btn ghost sm' + (vt.loop ? ' on' : '') + '" id="vtDrLoop">🔁 구간 반복</button>' +
           '<button type="button" class="btn ghost sm" id="vtDrTts">🔊 천천히 듣기</button>' +
         '</div>' +
@@ -11028,47 +11206,48 @@ var TVE = window.TVE || {};
         '<div id="vtShadowRes" class="vtDrRes"></div>' +
       '</div>' +
       '<div class="vtDrFoot">' +
-        '<button type="button" class="btn ghost sm" id="vtDrPrev"' + (i <= 0 ? ' disabled' : '') + '>‹ 이전 문장</button>' +
-        '<button type="button" class="btn ghost sm" id="vtDrNext"' + (i >= total - 1 ? ' disabled' : '') + '>다음 문장 ›</button>' +
+        '<button type="button" class="btn ghost sm" id="vtDrPrev"' + (i <= 0 ? ' disabled' : '') + '>‹ 이전 대사</button>' +
+        '<button type="button" class="btn ghost sm" id="vtDrNext"' + (i >= total - 1 ? ' disabled' : '') + '>다음 대사 ›</button>' +
       '</div>';
   }
   function openShadow(i) {
     if (!vt) return;
     if (vt.shadowIdx === i && $('vtDrawer')) return;
-    var v = vt.video, ln = (v.lines || [])[i]; if (!ln) return;
+    var v = vt.video, ln = vtCues(v)[i]; if (!ln) return;
     vt.shadowIdx = i;
-    vt.activeLine = i;
-    vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(v, i);
+    vt.activeCue = i;
+    vt.loopStart = ln.t; vt.loopEnd = vtCueEnd(v, i);
     vtSeek(ln.t, true);
-    vtUpdateCue(); vtHighlightLine();
-    var old = $('vtDrawer'); if (old) old.parentNode.removeChild(old);
+    vtRenderSub(); vtHighlightLine();
+    var old = $('vtDrawer'); if (old && old.parentNode) old.parentNode.removeChild(old);
     var d = document.createElement('div');
     d.id = 'vtDrawer'; d.className = 'vtDrawer';
     d.innerHTML = vtDrawerHtml(v, i);
     sheet.appendChild(d);
     bindMics(d);
     var closeBtn = $('vtShadowClose'); if (closeBtn) closeBtn.onclick = closeShadow;
-    var pb = $('vtDrPlay'); if (pb) pb.onclick = function () { vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(v, i); vtSeek(ln.t, true); };
+    var pb = $('vtDrPlay'); if (pb) pb.onclick = function () { vt.loopStart = ln.t; vt.loopEnd = vtCueEnd(v, i); vtSeek(ln.t, true); };
     var lb = $('vtDrLoop'); if (lb) lb.onclick = function () { vtToggleLoop(); lb.classList.toggle('on', !!vt.loop); };
     var tb = $('vtDrTts'); if (tb) tb.onclick = function () { TVOICE.say(ln.en, { rate: 0.8 }); toast('🔊 천천히 읽어 드립니다 — 입 모양을 따라 해 보세요', '🔊'); };
     var gb = $('vtShadowGrade'); if (gb) gb.onclick = function () { vtGradeShadow(i); };
-    var sb = $('vtShadowSave'); if (sb) sb.onclick = function () { vtToggleSave(i); sb.textContent = TVS.theaterIsSaved(vtLineId(v, i)) ? '⭐ 저장됨' : '☆ 무기 창고 저장'; };
+    var sb = $('vtShadowSave'); if (sb) sb.onclick = function () { vtToggleSave(i); sb.textContent = TVS.theaterIsSaved(vtCueId(v, i)) ? '⭐ 저장됨' : '☆ 무기 창고 저장'; };
     var pv = $('vtDrPrev'); if (pv) pv.onclick = function () { if (i > 0) openShadow(i - 1); };
-    var nx = $('vtDrNext'); if (nx) nx.onclick = function () { if (i < v.lines.length - 1) openShadow(i + 1); };
+    var nx = $('vtDrNext'); if (nx) nx.onclick = function () { if (i < vtCues(v).length - 1) openShadow(i + 1); };
     try { var inp = $('vtShadowInput'); if (inp) inp.focus(); } catch (e) { }
   }
   function closeShadow() {
-    var d = $('vtDrawer'); if (d) d.parentNode.removeChild(d);
+    var d = $('vtDrawer'); if (d && d.parentNode) d.parentNode.removeChild(d);
     if (vt) { vt.shadowIdx = null; vtRenderLines(); }
   }
   function vtGradeShadow(i) {
     if (!vt) return null;
-    var v = vt.video, ln = v.lines[i]; if (!ln) return null;
+    var v = vt.video, ln = vtCues(v)[i]; if (!ln) return null;
+    var pr = vtPracAt(v, ln.t) || {};
     var inp = $('vtShadowInput'), resBox = $('vtShadowRes');
     var raw = inp ? String(inp.value || '').trim() : '';
     if (!raw) { toast('따라 말한 문장을 입력하거나 🎤 마이크로 말해 주세요', '🎤'); if (inp) { try { inp.focus(); } catch (e) { } } return null; }
     var minW = Math.max(2, Math.min(10, vtWords(ln.en)));
-    var res = TVS.grade(raw, { level: v.gradeLevel || 'A2', minWords: minW, keys: ln.keys || null, mode: 'drill', intent: ln.en });
+    var res = TVS.grade(raw, { level: v.gradeLevel || 'B1', minWords: minW, keys: pr.keys || null, mode: 'drill', intent: ln.en });
     res.model = ln.en;
     var sim = 0;
     try { sim = (typeof TCOACH !== 'undefined' && TCOACH.similarity) ? TCOACH.similarity(raw, ln.en) : 0; } catch (e) { sim = 0; }
@@ -11099,9 +11278,9 @@ var TVE = window.TVE || {};
     var cr = $('vtCourseReset'); if (cr) cr.onclick = vtCourseReset;
     var sn = $('vtStepNext'); if (sn) sn.onclick = vtNextStep;
     vtApplyRate(); vtApplyLoop();
-    vtRenderSteps(); vtRenderTimer(); vtRenderLines(); vtRenderSaved(); vtUpdateCue();
+    vtRenderSteps(); vtRenderTimer(); vtRenderLines(); vtRenderSaved(); vtRenderSub();
     vtLoadYT(function () { vtMountPlayer(); });
-    vt.timerId = setInterval(vtTick, 250);
+    vt.timerId = setInterval(vtTick, 200);
   }
 
   /* ============================================================
@@ -11175,13 +11354,16 @@ var TVE = window.TVE || {};
       theaterState: function () { return vtState(); },
       theaterRuntime: function () {
         if (!vt) return null;
-        var tl = null;
-        try { tl = (vt.ready && vt.player && vt.player.getOption) ? vt.player.getOption('captions', 'tracklist') : null; } catch (e) { tl = null; }
-        var curTr = null;
-        try { curTr = (vt.ready && vt.player && vt.player.getOption) ? vt.player.getOption('captions', 'track') : null; } catch (e) { curTr = null; }
-        return { videoId: vt.video.id, step: vt.step, stepIndex: vt.step, remaining: vt.remaining, running: vt.running, subMode: vt.subMode, rate: vt.rate, loop: !!vt.loop, activeLine: vt.activeLine, ready: vt.ready, ct: vt.ct, loopStart: vt.loopStart, loopEnd: vt.loopEnd, playbackRate: (vt.ready && vt.player && vt.player.getPlaybackRate) ? vt.player.getPlaybackRate() : null,
-          playerMode: vt.playerMode, capState: vt.capState, capMsg: vt.capMsg, capRemounts: vt.capRemounts || 0, mountCount: vt.mountCount || 0, mountSeq: vt.mountSeq || 0, tracks: tl ? tl.length : 0, track: curTr || null };
+        var dur = 0;
+        try { dur = (vt.ready && vt.player && vt.player.getDuration) ? (vt.player.getDuration() || 0) : (vt.duration || 0); } catch (e) { dur = vt.duration || 0; }
+        return { videoId: vt.video.id, youtubeId: vt.video.youtubeId, step: vt.step, stepIndex: vt.step, remaining: vt.remaining, running: vt.running, subMode: vt.subMode, rate: vt.rate, loop: !!vt.loop,
+          activeCue: vt.activeCue, activeLine: vt.activeCue, cueCount: vtCues(vt.video).length, practiceCount: (vt.video.practice || []).length,
+          ready: vt.ready, ct: vt.ct, duration: dur, loopStart: vt.loopStart, loopEnd: vt.loopEnd,
+          playbackRate: (vt.ready && vt.player && vt.player.getPlaybackRate) ? vt.player.getPlaybackRate() : null,
+          mountCount: vt.mountCount || 0, mountSeq: vt.mountSeq || 0, mountedId: vt.mountedId || null, playerState: vt.pstate };
       },
+      theaterPlayer: function () { return vt ? vt.player : null; },
+      theaterSeek: vtSeek, theaterTick: vtTick,
       theaterSelect: vtSelectVideo, theaterSub: vtSetSub, theaterRate: vtSetRate, theaterLoop: vtToggleLoop,
       theaterPlayLine: vtPlayLine, theaterStep: vtGoStep, theaterToggle: vtCourseToggle, theaterReset: vtCourseReset,
       theaterNext: vtNextStep, theaterShadow: openShadow, theaterCloseShadow: closeShadow, theaterGrade: vtGradeShadow,

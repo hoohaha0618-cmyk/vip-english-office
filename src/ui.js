@@ -2742,12 +2742,15 @@
   }
 
   /* ============================================================
-     🎬 영상 쉐도잉 시어터 (30분 코스)
-     - YouTube 공식 임베드(IFrame API) + 큐레이션 학습 스크립트(VIDEO_THEATER)
+     🎬 영상 쉐도잉 시어터 (30분 코스) — v2.0 · 단일 마운트 + 로컬 실시간 자막
+     - YouTube 공식 임베드(IFrame API)는 영상당 딱 1번만 마운트한다.
+       자막 버튼(무자막/영어/영+한/한국어)을 눌러도 iframe 재로드·광고 없음.
+     - 자막은 YouTube CC 가 아니라 src/videos.js 의 cues(줄별 타임스탬프 대본)를
+       player.getCurrentTime() 에 맞춰 0.2초마다 앱이 직접 그린다.
+       → iPhone Safari 에서도 100% 동작, 전환은 0ms.
      - 4단계 30분 코스 타이머: 무자막 5분 → 영어 10분 → 영+한 5분 → 쉐도잉 10분
-     - 자막 모드(무자막/영어/영+한/한국어) · 속도(0.75/1.0/1.25x) · 문장 반복
-     - 문장 누르면 그 구간으로 이동·반복 → 🎤 따라 말하기(STT/텍스트)
-       → TVS.grade() 엄격 채점(마침표 무감점 sameSentence) → 무기 창고 저장
+     - 속도(0.75/1.0/1.25x) · 문장 구간 반복 · 대본 줄을 누르면 그 대사로 즉시 이동
+       → 🎤 따라 말하기(STT/텍스트) → TVS.grade() 엄격 채점 → 무기 창고 저장
      ============================================================ */
   var vt = null;            /* 열려 있는 시어터 런타임 */
   var vtYTLoading = false, vtYTCbs = [];
@@ -2770,19 +2773,34 @@
   }
   function vtWords(s) { return String(s || '').trim().split(/\s+/).filter(Boolean).length; }
   function vtSubLabel(m) { return m === 'none' ? '무자막' : m === 'en' ? '영어 자막' : m === 'both' ? '영+한 자막' : '한국어 자막'; }
-  function vtLineId(v, i) { return v.id + '|' + ((v.lines[i] && v.lines[i].en) || i); }
-  function vtLineDur(v, i) {
-    var ls = v.lines || [], ln = ls[i];
-    if (!ln) return 4;
-    var next = ls[i + 1], d = ln.d || 4.5;
-    if (next && next.t > ln.t) d = Math.min(d, next.t - ln.t);
-    if (v.durationSec) d = Math.min(d, Math.max(2, v.durationSec - ln.t));
-    return Math.max(2, d);
+  function vtCues(v) { return (v && v.cues) || []; }
+  function vtCueId(v, i) { var c = vtCues(v)[i]; return v.id + '|' + (c ? c.t : i) + '|' + ((c && c.en) || ''); }
+  /* i번째 대사의 화면 유지 끝 시각(초): 다음 대사 시작, 마지막 대사는 +6초(또는 영상 끝) */
+  function vtCueEnd(v, i) {
+    var ls = vtCues(v), c = ls[i];
+    if (!c) return 0;
+    if (ls[i + 1]) return ls[i + 1].t;
+    var end = c.t + 6;
+    if (v.durationSec) end = Math.min(end, v.durationSec);
+    return end;
   }
-  function vtLineAt(v, ct) {
-    var ls = v.lines || [], idx = -1;
-    for (var i = 0; i < ls.length; i++) if (ls[i].t <= ct + 0.25) idx = i;
-    return idx;
+  /* 현재 재생 위치 ct(초)에 표시할 대사 인덱스. 대사 사이 공백·엔딩 구간은 -1 */
+  function vtCueAt(v, ct) {
+    var ls = vtCues(v), n = ls.length;
+    if (!n) return -1;
+    if (ct + 0.12 < ls[0].t) return -1;
+    var lo = 0, hi = n - 1, ans = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (ls[mid].t <= ct + 0.12) { ans = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    if (ans >= 0 && ans === n - 1 && ct >= vtCueEnd(v, ans)) return -1;
+    return ans;
+  }
+  function vtPracAt(v, t) {
+    var a = (v && v.practice) || [];
+    for (var i = 0; i < a.length; i++) if (a[i].t === t) return a[i];
+    return null;
   }
   function vtNowMs() { return (window.performance && performance.now) ? performance.now() : new Date().getTime(); }
 
@@ -2803,19 +2821,18 @@
     if (['none', 'en', 'both', 'ko'].indexOf(sub0) < 0) sub0 = steps[step0].subMode;
     vt = {
       video: v, st: st, prog: prog,
-      player: null, ready: false, ct: 0, activeLine: -1,
+      player: null, ready: false, ct: 0, activeCue: -1, pstate: -1, duration: 0,
       step: step0, remaining: steps[step0].minutes * 60, running: false, lastTs: 0, spentAcc: 0,
       loop: !!st.loop, loopStart: null, loopEnd: null,
       subMode: sub0, rate: (st.rate === 0.75 || st.rate === 1.25) ? st.rate : 1,
-      playerMode: null, capState: '', capMsg: '', capAttempt: null, capRemounts: 0,
-      mountSeq: 0, mountCount: 0,
+      mountSeq: 0, mountCount: 0, mountedId: null,
       shadowIdx: null, pendingSeek: null, timerId: null
     };
     show({
       view: 'theater', cls: 'wide vtSheet', bodyClass: 'vtBody',
       kicker: 'VIDEO THEATER · 30-MIN COURSE',
       title: '🎬 영상 쉐도잉 시어터',
-      sub: '하루 30분 · 4단계 코스 · 공식 YouTube 영상 — 페파피그부터 프렌즈·거리 인터뷰까지',
+      sub: '하루 30분 · 4단계 코스 · 공식 YouTube 영상 — 페파피그부터 BBC 6 Minute English까지',
       body: vtHtml(),
       foot: '',
       after: function () { vtAfterShow(); }
@@ -2840,7 +2857,6 @@
   }
   function vtTeardown() {
     if (!vt) return;
-    vtCapTok++; vt.capAttempt = null;
     try { if (vt.timerId) clearInterval(vt.timerId); } catch (e) { }
     try { vtSyncState(); } catch (e) { }
     try { if (vt.player && vt.player.destroy) vt.player.destroy(); } catch (e) { }
@@ -2874,6 +2890,16 @@
             '<div id="vtPlayerHost" class="vtHost"></div>' +
             '<div class="vtFallback" id="vtFallback"><div class="fbBox">플레이어를 불러오는 중…<br>오래 걸리면 <a href="' + esc(v.url) + '" target="_blank" rel="noopener">YouTube에서 열기 ›</a></div></div>' +
           '</div>' +
+          '<div class="vtSubBox" id="vtSubBox" data-sub="' + vt.subMode + '" aria-live="polite">' +
+            '<div class="vtSubTop">' +
+              '<span class="vtBadge" id="vtBadge">STEP 1 / 4 · 무자막</span>' +
+              '<span class="vtSubTag">실시간 대본 · 외부 트랜스크립트 동기화</span>' +
+              '<span class="vtSubTime" id="vtSubTime"></span>' +
+            '</div>' +
+            '<div class="vtSubEn" id="vtSubEn"></div>' +
+            '<div class="vtSubKo" id="vtSubKo"></div>' +
+            '<div class="vtSubEmpty" id="vtSubEmpty">🔇 무자막 모드 — 귀로 먼저 들어보세요</div>' +
+          '</div>' +
           '<div class="vtCtl">' +
             '<div class="vtCtlRow">' +
               '<div class="vtSeg" role="group" aria-label="자막 모드">' +
@@ -2884,14 +2910,10 @@
               '</div>' +
               '<button type="button" class="vtLoopBtn" id="vtLoopBtn">🔁 문장 반복 <b>OFF</b></button>' +
             '</div>' +
-            '<div class="vtCapNote off" id="vtCapNote" aria-live="polite"></div>' +
-            '<div class="vtCueRow" id="vtCueRow"><span class="vtBadge" id="vtBadge">STEP 1 / 4 · 무자막</span>' +
-              '<span class="vtCueTag">연습 표현 큐 · 원문 자막 아님</span>' +
-              '<span class="vtNowCue" id="vtCue">▶ 아래 연습 카드를 누르면 그 구간으로 이동해 반복·따라 말하기를 할 수 있어요</span>' +
-              '<span class="vtSrcTag">' + esc(v.channel) + ' · YouTube 공식</span></div>' +
+            '<div class="vtSubHint" id="vtSubHint">자막 모드를 바꿔도 영상은 다시 불러오지 않아요 — 광고 없이 즉시 바뀝니다.</div>' +
           '</div>' +
           '<div class="vtLines">' +
-            '<div class="vtLinesHd"><span class="t">🎯 <span id="vtLinesLabel">핵심 따라 말하기 표현 · 연습 카드</span></span><span class="badge">연습 카드 · 원문 자막 아님</span><span class="sp"></span><span class="n" id="vtLineCount"></span></div>' +
+            '<div class="vtLinesHd"><span class="t">🎬 실시간 대본</span><span class="badge">줄을 누르면 그 대사로 즉시 이동</span><span class="sp"></span><span class="n" id="vtLineCount"></span></div>' +
             '<div class="vtNote" id="vtNote"></div>' +
             '<div class="vtLineList" id="vtLineList"></div>' +
           '</div>' +
@@ -2918,11 +2940,11 @@
   }
   function vtSavedHtml() {
     var a = TVS.theaterSaved();
-    if (!a.length) return '<div class="vtEmpty">아직 저장한 표현이 없어요.<br>문장 옆 <b>☆</b> 를 누르면 여기 무기 창고에 쌓입니다.</div>';
+    if (!a.length) return '<div class="vtEmpty">아직 저장한 표현이 없어요.<br>대본의 🎤 핵심 표현 옆 <b>☆</b> 를 누르면 여기 무기 창고에 쌓입니다.</div>';
     return a.map(function (s, i) {
       return '<div class="vtSavedItem" data-saved="' + i + '">' +
         '<div class="tx"><div class="en">' + esc(s.en) + '</div><div class="ko">' + esc(s.ko) + '</div>' +
-        '<div class="from">' + esc(s.videoTitle || '') + ' · ≈' + vtFmt(s.t) + '</div></div>' +
+        '<div class="from">' + esc(s.videoTitle || '') + ' · ' + vtFmt(s.t) + '</div></div>' +
         '<div class="acts"><button type="button" data-sv-say="' + i + '" title="듣기">🔊</button>' +
         '<button type="button" data-sv-go="' + i + '" title="그 문장 따라 말하기">🎤</button>' +
         '<button type="button" data-sv-del="' + i + '" title="무기 창고에서 빼기">✕</button></div></div>';
@@ -2973,30 +2995,33 @@
   function vtRenderLines() {
     if (!vt) return;
     var v = vt.video, box = $('vtLineList'); if (!box) return;
-    if ($('vtLinesLabel')) $('vtLinesLabel').textContent = (v.transcript && v.transcript.label) || '핵심 따라 말하기 표현 · 학습 스크립트';
+    var tr = v.transcript || {};
     if ($('vtNote')) {
-      var noteTxt = (v.transcript && v.transcript.note) || '';
+      var noteTxt = tr.note || '';
       $('vtNote').innerHTML = esc(noteTxt) +
-        ' <span class="vtNoteLim">※ ' + (noteTxt.indexOf('YouTube') >= 0 ? '' : '화면 속 실시간 자막은 YouTube 자체 CC가 맡습니다. ') + '아래 문장은 구간 반복·따라 말하기용 연습 카드이며 원문 자막을 그대로 옮긴 것이 아닙니다.</span>';
+        ' <span class="vtNoteLim">🎤 표시된 줄은 따라 말하기 채점·무기 창고 저장을 쓸 수 있어요.</span>';
     }
     var savedMap = {};
     TVS.theaterSaved().forEach(function (s) { savedMap[s.id] = 1; });
-    box.innerHTML = (v.lines || []).map(function (ln, i) {
-      var sid = vtLineId(v, i), on = !!savedMap[sid];
-      return '<div class="vtLine' + (i === vt.activeLine ? ' on' : '') + '" data-line="' + i + '">' +
-        '<button type="button" class="vtLineTime" data-line-play="' + i + '" title="이 문장 위치로 이동">≈' + vtFmt(ln.t) + '</button>' +
-        '<div class="vtLineTx"><div class="en">' + esc(ln.en) + (ln.src === 'desc' ? ' <span class="vtDescTag">공식 설명 인용</span>' : '') + '</div>' +
+    box.innerHTML = vtCues(v).map(function (ln, i) {
+      var sid = vtCueId(v, i), on = !!savedMap[sid];
+      var pr = vtPracAt(v, ln.t);
+      return '<div class="vtLine' + (i === vt.activeCue ? ' on' : '') + (pr ? ' prac' : '') + '" data-line="' + i + '">' +
+        '<button type="button" class="vtLineTime" data-line-play="' + i + '" title="이 대사 위치로 이동">' + vtFmt(ln.t) + '</button>' +
+        '<div class="vtLineTx" data-line-play="' + i + '">' +
+          (pr ? '<div class="vtPracTag">🎤 ' + esc(pr.key || '핵심 표현') + '</div>' : '') +
+          '<div class="en">' + esc(ln.en) + '</div>' +
           '<div class="ko">' + esc(ln.ko) + '</div>' +
-          (ln.tip ? '<div class="tip">💡 ' + esc(ln.tip) + '</div>' : '') + '</div>' +
+          (pr && pr.tip ? '<div class="tip">💡 ' + esc(pr.tip) + '</div>' : '') +
+        '</div>' +
         '<div class="vtLineActs">' +
-          '<button type="button" class="vtAct vtLinePlay" data-line-play="' + i + '" title="이 구간 재생">▶</button>' +
           '<button type="button" class="vtAct vtLineStar' + (on ? ' on' : '') + '" data-line-star="' + i + '" title="무기 창고에 저장">' + (on ? '★' : '☆') + '</button>' +
-          '<button type="button" class="vtAct vtLineShadow" data-line-shadow="' + i + '" title="따라 말하기">🎤</button>' +
+          '<button type="button" class="vtAct vtLineShadow' + (pr ? ' prac' : '') + '" data-line-shadow="' + i + '" title="따라 말하기">🎤</button>' +
         '</div></div>';
     }).join('');
     if ($('vtLineCount')) {
-      var nSaved = (v.lines || []).filter(function (ln, i) { return savedMap[vtLineId(v, i)]; }).length;
-      $('vtLineCount').textContent = (v.lines || []).length + '문장 · 저장 ' + nSaved + '개';
+      var nSaved = vtCues(v).filter(function (ln, i) { return savedMap[vtCueId(v, i)]; }).length;
+      $('vtLineCount').textContent = vtCues(v).length + '줄 · 저장 ' + nSaved + '개';
     }
     vtBindLines();
   }
@@ -3029,215 +3054,45 @@
         var s = TVS.theaterSaved()[+b.getAttribute('data-sv-go')]; if (!s) return;
         var v = vtVideoById(s.videoId); if (!v) return;
         var idx = -1;
-        (v.lines || []).forEach(function (ln, i) { if (ln.en === s.en) idx = i; });
+        vtCues(v).forEach(function (ln, i) { if (ln.en === s.en) idx = i; });
         if (v.id !== vt.video.id) vtSelectVideo(v.id);
         if (idx >= 0) openShadow(idx);
       };
     });
   }
-  /* ---- 자막 큐 바(플레이어 밖) + YouTube CC 안내 ----
-     영상 위에는 어떤 오버레이도 덮지 않는다. 실제 대사 흐름은 YouTube 자체 CC가 맡고,
-     우리 10문장은 구간 반복·따라 말하기용 '연습 표현 큐'로만 쓴다. */
-  function vtUpdateCue() {
+
+  /* ---- 실시간 자막 박스(플레이어 바로 아래, iframe 밖) ----
+     자막 모드(none/en/both/ko)는 이 박스의 data-sub 과 표시만 바꾼다.
+     플레이어·iframe 은 절대 건드리지 않는다. */
+  function vtRenderSub() {
     if (!vt) return;
-    var mode = vt.subMode || 'none';
-    var ln = vt.video.lines[vt.activeLine];
-    var cue = $('vtCue');
-    if (cue) {
-      if (ln) {
-        var txt = '≈' + vtFmt(ln.t) + ' · “' + ln.en + '”';
-        if (mode === 'both' || mode === 'ko') txt += ' — ' + ln.ko;
-        cue.textContent = txt;
-        cue.classList.add('on');
-      } else {
-        cue.textContent = '▶ 아래 연습 카드를 누르면 그 구간으로 이동해 반복·따라 말하기를 할 수 있어요';
-        cue.classList.remove('on');
-      }
+    var box = $('vtSubBox'); if (!box) return;
+    var v = vt.video, mode = vt.subMode;
+    var c = (vt.activeCue >= 0) ? vtCues(v)[vt.activeCue] : null;
+    box.setAttribute('data-sub', mode);
+    var em = $('vtSubEmpty'), en = $('vtSubEn'), ko = $('vtSubKo'), tm = $('vtSubTime');
+    var showEn = (mode === 'en' || mode === 'both'), showKo = (mode === 'both' || mode === 'ko');
+    if (mode === 'none') {
+      if (en) en.style.display = 'none';
+      if (ko) ko.style.display = 'none';
+      if (em) { em.style.display = 'block'; em.textContent = '🔇 무자막 모드 — 귀로 먼저 들어보세요'; }
+      if (tm) tm.textContent = '';
+    } else {
+      if (em) em.style.display = 'none';
+      if (en) { en.style.display = showEn ? 'block' : 'none'; en.textContent = c ? c.en : '♪ …'; }
+      if (ko) { ko.style.display = showKo ? 'block' : 'none'; ko.textContent = c ? c.ko : '♪ …'; }
+      if (tm) tm.textContent = c ? vtFmt(c.t) : '';
     }
     var bd = $('vtBadge');
-    if (bd) bd.textContent = 'STEP ' + (vt.step + 1) + ' / ' + vtSteps().length + ' · ' + vtSubLabel(vt.subMode);
-    var row = $('vtCueRow');
-    if (row) {
-      row.classList.toggle('ko', mode === 'both' || mode === 'ko');
-      row.setAttribute('data-sub', mode);
-    }
-    vtRenderCapNote();
-  }
-
-  /* ---------------- YouTube 자막(CC) 연동 ----------------
-     · 무자막(none): YouTube CC 끔
-     · 영어(en):   YouTube 영어 CC ON — 실제 대사가 흐름대로 계속 바뀜
-     · 영+한(both): YouTube 영어 CC ON + 아래 연습 큐 바에 한국어 뜻
-     · 한국어(ko):  YouTube 한국어 CC(있으면) 또는 자동번역(translationLanguage:'ko')
-     전환 규칙: YouTube CC 프로필이 바뀔 때마다(none↔en, none↔ko, en↔ko) 횟수 제한 없이
-     현재 위치·재생 상태를 챙겨 새 호스트 div + 새 YT.Player(iframe)로 즉시 다시 붙인다.
-     en↔both 는 같은 영어 CC 프로필이라 iframe 을 그대로 두고 큐 바만 즉시 바꾼다. */
-  var vtCapTok = 0;
-  function vtCapWanted(mode) { return mode === 'en' || mode === 'both' || mode === 'ko'; }
-  function vtCapProfile(m) { return m === 'ko' ? 'ko' : ((m === 'en' || m === 'both') ? 'en' : 'none'); }
-  function vtPlayerVars(mode, startSec) {
-    var prof = vtCapProfile(mode || 'none');
-    var pv = { enablejsapi: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 1, cc_load_policy: 0 };
-    if (prof === 'en') {
-      pv.cc_load_policy = 1; pv.cc_lang_pref = 'en'; pv.hl = 'en';
-    } else if (prof === 'ko') {
-      pv.cc_load_policy = 1; pv.cc_lang_pref = 'ko'; pv.hl = 'ko';
-    } else {
-      pv.hl = 'ko';
-    }
-    if (startSec && startSec > 0.5) pv.start = Math.floor(startSec);
-    try { if (/^https?:$/.test(location.protocol)) pv.origin = location.origin; } catch (e) { }
-    return pv;
-  }
-  function vtCapMsgFor(mode) {
-    if (mode === 'en') return '🔤 실시간 자막: YouTube 영어 CC — 실제 대사가 흐름대로 계속 바뀝니다.';
-    if (mode === 'both') return '🔤 실시간 자막: YouTube 영어 CC + 아래 연습 큐 바에 한국어 뜻을 함께 표시합니다.';
-    if (mode === 'ko') return '🇰🇷 실시간 자막: YouTube 한국어 자동번역 CC(한국어 자막이 있으면 그대로 표시) — 기계 번역이라 어색할 수 있어요. 안 보이면 플레이어 ⚙ → 자막 → 자동번역 → 한국어를 눌러 주세요.';
-    return '🔇 YouTube 자막 꺼짐 — 자막 없이 봅니다. 위 버튼으로 영어/한국어 자막을 켤 수 있어요.';
-  }
-  function vtRenderCapNote() {
-    if (!vt) return;
-    var el = $('vtCapNote'); if (!el) return;
-    var m = vt.subMode;
-    if (m === 'none') { el.className = 'vtCapNote off'; el.innerHTML = vtCapMsgFor('none'); return; }
-    if (vt.capState === 'warn') { el.className = 'vtCapNote warn'; el.innerHTML = vt.capMsg || vtCapMsgFor(m); return; }
-    el.className = 'vtCapNote on';
-    el.innerHTML = vt.capMsg || vtCapMsgFor(m);
-  }
-  function vtSetCap(state, msg) {
-    if (!vt) return;
-    vt.capState = state; vt.capMsg = msg || '';
-    vtRenderCapNote();
-  }
-  function vtTrackLang(t) {
-    return String((t && (t.languageCode || t.language || t.lang)) || '').toLowerCase();
-  }
-  function vtPickTrack(tracks, lang) {
-    var best = null, asr = null;
-    (tracks || []).forEach(function (t) {
-      var lc = vtTrackLang(t);
-      if (lc !== lang && lc.indexOf(lang + '-') !== 0 && lc.indexOf(lang + '_') !== 0) return;
-      var isAsr = (t.kind === 'asr') || (t.vssId && String(t.vssId).indexOf('a.' + lang) === 0);
-      if (isAsr) { if (!asr) asr = t; } else if (!best) best = t;
-    });
-    return best || asr;
-  }
-  function vtCapTrackObj(t, translateTo) {
-    var o = { languageCode: (t && (t.languageCode || t.language)) || 'en' };
-    if (t && t.kind) o.kind = t.kind;
-    if (translateTo) o.translationLanguage = { languageCode: translateTo };
-    return o;
-  }
-  function vtTrackList() {
-    try {
-      if (!vt || !vt.player || !vt.player.getOption) return null;
-      var tl = vt.player.getOption('captions', 'tracklist');
-      return (tl && tl.length) ? tl : null;
-    } catch (e) { return null; }
-  }
-  function vtCapFlush() { if (vt && vt.capAttempt) { try { vt.capAttempt(); } catch (e) { } } }
-  function vtApplyCaptions(mode) {
-    if (!vt) return;
-    var self = vt, mySeq = vt.mountSeq;
-    var tok = ++vtCapTok;
-    vt.capAttempt = null;
-    if (!vt.ready || !vt.player) return;
-    var p = vt.player;
-    if (vtCapProfile(mode) === 'none') {
-      // 무자막: 어떤 모듈도 로드/언로드하지 않는다. 새 iframe 은 cc_load_policy:0 으로 이미 떴다.
-      // 혹시 남아 있는 자막 트랙이 있으면 끈다.
-      try { if (p.setOption && vtTrackList()) p.setOption('captions', 'track', {}); } catch (e) { }
-      vtSetCap('off', vtCapMsgFor('none'));
-      return;
-    }
-    vtSetCap('pending', '⏳ YouTube 자막을 켜는 중…');
-    try { if (p.loadModule) p.loadModule('captions'); } catch (e) { }
-    var tries = 0;
-    function live() { return vt === self && mySeq === self.mountSeq && tok === vtCapTok && vtCapProfile(mode) === vtCapProfile(self.subMode) && self.ready && self.player === p; }
-    function attempt() {
-      if (!live()) return;
-      var tl = vtTrackList();
-      if (tl) { vtApplyCaptionTrack(self.subMode, tl, mySeq); return; }
-      if (++tries < 20) { setTimeout(attempt, 260); return; }
-      vt.capAttempt = null;
-      vtCapFallback(mode, mySeq);
-    }
-    vt.capAttempt = attempt;
-    attempt();
-  }
-  function vtApplyCaptionTrack(mode, tracks, seq) {
-    if (!vt || vtCapProfile(mode) !== vtCapProfile(vt.subMode)) return;
-    if (seq != null && seq !== vt.mountSeq) return;
-    mode = vt.subMode;
-    vt.capAttempt = null;
-    var p = vt.player, opt = null, msg = '';
-    if (mode === 'ko') {
-      var kt = vtPickTrack(tracks, 'ko');
-      if (kt) { opt = vtCapTrackObj(kt); msg = '🇰🇷 실시간 자막: YouTube 한국어 CC — 실제 대사가 흐름대로 바뀝니다.'; }
-      else {
-        var src = vtPickTrack(tracks, 'en') || tracks[0];
-        if (!src) { vtCapFallback(mode); return; }
-        opt = vtCapTrackObj(src, 'ko');
-        msg = vtCapMsgFor('ko');
-      }
-    } else {
-      var et = vtPickTrack(tracks, 'en');
-      if (!et) {
-        var langs = tracks.map(function (t) { return vtTrackLang(t); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join(', ');
-        vtSetCap('warn', '⚠️ 이 영상에는 YouTube 영어 자막 트랙이 없어요' + (langs ? ' (있는 자막: ' + esc(langs) + ')' : '') + ' — 무자막으로 보거나 플레이어의 ⚙ → 자막에서 직접 골라 주세요.');
-        return;
-      }
-      opt = vtCapTrackObj(et);
-      msg = vtCapMsgFor(mode);
-    }
-    try { p.setOption('captions', 'track', opt); } catch (e) { }
-    vtSetCap('on', msg);
-  }
-  function vtCapFallback(mode) {
-    if (!vt || vtCapProfile(mode) !== vtCapProfile(vt.subMode)) return;
-    mode = vt.subMode;
-    // 이미 cc_load_policy:1 · cc_lang_pref 로 새 iframe 을 장착했으므로 다시 재마운트하지 않는다.
-    if (mode === 'ko') vtSetCap('warn', '⚠️ YouTube 자막 트랙을 확인하지 못했어요 — 자막이 안 보이면 플레이어의 ⚙ → 자막 → 자동번역 → 한국어를 직접 골라 주세요.');
-    else vtSetCap('warn', '⚠️ YouTube 자막 트랙을 확인하지 못했어요 — 자막이 안 보이면 플레이어의 CC 버튼을 한 번 눌러 주세요.');
-  }
-  /* 자막 프로필(none / en / ko)이 바뀔 때마다: 재생 위치·재생 여부를 챙기고
-     새 호스트 div + 새 YT.Player 로 즉시 다시 붙인다. 횟수 제한 없음. */
-  function vtRemountPlayer(mode) {
-    if (!vt) return;
-    var old = vt.player;
-    var t = 0, playing = false;
-    try {
-      if (old) {
-        if (old.getCurrentTime) t = old.getCurrentTime() || 0;
-        var st = (old.getPlayerState) ? old.getPlayerState() : -1;
-        playing = (st === 1 || st === 3);
-      }
-    } catch (e) { }
-    if (!(t > 0) && vt.ct > 0) t = vt.ct;
-    vt.capRemounts = (vt.capRemounts || 0) + 1;
-    vtCapTok++; vt.capAttempt = null;
-    vt.ready = false;
-    vt.player = null;
-    var box = $('vtPlayer');
-    try { if (old && old.destroy) old.destroy(); } catch (e) { }
-    vt.pendingSeek = { t: t, play: playing };
-    if (box) {
-      // 이전 호스트(iframe 포함)가 남아 있으면 모두 치우고 새 호스트 div 를 붙인다
-      var olds = box.querySelectorAll('#vtPlayerHost, iframe');
-      for (var i = 0; i < olds.length; i++) { try { olds[i].parentNode.removeChild(olds[i]); } catch (e) { } }
-      var nh = document.createElement('div');
-      nh.id = 'vtPlayerHost'; nh.className = 'vtHost';
-      box.appendChild(nh);
-    }
-    vtSetCap('pending', '⏳ ' + vtSubLabel(mode) + '으로 전환 중…');
-    vtMountPlayer();
+    if (bd) bd.textContent = 'STEP ' + (vt.step + 1) + ' / ' + vtSteps().length + ' · ' + vtSubLabel(mode);
   }
   function vtHighlightLine() {
     if (!vt) return;
     shBody.querySelectorAll('.vtLine').forEach(function (el) {
-      el.classList.toggle('on', +el.getAttribute('data-line') === vt.activeLine);
+      el.classList.toggle('on', +el.getAttribute('data-line') === vt.activeCue);
     });
     if (vt.shadowIdx != null) return;
+    if (vt.pstate !== 1) return;   /* 재생 중일 때만 부드럽게 따라 내려간다 */
     var cur = shBody.querySelector('.vtLine.on');
     if (cur && cur.scrollIntoView) {
       try {
@@ -3261,28 +3116,9 @@
   function vtSetSub(mode) {
     if (!vt) return;
     if (['none', 'en', 'both', 'ko'].indexOf(mode) < 0) mode = 'none';
-    var prev = vt.subMode;
-    var changed = prev !== mode;
     vt.subMode = mode; vt.st.subMode = mode; TVS.save();
     shBody.querySelectorAll('.vtSubBtn').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-sub') === mode); });
-    if (!changed) { vtUpdateCue(); return; }
-    var profChanged = vtCapProfile(prev) !== vtCapProfile(mode);
-    if (!profChanged) {
-      // 영어(en) ↔ 영+한(both): 같은 YouTube 영어 CC 프로필 — iframe 은 그대로 두고 큐 바만 즉시 바꾼다.
-      if (vt.capState === 'on') vt.capMsg = vtCapMsgFor(mode);
-      vtUpdateCue();
-      return;
-    }
-    vtCapTok++; vt.capAttempt = null;
-    vt.capState = 'pending';
-    vt.capMsg = '⏳ ' + vtSubLabel(mode) + '으로 전환 중…';
-    vtUpdateCue();
-    if (vt.player || vt.mountCount > 0) {
-      vtRemountPlayer(mode);
-    } else {
-      // 아직 첫 플레이어가 붙기 전 — 다음 마운트가 현재 subMode 를 그대로 쓴다.
-      vt.playerMode = mode;
-    }
+    vtRenderSub();     /* 즉시 · 재로드 0 · 광고 0 */
   }
   function vtSetRate(r) {
     if (!vt) return;
@@ -3294,9 +3130,9 @@
   function vtToggleLoop() {
     if (!vt) return;
     vt.loop = !vt.loop; vt.st.loop = vt.loop; TVS.save();
-    if (vt.loop && vt.activeLine >= 0) {
-      var ln = vt.video.lines[vt.activeLine];
-      vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(vt.video, vt.activeLine);
+    if (vt.loop && vt.activeCue >= 0) {
+      var ln = vtCues(vt.video)[vt.activeCue];
+      vt.loopStart = ln.t; vt.loopEnd = vtCueEnd(vt.video, vt.activeCue);
     }
     vtApplyLoop();
     toast(vt.loop ? '🔁 문장 반복 ON — 지금 문장 구간을 계속 반복합니다' : '문장 반복 OFF', '🔁');
@@ -3313,14 +3149,15 @@
   }
   function vtPlayLine(i) {
     if (!vt) return;
-    var v = vt.video, ln = v.lines[i]; if (!ln) return;
-    vt.activeLine = i;
-    vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(v, i);
+    var v = vt.video, ln = vtCues(v)[i]; if (!ln) return;
+    vt.activeCue = i;
+    vt.loopStart = ln.t; vt.loopEnd = vtCueEnd(v, i);
     vtSeek(ln.t, true);
-    vtUpdateCue(); vtHighlightLine();
+    vtRenderSub(); vtHighlightLine();
   }
   function vtOnPlayerState(s) {
-    if (!vt || !vt.player) return;
+    if (!vt) return;
+    vt.pstate = s;
     if (s === 0 && vt.loop && vt.loopEnd != null) {
       try { vt.player.seekTo(vt.loopStart, true); vt.player.playVideo(); } catch (e) { }
     }
@@ -3331,7 +3168,7 @@
     if (fb) {
       fb.classList.add('err');
       fb.style.display = 'flex';
-      fb.innerHTML = '<div class="fbBox">⚠️ 이 영상은 지금 임베드 재생이 막혀 있어요 (' + esc(String(code)) + ').<br><a href="' + esc(vt.video.url) + '" target="_blank" rel="noopener">YouTube에서 열기 ›</a><br><span class="sm">학습 스크립트·타이머·따라 말하기는 그대로 쓸 수 있어요.</span></div>';
+      fb.innerHTML = '<div class="fbBox">⚠️ 이 영상은 지금 임베드 재생이 막혀 있어요 (' + esc(String(code)) + ').<br><a href="' + esc(vt.video.url) + '" target="_blank" rel="noopener">YouTube에서 열기 ›</a><br><span class="sm">대본·타이머·따라 말하기는 그대로 쓸 수 있어요.</span></div>';
     }
   }
   function vtLoadYT(cb) {
@@ -3352,28 +3189,36 @@
     tag.onerror = function () { vtYTLoading = false; if (vt) vtOnError('api'); };
     document.head.appendChild(tag);
   }
+  /* 플레이어 변수는 늘 같다: YouTube CC 끔(cc_load_policy:0) — 자막은 앱이 직접 그린다 */
+  function vtPlayerVars(startSec) {
+    var pv = { enablejsapi: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 1, cc_load_policy: 0, hl: 'ko' };
+    if (startSec && startSec > 0.5) pv.start = Math.floor(startSec);
+    try { if (/^https?:$/.test(location.protocol)) pv.origin = location.origin; } catch (e) { }
+    return pv;
+  }
+  /* 영상당 딱 1번 마운트. 자막 모드가 바뀌어도 다시 부르지 않는다. */
   function vtMountPlayer() {
     if (!vt || sheetView !== 'theater') return;
     var host = $('vtPlayerHost'); if (!host) return;
     if (!(window.YT && window.YT.Player)) return;
     var self = vt;
     var seq = ++vt.mountSeq;
-    var mode = vt.subMode;
     var startAt = 0;
     if (vt.pendingSeek) startAt = vt.pendingSeek.t || 0;
     vt.mountCount = (vt.mountCount || 0) + 1;
-    vt.playerMode = mode;
+    vt.mountedId = vt.video.youtubeId;
     vt.ready = false;
     try {
       vt.player = new YT.Player(host, {
         width: '100%', height: '100%',
         videoId: vt.video.youtubeId,
-        playerVars: vtPlayerVars(mode, startAt),
+        playerVars: vtPlayerVars(startAt),
         events: {
           onReady: function (e) {
             if (vt !== self || seq !== self.mountSeq) return;
             if (e && e.target) self.player = e.target;
             self.ready = true;
+            try { self.duration = (e.target.getDuration && e.target.getDuration()) || 0; } catch (err) { }
             var fb = $('vtFallback'); if (fb && !fb.classList.contains('err')) fb.style.display = 'none';
             try { if (self.rate !== 1 && e.target.setPlaybackRate) e.target.setPlaybackRate(self.rate); } catch (err) { }
             if (self.pendingSeek) {
@@ -3383,10 +3228,8 @@
                 if (p.play && e.target.playVideo) e.target.playVideo();
               } catch (err) { }
             }
-            vtApplyCaptions(self.subMode);
-            vtUpdateCue();
+            vtRenderSub();
           },
-          onApiChange: function () { if (vt !== self || seq !== self.mountSeq) return; vtCapFlush(); },
           onStateChange: function (e) { if (vt !== self || seq !== self.mountSeq) return; vtOnPlayerState(e.data); },
           onError: function (e) { if (vt !== self || seq !== self.mountSeq) return; vtOnError(e.data); }
         }
@@ -3402,9 +3245,8 @@
     vtStopTicker();
     try { if (vt.player && vt.player.destroy) vt.player.destroy(); } catch (e) { }
     try { var d = $('vtDrawer'); if (d) d.parentNode.removeChild(d); } catch (e) { }
-    vtCapTok++; vt.capAttempt = null;
-    vt.player = null; vt.ready = false; vt.activeLine = -1; vt.ct = 0; vt.loopStart = null; vt.loopEnd = null; vt.pendingSeek = null; vt.shadowIdx = null;
-    vt.playerMode = null; vt.capState = ''; vt.capMsg = ''; vt.capRemounts = 0; vt.mountCount = 0;
+    vt.player = null; vt.ready = false; vt.activeCue = -1; vt.ct = 0; vt.pstate = -1; vt.duration = 0;
+    vt.loopStart = null; vt.loopEnd = null; vt.pendingSeek = null; vt.shadowIdx = null; vt.mountedId = null;
     vt.video = v;
     shBody.innerHTML = vtHtml();
     vtAfterShow();
@@ -3474,7 +3316,7 @@
   }
   function vtTick() {
     if (!vt) return;
-    if (sheetView !== 'theater' || !$('vtPlayerHost') && !$('vtCue')) { vtTeardown(); return; }
+    if (sheetView !== 'theater' || (!$('vtPlayerHost') && !$('vtSubBox'))) { vtTeardown(); return; }
     var now = vtNowMs();
     if (vt.running) {
       var dt = Math.max(0, Math.min(2, (now - vt.lastTs) / 1000));
@@ -3492,20 +3334,22 @@
     if (vt.ready && vt.player && vt.player.getCurrentTime) {
       var stt = -1, ct = 0;
       try { stt = vt.player.getPlayerState(); ct = vt.player.getCurrentTime() || 0; } catch (e) { }
+      vt.pstate = stt;
       vt.ct = ct;
       if (vt.loop && vt.loopEnd != null && stt === 1 && ct >= vt.loopEnd - 0.08) {
         try { vt.player.seekTo(vt.loopStart, true); } catch (e) { }
       }
-      var ni = vtLineAt(vt.video, ct);
-      if (ni !== vt.activeLine) { vt.activeLine = ni; vtUpdateCue(); vtHighlightLine(); }
+      var ni = vtCueAt(vt.video, ct);
+      if (ni !== vt.activeCue) { vt.activeCue = ni; vtRenderSub(); vtHighlightLine(); }
     }
   }
 
   /* ---------------- 무기 창고 저장 ---------------- */
   function vtToggleSave(i) {
     if (!vt) return false;
-    var v = vt.video, ln = v.lines[i]; if (!ln) return false;
-    var on = TVS.theaterBookmark({ id: vtLineId(v, i), videoId: v.id, videoTitle: v.title, en: ln.en, ko: ln.ko, t: ln.t, tip: ln.tip || '' });
+    var v = vt.video, ln = vtCues(v)[i]; if (!ln) return false;
+    var pr = vtPracAt(v, ln.t) || {};
+    var on = TVS.theaterBookmark({ id: vtCueId(v, i), videoId: v.id, videoTitle: v.title, en: ln.en, ko: ln.ko, t: ln.t, tip: pr.tip || '' });
     toast(on ? '⭐ 무기 창고에 저장했습니다 — 말문이 막힐 때 바로 꺼내 쓰세요' : '무기 창고에서 뺐습니다', on ? '⭐' : '📤');
     if (on) sfx('ok');
     vtRenderLines(); vtRenderSaved();
@@ -3514,21 +3358,22 @@
 
   /* ---------------- 따라 말하기 드로어 ---------------- */
   function vtDrawerHtml(v, i) {
-    var ln = v.lines[i], total = v.lines.length;
-    var saved = TVS.theaterIsSaved(vtLineId(v, i));
+    var ln = vtCues(v)[i], total = vtCues(v).length;
+    var pr = vtPracAt(v, ln.t) || {};
+    var saved = TVS.theaterIsSaved(vtCueId(v, i));
     return '<div class="vtDrHead">' +
         '<div class="tt"><div class="k">SHADOWING · ' + esc(v.title) + '</div>' +
         '<div class="t">🎤 따라 말하기 <span class="n">' + (i + 1) + ' / ' + total + '</span></div></div>' +
         '<button type="button" class="sh-close" id="vtShadowClose" aria-label="닫기">✕</button></div>' +
       '<div class="vtDrBody">' +
         '<div class="vtDrCard">' +
-          '<div class="vtDrTime">≈ ' + vtFmt(ln.t) + ' · 핵심 표현 <b>' + esc(ln.key || '') + '</b>' + (ln.src === 'desc' ? ' <span class="vtDescTag">공식 설명 인용</span>' : '') + '</div>' +
+          '<div class="vtDrTime">' + vtFmt(ln.t) + (pr.key ? ' · 핵심 표현 <b>' + esc(pr.key) + '</b>' : '') + '</div>' +
           '<div class="vtDrEn">' + esc(ln.en) + '</div>' +
           '<div class="vtDrKo">' + esc(ln.ko) + '</div>' +
-          (ln.tip ? '<div class="vtDrTip">💡 ' + esc(ln.tip) + '</div>' : '') +
+          (pr.tip ? '<div class="vtDrTip">💡 ' + esc(pr.tip) + '</div>' : '') +
         '</div>' +
         '<div class="vtDrPlayRow">' +
-          '<button type="button" class="btn amber sm" id="vtDrPlay">▶ 이 문장 듣기</button>' +
+          '<button type="button" class="btn amber sm" id="vtDrPlay">▶ 이 대사 듣기</button>' +
           '<button type="button" class="btn ghost sm' + (vt.loop ? ' on' : '') + '" id="vtDrLoop">🔁 구간 반복</button>' +
           '<button type="button" class="btn ghost sm" id="vtDrTts">🔊 천천히 듣기</button>' +
         '</div>' +
@@ -3544,47 +3389,48 @@
         '<div id="vtShadowRes" class="vtDrRes"></div>' +
       '</div>' +
       '<div class="vtDrFoot">' +
-        '<button type="button" class="btn ghost sm" id="vtDrPrev"' + (i <= 0 ? ' disabled' : '') + '>‹ 이전 문장</button>' +
-        '<button type="button" class="btn ghost sm" id="vtDrNext"' + (i >= total - 1 ? ' disabled' : '') + '>다음 문장 ›</button>' +
+        '<button type="button" class="btn ghost sm" id="vtDrPrev"' + (i <= 0 ? ' disabled' : '') + '>‹ 이전 대사</button>' +
+        '<button type="button" class="btn ghost sm" id="vtDrNext"' + (i >= total - 1 ? ' disabled' : '') + '>다음 대사 ›</button>' +
       '</div>';
   }
   function openShadow(i) {
     if (!vt) return;
     if (vt.shadowIdx === i && $('vtDrawer')) return;
-    var v = vt.video, ln = (v.lines || [])[i]; if (!ln) return;
+    var v = vt.video, ln = vtCues(v)[i]; if (!ln) return;
     vt.shadowIdx = i;
-    vt.activeLine = i;
-    vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(v, i);
+    vt.activeCue = i;
+    vt.loopStart = ln.t; vt.loopEnd = vtCueEnd(v, i);
     vtSeek(ln.t, true);
-    vtUpdateCue(); vtHighlightLine();
-    var old = $('vtDrawer'); if (old) old.parentNode.removeChild(old);
+    vtRenderSub(); vtHighlightLine();
+    var old = $('vtDrawer'); if (old && old.parentNode) old.parentNode.removeChild(old);
     var d = document.createElement('div');
     d.id = 'vtDrawer'; d.className = 'vtDrawer';
     d.innerHTML = vtDrawerHtml(v, i);
     sheet.appendChild(d);
     bindMics(d);
     var closeBtn = $('vtShadowClose'); if (closeBtn) closeBtn.onclick = closeShadow;
-    var pb = $('vtDrPlay'); if (pb) pb.onclick = function () { vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(v, i); vtSeek(ln.t, true); };
+    var pb = $('vtDrPlay'); if (pb) pb.onclick = function () { vt.loopStart = ln.t; vt.loopEnd = vtCueEnd(v, i); vtSeek(ln.t, true); };
     var lb = $('vtDrLoop'); if (lb) lb.onclick = function () { vtToggleLoop(); lb.classList.toggle('on', !!vt.loop); };
     var tb = $('vtDrTts'); if (tb) tb.onclick = function () { TVOICE.say(ln.en, { rate: 0.8 }); toast('🔊 천천히 읽어 드립니다 — 입 모양을 따라 해 보세요', '🔊'); };
     var gb = $('vtShadowGrade'); if (gb) gb.onclick = function () { vtGradeShadow(i); };
-    var sb = $('vtShadowSave'); if (sb) sb.onclick = function () { vtToggleSave(i); sb.textContent = TVS.theaterIsSaved(vtLineId(v, i)) ? '⭐ 저장됨' : '☆ 무기 창고 저장'; };
+    var sb = $('vtShadowSave'); if (sb) sb.onclick = function () { vtToggleSave(i); sb.textContent = TVS.theaterIsSaved(vtCueId(v, i)) ? '⭐ 저장됨' : '☆ 무기 창고 저장'; };
     var pv = $('vtDrPrev'); if (pv) pv.onclick = function () { if (i > 0) openShadow(i - 1); };
-    var nx = $('vtDrNext'); if (nx) nx.onclick = function () { if (i < v.lines.length - 1) openShadow(i + 1); };
+    var nx = $('vtDrNext'); if (nx) nx.onclick = function () { if (i < vtCues(v).length - 1) openShadow(i + 1); };
     try { var inp = $('vtShadowInput'); if (inp) inp.focus(); } catch (e) { }
   }
   function closeShadow() {
-    var d = $('vtDrawer'); if (d) d.parentNode.removeChild(d);
+    var d = $('vtDrawer'); if (d && d.parentNode) d.parentNode.removeChild(d);
     if (vt) { vt.shadowIdx = null; vtRenderLines(); }
   }
   function vtGradeShadow(i) {
     if (!vt) return null;
-    var v = vt.video, ln = v.lines[i]; if (!ln) return null;
+    var v = vt.video, ln = vtCues(v)[i]; if (!ln) return null;
+    var pr = vtPracAt(v, ln.t) || {};
     var inp = $('vtShadowInput'), resBox = $('vtShadowRes');
     var raw = inp ? String(inp.value || '').trim() : '';
     if (!raw) { toast('따라 말한 문장을 입력하거나 🎤 마이크로 말해 주세요', '🎤'); if (inp) { try { inp.focus(); } catch (e) { } } return null; }
     var minW = Math.max(2, Math.min(10, vtWords(ln.en)));
-    var res = TVS.grade(raw, { level: v.gradeLevel || 'A2', minWords: minW, keys: ln.keys || null, mode: 'drill', intent: ln.en });
+    var res = TVS.grade(raw, { level: v.gradeLevel || 'B1', minWords: minW, keys: pr.keys || null, mode: 'drill', intent: ln.en });
     res.model = ln.en;
     var sim = 0;
     try { sim = (typeof TCOACH !== 'undefined' && TCOACH.similarity) ? TCOACH.similarity(raw, ln.en) : 0; } catch (e) { sim = 0; }
@@ -3615,9 +3461,9 @@
     var cr = $('vtCourseReset'); if (cr) cr.onclick = vtCourseReset;
     var sn = $('vtStepNext'); if (sn) sn.onclick = vtNextStep;
     vtApplyRate(); vtApplyLoop();
-    vtRenderSteps(); vtRenderTimer(); vtRenderLines(); vtRenderSaved(); vtUpdateCue();
+    vtRenderSteps(); vtRenderTimer(); vtRenderLines(); vtRenderSaved(); vtRenderSub();
     vtLoadYT(function () { vtMountPlayer(); });
-    vt.timerId = setInterval(vtTick, 250);
+    vt.timerId = setInterval(vtTick, 200);
   }
 
   /* ============================================================
@@ -3691,13 +3537,16 @@
       theaterState: function () { return vtState(); },
       theaterRuntime: function () {
         if (!vt) return null;
-        var tl = null;
-        try { tl = (vt.ready && vt.player && vt.player.getOption) ? vt.player.getOption('captions', 'tracklist') : null; } catch (e) { tl = null; }
-        var curTr = null;
-        try { curTr = (vt.ready && vt.player && vt.player.getOption) ? vt.player.getOption('captions', 'track') : null; } catch (e) { curTr = null; }
-        return { videoId: vt.video.id, step: vt.step, stepIndex: vt.step, remaining: vt.remaining, running: vt.running, subMode: vt.subMode, rate: vt.rate, loop: !!vt.loop, activeLine: vt.activeLine, ready: vt.ready, ct: vt.ct, loopStart: vt.loopStart, loopEnd: vt.loopEnd, playbackRate: (vt.ready && vt.player && vt.player.getPlaybackRate) ? vt.player.getPlaybackRate() : null,
-          playerMode: vt.playerMode, capState: vt.capState, capMsg: vt.capMsg, capRemounts: vt.capRemounts || 0, mountCount: vt.mountCount || 0, mountSeq: vt.mountSeq || 0, tracks: tl ? tl.length : 0, track: curTr || null };
+        var dur = 0;
+        try { dur = (vt.ready && vt.player && vt.player.getDuration) ? (vt.player.getDuration() || 0) : (vt.duration || 0); } catch (e) { dur = vt.duration || 0; }
+        return { videoId: vt.video.id, youtubeId: vt.video.youtubeId, step: vt.step, stepIndex: vt.step, remaining: vt.remaining, running: vt.running, subMode: vt.subMode, rate: vt.rate, loop: !!vt.loop,
+          activeCue: vt.activeCue, activeLine: vt.activeCue, cueCount: vtCues(vt.video).length, practiceCount: (vt.video.practice || []).length,
+          ready: vt.ready, ct: vt.ct, duration: dur, loopStart: vt.loopStart, loopEnd: vt.loopEnd,
+          playbackRate: (vt.ready && vt.player && vt.player.getPlaybackRate) ? vt.player.getPlaybackRate() : null,
+          mountCount: vt.mountCount || 0, mountSeq: vt.mountSeq || 0, mountedId: vt.mountedId || null, playerState: vt.pstate };
       },
+      theaterPlayer: function () { return vt ? vt.player : null; },
+      theaterSeek: vtSeek, theaterTick: vtTick,
       theaterSelect: vtSelectVideo, theaterSub: vtSetSub, theaterRate: vtSetRate, theaterLoop: vtToggleLoop,
       theaterPlayLine: vtPlayLine, theaterStep: vtGoStep, theaterToggle: vtCourseToggle, theaterReset: vtCourseReset,
       theaterNext: vtNextStep, theaterShadow: openShadow, theaterCloseShadow: closeShadow, theaterGrade: vtGradeShadow,

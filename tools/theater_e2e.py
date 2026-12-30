@@ -1,14 +1,16 @@
-"""🎬 영상 쉐도잉 시어터 — Playwright 브라우저 E2E 검증 + 스크린샷.
+"""🎬 영상 쉐도잉 시어터 v2.0 — Playwright 브라우저 E2E 검증 + 스크린샷.
 
 index.html 을 로컬 http 서버(localhost)로 띄워 실제 브라우저에서 확인한다.
-  · 데스크톱 1280×800 / 모바일 390×844
-  · 시어터 탭 진입 · 3개 영상 전환 + 실제 YouTube iframe 임베드(IFrame API onReady)
-  · 자막 모드(무자막/영어/영+한/한국어) — YouTube 자체 CC를 playerVars/ setOption 으로 연동
-    (플레이어 위 큐레이션 오버레이는 없고, 연습 큐 바는 플레이어 밖)
-  · 속도(0.75/1.0/1.25x) · 문장 반복
-  · 30분 4단계 코스 시작/일시정지/단계 전환/자동 전환 + 자막 모드 자동 변경
+  · 데스크톱 1280×800 / 모바일 390×844 (iPhone UA)
+  · 시어터 탭 진입 · 3개 영상 실제 YouTube iframe 임베드(IFrame API onReady · 영상 길이)
+  · ★ 핵심: 영상당 플레이어는 딱 1번만 마운트된다 ★
+      무자막 → 영어 → 영+한 → 한국어 → 영어 → 무자막 → 영+한 → 한국어 를 연타해도
+      mountCount·iframe 노드·iframe load 이벤트가 그대로 (재로드 0 · 광고 0)
+  · 자막은 앱이 직접: 재생 위치(player.getCurrentTime)를 옮기면 아래 자막 박스(#vtSubBox)의
+      EN/KO 가 현재 대사와 즉시 일치 · 대본 목록(.vtLine) 활성 줄 표시 · 줄을 누르면 그 대사로 점프
+  · 속도(0.75/1.0/1.25x) · 문장 반복 · 30분 4단계 코스(단계 전환도 재마운트 0)
   · 따라 말하기 드로어 → TVS.grade() 채점(마침표 무감점) → 무기 창고 저장
-  · 가로 넘침·겹침 확인, 스크린샷은 browser/vip-v2-*.png 로 저장(저장소 커밋 제외)
+  · 가로 넘침·겹침 확인, 스크린샷은 browser/vip-v3-*.png 로 저장(저장소 커밋 제외)
 
 Run: PLAYWRIGHT_BROWSERS_PATH=/workspace/.pw-browsers \
      LD_LIBRARY_PATH=/workspace/tmp/sysroot/usr/lib/x86_64-linux-gnu:/workspace/tmp/sysroot/lib/x86_64-linux-gnu \
@@ -25,11 +27,11 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHOTS = ROOT.parent / 'browser'
-PORT = 8777
+PORT = 8787
 URL = 'http://localhost:%d/index.html' % PORT
 VID_PEPPA = 'hWdLhB2okqA'
-VID_FRIENDS = '2GMtOEET7Ek'
-VID_EASY = 'G2xWg2ckKHI'
+VID_HOUSE = 'D9jZMLm72a8'
+VID_GHOST = 'f2FlKi3GNvQ'
 
 fails = []
 passes = []
@@ -37,7 +39,7 @@ passes = []
 
 def check(name, cond, detail=''):
     ok = bool(cond)
-    print(('  ok   ' if ok else '  FAIL ') + name + ('  ' + str(detail)[:150] if detail != '' else ''))
+    print(('  ok   ' if ok else '  FAIL ') + name + ('  ' + str(detail)[:170] if detail != '' else ''))
     (passes if ok else fails).append(name)
     return ok
 
@@ -78,75 +80,41 @@ def yt_frame_text(page):
     return ''
 
 
-def wait_cc(page, pref, timeout=25000):
-    """iframe 이 cc_load_policy=1 · cc_lang_pref=<pref> 로 다시 장착되고 ready 될 때까지."""
-    try:
-        page.wait_for_function(
-            """(function(pref){
-              var r = window.TVEOPEN && window.TVEOPEN.theaterRuntime && window.TVEOPEN.theaterRuntime();
-              if (!r || !r.ready) return false;
-              var f = document.querySelector('#vtPlayer iframe'); if (!f) return false;
-              var s = f.src || '';
-              return s.indexOf('cc_load_policy=1') >= 0 && s.indexOf('cc_lang_pref=' + pref) >= 0;
-            })""", arg=pref, timeout=timeout)
-        return True
-    except Exception:
-        return False
-
-
-def wait_cap_settled(page, timeout=20000):
-    try:
-        page.wait_for_function("(function(){var r=window.TVEOPEN.theaterRuntime(); return !!r && (r.capState === 'on' || r.capState === 'warn');})()", timeout=timeout)
-    except Exception:
-        pass
-
-
-def iframe_src(page):
-    return page.get_attribute('#vtPlayer iframe', 'src') or ''
-
-
 def iframe_info(page):
-    """현재 #vtPlayer iframe 의 src 쿼리(cc_load_policy·cc_lang_pref·hl·start)와 런타임 마운트 정보.
-
-    iframe DOM 노드마다 고유 표식(__vtMark)을 붙여, 재마운트 때 정말 새 요소가 생겼는지 확인한다."""
+    """현재 #vtPlayer iframe 의 src 쿼리와 런타임 마운트 정보 + iframe load 횟수."""
     return page.evaluate("""(function(){
       var r = (window.TVEOPEN && window.TVEOPEN.theaterRuntime) ? window.TVEOPEN.theaterRuntime() : null;
-      var f = document.querySelector('#vtPlayer iframe');
-      if (!f) return { noframe: true, mc: r ? r.mountCount : null };
+      var fs = document.querySelectorAll('#vtPlayer iframe');
+      var f = fs[0];
+      if (!f) return { noframe: true, n: fs.length, mc: r ? r.mountCount : null };
       var u = new URL(f.src, location.href); var q = {};
       u.searchParams.forEach(function(v, k){ q[k] = v; });
-      if (!f.__vtMark) f.__vtMark = 'f' + Math.random().toString(36).slice(2, 10);
+      if (!f.__vtMark) {
+        f.__vtMark = 'f' + Math.random().toString(36).slice(2, 10);
+        window.__iframeLoads = 0;
+        f.addEventListener('load', function(){ window.__iframeLoads = (window.__iframeLoads || 0) + 1; });
+      }
       return { src: f.src, vid: (u.pathname.split('/embed/')[1] || ''), cc: q.cc_load_policy === undefined ? null : q.cc_load_policy,
                pref: q.cc_lang_pref === undefined ? null : q.cc_lang_pref, hl: q.hl === undefined ? null : q.hl,
-               start: q.start === undefined ? null : q.start, mark: f.__vtMark,
-               ready: r ? r.ready : null, mc: r ? r.mountCount : null, cap: r ? r.capState : null,
-               sub: r ? r.subMode : null, pm: r ? r.playerMode : null, ct: r ? r.ct : null };
+               start: q.start === undefined ? null : q.start, mark: f.__vtMark, n: fs.length,
+               loads: window.__iframeLoads || 0, mc: r ? r.mountCount : null, seq: r ? r.mountSeq : null,
+               sub: r ? r.subMode : null, ready: r ? r.ready : null, ac: r ? r.activeCue : null, ct: r ? r.ct : null };
     })()""")
 
 
-def wait_mount(page, prev_count, timeout=30000):
-    """mountCount 가 prev_count 보다 커지고(새 플레이어 장착) ready 될 때까지."""
-    try:
-        page.wait_for_function(
-            "(function(n){var r=window.TVEOPEN && window.TVEOPEN.theaterRuntime && window.TVEOPEN.theaterRuntime(); return !!(r && r.mountCount > n && r.ready);})",
-            arg=prev_count, timeout=timeout)
-        return True
-    except Exception:
-        return False
-
-
-def cap_text(page):
-    try:
-        return page.inner_text('#vtCapNote')
-    except Exception:
-        return ''
-
-
-def cue_text(page):
-    try:
-        return page.inner_text('#vtCue')
-    except Exception:
-        return ''
+def sub_state(page):
+    return page.evaluate("""(function(){
+      var box = document.getElementById('vtSubBox');
+      if (!box) return { nobox: true };
+      var en = document.getElementById('vtSubEn'), ko = document.getElementById('vtSubKo'), em = document.getElementById('vtSubEmpty');
+      var vis = function(e){ return !!e && getComputedStyle(e).display !== 'none'; };
+      var r = (window.TVEOPEN && window.TVEOPEN.theaterRuntime) ? window.TVEOPEN.theaterRuntime() : null;
+      return { mode: r ? r.subMode : null, boxSub: box.getAttribute('data-sub'), badge: document.getElementById('vtBadge').textContent,
+               en: en ? en.textContent : null, ko: ko ? ko.textContent : null, em: em ? em.textContent : null,
+               enVis: vis(en), koVis: vis(ko), emVis: vis(em), time: document.getElementById('vtSubTime').textContent,
+               ac: r ? r.activeCue : null, ct: r ? r.ct : null, mc: r ? r.mountCount : null,
+               boxH: Math.round(box.getBoundingClientRect().height) };
+    })()""")
 
 
 def sheet_metrics(page):
@@ -155,10 +123,64 @@ def sheet_metrics(page):
       var doc = document.documentElement;
       var box = function (sel) { var e = document.querySelector(sel); if (!e) return null; var r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, w: r.width, h: r.height }; };
       return { docScrollW: doc.scrollWidth, winW: window.innerWidth, bodyScrollW: b.scrollWidth, bodyClientW: b.clientWidth,
-               ctl: box('.vtCtl'), lines: box('.vtLines'), main: box('.vtMain'), side: box('.vtSide'), player: box('.vtPlayer'),
+               player: box('#vtPlayer'), sub: box('#vtSubBox'), ctl: box('.vtCtl'), lines: box('.vtLines'), main: box('.vtMain'), side: box('.vtSide'),
                sheet: box('#sheet'), tabs: document.querySelectorAll('#mobileTabs .mtab').length,
                tchip: (function(){ var e = document.getElementById('topTheaterBtn'); return e ? getComputedStyle(e).display : null; })() };
     })()""")
+
+
+def expected_cue(page, vid_id, ct):
+    """페이지 안 VIDEO_THEATER 데이터로 ct 에서 활성이어야 할 cue 인덱스·문장을 계산."""
+    return page.evaluate("""(function(a){
+      var v = null; VIDEO_THEATER.videos.forEach(function(x){ if (x.id === a.id) v = x; });
+      var cues = v.cues, n = cues.length, ct = a.ct, ans = -1;
+      if (ct + 0.12 < cues[0].t) return { idx: -1, en: null, ko: null };
+      for (var i = 0; i < n; i++) if (cues[i].t <= ct + 0.12) ans = i;
+      if (ans === n - 1) { var end = Math.min(cues[ans].t + 6, v.durationSec); if (ct >= end) return { idx: -1, en: null, ko: null }; }
+      return { idx: ans, en: cues[ans].en, ko: cues[ans].ko };
+    })""", {'id': vid_id, 'ct': ct})
+
+
+def patch_player(page, sim0):
+    """이 테스트 환경(데이터센터 IP)에서는 YouTube 가 재생을 봇 확인으로 막으므로,
+    실제 IFrame API onReady·길이 확인 뒤에는 플레이어의 시계만 테스트가 흉내 낸다.
+    (getCurrentTime 만 바꾸면 앱의 200ms 티커·자막 동기화 경로는 실제 코드 그대로 돈다)"""
+    return page.evaluate("""(function(t){
+      var p = TVEOPEN.theaterPlayer();
+      if (!p) return false;
+      window.__simCt = t; window.__seekCalls = []; window.__playCalls = 0;
+      p.getCurrentTime = function(){ return window.__simCt; };
+      p.getPlayerState = function(){ return 1; };
+      p.seekTo = function(s){ window.__seekCalls.push(s); window.__simCt = s; };
+      p.playVideo = function(){ window.__playCalls++; };
+      return true;
+    })""", sim0)
+
+
+def sim_ct(page, t):
+    page.evaluate('window.__simCt = %d' % t)
+
+
+def ev_click_sub(page, mode):
+    """자막 버튼을 페이지 안에서 '클릭'하고 같은 틱에 결과를 읽는다 (즉시성 검증)."""
+    return page.evaluate("""(function(mode){
+      var r0 = TVEOPEN.theaterRuntime();
+      var f = document.querySelector('#vtPlayer iframe'); var mark0 = f ? f.__vtMark : null;
+      var loads0 = window.__iframeLoads || 0;
+      var b = document.querySelector('.vtSubBtn[data-sub="' + mode + '"]');
+      b.click();
+      var r = TVEOPEN.theaterRuntime();
+      var box = document.getElementById('vtSubBox');
+      var en = document.getElementById('vtSubEn'), ko = document.getElementById('vtSubKo'), em = document.getElementById('vtSubEmpty');
+      var vis = function(e){ return !!e && getComputedStyle(e).display !== 'none'; };
+      var f2 = document.querySelector('#vtPlayer iframe');
+      return { before: { mc: r0.mountCount, seq: r0.mountSeq, mark: mark0 },
+               after: { mc: r.mountCount, seq: r.mountSeq, sub: r.subMode, boxSub: box.getAttribute('data-sub'),
+                        mark: f2 ? f2.__vtMark : null, n: document.querySelectorAll('#vtPlayer iframe').length,
+                        loads: (window.__iframeLoads || 0) - loads0,
+                        en: en.textContent, ko: ko.textContent, em: em.textContent,
+                        enVis: vis(en), koVis: vis(ko), emVis: vis(em), ready: r.ready } };
+    })""", mode)
 
 
 def run_desktop(browser):
@@ -169,340 +191,318 @@ def run_desktop(browser):
     page.on('pageerror', lambda e: errors.append('pageerror: ' + str(e)))
     page.goto(URL)
     page.wait_for_selector('#topTheaterBtn', timeout=20000)
-    page.wait_for_timeout(1200)
-    page.screenshot(path=str(SHOTS / 'vip-v2-desktop-home.png'))
+    page.wait_for_timeout(1000)
+    page.screenshot(path=str(SHOTS / 'vip-v3-desktop-home.png'))
 
     check('상단 🎬 영상 시어터 칩 보임', page.locator('#topTheaterBtn').is_visible())
     page.click('#topTheaterBtn')
     page.wait_for_selector('#sheetRoot.on #vtPlayer', timeout=6000)
     check('시어터 시트 열림', '영상 쉐도잉 시어터' in page.inner_text('#shTitle'), page.inner_text('#shTitle'))
-
     page.wait_for_selector('#vtPlayer iframe', timeout=20000)
     ready = wait_ready(page, 30000)
-    check('YouTube IFrame API onReady (Peppa)', ready, json.dumps(rt(page), ensure_ascii=False)[:160])
-    src = page.get_attribute('#vtPlayer iframe', 'src') or ''
-    check('iframe src = 공식 Peppa 영상 ID + enablejsapi + cc_load_policy=0', ('youtube.com/embed/' + VID_PEPPA) in src and 'enablejsapi=1' in src and 'cc_load_policy=0' in src, src[-120:])
+    r = rt(page)
+    info0 = iframe_info(page)
+    check('YouTube IFrame API onReady (Peppa) · 길이 313초', ready and abs((r or {}).get('duration', 0) - 313) < 2, (r or {}).get('duration'))
+    check('iframe src = 공식 Peppa ID + enablejsapi + cc_load_policy=0 · cc_lang_pref 없음',
+          ('youtube.com/embed/' + VID_PEPPA) in info0['src'] and 'enablejsapi=1' in info0['src'] and info0['cc'] == '0' and info0['pref'] is None, info0['src'][-110:])
     ftxt = yt_frame_text(page)
-    check('iframe 에 "Video unavailable" 없음', ftxt and 'unavailable' not in ftxt.lower() and 'ERR' not in ftxt[:3], ftxt[:120])
-    page.wait_for_timeout(600)
-    page.screenshot(path=str(SHOTS / 'vip-v2-desktop-theater-open.png'))
-
-    # ---- 자막 모드: YouTube 자체 CC 연동 (플레이어 위 오버레이 없음) ----
-    page.click('.vtLine[data-line="1"] [data-line-play="1"]')
-    page.wait_for_timeout(700)
-    r = rt(page)
-    check('문장 탭 → activeLine 1 · 구간 이동', r and r['activeLine'] == 1, r and r['activeLine'])
-    check('플레이어 위 큐레이션 오버레이 제거 (#vtSub 없음)', page.locator('#vtSub').count() == 0)
-    cue = cue_text(page)
-    check('연습 큐 바(플레이어 밖)에 현재 문장 EN 표시 · 무자막에선 KO 없음', 'Look at me!' in cue and '나 좀 봐' not in cue, cue)
-    check('큐 바 라벨 = 연습 표현 큐 · 원문 자막 아님', '원문 자막 아님' in page.inner_text('.vtCueTag'), page.inner_text('.vtCueTag'))
-    check('기본 무자막: 안내 = YouTube 자막 꺼짐', 'YouTube 자막 꺼짐' in cap_text(page), cap_text(page))
-    check('플레이어 영역 안에는 자막 안내·큐 바가 없음', page.evaluate("(function(){var p=document.getElementById('vtPlayer'); return !!p && !p.querySelector('#vtCapNote') && !p.querySelector('#vtCue');})()"))
-
-    # ---- 자막 모드: 프로필(none/en/ko)이 바뀔 때마다 즉시 새 iframe 재마운트 · en↔both 는 큐 바만 ----
-    marks = []
-
-    def note_mark(info):
-        if info and info.get('mark'):
-            marks.append(info['mark'])
-
-    # 0) 문장 탭으로 재생 위치를 만들어 둔 뒤: 무자막 → 영어
+    check('iframe 에 "Video unavailable" 없음', ftxt and 'unavailable' not in ftxt.lower() and 'ERR' not in ftxt[:3], ftxt[:100])
+    check('플레이어는 딱 1개 · mountCount 1', info0['n'] == 1 and info0['mc'] == 1, (info0['n'], info0['mc']))
+    check('영상 위에 자막 오버레이 없음(#vtSub 없음 · #vtPlayer 안은 호스트·폴백만)',
+          page.locator('#vtSub').count() == 0 and page.evaluate("(function(){var p=document.getElementById('vtPlayer'); return p.children.length<=2 && !p.querySelector('#vtSubBox');})()"))
+    check('실시간 자막 박스 #vtSubBox · 대본 목록 .vtLine 88줄 · 핵심 표현 10줄',
+          page.locator('#vtSubBox').count() == 1 and page.locator('.vtLine').count() == 88 and page.locator('.vtLine.prac').count() == 10,
+          (page.locator('.vtLine').count(), page.locator('.vtLine.prac').count()))
+    check('옛 CC 경고(#vtCapNote) 없음 · "YouTube 자체 CC" 문구 없음', page.locator('#vtCapNote').count() == 0 and 'YouTube 자체 CC' not in page.inner_text('#shBody'))
     page.wait_for_timeout(400)
-    ct_before = (rt(page) or {}).get('ct') or 0
-    i0 = iframe_info(page)
-    note_mark(i0)
-    mc0 = i0['mc']
-    page.click('.vtSubBtn[data-sub="en"]')
-    imm = page.evaluate("""(function(){
-      var r = TVEOPEN.theaterRuntime();
-      var b = document.querySelector('.vtSubBtn[data-sub="en"]');
-      var row = document.getElementById('vtCueRow');
-      var f = document.querySelector('#vtPlayer iframe');
-      return { mc: r.mountCount, sub: r.subMode, cap: r.capState, msg: r.capMsg, btnOn: b.classList.contains('on'),
-               note: document.getElementById('vtCapNote').textContent, rowSub: row ? row.getAttribute('data-sub') : null,
-               src: f ? (f.src || '') : '' };
-    })()""")
-    check('무자막 → 영어: 탭 즉시 UI 전환(버튼 on · 안내 "영어 자막으로 전환 중…" · sub=en · data-sub=en)', imm['sub'] == 'en' and imm['btnOn'] and imm['cap'] == 'pending' and '영어 자막으로 전환 중' in imm['note'] and imm['rowSub'] == 'en', imm)
-    check('무자막 → 영어: 탭 즉시 새 iframe 마운트(mountCount +1 · 새 src 에 cc_load_policy=1 · cc_lang_pref=en)', imm['mc'] == mc0 + 1 and ('cc_load_policy=1' in imm['src'] and 'cc_lang_pref=en' in imm['src']), (imm['mc'], imm['src'][-120:]))
-    ok_en = wait_mount(page, mc0, 30000)
-    i1 = iframe_info(page)
-    note_mark(i1)
-    wait_cap_settled(page)
+    page.screenshot(path=str(SHOTS / 'vip-v3-desktop-theater-none.png'))
+
+    # ---- 무자막 기본 ----
+    s0 = sub_state(page)
+    check('기본 무자막: 박스 data-sub=none · 안내 "무자막 모드" 보임 · EN/KO 숨김',
+          s0['boxSub'] == 'none' and s0['emVis'] and '무자막 모드' in s0['em'] and not s0['enVis'] and not s0['koVis'], s0)
+    check('무자막: 자막 박스 높이 고정용 min-height 확보(≥ 100px)', s0['boxH'] >= 100, s0['boxH'])
+
+    # 실제 플레이어 준비 확인은 끝났다. 이 환경은 YouTube 재생이 봇 확인으로 막히므로
+    # 지금부터는 플레이어 시계만 흉내 내어(12초 = 4번째 대사) 자막 동기화를 검증한다.
+    check('플레이어 시계 시뮬레이션 설치(theaterPlayer)', patch_player(page, 12))
+    page.wait_for_timeout(400)
     r = rt(page)
-    pv = iframe_info(page)
-    check('영어: 새 iframe 요소 · cc_load_policy=1 · cc_lang_pref=en · hl=en · 공식 Peppa ID', ok_en and i1['mark'] != i0['mark'] and pv['cc'] == '1' and pv['pref'] == 'en' and pv['hl'] == 'en' and pv['vid'] == VID_PEPPA, pv)
-    start_ok = (pv['start'] is None and ct_before <= 0.5) or (pv['start'] is not None and abs(int(pv['start']) - ct_before) <= 2.5)
-    check('영어: 재마운트 start = 현재 재생 위치(초)', start_ok, (pv['start'], round(ct_before, 2)))
-    check('영어: 런타임 subMode=en · playerMode=en · ready · capState on/warn', r['subMode'] == 'en' and r['playerMode'] == 'en' and r['ready'] and r['capState'] in ('on', 'warn'), (r['subMode'], r['playerMode'], r['capState'], r['mountCount']))
-    page.evaluate('TVEOPEN.theaterPlayLine(1)')
+    check('12초 → activeCue 3(and this is Daddy Pig.)', r['activeCue'] == 3, r['activeCue'])
+    page.evaluate('window.__iframeLoads = 0')
+
+    # ---- 자막 모드 전환: 즉시 · 재마운트 0 · 광고 0 ----
+    print('\n[자막 전환 — 탭 즉시 · iframe 재로드 0 · 광고 0]')
+    m = ev_click_sub(page, 'en')
+    check('무자막 → 영어: 같은 틱에 즉시 EN 표시 · KO 숨김 · mountCount/mark 그대로 · load 0',
+          m['after']['sub'] == 'en' and m['after']['boxSub'] == 'en' and m['after']['enVis'] and not m['after']['koVis'] and not m['after']['emVis']
+          and m['after']['mc'] == m['before']['mc'] and m['after']['seq'] == m['before']['seq'] and m['after']['mark'] == m['before']['mark']
+          and m['after']['loads'] == 0 and m['after']['n'] == 1, m['after'])
+    check('무자막 → 영어: 바로 그 순간 이미 현재 대사 EN 이 박스에 들어 있음 (and this is Daddy Pig.)',
+          m['after']['en'] == 'and this is Daddy Pig.' and m['after']['ko'] == '그리고 이건 아빠 돼지야.', repr(m['after']['en'])[:60])
     page.wait_for_timeout(300)
-    check('영어: 큐 바는 EN 만 표시 · #vtCueRow.ko 없음', 'Look at me!' in cue_text(page) and '나 좀 봐' not in cue_text(page) and not page.evaluate("document.getElementById('vtCueRow').classList.contains('ko')"), cue_text(page))
-    ct_en = cap_text(page)
-    check('영어: 안내 = YouTube 영어 CC 또는 정직한 경고', ('YouTube 영어 CC' in ct_en) or ('확인하지 못했어요' in ct_en), ct_en)
-    page.evaluate("document.getElementById('shBody').scrollTop = 0")
-    page.wait_for_timeout(250)
-    page.screenshot(path=str(SHOTS / 'vip-v21-desktop-cc-en.png'))
+    page.screenshot(path=str(SHOTS / 'vip-v3-desktop-theater-en.png'))
 
-    # 1) 영어 → 영+한: 같은 프로필(영어 CC) — 재마운트 없이 큐 바만 즉시
-    ib = iframe_info(page)
-    mc_before = rt(page)['mountCount']
-    page.click('.vtSubBtn[data-sub="both"]')
-    imm_b = page.evaluate("""(function(){
-      var r = TVEOPEN.theaterRuntime(); var row = document.getElementById('vtCueRow');
-      return { mc: r.mountCount, sub: r.subMode, cap: r.capState, rowKo: row.classList.contains('ko'), rowSub: row.getAttribute('data-sub') };
-    })()""")
-    cue_b = cue_text(page)
-    ia = iframe_info(page)
-    check('영어 → 영+한: 재마운트 없음(mountCount·iframe 그대로) · 큐 바에 EN+KO 즉시 표시', imm_b['mc'] == mc_before and ia['mark'] == ib['mark'] and imm_b['sub'] == 'both' and imm_b['rowKo'] and imm_b['rowSub'] == 'both' and 'Look at me!' in cue_b and '나 좀 봐' in cue_b and imm_b['cap'] != 'pending', (imm_b, cue_b[:80]))
-    check('영+한: YouTube 영어 CC 유지(cc_load_policy=1 · cc_lang_pref=en)', ia['cc'] == '1' and ia['pref'] == 'en', ia)
-    ct_both = cap_text(page)
-    check('영+한: 안내 문구', ('YouTube 영어 CC' in ct_both) or ('확인하지 못했어요' in ct_both), ct_both)
-    check('플레이어 위에는 어떤 오버레이도 없음(연습 카드·자막 안내 모두 밖)', page.evaluate("(function(){var p=document.getElementById('vtPlayer'); return p.children.length <= 2 && !p.querySelector('#vtSub') && !p.querySelector('#vtCapNote') && !p.querySelector('#vtCue');})()"))
+    m2 = ev_click_sub(page, 'both')
+    check('영어 → 영+한: 즉시 EN+KO 둘 다 · 재마운트 0 · load 0',
+          m2['after']['sub'] == 'both' and m2['after']['enVis'] and m2['after']['koVis'] and m2['after']['mc'] == m2['before']['mc']
+          and m2['after']['mark'] == m2['before']['mark'] and m2['after']['loads'] == 0, m2['after'])
+    m3 = ev_click_sub(page, 'ko')
+    check('영+한 → 한국어: 즉시 KO 만 · EN 숨김 · 재마운트 0',
+          m3['after']['sub'] == 'ko' and m3['after']['koVis'] and not m3['after']['enVis'] and m3['after']['mc'] == m3['before']['mc'] and m3['after']['loads'] == 0, m3['after'])
+    page.wait_for_timeout(200)
+    page.screenshot(path=str(SHOTS / 'vip-v3-desktop-theater-ko.png'))
 
-    # 2) 영+한 → 영어: 역시 재마운트 없음, 큐 바 KO 즉시 사라짐
-    page.click('.vtSubBtn[data-sub="en"]')
-    imm_e = page.evaluate("""(function(){
-      var r = TVEOPEN.theaterRuntime(); var row = document.getElementById('vtCueRow');
-      return { mc: r.mountCount, sub: r.subMode, cap: r.capState, msg: r.capMsg, rowKo: row.classList.contains('ko'), rowSub: row.getAttribute('data-sub') };
-    })()""")
-    cue_e = cue_text(page)
-    ie = iframe_info(page)
-    check('영+한 → 영어: 재마운트 없음 · 큐 바 KO 즉시 사라짐 · #vtCueRow data-sub=en', imm_e['mc'] == mc_before and ie['mark'] == ib['mark'] and imm_e['sub'] == 'en' and not imm_e['rowKo'] and imm_e['rowSub'] == 'en' and 'Look at me!' in cue_e and '나 좀 봐' not in cue_e, (imm_e, cue_e[:80]))
-    check('영+한 → 영어: 안내도 YouTube 영어 CC 로 즉시', imm_e['cap'] in ('on', 'warn') and ('YouTube 영어 CC' in imm_e['msg'] or '확인하지 못했어요' in imm_e['msg']), imm_e['msg'][:80])
+    # ---- 다회전 (none → en → both → ko → en → none → both → ko) ----
+    print('\n[자막 다회전 none → en → both → ko → en → none → both → ko]')
+    page.evaluate('window.__iframeLoads = 0')
+    seq_modes = ['en', 'none', 'en', 'ko', 'both', 'en', 'none', 'both', 'ko', 'en']
+    ok_cycle = True
+    for mode in seq_modes:
+        mm = ev_click_sub(page, mode)
+        a = mm['after']
+        want_en = mode in ('en', 'both')
+        want_ko = mode in ('both', 'ko')
+        want_em = (mode == 'none')
+        cond = (a['sub'] == mode and a['boxSub'] == mode and a['enVis'] == want_en and a['koVis'] == want_ko and a['emVis'] == want_em
+                and a['mc'] == mm['before']['mc'] and a['mark'] == mm['before']['mark'] and a['loads'] == 0 and a['n'] == 1)
+        if not cond:
+            ok_cycle = False
+            print('  FAIL cycle', mode, a)
+    check('다회전 10번: 매번 즉시 표시 전환 · mountCount 그대로 · iframe 그대로 · load 0', ok_cycle)
+    info_c = iframe_info(page)
+    check('다회전 뒤 mountCount·mountSeq 1 · iframe load 누적 0', info_c['mc'] == 1 and info_c['seq'] == 1 and info_c['loads'] == 0, (info_c['mc'], info_c['seq'], info_c['loads']))
 
-    # 3) 다회전: en → none → en → ko → both → en → none (횟수 제한 없이 매번 새 iframe)
-    print('\n[자막 다회전 en → none → en → ko → both → en → none]')
-    cycle_specs = [
-        ('none', True, {'cc': '0', 'pref': None, 'hl': 'ko'}, 'off'),
-        ('en', True, {'cc': '1', 'pref': 'en', 'hl': 'en'}, None),
-        ('ko', True, {'cc': '1', 'pref': 'ko', 'hl': 'ko'}, None),
-        ('both', True, {'cc': '1', 'pref': 'en', 'hl': 'en'}, None),
-        ('en', False, None, None),
-        ('none', True, {'cc': '0', 'pref': None, 'hl': 'ko'}, 'off'),
-    ]
-    prev_info = iframe_info(page)
-    for mode, want_mount, want_pv, want_cap in cycle_specs:
-        mc_prev = rt(page)['mountCount']
-        page.click('.vtSubBtn[data-sub="%s"]' % mode)
-        if want_mount:
-            ok_m = wait_mount(page, mc_prev, 30000)
-            wait_cap_settled(page)
-        else:
-            page.wait_for_timeout(250)
-            ok_m = True
-        info = iframe_info(page)
-        if want_mount:
-            note_mark(info)
+    # ---- 재생이 흐르면 자막이 줄줄이 따라온다 (200ms 티커가 player.getCurrentTime 을 읽는다) ----
+    print('\n[재생 흐름 시뮬레이션 — 시간이 흐르면 대사가 줄줄이 바뀐다 · 재로드 0]')
+    ev_click_sub(page, 'both')
+    check('시뮬레이션 시계 19초로 이동', patch_player(page, 19))
+    page.wait_for_timeout(350)
+    flow_ok = True
+    last_ac = None
+    last_change_sim = 19
+    max_freeze = 0
+    changes = 0
+    texts = set()
+    for step in range(50):           # 19초 → 69초, 0.25초마다 1초씩 흐르는 재생
+        t = 19 + step
+        sim_ct(page, t)
+        page.wait_for_timeout(250)
         r = rt(page)
-        if want_mount:
-            cond = (ok_m and info['mc'] == mc_prev + 1 and info['mark'] != prev_info['mark'] and info['vid'] == VID_PEPPA
-                    and info['cc'] == want_pv['cc'] and info['pref'] == want_pv['pref'] and info['hl'] == want_pv['hl']
-                    and info['sub'] == mode and info['ready'])
-            cond = cond and (r['capState'] == want_cap if want_cap else r['capState'] in ('on', 'warn'))
-            detail = (mode, info['mc'] - mc_prev, info['mark'] != prev_info['mark'], info['cc'], info['pref'], info['hl'], r['capState'])
-        else:
-            cond = (info['mc'] == mc_prev and info['mark'] == prev_info['mark'] and info['sub'] == mode and r['capState'] in ('on', 'warn'))
-            detail = (mode, info['mc'] - mc_prev, info['mark'] == prev_info['mark'], r['capState'])
-        check('다회전 → %-4s %s' % (mode, ('새 iframe 재마운트 ' + str(want_pv)) if want_mount else '같은 프로필: 재마운트 없음(큐 바만)'), cond, detail)
-        if mode == 'none' and want_cap == 'off':
-            check('  ↳ 무자막: 안내 "꺼짐" · 큐 바 KO 없음 · #vtCueRow.ko 없음', '꺼짐' in cap_text(page) and '나 좀 봐' not in cue_text(page) and not page.evaluate("document.getElementById('vtCueRow').classList.contains('ko')"), (cap_text(page)[:40], cue_text(page)[:50]))
-        if mode == 'ko':
-            check('  ↳ 한국어: 안내에 한국어/자동번역', '한국어' in cap_text(page), cap_text(page)[:80])
-            page.evaluate("document.getElementById('shBody').scrollTop = 0")
-            page.wait_for_timeout(200)
-            page.screenshot(path=str(SHOTS / 'vip-v21-desktop-cc-ko.png'))
-        if mode == 'both':
-            check('  ↳ 영+한: 큐 바에 EN+KO 함께', 'Look at me!' in cue_text(page) and '나 좀 봐' in cue_text(page), cue_text(page)[:80])
-        prev_info = info
-
-    check('다회전 중 새로 만든 iframe 요소는 모두 서로 다른 노드(매번 새 요소)', len(marks) >= 6 and len(set(marks)) == len(marks), (len(marks), len(set(marks))))
-
-    # 4) 무자막 → 영어 복귀: cc_load_policy=1 · cc_lang_pref=en 재확인 (핵심 재현 시나리오)
-    mc_prev = rt(page)['mountCount']
-    page.click('.vtSubBtn[data-sub="en"]')
-    ok_ne = wait_mount(page, mc_prev, 30000) and wait_cc(page, 'en', 25000)
-    wait_cap_settled(page)
-    pv_ne = iframe_info(page)
-    check('무자막으로 껐다가 다시 영어 → cc_load_policy=1 · cc_lang_pref=en · hl=en · 새 iframe', ok_ne and pv_ne['cc'] == '1' and pv_ne['pref'] == 'en' and pv_ne['hl'] == 'en' and pv_ne['mark'] not in marks and rt(page)['capState'] in ('on', 'warn'), pv_ne)
-    note_mark(pv_ne)
+        st = sub_state(page)
+        exp = expected_cue(page, 'peppa-swim', t)
+        if not (r['activeCue'] == exp['idx'] and st['en'] == exp['en'] and st['ko'] == exp['ko']):
+            flow_ok = False
+            print('  FAIL flow t=%s ac=%s exp=%s en=%r' % (t, r['activeCue'], exp['idx'], (st['en'] or '')[:50]))
+            break
+        if r['activeCue'] != last_ac:
+            changes += 1
+            max_freeze = max(max_freeze, t - last_change_sim)
+            last_change_sim = t
+            last_ac = r['activeCue']
+        texts.add(st['en'])
+    check('재생 50초(19→69초) 동안 매 순간 자막 EN/KO = 그 시각의 실제 대사', flow_ok)
+    check('대사 전환 10번 이상 · 가장 긴 정지 구간 ≤ 15초 (25~30초 멈춤 없음)', changes >= 10 and max_freeze <= 15, (changes, max_freeze))
+    check('실제로 바뀐 자막 문장 10가지 이상', len(texts) >= 10, len(texts))
+    check('재생 흐름 내내 mountCount 1 · iframe load 0', rt(page)['mountCount'] == 1 and iframe_info(page)['loads'] == 0)
     page.evaluate("document.getElementById('shBody').scrollTop = 0")
     page.wait_for_timeout(200)
-    page.screenshot(path=str(SHOTS / 'vip-v2-desktop-theater.png'))
 
-    # 5) 빠른 연타: 영어 → 한국어 → 무자막 → 영어 — 최종(영어)이 이기고 옛 콜백은 무시
-    print('\n[빠른 연타 · 경쟁 상태]')
-    prev_mc = rt(page)['mountCount']
-    rapid = page.evaluate("""(function(){
-      var mc0 = TVEOPEN.theaterRuntime().mountCount;
-      ['ko','none','en'].forEach(function(m){ document.querySelector('.vtSubBtn[data-sub="' + m + '"]').click(); });
-      var r = TVEOPEN.theaterRuntime();
-      return { mcDelta: r.mountCount - mc0, sub: r.subMode, cap: r.capState, ready: r.ready };
-    })()""")
-    check('연타(영어→한국어→무자막→영어): 즉시 3번 새 마운트 · 최종 subMode=en · pending', rapid['mcDelta'] == 3 and rapid['sub'] == 'en' and rapid['cap'] == 'pending' and rapid['ready'] is False, rapid)
-    ok_r = wait_mount(page, prev_mc + 2, 30000)
-    wait_cap_settled(page, 30000)
-    page.wait_for_timeout(700)
-    pv_r = iframe_info(page)
+    # ---- 대본 줄 누르기 → 그 대사로 즉시 점프 ----
+    page.evaluate("document.querySelector('.vtLine[data-line=\"20\"] [data-line-play=\"20\"]').scrollIntoView({block:'center'})")
+    page.wait_for_timeout(200)
+    page.evaluate('window.__seekCalls = []; window.__playCalls = 0')
+    page.click('.vtLine[data-line="20"] .vtLineTx')
+    page.wait_for_timeout(500)
     r = rt(page)
-    check('연타 끝: 최종 영어 모드가 이김(cc_load_policy=1 · cc_lang_pref=en · hl=en · subMode=en · ready)', ok_r and pv_r['cc'] == '1' and pv_r['pref'] == 'en' and pv_r['hl'] == 'en' and r['subMode'] == 'en' and r['ready'] and r['capState'] in ('on', 'warn') and r['mountCount'] == prev_mc + 3, (pv_r, r['subMode'], r['mountCount'] - prev_mc, r['capState']))
-    check('연타 끝: DOM 에 #vtPlayer iframe 1개 · pageerror 없음', page.evaluate("document.querySelectorAll('#vtPlayer iframe').length === 1") and not errors, errors[:2])
-
-    # 마무리: 무자막으로 되돌림 (코스 초기 상태 = 무자막)
-    mc_prev = rt(page)['mountCount']
-    page.click('.vtSubBtn[data-sub="none"]')
-    ok_off = wait_mount(page, mc_prev, 30000)
-    info_off = iframe_info(page)
-    check('영어 → 무자막: 새 iframe(cc_load_policy=0 · cc_lang_pref 없음 · hl=ko) · 안내 off · KO 없음', ok_off and info_off['cc'] == '0' and info_off['pref'] is None and info_off['hl'] == 'ko' and rt(page)['capState'] == 'off' and '꺼짐' in cap_text(page) and '나 좀 봐' not in cue_text(page), (info_off, rt(page)['capState'], cap_text(page)[:40]))
+    sk = page.evaluate('window.__seekCalls')
+    check('대본 20번째 줄 탭 → seekTo(73초) 즉시 · activeCue 20 · loopStart 73 · 재마운트 0',
+          r['activeCue'] == 20 and r['loopStart'] == 73 and r['mountCount'] == 1 and sk == [73] and abs(r['ct'] - 73) < 0.01, (r['activeCue'], round(r['ct'], 1), r['loopStart'], sk))
+    st = sub_state(page)
+    check('줄 탭 뒤 자막 박스 = 그 대사(Why don\'t you put just one foot into the water?)',
+          "Why don't you put just one foot into the water?" in (st['en'] or '') and '한 발만' in (st['ko'] or ''), (st['en'], st['ko']))
+    check('대본 목록에서 활성 줄 표시(.vtLine.on = 20)', page.evaluate("document.querySelector('.vtLine.on') && document.querySelector('.vtLine.on').getAttribute('data-line')") == '20')
+    page.evaluate("document.getElementById('shBody').scrollTop = 0")
+    page.wait_for_timeout(200)
+    page.screenshot(path=str(SHOTS / 'vip-v3-desktop-theater-both.png'))
 
     # ---- 속도 ----
     page.click('.vtRateBtn[data-rate="0.75"]')
-    page.wait_for_timeout(500)
+    page.wait_for_timeout(400)
     check('속도 0.75x → 런타임/플레이어 반영', rt(page)['rate'] == 0.75 and rt(page)['playbackRate'] == 0.75, rt(page)['playbackRate'])
     page.click('.vtRateBtn[data-rate="1.25"]')
-    page.wait_for_timeout(500)
+    page.wait_for_timeout(400)
     check('속도 1.25x 반영', rt(page)['rate'] == 1.25 and rt(page)['playbackRate'] == 1.25, rt(page)['playbackRate'])
     page.click('.vtRateBtn[data-rate="1"]')
-    page.wait_for_timeout(400)
+    page.wait_for_timeout(300)
     check('속도 1.0x 복귀', rt(page)['rate'] == 1 and rt(page)['playbackRate'] == 1, rt(page)['playbackRate'])
 
     # ---- 문장 반복 ----
+    r = rt(page)
     page.click('#vtLoopBtn')
     r = rt(page)
-    check('문장 반복 ON (플래그·버튼·구간 설정)', r['loop'] is True and page.evaluate("document.getElementById('vtLoopBtn').classList.contains('on')") and r['loopStart'] == 28, (r['loopStart'], r['loopEnd']))
+    check('문장 반복 ON: 활성 대사 구간(73~78초) 반복', r['loop'] is True and r['loopStart'] == 73 and r['loopEnd'] == 78 and page.evaluate("document.getElementById('vtLoopBtn').classList.contains('on')"), (r['loopStart'], r['loopEnd']))
     page.click('#vtLoopBtn')
     check('문장 반복 OFF', rt(page)['loop'] is False)
 
-    # ---- 30분 코스 타이머 ----
+    # ---- 30분 코스: 단계 전환도 재마운트 0 ----
+    print('\n[30분 코스 — 단계가 바뀌면 자막 모드 자동 · 재마운트 0]')
+    page.click('#vtCourseReset')
     r = rt(page)
-    check('코스 초기: 1단계 · 05:00(300초) · 무자막', r['stepIndex'] == 0 and abs(r['remaining'] - 300) < 1 and r['subMode'] == 'none' and r['running'] is False, (r['stepIndex'], round(r['remaining'], 1), r['subMode']))
+    check('처음부터 → 1단계 · 300초 · 무자막 · 정지', r['stepIndex'] == 0 and abs(r['remaining'] - 300) < 1 and r['subMode'] == 'none' and r['running'] is False, (r['stepIndex'], round(r['remaining'], 1), r['subMode']))
     page.click('#vtCoursePlay')
-    page.wait_for_timeout(1500)
+    page.wait_for_timeout(1300)
     r = rt(page)
-    rem1 = r['remaining']
-    check('코스 시작 → 타이머 감소', r['running'] is True and 297 <= rem1 <= 299.2, round(rem1, 2))
+    check('코스 시작 → 타이머 감소', r['running'] is True and 297 <= r['remaining'] <= 299.2, round(r['remaining'], 2))
     page.click('#vtCoursePlay')
     r = rt(page)
-    check('일시정지 → running false', r['running'] is False)
     rem_p = r['remaining']
-    page.wait_for_timeout(800)
-    check('일시정지 중에는 시간이 흐르지 않음', abs(rt(page)['remaining'] - rem_p) < 0.01, (round(rem_p, 2), round(rt(page)['remaining'], 2)))
+    page.wait_for_timeout(600)
+    check('일시정지 → 시간이 흐르지 않음', r['running'] is False and abs(rt(page)['remaining'] - rem_p) < 0.01)
 
+    mc0 = rt(page)['mountCount']
     page.click('.vtStep[data-step="1"]')
-    r = rt(page)
-    check('2단계 클릭 → step 1 · 10분 · 자막 자동 영어', r['stepIndex'] == 1 and abs(r['remaining'] - 600) < 1 and r['subMode'] == 'en', (r['stepIndex'], round(r['remaining'], 1), r['subMode']))
-    check('2단계 배지 STEP 2 / 4 · 영어 자막', 'STEP 2 / 4' in page.inner_text('#vtBadge') and '영어' in page.inner_text('#vtBadge'), page.inner_text('#vtBadge'))
+    st = sub_state(page)
+    check('2단계 클릭 → subMode=en 즉시 · 자막 박스 EN 표시 · 배지 STEP 2/4 · 재마운트 0',
+          st['mode'] == 'en' and st['enVis'] and not st['koVis'] and 'STEP 2 / 4' in st['badge'] and rt(page)['mountCount'] == mc0 and abs(rt(page)['remaining'] - 600) < 1, (st['mode'], st['badge'], rt(page)['mountCount']))
     page.click('.vtStep[data-step="2"]')
-    r = rt(page)
-    check('3단계 클릭 → step 2 · 5분 · 영+한 자막', r['stepIndex'] == 2 and abs(r['remaining'] - 300) < 1 and r['subMode'] == 'both', (r['stepIndex'], round(r['remaining'], 1), r['subMode']))
+    st = sub_state(page)
+    check('3단계 클릭 → subMode=both 즉시(EN+KO) · 재마운트 0', st['mode'] == 'both' and st['enVis'] and st['koVis'] and rt(page)['mountCount'] == mc0)
     page.click('.vtStep[data-step="3"]')
-    r = rt(page)
-    check('4단계 클릭 → step 3 · 10분', r['stepIndex'] == 3 and abs(r['remaining'] - 600) < 1, (r['stepIndex'], round(r['remaining'], 1)))
+    check('4단계 클릭 → step 3 · 600초', rt(page)['stepIndex'] == 3 and abs(rt(page)['remaining'] - 600) < 1)
     page.click('#vtStepNext')
     check('4단계에서 다음 단계 → 완료 토스트', '완료' in page.inner_text('#toastTxt'), page.inner_text('#toastTxt'))
 
-    # 자동 전환: 1단계로 돌아가 시작 → 빨리 감기 → 2단계로 넘어가며 자막 모드 en 으로 자동 변경
     page.click('#vtCourseReset')
-    r = rt(page)
-    check('처음부터 → 1단계 · 300초 · 무자막 · 정지', r['stepIndex'] == 0 and abs(r['remaining'] - 300) < 1 and r['subMode'] == 'none' and r['running'] is False)
     page.click('#vtCoursePlay')
     page.wait_for_timeout(300)
     page.evaluate('TVEOPEN.theaterFast(2000)')
     page.wait_for_timeout(1300)
     r = rt(page)
-    check('타이머 0 → 자동 2단계 전환 + 자막 모드 영어 자동 변경', r['stepIndex'] == 1 and r['subMode'] == 'en' and r['running'] is True and abs(r['remaining'] - 600) < 2, (r['stepIndex'], r['subMode'], round(r['remaining'], 1)))
+    check('타이머 0 → 자동 2단계 전환 + 자막 모드 영어 자동 · 재마운트 0',
+          r['stepIndex'] == 1 and r['subMode'] == 'en' and r['running'] is True and abs(r['remaining'] - 600) < 2 and r['mountCount'] == mc0,
+          (r['stepIndex'], r['subMode'], round(r['remaining'], 1)))
     check('자동 전환 토스트', '2단계' in page.inner_text('#toastTxt'), page.inner_text('#toastTxt'))
     page.click('#vtCoursePlay')  # pause
-    page.evaluate('TVEOPEN.theaterPlayLine(1)')
-    page.wait_for_timeout(300)
-    check('바뀐 자막 모드가 큐 바에 반영(영어 · KO 없음)', (lambda t: 'Look at me!' in t and '나 좀 봐' not in t)(cue_text(page)), cue_text(page))
     page.evaluate("document.getElementById('shBody').scrollTop = 0")
-    page.wait_for_timeout(250)
-    page.screenshot(path=str(SHOTS / 'vip-v2-desktop-course-step2.png'))
+    page.wait_for_timeout(200)
+    page.screenshot(path=str(SHOTS / 'vip-v3-desktop-course-step2.png'))
 
     # ---- 따라 말하기 드로어 ----
-    page.click('[data-line-shadow="2"]')
+    page.evaluate("document.querySelector('[data-line-shadow=\"5\"]').scrollIntoView({block:'center'})")
+    page.wait_for_timeout(200)
+    page.click('[data-line-shadow="5"]')
     page.wait_for_selector('#vtDrawer', timeout=4000)
     page.wait_for_timeout(400)
-    check('따라 말하기 드로어 열림', 'I can swim!' in page.inner_text('#vtDrawer'))
-    page.screenshot(path=str(SHOTS / 'vip-v2-desktop-shadow.png'))
-    page.fill('#vtShadowInput', 'I can swim')
+    check('따라 말하기 드로어 열림 · 대사·뜻·핵심 표현', 'Peppa and her family are at the swimming pool.' in page.inner_text('#vtDrawer') and '페파와 가족이 수영장에 왔어요.' in page.inner_text('#vtDrawer') and 'be at + 장소' in page.inner_text('#vtDrawer'))
+    page.screenshot(path=str(SHOTS / 'vip-v3-desktop-shadow.png'))
+    page.fill('#vtShadowInput', 'Peppa and her family are at the swimming pool')
     page.click('#vtShadowGrade')
     page.wait_for_timeout(300)
-    res = page.evaluate('TVEOPEN.theaterGrade(2)')
-    txt = page.inner_text('#vtShadowRes')
+    res = page.evaluate('TVEOPEN.theaterGrade(5)')
     card = page.inner_text('#vtShadowRes .fbCard')
-    check('채점 결과 카드 표시(점수 배지)', page.locator('#vtShadowRes .scBadge').count() == 1 and '점' in page.inner_text('#vtShadowRes .scBadge'), page.inner_text('#vtShadowRes .scBadge') if page.locator('#vtShadowRes .scBadge').count() else txt[:80])
-    check('마침표 없는 완벽 반복 → 교정 카드 없음(sameSentence)', res['corrected'] == 'I can swim.' and '교정' not in card, (res['corrected'], res['score'], card[:60]))
-    check('원문 일치도 100% 표시', '100%' in txt, txt[-80:].replace('\n', ' '))
-    # 틀린 문장 → 교정 카드 + 감점 사유
-    page.click('#vtDrPrev')
-    page.wait_for_timeout(200)
-    page.click('#vtDrPrev')
-    page.wait_for_timeout(400)
-    check('이전 문장 이동 → 1번 문장(Let\'s go swimming!)', "Let's go swimming!" in page.inner_text('#vtDrawer .vtDrEn'), page.inner_text('#vtDrawer .vtDrEn'))
-    page.fill('#vtShadowInput', 'he go swimming')
+    txt = page.inner_text('#vtShadowRes')
+    check('채점 결과 카드 표시(점수 배지)', page.locator('#vtShadowRes .scBadge').count() == 1 and '점' in page.inner_text('#vtShadowRes .scBadge'))
+    check('마침표 없는 완벽 반복 → 교정 카드 없음(sameSentence)', res['corrected'] == 'Peppa and her family are at the swimming pool.' and '교정' not in card, (res['corrected'], res['score'], card[:50]))
+    check('원문 일치도 100% 표시', '100%' in txt, txt[-70:].replace('\n', ' '))
+    # 틀린 문장
+    page.click('#vtDrPrev')   # index 4
+    page.wait_for_timeout(300)
+    check('이전 대사 이동 → 5번째 대사(Peppa Pig. Swimming.)', page.inner_text('#vtDrawer .vtDrEn').strip() == 'Peppa Pig. Swimming.', page.inner_text('#vtDrawer .vtDrEn'))
+    page.click('#vtDrPrev')   # index 3
+    page.wait_for_timeout(300)
+    check('이전 대사 이동 → 4번째 대사(and this is Daddy Pig.)', page.inner_text('#vtDrawer .vtDrEn').strip() == 'and this is Daddy Pig.', page.inner_text('#vtDrawer .vtDrEn'))
+    page.fill('#vtShadowInput', 'this is Mommy pig')
     page.click('#vtShadowGrade')
     page.wait_for_timeout(300)
-    res2 = page.evaluate('TVEOPEN.theaterGrade(0)')
+    res2 = page.evaluate('TVEOPEN.theaterGrade(3)')
     txt2 = page.inner_text('#vtShadowRes .fbCard')
-    check('틀린 문장 → 감점 사유(주어-동사 일치) + 교정 카드', any(i['tag'] == '주어-동사 일치' for i in res2['issues']) and '교정' in txt2, [i['tag'] for i in res2['issues']])
-    page.wait_for_timeout(250)
-    page.screenshot(path=str(SHOTS / 'vip-v2-desktop-shadow-result.png'))
-    page.fill('#vtShadowInput', "Let's go swimming")
-    page.click('#vtShadowGrade')
+    check('틀린 문장 → 교정 카드 + 감점(점수 < 90)', page.locator('#vtShadowRes .fbCard').count() == 1 and res2['score'] < 90 and len(res2['issues']) > 0 and res2['corrected'] != 'and this is Daddy Pig.', (res2['score'], res2['corrected'], [i['tag'] for i in res2['issues']][:3]))
+    check('드로어 채점 중에도 mountCount 그대로', rt(page)['mountCount'] == mc0)
+
+    # 무기 창고 저장 (5번 대사로 돌아가 저장)
+    page.click('#vtDrNext')
+    page.wait_for_timeout(200)
+    page.click('#vtDrNext')
     page.wait_for_timeout(300)
-    txt3 = page.inner_text('#vtShadowRes')
-    check('다시 완벽 반복 → 교정 카드 사라짐', '교정' not in page.inner_text('#vtShadowRes .fbCard') and '원문과 일치도' in txt3, txt3[-80:].replace('\n', ' '))
-    # 무기 창고 저장
+    check('드로어 다음 대사 → 6번째(Peppa and her family…)', 'Peppa and her family are at the swimming pool.' in page.inner_text('#vtDrawer .vtDrEn'))
     page.click('#vtShadowSave')
     page.wait_for_timeout(300)
     saved = page.evaluate('TVS.theaterSaved()')
-    check('무기 창고 저장 → 저장 목록 1개', len(saved) == 1 and saved[0]['en'] == "Let's go swimming!", json.dumps(saved, ensure_ascii=False)[:160])
+    check('무기 창고 저장 → 저장 목록 1개', len(saved) == 1 and saved[0]['en'] == 'Peppa and her family are at the swimming pool.', json.dumps(saved, ensure_ascii=False)[:140])
     check('저장 버튼 라벨 변경', '저장됨' in page.inner_text('#vtShadowSave'), page.inner_text('#vtShadowSave'))
-    check('우측 무기 창고 패널에 표시', "Let's go swimming!" in page.inner_text('#vtSavedList'), page.inner_text('#vtSavedList')[:90].replace('\n', ' / '))
-    check('문장 목록 별표도 켜짐', page.evaluate("document.querySelector('[data-line-star=\"0\"]').classList.contains('on')"))
+    check('우측 무기 창고 패널에 표시', 'Peppa and her family are at the swimming pool.' in page.inner_text('#vtSavedList'))
+    check('대본 목록 별표도 켜짐', page.evaluate("document.querySelector('[data-line-star=\"5\"]').classList.contains('on')"))
     page.click('#vtShadowClose')
     page.wait_for_timeout(200)
     check('드로어 닫힘', page.locator('#vtDrawer').count() == 0)
-    # 저장한 표현에서 🎤 다시 연습
+    page.evaluate("document.getElementById('shBody').scrollTop = 0")
+    page.evaluate("document.querySelector('#vtSavedList [data-sv-go=\"0\"]').scrollIntoView({block:'center'})")
     page.click('[data-sv-go="0"]')
     page.wait_for_timeout(300)
-    check('저장한 표현 🎤 → 드로어 다시 열림', page.locator('#vtDrawer').count() == 1 and "Let's go swimming!" in page.inner_text('#vtDrawer .vtDrEn'))
+    check('저장한 표현 🎤 → 드로어 다시 열림', page.locator('#vtDrawer').count() == 1 and 'Peppa and her family are at the swimming pool.' in page.inner_text('#vtDrawer .vtDrEn'))
     page.click('#vtShadowClose')
+    page.wait_for_timeout(200)
 
-    # ---- 영상 전환 ----
-    page.click('.vtVid[data-vid="friends-central-perk"]')
-    page.wait_for_timeout(500)
-    page.wait_for_selector('#vtPlayer iframe', timeout=15000)
-    ok_f = wait_ready(page, 30000)
-    src_f = page.get_attribute('#vtPlayer iframe', 'src') or ''
-    ft = yt_frame_text(page)
-    check('Friends 전환 → iframe ID/ready/재생가능', ok_f and ('youtube.com/embed/' + VID_FRIENDS) in src_f and 'unavailable' not in ft.lower(), (src_f[:70], ft[:80]))
-    rt_f = rt(page)
-    check('Friends 런타임 · 공식 설명 인용 배지', rt_f['videoId'] == 'friends-central-perk' and page.locator('.vtDescTag').count() == 1 and 'thirty' in page.inner_text('#vtLineList'))
-    check('Friends 문장 목록 = 10문장', page.locator('.vtLine').count() == 10, page.locator('.vtLine').count())
+    # ---- 영상 전환: 이때만 새로 마운트 ----
+    print('\n[영상 전환 — 사용자가 다른 영상을 고를 때만 마운트]')
+    page.evaluate("document.getElementById('shBody').scrollTop = 0")
+    page.click('.vtVid[data-vid="bbc-housework"]')
     page.wait_for_timeout(400)
-    page.screenshot(path=str(SHOTS / 'vip-v2-desktop-theater-friends.png'))
-
-    page.click('.vtVid[data-vid="easy-english-today"]')
-    page.wait_for_timeout(500)
     page.wait_for_selector('#vtPlayer iframe', timeout=15000)
-    ok_e = wait_ready(page, 30000)
-    src_e = page.get_attribute('#vtPlayer iframe', 'src') or ''
-    ft_e = yt_frame_text(page)
-    check('Easy English 전환 → iframe ID/ready/재생가능', ok_e and ('youtube.com/embed/' + VID_EASY) in src_e and 'unavailable' not in ft_e.lower(), (src_e[:70], ft_e[:80]))
-    check('Easy English · 원본 자막 안내 문구 노출', '자막' in page.inner_text('.vtNotice'), page.inner_text('.vtNotice')[:70])
+    ok_h = wait_ready(page, 30000)
+    info_h = iframe_info(page)
+    r = rt(page)
+    ft = yt_frame_text(page)
+    check('BBC housework 선택 → 새 iframe(VID_HOUSE) · ready · 길이 374초 · cc_load_policy=0',
+          ok_h and info_h['vid'] == VID_HOUSE and info_h['cc'] == '0' and info_h['pref'] is None and abs((r or {}).get('duration', 0) - 374) < 2 and 'unavailable' not in ft.lower(),
+          (info_h['vid'], info_h['cc'], (r or {}).get('duration')))
+    check('영상 전환: mountCount 2 (딱 1번 새 마운트) · iframe 1개 · cues 109줄', r['mountCount'] == 2 and info_h['n'] == 1 and r['cueCount'] == 109 and page.locator('.vtLine').count() == 109, (r['mountCount'], r['cueCount']))
+    check('영상 전환 뒤 옛 iframe 노드는 교체됨(새 mark)', info_h['mark'] != info_c['mark'])
+    mm = ev_click_sub(page, 'both')
+    check('새 영상에서도 자막 전환 즉시 · 재마운트 0', mm['after']['sub'] == 'both' and mm['after']['mc'] == 2 and mm['after']['loads'] == 0 and mm['after']['enVis'] and mm['after']['koVis'], mm['after'])
+    check('새 영상 플레이어 시계 시뮬레이션(48초) 설치', patch_player(page, 48))
+    page.wait_for_timeout(400)
+    r = rt(page)
+    st = sub_state(page)
+    exp = expected_cue(page, 'bbc-housework', r['ct'])
+    check('housework 48초 → "do you do your fair share of household chores?" 자막 일치', r['activeCue'] == exp['idx'] and st['en'] == exp['en'] and '몫' in (st['ko'] or ''), (r['activeCue'], exp['idx'], (st['en'] or '')[:60]))
+    page.evaluate("document.getElementById('shBody').scrollTop = 0")
+    page.wait_for_timeout(200)
+    page.screenshot(path=str(SHOTS / 'vip-v3-desktop-theater-housework.png'))
+
+    page.click('.vtVid[data-vid="bbc-ghosting"]')
+    page.wait_for_timeout(400)
+    page.wait_for_selector('#vtPlayer iframe', timeout=15000)
+    ok_g = wait_ready(page, 30000)
+    info_g = iframe_info(page)
+    r = rt(page)
+    check('BBC ghosting 선택 → 새 iframe(VID_GHOST) · ready · 길이 374초 · mountCount 3',
+          ok_g and info_g['vid'] == VID_GHOST and abs((r or {}).get('duration', 0) - 374) < 2 and r['mountCount'] == 3 and r['cueCount'] == 109,
+          (info_g['vid'], (r or {}).get('duration'), r['mountCount']))
+    check('ghosting 에서도 자막 전환 재마운트 0', (lambda x: x['after']['mc'] == 3 and x['after']['loads'] == 0 and x['after']['sub'] == 'both')(ev_click_sub(page, 'both')))
+    check('ghosting 플레이어 시계 시뮬레이션(21초) 설치', patch_player(page, 21))
+    page.wait_for_timeout(400)
+    r = rt(page)
+    st = sub_state(page)
+    exp = expected_cue(page, 'bbc-ghosting', r['ct'])
+    check('ghosting 21초 → "ignoring someone and stopping communication…" 자막 일치', r['activeCue'] == exp['idx'] and st['en'] == exp['en'], (r['activeCue'], exp['idx'], (st['en'] or '')[:60]))
+    page.evaluate("document.getElementById('shBody').scrollTop = 0")
+    page.wait_for_timeout(200)
+    page.screenshot(path=str(SHOTS / 'vip-v3-desktop-theater-ghosting.png'))
 
     page.click('.vtVid[data-vid="peppa-swim"]')
-    page.wait_for_timeout(500)
+    page.wait_for_timeout(400)
     page.wait_for_selector('#vtPlayer iframe', timeout=15000)
     ok_p = wait_ready(page, 30000)
-    src_p = page.get_attribute('#vtPlayer iframe', 'src') or ''
-    check('Peppa 복귀 → iframe ID/ready', ok_p and ('youtube.com/embed/' + VID_PEPPA) in src_p, src_p[:70])
+    info_p = iframe_info(page)
+    check('Peppa 복귀 → 새 iframe(VID_PEPPA) · ready · mountCount 4', ok_p and info_p['vid'] == VID_PEPPA and rt(page)['mountCount'] == 4, info_p['vid'])
 
     m = sheet_metrics(page)
     check('데스크톱 가로 넘침 없음', m['docScrollW'] <= m['winW'] and m['bodyScrollW'] <= m['bodyClientW'] + 1, (m['docScrollW'], m['winW'], m['bodyScrollW'], m['bodyClientW']))
-    check('컨트롤 ↔ 문장목록 겹침 없음', m['ctl'] and m['lines'] and m['ctl']['bottom'] <= m['lines']['top'] + 1.5, (m['ctl']['bottom'], m['lines']['top']))
+    check('플레이어 → 자막 박스 → 컨트롤 → 대본 순서 · 겹침 없음',
+          m['player']['bottom'] <= m['sub']['top'] + 1.5 and m['sub']['bottom'] <= m['ctl']['top'] + 1.5 and m['ctl']['bottom'] <= m['lines']['top'] + 1.5,
+          (m['player']['bottom'], m['sub']['top'], m['sub']['bottom'], m['ctl']['top'], m['ctl']['bottom'], m['lines']['top']))
     check('본문 ↔ 사이드 겹침 없음 · 나란히', m['main']['right'] <= m['side']['left'] + 1 and abs(m['main']['top'] - m['side']['top']) < 4, (m['main']['right'], m['side']['left']))
     check('모바일 탭바는 데스크톱에서 숨김', m['tabs'] == 6 and not page.locator('#mobileTabs').is_visible(), m['tabs'])
     check('JS pageerror 없음(데스크톱)', not errors, errors[:3])
@@ -515,8 +515,37 @@ def run_desktop(browser):
     return errors
 
 
+def run_real_seek(browser):
+    """실제 YouTube IFrame API 의 seekTo → getCurrentTime → 200ms 티커 → 자막 박스 경로 확인.
+    (이 환경은 데이터센터 IP 라 첫 seek 뒤 YouTube 가 봇 확인 화면을 띄우지만,
+      첫 seek 는 실제로 반영된다. 사용자 iPhone 에서는 이 경로가 그대로 재생 내내 돈다.)"""
+    print('\n[실제 플레이어 seek 1회 — player.getCurrentTime → 자막 동기화 실경로]')
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 800})
+    page = ctx.new_page()
+    errors = []
+    page.on('pageerror', lambda e: errors.append('pageerror: ' + str(e)))
+    page.goto(URL)
+    page.wait_for_selector('#topTheaterBtn', timeout=20000)
+    page.click('#topTheaterBtn')
+    page.wait_for_selector('#vtPlayer iframe', timeout=20000)
+    ok = wait_ready(page, 30000)
+    page.wait_for_timeout(400)
+    page.click('.vtSubBtn[data-sub="en"]')
+    st0 = sub_state(page)
+    page.evaluate('TVEOPEN.theaterSeek(19, false)')
+    page.wait_for_timeout(1500)
+    r = rt(page)
+    st = sub_state(page)
+    check('실제 player.seekTo(19) → ct≈19 · activeCue 5 · 자막 박스에 그 대사 EN',
+          ok and abs(r['ct'] - 19) < 2.5 and r['activeCue'] == 5 and st['en'] == 'Peppa and her family are at the swimming pool.'
+          and st['enVis'] and not st['koVis'] and r['mountCount'] == 1 and not errors, (round(r['ct'], 1), r['activeCue'], (st['en'] or '')[:50], errors[:1]))
+    check('실제 seek 전에도 영어 모드에서 같은 대사 표시(무자막 → 영어 전환 유지)', st0['mode'] == 'en' and st0['enVis'])
+    ctx.close()
+
+
+
 def run_mobile(browser):
-    print('\n[모바일 390×844]')
+    print('\n[모바일 390×844 · iPhone UA]')
     ctx = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True,
                               user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1')
     page = ctx.new_page()
@@ -524,8 +553,8 @@ def run_mobile(browser):
     page.on('pageerror', lambda e: errors.append('pageerror: ' + str(e)))
     page.goto(URL)
     page.wait_for_selector('#mobileTabs .mtab', timeout=20000)
-    page.wait_for_timeout(1000)
-    page.screenshot(path=str(SHOTS / 'vip-v2-mobile-home.png'))
+    page.wait_for_timeout(900)
+    page.screenshot(path=str(SHOTS / 'vip-v3-mobile-home.png'))
 
     tabs = page.evaluate("Array.prototype.map.call(document.querySelectorAll('#mobileTabs .mtab'), function(t){return t.getAttribute('data-tab');}).join(',')")
     check('하단 탭 6개 (시어터 포함)', tabs == 'office,booths,theater,staff,report,plan', tabs)
@@ -537,55 +566,73 @@ def run_mobile(browser):
     check('모바일 🎬 시어터 탭 → 시트 열림', '영상 쉐도잉 시어터' in page.inner_text('#shTitle'))
     page.wait_for_selector('#vtPlayer iframe', timeout=25000)
     ok_m = wait_ready(page, 30000)
-    src_m = page.get_attribute('#vtPlayer iframe', 'src') or ''
+    info_m = iframe_info(page)
     ft_m = yt_frame_text(page)
-    check('모바일 YouTube 임베드 ready · ID 일치', ok_m and ('youtube.com/embed/' + VID_PEPPA) in src_m and 'unavailable' not in ft_m.lower(), (src_m[:60], ft_m[:60]))
-    page.wait_for_timeout(600)
-    page.screenshot(path=str(SHOTS / 'vip-v2-mobile-theater-open.png'))
+    check('모바일 YouTube 임베드 ready · ID 일치 · cc_load_policy=0', ok_m and info_m['vid'] == VID_PEPPA and info_m['cc'] == '0' and 'unavailable' not in ft_m.lower(), (info_m['vid'], info_m['cc'], ft_m[:50]))
+    page.wait_for_timeout(500)
+    page.screenshot(path=str(SHOTS / 'vip-v3-mobile-theater-none.png'))
+    check('모바일: 플레이어 시계 시뮬레이션(16초 = 4번째 대사) 설치', patch_player(page, 16))
+    page.wait_for_timeout(400)
+    page.evaluate('window.__iframeLoads = 0')
 
     m = sheet_metrics(page)
     check('모바일 가로 넘침 없음(시트 본문)', m['bodyScrollW'] <= m['bodyClientW'] + 1 and m['docScrollW'] <= 390, (m['bodyScrollW'], m['bodyClientW'], m['docScrollW']))
     check('모바일: 사이드(코스·무기고)가 본문 아래로 스택', m['side']['top'] >= m['main']['bottom'] - 2, (m['side']['top'], m['main']['bottom']))
     check('모바일: 플레이어 16:9 비율 유지', 0.5 < (m['player']['w'] / m['player']['h']) and abs(m['player']['w'] / m['player']['h'] - 16 / 9) < 0.06, round(m['player']['w'] / m['player']['h'], 3))
-    check('모바일: 컨트롤 ↔ 문장목록 겹침 없음', m['ctl']['bottom'] <= m['lines']['top'] + 1.5, (m['ctl']['bottom'], m['lines']['top']))
+    check('모바일: 플레이어 → 자막 박스 → 컨트롤 → 대본 겹침 없음',
+          m['player']['bottom'] <= m['sub']['top'] + 1.5 and m['sub']['bottom'] <= m['ctl']['top'] + 1.5 and m['ctl']['bottom'] <= m['lines']['top'] + 1.5,
+          (m['player']['bottom'], m['sub']['top'], m['sub']['bottom'], m['ctl']['top'], m['ctl']['bottom'], m['lines']['top']))
 
-    # 자막 모드 (모바일)
-    page.tap('.vtLine[data-line="4"] [data-line-play="4"]')
-    page.wait_for_timeout(600)
-    cue0 = cue_text(page)
-    check('모바일: 큐 바(플레이어 밖)에 현재 문장 · 무자막에선 KO 없음', "It's your turn, George." in cue0 and '조지, 이제 네 차례야.' not in cue0, cue0)
-    page.tap('.vtSubBtn[data-sub="both"]')
-    page.wait_for_timeout(300)
-    t = cue_text(page)
-    check('모바일 영+한: 큐 바에 EN+KO 표시', "It's your turn, George." in t and '조지, 이제 네 차례야.' in t, t.replace('\n', ' / '))
-    ok_m_cc = wait_cc(page, 'en', 25000)
-    check('모바일 영+한: iframe cc_load_policy=1 · cc_lang_pref=en', ok_m_cc, iframe_src(page)[-110:])
-    wait_cap_settled(page)
-    check('모바일: 플레이어 위 오버레이 없음(#vtSub 미존재)', page.locator('#vtSub').count() == 0)
-    page.evaluate('TVEOPEN.theaterPlayLine(4)')
-    page.wait_for_timeout(350)
-    page.evaluate("document.getElementById('shBody').scrollTop = 0")
-    page.wait_for_timeout(300)
-    page.screenshot(path=str(SHOTS / 'vip-v21-mobile-cc.png'))
-    page.evaluate("document.getElementById('shBody').scrollTop = 0")
+    # 모바일 자막 전환: 즉시 · 재마운트 0
+    page.evaluate("document.querySelector('.vtLine[data-line=\"4\"] [data-line-play=\"4\"]').scrollIntoView({block:'center'})")
     page.wait_for_timeout(200)
-    page.screenshot(path=str(SHOTS / 'vip-v2-mobile-theater.png'))
+    page.tap('.vtLine[data-line="4"] .vtLineTime')
+    page.wait_for_timeout(600)
+    r = rt(page)
+    st = sub_state(page)
+    check('모바일: 4번째 줄 탭 → activeCue 4(16초) · 무자막 안내 유지', r['activeCue'] == 4 and st['boxSub'] == 'none' and st['emVis'] and not st['enVis'] and abs(r['ct'] - 16) < 0.01, (r['activeCue'], round(r['ct'], 1), st['boxSub']))
+    m1 = ev_click_sub(page, 'en')
+    check('모바일 무자막 → 영어: 즉시 EN · 재마운트 0', m1['after']['sub'] == 'en' and m1['after']['enVis'] and not m1['after']['koVis'] and m1['after']['mc'] == m1['before']['mc'] and m1['after']['loads'] == 0, m1['after'])
+    m2 = ev_click_sub(page, 'both')
+    check('모바일 영어 → 영+한: 즉시 EN+KO · 재마운트 0', m2['after']['sub'] == 'both' and m2['after']['enVis'] and m2['after']['koVis'] and m2['after']['mc'] == m2['before']['mc'] and m2['after']['loads'] == 0, m2['after'])
+    st = sub_state(page)
+    check('모바일 영+한: 4번 대사(Peppa Pig. Swimming.) EN+KO', 'Peppa Pig. Swimming.' == st['en'] and '페파 피그 — 수영 편.' == st['ko'], (st['en'], st['ko']))
+    m3 = ev_click_sub(page, 'ko')
+    check('모바일 영+한 → 한국어: 즉시 KO만 · 재마운트 0', m3['after']['sub'] == 'ko' and m3['after']['koVis'] and not m3['after']['enVis'] and m3['after']['loads'] == 0, m3['after'])
+    sim_ct(page, 39)
+    page.wait_for_timeout(500)
+    st = sub_state(page)
+    r = rt(page)
+    exp = expected_cue(page, 'peppa-swim', 39)
+    check('모바일 한국어 모드 39초 → "페파, 조지, 아빠가 팔에 오리발 끼워 줄게." (EN 숨김)',
+          r['activeCue'] == exp['idx'] == 12 and st['en'] == exp['en'] and st['ko'] == exp['ko'] and not st['enVis'], (r['activeCue'], (st['ko'] or '')[:44]))
+    check('모바일: 자막 전환 내내 mountCount 1 · iframe load 0', rt(page)['mountCount'] == 1 and iframe_info(page)['loads'] == 0)
+    check('모바일: 플레이어 위 오버레이 없음(#vtSub 미존재 · #vtPlayer 안 자막 박스 없음)', page.locator('#vtSub').count() == 0 and page.evaluate("!document.getElementById('vtPlayer').querySelector('#vtSubBox')"))
+    page.evaluate("document.getElementById('shBody').scrollTop = 0")
+    page.wait_for_timeout(250)
+    page.screenshot(path=str(SHOTS / 'vip-v3-mobile-theater-ko.png'))
+    ev_click_sub(page, 'both')
+    page.evaluate("document.getElementById('shBody').scrollTop = 0")
+    page.wait_for_timeout(250)
+    page.screenshot(path=str(SHOTS / 'vip-v3-mobile-theater-both.png'))
 
     # 따라 말하기 드로어 (모바일)
+    page.evaluate("document.querySelector('[data-line-shadow=\"4\"]').scrollIntoView({block:'center'})")
+    page.wait_for_timeout(200)
     page.tap('[data-line-shadow="4"]')
     page.wait_for_selector('#vtDrawer', timeout=4000)
     page.wait_for_timeout(400)
-    check('모바일 따라 말하기 드로어 열림', "It's your turn, George." in page.inner_text('#vtDrawer'))
-    page.screenshot(path=str(SHOTS / 'vip-v2-mobile-shadow.png'))
-    page.fill('#vtShadowInput', "It's your turn George")
+    check('모바일 따라 말하기 드로어 열림', 'Peppa Pig. Swimming.' in page.inner_text('#vtDrawer'))
+    page.screenshot(path=str(SHOTS / 'vip-v3-mobile-shadow.png'))
+    page.fill('#vtShadowInput', 'Peppa Pig Swimming')
     page.tap('#vtShadowGrade')
     page.wait_for_timeout(300)
     res = page.evaluate('TVEOPEN.theaterGrade(4)')
     card_m = page.inner_text('#vtShadowRes .fbCard')
-    check('모바일 채점 동작 · 마침표 무감점', '점' in page.inner_text('#vtShadowRes .scBadge') and '교정' not in card_m, (res['score'], res['corrected'], card_m[:60]))
+    check('모바일 채점 동작 · 마침표 무감점', '점' in page.inner_text('#vtShadowRes .scBadge') and '교정' not in card_m, (res['score'], res['corrected'], card_m[:50]))
     page.tap('#vtShadowSave')
     page.wait_for_timeout(300)
-    check('모바일 무기 창고 저장', page.evaluate('TVS.theaterSaved().length') == 1 and "It's your turn, George." in page.inner_text('#vtSavedList'))
+    check('모바일 무기 창고 저장', page.evaluate('TVS.theaterSaved().length') == 1 and 'Peppa Pig. Swimming.' in page.inner_text('#vtSavedList'))
     dr = page.evaluate("(function(){var d=document.getElementById('vtDrawer'); var b=d.querySelector('.vtDrBody'); return {sw:b.scrollWidth, cw:b.clientWidth, w:d.getBoundingClientRect().width};})()")
     check('모바일 드로어 가로 넘침 없음', dr['sw'] <= dr['cw'] + 1 and dr['w'] <= 390, dr)
     page.tap('#vtShadowClose')
@@ -593,15 +640,16 @@ def run_mobile(browser):
 
     # 코스 타이머 (모바일)
     page.tap('#vtCoursePlay')
-    page.wait_for_timeout(1200)
+    page.wait_for_timeout(1100)
     r = rt(page)
     check('모바일 코스 시작 → 타이머 감소', r['running'] is True and r['remaining'] < 299.2, round(r['remaining'], 2))
+    page.tap('#vtCoursePlay')
     page.evaluate("document.getElementById('vtSteps').scrollIntoView({block:'center'})")
     page.wait_for_timeout(300)
-    page.screenshot(path=str(SHOTS / 'vip-v2-mobile-course.png'))
-    page.tap('#vtCoursePlay')
+    page.screenshot(path=str(SHOTS / 'vip-v3-mobile-course.png'))
 
     check('JS pageerror 없음(모바일)', not errors, errors[:3])
+    check('모바일 최종: mountCount 1 · iframe 1개', rt(page)['mountCount'] == 1 and iframe_info(page)['n'] == 1)
     ctx.close()
     return errors
 
@@ -613,6 +661,7 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required', '--host-resolver-rules=MAP localhost 127.0.0.1'])
             run_desktop(browser)
+            run_real_seek(browser)
             run_mobile(browser)
             browser.close()
     finally:
