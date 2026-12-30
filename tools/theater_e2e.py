@@ -94,6 +94,13 @@ def wait_cc(page, pref, timeout=25000):
         return False
 
 
+def wait_cap_settled(page, timeout=20000):
+    try:
+        page.wait_for_function("(function(){var r=window.TVEOPEN.theaterRuntime(); return !!r && (r.capState === 'on' || r.capState === 'warn');})()", timeout=timeout)
+    except Exception:
+        pass
+
+
 def iframe_src(page):
     return page.get_attribute('#vtPlayer iframe', 'src') or ''
 
@@ -166,7 +173,7 @@ def run_desktop(browser):
     page.click('.vtSubBtn[data-sub="en"]')
     ok_en = wait_cc(page, 'en', 25000)
     check('영어 → iframe 이 cc_load_policy=1 · cc_lang_pref=en 으로 재장착', ok_en, iframe_src(page)[-120:])
-    page.wait_for_timeout(2800)
+    wait_cap_settled(page)
     r = rt(page)
     check('영어: 런타임 subMode=en · playerMode=en · ready', r['subMode'] == 'en' and r['playerMode'] == 'en' and r['ready'], (r['subMode'], r['playerMode'], r['capState']))
     page.evaluate('TVEOPEN.theaterPlayLine(1)')
@@ -180,7 +187,7 @@ def run_desktop(browser):
 
     # 영+한 → YouTube 영어 CC + 큐 바에 한국어 뜻
     page.click('.vtSubBtn[data-sub="both"]')
-    page.wait_for_timeout(2800)
+    wait_cap_settled(page)
     page.evaluate('TVEOPEN.theaterPlayLine(1)')
     page.wait_for_timeout(300)
     cue = cue_text(page)
@@ -194,7 +201,7 @@ def run_desktop(browser):
     page.click('.vtSubBtn[data-sub="ko"]')
     ok_ko = wait_cc(page, 'ko', 25000)
     check('한국어 → iframe cc_load_policy=1 · cc_lang_pref=ko 로 재장착', ok_ko, iframe_src(page)[-120:])
-    page.wait_for_timeout(2800)
+    wait_cap_settled(page)
     page.evaluate('TVEOPEN.theaterPlayLine(1)')
     page.wait_for_timeout(300)
     cue = cue_text(page)
@@ -206,7 +213,7 @@ def run_desktop(browser):
     page.click('.vtSubBtn[data-sub="both"]')
     ok_b2 = wait_cc(page, 'en', 25000)
     check('영+한 복귀 → iframe cc_lang_pref=en', ok_b2, iframe_src(page)[-120:])
-    page.wait_for_timeout(2800)
+    wait_cap_settled(page)
     page.evaluate('TVEOPEN.theaterPlayLine(1)')
     page.wait_for_timeout(400)
     page.evaluate("document.getElementById('shBody').scrollTop = 0")
@@ -423,7 +430,7 @@ def run_mobile(browser):
     check('모바일 영+한: 큐 바에 EN+KO 표시', "It's your turn, George." in t and '조지, 이제 네 차례야.' in t, t.replace('\n', ' / '))
     ok_m_cc = wait_cc(page, 'en', 25000)
     check('모바일 영+한: iframe cc_load_policy=1 · cc_lang_pref=en', ok_m_cc, iframe_src(page)[-110:])
-    page.wait_for_timeout(2800)
+    wait_cap_settled(page)
     check('모바일: 플레이어 위 오버레이 없음(#vtSub 미존재)', page.locator('#vtSub').count() == 0)
     page.evaluate('TVEOPEN.theaterPlayLine(4)')
     page.wait_for_timeout(350)

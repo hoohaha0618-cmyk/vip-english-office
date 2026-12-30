@@ -3145,7 +3145,7 @@
       if (!vt || tok !== vtCapTok || mode !== vt.subMode) return;
       var tl = vtTrackList();
       if (tl) { vtApplyCaptionTrack(mode, tl); return; }
-      if (++tries < 8) { setTimeout(attempt, 260); return; }
+      if (++tries < 20) { setTimeout(attempt, 260); return; }
       vt.capAttempt = null;
       vtCapFallback(mode);
     }
@@ -3177,14 +3177,6 @@
     }
     try { p.setOption('captions', 'track', opt); } catch (e) { }
     vtSetCap('on', msg);
-    var tok = vtCapTok;
-    setTimeout(function () {
-      if (!vt || tok !== vtCapTok || mode !== vt.subMode) return;
-      var cur = null;
-      try { cur = (vt.player && vt.player.getOption) ? vt.player.getOption('captions', 'track') : null; } catch (e) { }
-      var ok = cur && (cur.languageCode || cur.vssId || cur.translationLanguage || cur.translateTo || cur.language);
-      if (!ok) vtCapFallback(mode);
-    }, 1300);
   }
   function vtCapFallback(mode) {
     if (!vt || mode !== vt.subMode) return;
