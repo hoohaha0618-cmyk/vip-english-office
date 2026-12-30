@@ -105,6 +105,36 @@ def iframe_src(page):
     return page.get_attribute('#vtPlayer iframe', 'src') or ''
 
 
+def iframe_info(page):
+    """현재 #vtPlayer iframe 의 src 쿼리(cc_load_policy·cc_lang_pref·hl·start)와 런타임 마운트 정보.
+
+    iframe DOM 노드마다 고유 표식(__vtMark)을 붙여, 재마운트 때 정말 새 요소가 생겼는지 확인한다."""
+    return page.evaluate("""(function(){
+      var r = (window.TVEOPEN && window.TVEOPEN.theaterRuntime) ? window.TVEOPEN.theaterRuntime() : null;
+      var f = document.querySelector('#vtPlayer iframe');
+      if (!f) return { noframe: true, mc: r ? r.mountCount : null };
+      var u = new URL(f.src, location.href); var q = {};
+      u.searchParams.forEach(function(v, k){ q[k] = v; });
+      if (!f.__vtMark) f.__vtMark = 'f' + Math.random().toString(36).slice(2, 10);
+      return { src: f.src, vid: (u.pathname.split('/embed/')[1] || ''), cc: q.cc_load_policy === undefined ? null : q.cc_load_policy,
+               pref: q.cc_lang_pref === undefined ? null : q.cc_lang_pref, hl: q.hl === undefined ? null : q.hl,
+               start: q.start === undefined ? null : q.start, mark: f.__vtMark,
+               ready: r ? r.ready : null, mc: r ? r.mountCount : null, cap: r ? r.capState : null,
+               sub: r ? r.subMode : null, pm: r ? r.playerMode : null, ct: r ? r.ct : null };
+    })()""")
+
+
+def wait_mount(page, prev_count, timeout=30000):
+    """mountCount 가 prev_count 보다 커지고(새 플레이어 장착) ready 될 때까지."""
+    try:
+        page.wait_for_function(
+            "(function(n){var r=window.TVEOPEN && window.TVEOPEN.theaterRuntime && window.TVEOPEN.theaterRuntime(); return !!(r && r.mountCount > n && r.ready);})",
+            arg=prev_count, timeout=timeout)
+        return True
+    except Exception:
+        return False
+
+
 def cap_text(page):
     try:
         return page.inner_text('#vtCapNote')
@@ -169,60 +199,160 @@ def run_desktop(browser):
     check('기본 무자막: 안내 = YouTube 자막 꺼짐', 'YouTube 자막 꺼짐' in cap_text(page), cap_text(page))
     check('플레이어 영역 안에는 자막 안내·큐 바가 없음', page.evaluate("(function(){var p=document.getElementById('vtPlayer'); return !!p && !p.querySelector('#vtCapNote') && !p.querySelector('#vtCue');})()"))
 
-    # 영어 → YouTube 영어 CC ON (headless 에선 재생이 막혀 있어 재장착 경로로 playerVars 확인)
+    # ---- 자막 모드: 프로필(none/en/ko)이 바뀔 때마다 즉시 새 iframe 재마운트 · en↔both 는 큐 바만 ----
+    marks = []
+
+    def note_mark(info):
+        if info and info.get('mark'):
+            marks.append(info['mark'])
+
+    # 0) 문장 탭으로 재생 위치를 만들어 둔 뒤: 무자막 → 영어
+    page.wait_for_timeout(400)
+    ct_before = (rt(page) or {}).get('ct') or 0
+    i0 = iframe_info(page)
+    note_mark(i0)
+    mc0 = i0['mc']
     page.click('.vtSubBtn[data-sub="en"]')
-    ok_en = wait_cc(page, 'en', 25000)
-    check('영어 → iframe 이 cc_load_policy=1 · cc_lang_pref=en 으로 재장착', ok_en, iframe_src(page)[-120:])
+    imm = page.evaluate("""(function(){
+      var r = TVEOPEN.theaterRuntime();
+      var b = document.querySelector('.vtSubBtn[data-sub="en"]');
+      var row = document.getElementById('vtCueRow');
+      var f = document.querySelector('#vtPlayer iframe');
+      return { mc: r.mountCount, sub: r.subMode, cap: r.capState, msg: r.capMsg, btnOn: b.classList.contains('on'),
+               note: document.getElementById('vtCapNote').textContent, rowSub: row ? row.getAttribute('data-sub') : null,
+               src: f ? (f.src || '') : '' };
+    })()""")
+    check('무자막 → 영어: 탭 즉시 UI 전환(버튼 on · 안내 "영어 자막으로 전환 중…" · sub=en · data-sub=en)', imm['sub'] == 'en' and imm['btnOn'] and imm['cap'] == 'pending' and '영어 자막으로 전환 중' in imm['note'] and imm['rowSub'] == 'en', imm)
+    check('무자막 → 영어: 탭 즉시 새 iframe 마운트(mountCount +1 · 새 src 에 cc_load_policy=1 · cc_lang_pref=en)', imm['mc'] == mc0 + 1 and ('cc_load_policy=1' in imm['src'] and 'cc_lang_pref=en' in imm['src']), (imm['mc'], imm['src'][-120:]))
+    ok_en = wait_mount(page, mc0, 30000)
+    i1 = iframe_info(page)
+    note_mark(i1)
     wait_cap_settled(page)
     r = rt(page)
-    check('영어: 런타임 subMode=en · playerMode=en · ready', r['subMode'] == 'en' and r['playerMode'] == 'en' and r['ready'], (r['subMode'], r['playerMode'], r['capState']))
+    pv = iframe_info(page)
+    check('영어: 새 iframe 요소 · cc_load_policy=1 · cc_lang_pref=en · hl=en · 공식 Peppa ID', ok_en and i1['mark'] != i0['mark'] and pv['cc'] == '1' and pv['pref'] == 'en' and pv['hl'] == 'en' and pv['vid'] == VID_PEPPA, pv)
+    start_ok = (pv['start'] is None and ct_before <= 0.5) or (pv['start'] is not None and abs(int(pv['start']) - ct_before) <= 2.5)
+    check('영어: 재마운트 start = 현재 재생 위치(초)', start_ok, (pv['start'], round(ct_before, 2)))
+    check('영어: 런타임 subMode=en · playerMode=en · ready · capState on/warn', r['subMode'] == 'en' and r['playerMode'] == 'en' and r['ready'] and r['capState'] in ('on', 'warn'), (r['subMode'], r['playerMode'], r['capState'], r['mountCount']))
     page.evaluate('TVEOPEN.theaterPlayLine(1)')
     page.wait_for_timeout(300)
-    check('영어: 큐 바는 EN 만 표시', 'Look at me!' in cue_text(page) and '나 좀 봐' not in cue_text(page), cue_text(page))
+    check('영어: 큐 바는 EN 만 표시 · #vtCueRow.ko 없음', 'Look at me!' in cue_text(page) and '나 좀 봐' not in cue_text(page) and not page.evaluate("document.getElementById('vtCueRow').classList.contains('ko')"), cue_text(page))
     ct_en = cap_text(page)
     check('영어: 안내 = YouTube 영어 CC 또는 정직한 경고', ('YouTube 영어 CC' in ct_en) or ('확인하지 못했어요' in ct_en), ct_en)
     page.evaluate("document.getElementById('shBody').scrollTop = 0")
     page.wait_for_timeout(250)
     page.screenshot(path=str(SHOTS / 'vip-v21-desktop-cc-en.png'))
 
-    # 영+한 → YouTube 영어 CC + 큐 바에 한국어 뜻
+    # 1) 영어 → 영+한: 같은 프로필(영어 CC) — 재마운트 없이 큐 바만 즉시
+    ib = iframe_info(page)
+    mc_before = rt(page)['mountCount']
     page.click('.vtSubBtn[data-sub="both"]')
-    wait_cap_settled(page)
-    page.evaluate('TVEOPEN.theaterPlayLine(1)')
-    page.wait_for_timeout(300)
-    cue = cue_text(page)
-    check('영+한: 큐 바에 EN + KO 함께', 'Look at me!' in cue and '나 좀 봐' in cue, cue)
-    src_both = iframe_src(page)
-    check('영+한: YouTube 영어 CC 유지(cc_load_policy=1 · cc_lang_pref=en)', 'cc_load_policy=1' in src_both and 'cc_lang_pref=en' in src_both, src_both[-100:])
-    check('영+한: 안내 문구', ('YouTube 영어 CC' in cap_text(page)) or ('확인하지 못했어요' in cap_text(page)), cap_text(page))
+    imm_b = page.evaluate("""(function(){
+      var r = TVEOPEN.theaterRuntime(); var row = document.getElementById('vtCueRow');
+      return { mc: r.mountCount, sub: r.subMode, cap: r.capState, rowKo: row.classList.contains('ko'), rowSub: row.getAttribute('data-sub') };
+    })()""")
+    cue_b = cue_text(page)
+    ia = iframe_info(page)
+    check('영어 → 영+한: 재마운트 없음(mountCount·iframe 그대로) · 큐 바에 EN+KO 즉시 표시', imm_b['mc'] == mc_before and ia['mark'] == ib['mark'] and imm_b['sub'] == 'both' and imm_b['rowKo'] and imm_b['rowSub'] == 'both' and 'Look at me!' in cue_b and '나 좀 봐' in cue_b and imm_b['cap'] != 'pending', (imm_b, cue_b[:80]))
+    check('영+한: YouTube 영어 CC 유지(cc_load_policy=1 · cc_lang_pref=en)', ia['cc'] == '1' and ia['pref'] == 'en', ia)
+    ct_both = cap_text(page)
+    check('영+한: 안내 문구', ('YouTube 영어 CC' in ct_both) or ('확인하지 못했어요' in ct_both), ct_both)
     check('플레이어 위에는 어떤 오버레이도 없음(연습 카드·자막 안내 모두 밖)', page.evaluate("(function(){var p=document.getElementById('vtPlayer'); return p.children.length <= 2 && !p.querySelector('#vtSub') && !p.querySelector('#vtCapNote') && !p.querySelector('#vtCue');})()"))
 
-    # 한국어 → cc_lang_pref=ko
-    page.click('.vtSubBtn[data-sub="ko"]')
-    ok_ko = wait_cc(page, 'ko', 25000)
-    check('한국어 → iframe cc_load_policy=1 · cc_lang_pref=ko 로 재장착', ok_ko, iframe_src(page)[-120:])
-    wait_cap_settled(page)
-    page.evaluate('TVEOPEN.theaterPlayLine(1)')
-    page.wait_for_timeout(300)
-    cue = cue_text(page)
-    check('한국어: 큐 바에 한국어 뜻 포함', '나 좀 봐' in cue, cue)
-    check('한국어: 안내 문구에 한국어/자동번역', '한국어' in cap_text(page), cap_text(page))
-    page.screenshot(path=str(SHOTS / 'vip-v21-desktop-cc-ko.png'))
+    # 2) 영+한 → 영어: 역시 재마운트 없음, 큐 바 KO 즉시 사라짐
+    page.click('.vtSubBtn[data-sub="en"]')
+    imm_e = page.evaluate("""(function(){
+      var r = TVEOPEN.theaterRuntime(); var row = document.getElementById('vtCueRow');
+      return { mc: r.mountCount, sub: r.subMode, cap: r.capState, msg: r.capMsg, rowKo: row.classList.contains('ko'), rowSub: row.getAttribute('data-sub') };
+    })()""")
+    cue_e = cue_text(page)
+    ie = iframe_info(page)
+    check('영+한 → 영어: 재마운트 없음 · 큐 바 KO 즉시 사라짐 · #vtCueRow data-sub=en', imm_e['mc'] == mc_before and ie['mark'] == ib['mark'] and imm_e['sub'] == 'en' and not imm_e['rowKo'] and imm_e['rowSub'] == 'en' and 'Look at me!' in cue_e and '나 좀 봐' not in cue_e, (imm_e, cue_e[:80]))
+    check('영+한 → 영어: 안내도 YouTube 영어 CC 로 즉시', imm_e['cap'] in ('on', 'warn') and ('YouTube 영어 CC' in imm_e['msg'] or '확인하지 못했어요' in imm_e['msg']), imm_e['msg'][:80])
 
-    # 영+한 복귀
-    page.click('.vtSubBtn[data-sub="both"]')
-    ok_b2 = wait_cc(page, 'en', 25000)
-    check('영+한 복귀 → iframe cc_lang_pref=en', ok_b2, iframe_src(page)[-120:])
+    # 3) 다회전: en → none → en → ko → both → en → none (횟수 제한 없이 매번 새 iframe)
+    print('\n[자막 다회전 en → none → en → ko → both → en → none]')
+    cycle_specs = [
+        ('none', True, {'cc': '0', 'pref': None, 'hl': 'ko'}, 'off'),
+        ('en', True, {'cc': '1', 'pref': 'en', 'hl': 'en'}, None),
+        ('ko', True, {'cc': '1', 'pref': 'ko', 'hl': 'ko'}, None),
+        ('both', True, {'cc': '1', 'pref': 'en', 'hl': 'en'}, None),
+        ('en', False, None, None),
+        ('none', True, {'cc': '0', 'pref': None, 'hl': 'ko'}, 'off'),
+    ]
+    prev_info = iframe_info(page)
+    for mode, want_mount, want_pv, want_cap in cycle_specs:
+        mc_prev = rt(page)['mountCount']
+        page.click('.vtSubBtn[data-sub="%s"]' % mode)
+        if want_mount:
+            ok_m = wait_mount(page, mc_prev, 30000)
+            wait_cap_settled(page)
+        else:
+            page.wait_for_timeout(250)
+            ok_m = True
+        info = iframe_info(page)
+        if want_mount:
+            note_mark(info)
+        r = rt(page)
+        if want_mount:
+            cond = (ok_m and info['mc'] == mc_prev + 1 and info['mark'] != prev_info['mark'] and info['vid'] == VID_PEPPA
+                    and info['cc'] == want_pv['cc'] and info['pref'] == want_pv['pref'] and info['hl'] == want_pv['hl']
+                    and info['sub'] == mode and info['ready'])
+            cond = cond and (r['capState'] == want_cap if want_cap else r['capState'] in ('on', 'warn'))
+            detail = (mode, info['mc'] - mc_prev, info['mark'] != prev_info['mark'], info['cc'], info['pref'], info['hl'], r['capState'])
+        else:
+            cond = (info['mc'] == mc_prev and info['mark'] == prev_info['mark'] and info['sub'] == mode and r['capState'] in ('on', 'warn'))
+            detail = (mode, info['mc'] - mc_prev, info['mark'] == prev_info['mark'], r['capState'])
+        check('다회전 → %-4s %s' % (mode, ('새 iframe 재마운트 ' + str(want_pv)) if want_mount else '같은 프로필: 재마운트 없음(큐 바만)'), cond, detail)
+        if mode == 'none' and want_cap == 'off':
+            check('  ↳ 무자막: 안내 "꺼짐" · 큐 바 KO 없음 · #vtCueRow.ko 없음', '꺼짐' in cap_text(page) and '나 좀 봐' not in cue_text(page) and not page.evaluate("document.getElementById('vtCueRow').classList.contains('ko')"), (cap_text(page)[:40], cue_text(page)[:50]))
+        if mode == 'ko':
+            check('  ↳ 한국어: 안내에 한국어/자동번역', '한국어' in cap_text(page), cap_text(page)[:80])
+            page.evaluate("document.getElementById('shBody').scrollTop = 0")
+            page.wait_for_timeout(200)
+            page.screenshot(path=str(SHOTS / 'vip-v21-desktop-cc-ko.png'))
+        if mode == 'both':
+            check('  ↳ 영+한: 큐 바에 EN+KO 함께', 'Look at me!' in cue_text(page) and '나 좀 봐' in cue_text(page), cue_text(page)[:80])
+        prev_info = info
+
+    check('다회전 중 새로 만든 iframe 요소는 모두 서로 다른 노드(매번 새 요소)', len(marks) >= 6 and len(set(marks)) == len(marks), (len(marks), len(set(marks))))
+
+    # 4) 무자막 → 영어 복귀: cc_load_policy=1 · cc_lang_pref=en 재확인 (핵심 재현 시나리오)
+    mc_prev = rt(page)['mountCount']
+    page.click('.vtSubBtn[data-sub="en"]')
+    ok_ne = wait_mount(page, mc_prev, 30000) and wait_cc(page, 'en', 25000)
     wait_cap_settled(page)
-    page.evaluate('TVEOPEN.theaterPlayLine(1)')
-    page.wait_for_timeout(400)
+    pv_ne = iframe_info(page)
+    check('무자막으로 껐다가 다시 영어 → cc_load_policy=1 · cc_lang_pref=en · hl=en · 새 iframe', ok_ne and pv_ne['cc'] == '1' and pv_ne['pref'] == 'en' and pv_ne['hl'] == 'en' and pv_ne['mark'] not in marks and rt(page)['capState'] in ('on', 'warn'), pv_ne)
+    note_mark(pv_ne)
     page.evaluate("document.getElementById('shBody').scrollTop = 0")
-    page.wait_for_timeout(250)
+    page.wait_for_timeout(200)
     page.screenshot(path=str(SHOTS / 'vip-v2-desktop-theater.png'))
 
+    # 5) 빠른 연타: 영어 → 한국어 → 무자막 → 영어 — 최종(영어)이 이기고 옛 콜백은 무시
+    print('\n[빠른 연타 · 경쟁 상태]')
+    prev_mc = rt(page)['mountCount']
+    rapid = page.evaluate("""(function(){
+      var mc0 = TVEOPEN.theaterRuntime().mountCount;
+      ['ko','none','en'].forEach(function(m){ document.querySelector('.vtSubBtn[data-sub="' + m + '"]').click(); });
+      var r = TVEOPEN.theaterRuntime();
+      return { mcDelta: r.mountCount - mc0, sub: r.subMode, cap: r.capState, ready: r.ready };
+    })()""")
+    check('연타(영어→한국어→무자막→영어): 즉시 3번 새 마운트 · 최종 subMode=en · pending', rapid['mcDelta'] == 3 and rapid['sub'] == 'en' and rapid['cap'] == 'pending' and rapid['ready'] is False, rapid)
+    ok_r = wait_mount(page, prev_mc + 2, 30000)
+    wait_cap_settled(page, 30000)
+    page.wait_for_timeout(700)
+    pv_r = iframe_info(page)
+    r = rt(page)
+    check('연타 끝: 최종 영어 모드가 이김(cc_load_policy=1 · cc_lang_pref=en · hl=en · subMode=en · ready)', ok_r and pv_r['cc'] == '1' and pv_r['pref'] == 'en' and pv_r['hl'] == 'en' and r['subMode'] == 'en' and r['ready'] and r['capState'] in ('on', 'warn') and r['mountCount'] == prev_mc + 3, (pv_r, r['subMode'], r['mountCount'] - prev_mc, r['capState']))
+    check('연타 끝: DOM 에 #vtPlayer iframe 1개 · pageerror 없음', page.evaluate("document.querySelectorAll('#vtPlayer iframe').length === 1") and not errors, errors[:2])
+
+    # 마무리: 무자막으로 되돌림 (코스 초기 상태 = 무자막)
+    mc_prev = rt(page)['mountCount']
     page.click('.vtSubBtn[data-sub="none"]')
-    page.wait_for_timeout(400)
-    check('무자막으로 되돌리면 안내 off · 큐 바에서 KO 사라짐', rt(page)['capState'] == 'off' and '꺼짐' in cap_text(page) and '나 좀 봐' not in cue_text(page), (rt(page)['capState'], cap_text(page), cue_text(page)))
+    ok_off = wait_mount(page, mc_prev, 30000)
+    info_off = iframe_info(page)
+    check('영어 → 무자막: 새 iframe(cc_load_policy=0 · cc_lang_pref 없음 · hl=ko) · 안내 off · KO 없음', ok_off and info_off['cc'] == '0' and info_off['pref'] is None and info_off['hl'] == 'ko' and rt(page)['capState'] == 'off' and '꺼짐' in cap_text(page) and '나 좀 봐' not in cue_text(page), (info_off, rt(page)['capState'], cap_text(page)[:40]))
 
     # ---- 속도 ----
     page.click('.vtRateBtn[data-rate="0.75"]')

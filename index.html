@@ -10292,6 +10292,7 @@ var TVE = window.TVE || {};
       loop: !!st.loop, loopStart: null, loopEnd: null,
       subMode: sub0, rate: (st.rate === 0.75 || st.rate === 1.25) ? st.rate : 1,
       playerMode: null, capState: '', capMsg: '', capAttempt: null, capRemounts: 0,
+      mountSeq: 0, mountCount: 0,
       shadowIdx: null, pendingSeek: null, timerId: null
     };
     show({
@@ -10368,7 +10369,7 @@ var TVE = window.TVE || {};
               '<button type="button" class="vtLoopBtn" id="vtLoopBtn">🔁 문장 반복 <b>OFF</b></button>' +
             '</div>' +
             '<div class="vtCapNote off" id="vtCapNote" aria-live="polite"></div>' +
-            '<div class="vtCueRow"><span class="vtBadge" id="vtBadge">STEP 1 / 4 · 무자막</span>' +
+            '<div class="vtCueRow" id="vtCueRow"><span class="vtBadge" id="vtBadge">STEP 1 / 4 · 무자막</span>' +
               '<span class="vtCueTag">연습 표현 큐 · 원문 자막 아님</span>' +
               '<span class="vtNowCue" id="vtCue">▶ 아래 연습 카드를 누르면 그 구간으로 이동해 반복·따라 말하기를 할 수 있어요</span>' +
               '<span class="vtSrcTag">' + esc(v.channel) + ' · YouTube 공식</span></div>' +
@@ -10539,6 +10540,11 @@ var TVE = window.TVE || {};
     }
     var bd = $('vtBadge');
     if (bd) bd.textContent = 'STEP ' + (vt.step + 1) + ' / ' + vtSteps().length + ' · ' + vtSubLabel(vt.subMode);
+    var row = $('vtCueRow');
+    if (row) {
+      row.classList.toggle('ko', mode === 'both' || mode === 'ko');
+      row.setAttribute('data-sub', mode);
+    }
     vtRenderCapNote();
   }
 
@@ -10547,26 +10553,30 @@ var TVE = window.TVE || {};
      · 영어(en):   YouTube 영어 CC ON — 실제 대사가 흐름대로 계속 바뀜
      · 영+한(both): YouTube 영어 CC ON + 아래 연습 큐 바에 한국어 뜻
      · 한국어(ko):  YouTube 한국어 CC(있으면) 또는 자동번역(translationLanguage:'ko')
-     전환 시 setOption('captions','track',…)을 먼저 시도하고, 확인되지 않으면
-     현재 위치·재생 상태를 유지한 채 playerVars(cc_load_policy:1, cc_lang_pref)로 iframe을 다시 만든다. */
+     전환 규칙: YouTube CC 프로필이 바뀔 때마다(none↔en, none↔ko, en↔ko) 횟수 제한 없이
+     현재 위치·재생 상태를 챙겨 새 호스트 div + 새 YT.Player(iframe)로 즉시 다시 붙인다.
+     en↔both 는 같은 영어 CC 프로필이라 iframe 을 그대로 두고 큐 바만 즉시 바꾼다. */
   var vtCapTok = 0;
   function vtCapWanted(mode) { return mode === 'en' || mode === 'both' || mode === 'ko'; }
   function vtCapProfile(m) { return m === 'ko' ? 'ko' : ((m === 'en' || m === 'both') ? 'en' : 'none'); }
-  function vtPlayerVars(mode) {
-    var m = mode || 'none';
+  function vtPlayerVars(mode, startSec) {
+    var prof = vtCapProfile(mode || 'none');
     var pv = { enablejsapi: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 1, cc_load_policy: 0 };
-    if (vtCapWanted(m)) {
-      pv.cc_load_policy = 1;
-      pv.cc_lang_pref = (m === 'ko') ? 'ko' : 'en';
-      pv.hl = (m === 'ko') ? 'ko' : 'en';
+    if (prof === 'en') {
+      pv.cc_load_policy = 1; pv.cc_lang_pref = 'en'; pv.hl = 'en';
+    } else if (prof === 'ko') {
+      pv.cc_load_policy = 1; pv.cc_lang_pref = 'ko'; pv.hl = 'ko';
+    } else {
+      pv.hl = 'ko';
     }
+    if (startSec && startSec > 0.5) pv.start = Math.floor(startSec);
     try { if (/^https?:$/.test(location.protocol)) pv.origin = location.origin; } catch (e) { }
     return pv;
   }
   function vtCapMsgFor(mode) {
     if (mode === 'en') return '🔤 실시간 자막: YouTube 영어 CC — 실제 대사가 흐름대로 계속 바뀝니다.';
     if (mode === 'both') return '🔤 실시간 자막: YouTube 영어 CC + 아래 연습 큐 바에 한국어 뜻을 함께 표시합니다.';
-    if (mode === 'ko') return '🇰🇷 실시간 자막: YouTube 한국어 자동번역 CC — 기계 번역이라 어색할 수 있어요.';
+    if (mode === 'ko') return '🇰🇷 실시간 자막: YouTube 한국어 자동번역 CC(한국어 자막이 있으면 그대로 표시) — 기계 번역이라 어색할 수 있어요. 안 보이면 플레이어 ⚙ → 자막 → 자동번역 → 한국어를 눌러 주세요.';
     return '🔇 YouTube 자막 꺼짐 — 자막 없이 봅니다. 위 버튼으로 영어/한국어 자막을 켤 수 있어요.';
   }
   function vtRenderCapNote() {
@@ -10612,32 +10622,37 @@ var TVE = window.TVE || {};
   function vtCapFlush() { if (vt && vt.capAttempt) { try { vt.capAttempt(); } catch (e) { } } }
   function vtApplyCaptions(mode) {
     if (!vt) return;
+    var self = vt, mySeq = vt.mountSeq;
     var tok = ++vtCapTok;
     vt.capAttempt = null;
     if (!vt.ready || !vt.player) return;
     var p = vt.player;
-    if (mode === 'none') {
-      try { if (p.unloadModule) p.unloadModule('captions'); } catch (e) { }
-      try { if (p.setOption) p.setOption('captions', 'track', {}); } catch (e) { }
+    if (vtCapProfile(mode) === 'none') {
+      // 무자막: 어떤 모듈도 로드/언로드하지 않는다. 새 iframe 은 cc_load_policy:0 으로 이미 떴다.
+      // 혹시 남아 있는 자막 트랙이 있으면 끈다.
+      try { if (p.setOption && vtTrackList()) p.setOption('captions', 'track', {}); } catch (e) { }
       vtSetCap('off', vtCapMsgFor('none'));
       return;
     }
     vtSetCap('pending', '⏳ YouTube 자막을 켜는 중…');
     try { if (p.loadModule) p.loadModule('captions'); } catch (e) { }
     var tries = 0;
+    function live() { return vt === self && mySeq === self.mountSeq && tok === vtCapTok && vtCapProfile(mode) === vtCapProfile(self.subMode) && self.ready && self.player === p; }
     function attempt() {
-      if (!vt || tok !== vtCapTok || mode !== vt.subMode) return;
+      if (!live()) return;
       var tl = vtTrackList();
-      if (tl) { vtApplyCaptionTrack(mode, tl); return; }
+      if (tl) { vtApplyCaptionTrack(self.subMode, tl, mySeq); return; }
       if (++tries < 20) { setTimeout(attempt, 260); return; }
       vt.capAttempt = null;
-      vtCapFallback(mode);
+      vtCapFallback(mode, mySeq);
     }
     vt.capAttempt = attempt;
     attempt();
   }
-  function vtApplyCaptionTrack(mode, tracks) {
-    if (!vt || !vt.player) return;
+  function vtApplyCaptionTrack(mode, tracks, seq) {
+    if (!vt || vtCapProfile(mode) !== vtCapProfile(vt.subMode)) return;
+    if (seq != null && seq !== vt.mountSeq) return;
+    mode = vt.subMode;
     vt.capAttempt = null;
     var p = vt.player, opt = null, msg = '';
     if (mode === 'ko') {
@@ -10663,35 +10678,42 @@ var TVE = window.TVE || {};
     vtSetCap('on', msg);
   }
   function vtCapFallback(mode) {
-    if (!vt || mode !== vt.subMode) return;
-    if (vtCapProfile(vt.playerMode) !== vtCapProfile(mode) && vt.ready && vt.player && vt.player.getCurrentTime && (vt.capRemounts || 0) < 2) {
-      vtRemountPlayer(mode); return;
-    }
+    if (!vt || vtCapProfile(mode) !== vtCapProfile(vt.subMode)) return;
+    mode = vt.subMode;
+    // 이미 cc_load_policy:1 · cc_lang_pref 로 새 iframe 을 장착했으므로 다시 재마운트하지 않는다.
     if (mode === 'ko') vtSetCap('warn', '⚠️ YouTube 자막 트랙을 확인하지 못했어요 — 자막이 안 보이면 플레이어의 ⚙ → 자막 → 자동번역 → 한국어를 직접 골라 주세요.');
     else vtSetCap('warn', '⚠️ YouTube 자막 트랙을 확인하지 못했어요 — 자막이 안 보이면 플레이어의 CC 버튼을 한 번 눌러 주세요.');
   }
+  /* 자막 프로필(none / en / ko)이 바뀔 때마다: 재생 위치·재생 여부를 챙기고
+     새 호스트 div + 새 YT.Player 로 즉시 다시 붙인다. 횟수 제한 없음. */
   function vtRemountPlayer(mode) {
     if (!vt) return;
+    var old = vt.player;
     var t = 0, playing = false;
     try {
-      if (vt.player) {
-        t = vt.player.getCurrentTime() || 0;
-        playing = !!(vt.player.getPlayerState && vt.player.getPlayerState() === 1);
+      if (old) {
+        if (old.getCurrentTime) t = old.getCurrentTime() || 0;
+        var st = (old.getPlayerState) ? old.getPlayerState() : -1;
+        playing = (st === 1 || st === 3);
       }
     } catch (e) { }
+    if (!(t > 0) && vt.ct > 0) t = vt.ct;
     vt.capRemounts = (vt.capRemounts || 0) + 1;
     vtCapTok++; vt.capAttempt = null;
     vt.ready = false;
-    try { if (vt.player && vt.player.destroy) vt.player.destroy(); } catch (e) { }
     vt.player = null;
-    var host = $('vtPlayerHost');
-    if (host && host.parentNode) {
+    var box = $('vtPlayer');
+    try { if (old && old.destroy) old.destroy(); } catch (e) { }
+    vt.pendingSeek = { t: t, play: playing };
+    if (box) {
+      // 이전 호스트(iframe 포함)가 남아 있으면 모두 치우고 새 호스트 div 를 붙인다
+      var olds = box.querySelectorAll('#vtPlayerHost, iframe');
+      for (var i = 0; i < olds.length; i++) { try { olds[i].parentNode.removeChild(olds[i]); } catch (e) { } }
       var nh = document.createElement('div');
       nh.id = 'vtPlayerHost'; nh.className = 'vtHost';
-      host.parentNode.replaceChild(nh, host);
+      box.appendChild(nh);
     }
-    vt.pendingSeek = { t: t, play: playing };
-    vtSetCap('pending', '⏳ 자막 설정을 적용하려고 플레이어를 다시 불러오는 중…');
+    vtSetCap('pending', '⏳ ' + vtSubLabel(mode) + '으로 전환 중…');
     vtMountPlayer();
   }
   function vtHighlightLine() {
@@ -10723,12 +10745,28 @@ var TVE = window.TVE || {};
   function vtSetSub(mode) {
     if (!vt) return;
     if (['none', 'en', 'both', 'ko'].indexOf(mode) < 0) mode = 'none';
-    var changed = vt.subMode !== mode;
+    var prev = vt.subMode;
+    var changed = prev !== mode;
     vt.subMode = mode; vt.st.subMode = mode; TVS.save();
     shBody.querySelectorAll('.vtSubBtn').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-sub') === mode); });
-    if (changed) { vt.capRemounts = 0; vt.capState = ''; vt.capMsg = ''; vtCapTok++; vt.capAttempt = null; }
+    if (!changed) { vtUpdateCue(); return; }
+    var profChanged = vtCapProfile(prev) !== vtCapProfile(mode);
+    if (!profChanged) {
+      // 영어(en) ↔ 영+한(both): 같은 YouTube 영어 CC 프로필 — iframe 은 그대로 두고 큐 바만 즉시 바꾼다.
+      if (vt.capState === 'on') vt.capMsg = vtCapMsgFor(mode);
+      vtUpdateCue();
+      return;
+    }
+    vtCapTok++; vt.capAttempt = null;
+    vt.capState = 'pending';
+    vt.capMsg = '⏳ ' + vtSubLabel(mode) + '으로 전환 중…';
     vtUpdateCue();
-    if (changed && vt.ready) vtApplyCaptions(mode);
+    if (vt.player || vt.mountCount > 0) {
+      vtRemountPlayer(mode);
+    } else {
+      // 아직 첫 플레이어가 붙기 전 — 다음 마운트가 현재 subMode 를 그대로 쓴다.
+      vt.playerMode = mode;
+    }
   }
   function vtSetRate(r) {
     if (!vt) return;
@@ -10802,32 +10840,43 @@ var TVE = window.TVE || {};
     if (!vt || sheetView !== 'theater') return;
     var host = $('vtPlayerHost'); if (!host) return;
     if (!(window.YT && window.YT.Player)) return;
-    vt.playerMode = vt.subMode;
+    var self = vt;
+    var seq = ++vt.mountSeq;
+    var mode = vt.subMode;
+    var startAt = 0;
+    if (vt.pendingSeek) startAt = vt.pendingSeek.t || 0;
+    vt.mountCount = (vt.mountCount || 0) + 1;
+    vt.playerMode = mode;
+    vt.ready = false;
     try {
       vt.player = new YT.Player(host, {
         width: '100%', height: '100%',
         videoId: vt.video.youtubeId,
-        playerVars: vtPlayerVars(vt.subMode),
+        playerVars: vtPlayerVars(mode, startAt),
         events: {
           onReady: function (e) {
-            if (!vt) return;
-            vt.ready = true;
+            if (vt !== self || seq !== self.mountSeq) return;
+            if (e && e.target) self.player = e.target;
+            self.ready = true;
             var fb = $('vtFallback'); if (fb && !fb.classList.contains('err')) fb.style.display = 'none';
-            try { if (vt.rate !== 1) e.target.setPlaybackRate(vt.rate); } catch (err) { }
-            if (vt.pendingSeek) {
-              var p = vt.pendingSeek; vt.pendingSeek = null;
-              try { e.target.seekTo(p.t, true); if (p.play) e.target.playVideo(); } catch (err) { }
+            try { if (self.rate !== 1 && e.target.setPlaybackRate) e.target.setPlaybackRate(self.rate); } catch (err) { }
+            if (self.pendingSeek) {
+              var p = self.pendingSeek; self.pendingSeek = null;
+              try {
+                if (p.t > 0.5 && e.target.seekTo) e.target.seekTo(p.t, true);
+                if (p.play && e.target.playVideo) e.target.playVideo();
+              } catch (err) { }
             }
-            vtApplyCaptions(vt.subMode);
+            vtApplyCaptions(self.subMode);
             vtUpdateCue();
           },
-          onApiChange: function () { if (vt) vtCapFlush(); },
-          onStateChange: function (e) { vtOnPlayerState(e.data); },
-          onError: function (e) { vtOnError(e.data); }
+          onApiChange: function () { if (vt !== self || seq !== self.mountSeq) return; vtCapFlush(); },
+          onStateChange: function (e) { if (vt !== self || seq !== self.mountSeq) return; vtOnPlayerState(e.data); },
+          onError: function (e) { if (vt !== self || seq !== self.mountSeq) return; vtOnError(e.data); }
         }
       });
     } catch (err) { vtOnError('init'); }
-    setTimeout(function () { if (vt && !vt.ready) vtOnError('timeout'); }, 9000);
+    setTimeout(function () { if (vt === self && seq === self.mountSeq && !self.ready) vtOnError('timeout'); }, 9000);
   }
   function vtSelectVideo(id) {
     if (!vt) return;
@@ -10839,7 +10888,7 @@ var TVE = window.TVE || {};
     try { var d = $('vtDrawer'); if (d) d.parentNode.removeChild(d); } catch (e) { }
     vtCapTok++; vt.capAttempt = null;
     vt.player = null; vt.ready = false; vt.activeLine = -1; vt.ct = 0; vt.loopStart = null; vt.loopEnd = null; vt.pendingSeek = null; vt.shadowIdx = null;
-    vt.playerMode = null; vt.capState = ''; vt.capMsg = ''; vt.capRemounts = 0;
+    vt.playerMode = null; vt.capState = ''; vt.capMsg = ''; vt.capRemounts = 0; vt.mountCount = 0;
     vt.video = v;
     shBody.innerHTML = vtHtml();
     vtAfterShow();
@@ -11131,7 +11180,7 @@ var TVE = window.TVE || {};
         var curTr = null;
         try { curTr = (vt.ready && vt.player && vt.player.getOption) ? vt.player.getOption('captions', 'track') : null; } catch (e) { curTr = null; }
         return { videoId: vt.video.id, step: vt.step, stepIndex: vt.step, remaining: vt.remaining, running: vt.running, subMode: vt.subMode, rate: vt.rate, loop: !!vt.loop, activeLine: vt.activeLine, ready: vt.ready, ct: vt.ct, loopStart: vt.loopStart, loopEnd: vt.loopEnd, playbackRate: (vt.ready && vt.player && vt.player.getPlaybackRate) ? vt.player.getPlaybackRate() : null,
-          playerMode: vt.playerMode, capState: vt.capState, capMsg: vt.capMsg, capRemounts: vt.capRemounts || 0, tracks: tl ? tl.length : 0, track: curTr || null };
+          playerMode: vt.playerMode, capState: vt.capState, capMsg: vt.capMsg, capRemounts: vt.capRemounts || 0, mountCount: vt.mountCount || 0, mountSeq: vt.mountSeq || 0, tracks: tl ? tl.length : 0, track: curTr || null };
       },
       theaterSelect: vtSelectVideo, theaterSub: vtSetSub, theaterRate: vtSetRate, theaterLoop: vtToggleLoop,
       theaterPlayLine: vtPlayLine, theaterStep: vtGoStep, theaterToggle: vtCourseToggle, theaterReset: vtCourseReset,
