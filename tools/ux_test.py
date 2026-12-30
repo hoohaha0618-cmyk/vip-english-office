@@ -54,7 +54,7 @@ ctx.eval(sim_test.STUB)
 ctx.eval(EXTRA)
 ctx.eval('__seed = 20261213;')
 ctx.eval("__viewport = { w: 1440, h: 900, mobile: false };")
-for name in ('data.js', 'state.js', 'voice.js', 'patterns.js', 'dialog.js', 'coach.js', 'office.js', 'ui.js'):
+for name in ('data.js', 'videos.js', 'state.js', 'voice.js', 'patterns.js', 'dialog.js', 'coach.js', 'office.js', 'ui.js'):
     ctx.eval((SRC / name).read_text(encoding='utf-8'))
 ctx.eval('TVEOPEN = window.TVEOPEN;')
 

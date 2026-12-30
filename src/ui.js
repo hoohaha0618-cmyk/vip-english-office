@@ -109,6 +109,7 @@
 
   /* ---------------- sheet ---------------- */
   function show(o) {
+    if (vt && (o.view || null) !== 'theater') vtTeardown();
     sheetView = o.view || null;
     sheet.className = o.cls || '';
     shKicker.textContent = o.kicker || 'VIP OFFICE';
@@ -124,6 +125,7 @@
     if (o.after) setTimeout(o.after, 20);
   }
   function close() {
+    if (vt) vtTeardown();
     sheetRoot.classList.remove('on');
     sheet.className = '';
     stopSpeak(); stopListen();
@@ -227,6 +229,7 @@
     if ($('mQuick')) {
       $('mQuick').innerHTML = '<button class="mqCard guide" data-mguide="1"><span class="e">🧭</span><span>오늘의 학습 순서<span class="s" id="mqGuideSub">지젤 · 1단계 레벨 체크</span></span></button>' +
         '<button class="mqCard daypat" data-mdaypat="1"><span class="e">🌅</span><span>오늘의 아침 패턴<span class="s" id="mqDayPatSub">Day ' + ((typeof DAILY !== 'undefined' && DAILY.dayNo) || '') + ' · 예문·발음</span></span></button>' +
+        '<button class="mqCard" data-mtheater="1"><span class="e">🎬</span><span>영상 쉐도잉 시어터<span class="s">30분 코스 · 페파피그·프렌즈</span></span></button>' +
         '<button class="mqCard" data-mroom="principal"><span class="e">👑</span><span>원장실<span class="s">주간 로드맵</span></span></button>' +
         '<button class="mqCard" data-mroom="consult"><span class="e">🤝</span><span>접견실<span class="s">주간 상담</span></span></button>' +
         '<button class="mqCard" data-mroom="analyze"><span class="e">🗣️</span><span>분석실<span class="s">레벨 리포트</span></span></button>' +
@@ -248,6 +251,8 @@
       if (mg) mg.onclick = openGuide;
       var md = $('mQuick').querySelector('[data-mdaypat]');
       if (md) md.onclick = openDayPattern;
+      var mth = $('mQuick').querySelector('[data-mtheater]');
+      if (mth) mth.onclick = function () { openTheater(); };
       $('mQuick').querySelectorAll('[data-mact]').forEach(function (mb) {
         mb.onclick = function () {
           var a = mb.getAttribute('data-mact');
@@ -2737,6 +2742,679 @@
   }
 
   /* ============================================================
+     🎬 영상 쉐도잉 시어터 (30분 코스)
+     - YouTube 공식 임베드(IFrame API) + 큐레이션 학습 스크립트(VIDEO_THEATER)
+     - 4단계 30분 코스 타이머: 무자막 5분 → 영어 10분 → 영+한 5분 → 쉐도잉 10분
+     - 자막 모드(무자막/영어/영+한/한국어) · 속도(0.75/1.0/1.25x) · 문장 반복
+     - 문장 누르면 그 구간으로 이동·반복 → 🎤 따라 말하기(STT/텍스트)
+       → TVS.grade() 엄격 채점(마침표 무감점 sameSentence) → 무기 창고 저장
+     ============================================================ */
+  var vt = null;            /* 열려 있는 시어터 런타임 */
+  var vtYTLoading = false, vtYTCbs = [];
+
+  function vtCfg() {
+    return (typeof VIDEO_THEATER !== 'undefined' && VIDEO_THEATER && VIDEO_THEATER.videos) ? VIDEO_THEATER : null;
+  }
+  function vtVideos() { var c = vtCfg(); return c ? c.videos : []; }
+  function vtSteps() { var c = vtCfg(); return (c && c.steps) ? c.steps : []; }
+  function vtVideoById(id) {
+    var vs = vtVideos();
+    for (var i = 0; i < vs.length; i++) if (vs[i].id === id) return vs[i];
+    return vs[0] || null;
+  }
+  function vtState() { return TVS.theaterState(); }
+  function vtFmt(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return ('0' + m).slice(-2) + ':' + ('0' + s).slice(-2);
+  }
+  function vtWords(s) { return String(s || '').trim().split(/\s+/).filter(Boolean).length; }
+  function vtSubLabel(m) { return m === 'none' ? '무자막' : m === 'en' ? '영어 자막' : m === 'both' ? '영+한 자막' : '한국어 자막'; }
+  function vtLineId(v, i) { return v.id + '|' + ((v.lines[i] && v.lines[i].en) || i); }
+  function vtLineDur(v, i) {
+    var ls = v.lines || [], ln = ls[i];
+    if (!ln) return 4;
+    var next = ls[i + 1], d = ln.d || 4.5;
+    if (next && next.t > ln.t) d = Math.min(d, next.t - ln.t);
+    if (v.durationSec) d = Math.min(d, Math.max(2, v.durationSec - ln.t));
+    return Math.max(2, d);
+  }
+  function vtLineAt(v, ct) {
+    var ls = v.lines || [], idx = -1;
+    for (var i = 0; i < ls.length; i++) if (ls[i].t <= ct + 0.25) idx = i;
+    return idx;
+  }
+  function vtNowMs() { return (window.performance && performance.now) ? performance.now() : new Date().getTime(); }
+
+  /* ---------------- 열기 / 닫기 ---------------- */
+  function openTheater(videoId) {
+    var cfg = vtCfg();
+    if (!cfg) { toast('영상 시어터 데이터를 불러오지 못했어요', '🎬'); return; }
+    if (vt) vtTeardown();
+    var st = vtState();
+    if (videoId) st.videoId = videoId;
+    var v = vtVideoById(st.videoId);
+    if (!v) { toast('영상 데이터를 찾지 못했어요', '🎬'); return; }
+    st.videoId = v.id;
+    var steps = vtSteps();
+    var prog = TVS.theaterProgress();
+    var step0 = Math.max(0, Math.min(steps.length - 1, st.step || 0));
+    var sub0 = st.subMode;
+    if (['none', 'en', 'both', 'ko'].indexOf(sub0) < 0) sub0 = steps[step0].subMode;
+    vt = {
+      video: v, st: st, prog: prog,
+      player: null, ready: false, ct: 0, activeLine: -1,
+      step: step0, remaining: steps[step0].minutes * 60, running: false, lastTs: 0, spentAcc: 0,
+      loop: !!st.loop, loopStart: null, loopEnd: null,
+      subMode: sub0, rate: (st.rate === 0.75 || st.rate === 1.25) ? st.rate : 1,
+      shadowIdx: null, pendingSeek: null, timerId: null
+    };
+    show({
+      view: 'theater', cls: 'wide vtSheet', bodyClass: 'vtBody',
+      kicker: 'VIDEO THEATER · 30-MIN COURSE',
+      title: '🎬 영상 쉐도잉 시어터',
+      sub: '하루 30분 · 4단계 코스 · 공식 YouTube 영상 — 페파피그부터 프렌즈·거리 인터뷰까지',
+      body: vtHtml(),
+      foot: '',
+      after: function () { vtAfterShow(); }
+    });
+    vtSyncTab(true);
+  }
+  function vtSyncTab(on) {
+    try {
+      var boxes = document.querySelectorAll('.mtab');
+      if (!boxes.length) return;
+      boxes.forEach(function (x) { x.classList.remove('on'); });
+      var t = document.querySelector('.mtab[data-tab="theater"]');
+      if (on && t) t.classList.add('on');
+      if (!on && document.querySelector('.mtab[data-tab="office"]')) document.querySelector('.mtab[data-tab="office"]').classList.add('on');
+    } catch (e) { }
+  }
+  function vtSyncState() {
+    if (!vt) return;
+    var st = vt.st;
+    st.videoId = vt.video.id; st.step = vt.step; st.subMode = vt.subMode; st.rate = vt.rate; st.loop = !!vt.loop;
+    TVS.save();
+  }
+  function vtTeardown() {
+    if (!vt) return;
+    try { if (vt.timerId) clearInterval(vt.timerId); } catch (e) { }
+    try { vtSyncState(); } catch (e) { }
+    try { if (vt.player && vt.player.destroy) vt.player.destroy(); } catch (e) { }
+    try { var d = $('vtDrawer'); if (d) d.parentNode.removeChild(d); } catch (e) { }
+    vt = null;
+  }
+  function vtStopTicker() { if (vt && vt.timerId) { try { clearInterval(vt.timerId); } catch (e) { } vt.timerId = null; } }
+
+  /* ---------------- HTML ---------------- */
+  function vtVidCard(v, curId) {
+    return '<button type="button" class="vtVid' + (v.id === curId ? ' on' : '') + '" data-vid="' + esc(v.id) + '">' +
+      '<span class="vtVidTop"><span class="slot">' + esc(v.slot || '') + '</span><span class="lvl">' + esc(v.level || '') + '</span><span class="dur">' + esc(v.durationLabel || '') + '</span></span>' +
+      '<span class="vtVidTitle"><span class="em">' + esc(v.emoji || '🎬') + '</span>' + esc(v.title || '') + '</span>' +
+      '<span class="vtVidMeta">' + esc(v.channel || '') + ' · ' + esc(v.theme || '') + '</span></button>';
+  }
+  function vtSubBtn(mode, label) {
+    return '<button type="button" class="vtSubBtn' + (vt.subMode === mode ? ' on' : '') + '" data-sub="' + mode + '">' + label + '</button>';
+  }
+  function vtRateBtn(r, label) {
+    return '<button type="button" class="vtRateBtn' + (vt.rate === r ? ' on' : '') + '" data-rate="' + r + '">' + label + '</button>';
+  }
+  function vtHtml() {
+    var v = vt.video;
+    return '<div class="vtWrap">' +
+      '<div class="vtVideos">' + vtVideos().map(function (x) { return vtVidCard(x, v.id); }).join('') + '</div>' +
+      (v.notice ? '<div class="vtNotice">' + esc(v.notice) + '</div>' : '') +
+      (v.blurb ? '<div class="vtBlurb">' + esc(v.blurb) + '</div>' : '') +
+      '<div class="vtGrid">' +
+        '<div class="vtMain">' +
+          '<div class="vtPlayer" id="vtPlayer">' +
+            '<div id="vtPlayerHost" class="vtHost"></div>' +
+            '<div class="vtFallback" id="vtFallback"><div class="fbBox">플레이어를 불러오는 중…<br>오래 걸리면 <a href="' + esc(v.url) + '" target="_blank" rel="noopener">YouTube에서 열기 ›</a></div></div>' +
+            '<div class="vtSub" id="vtSub" data-mode="' + esc(vt.subMode) + '" aria-live="polite"></div>' +
+          '</div>' +
+          '<div class="vtCtl">' +
+            '<div class="vtCtlRow">' +
+              '<div class="vtSeg" role="group" aria-label="자막 모드">' +
+                vtSubBtn('none', '무자막') + vtSubBtn('en', '영어') + vtSubBtn('both', '영+한') + vtSubBtn('ko', '한국어') +
+              '</div>' +
+              '<div class="vtSeg" role="group" aria-label="재생 속도">' +
+                vtRateBtn(0.75, '0.75x') + vtRateBtn(1, '1.0x') + vtRateBtn(1.25, '1.25x') +
+              '</div>' +
+              '<button type="button" class="vtLoopBtn" id="vtLoopBtn">🔁 문장 반복 <b>OFF</b></button>' +
+            '</div>' +
+            '<div class="vtCueRow"><span class="vtBadge" id="vtBadge">STEP 1 / 4 · 무자막</span><span class="vtNowCue" id="vtCue">▶ 문장을 누르면 그 구간으로 이동해 반복·따라 말하기를 할 수 있어요</span>' +
+              '<span class="vtSrcTag">' + esc(v.channel) + ' · YouTube 공식</span></div>' +
+          '</div>' +
+          '<div class="vtLines">' +
+            '<div class="vtLinesHd"><span class="t">🎯 <span id="vtLinesLabel">핵심 따라 말하기 표현 · 학습 스크립트</span></span><span class="badge">학습 스크립트</span><span class="sp"></span><span class="n" id="vtLineCount"></span></div>' +
+            '<div class="vtNote" id="vtNote"></div>' +
+            '<div class="vtLineList" id="vtLineList"></div>' +
+          '</div>' +
+        '</div>' +
+        '<aside class="vtSide">' +
+          '<div class="vtCard vtCourse">' +
+            '<div class="vtCardHd">⏱ 30분 코스 <span class="sp"></span><span class="tmr" id="vtTmr">05:00</span></div>' +
+            '<div class="vtProg" id="vtProg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>' +
+            '<div class="vtSteps" id="vtSteps"></div>' +
+            '<div class="vtCourseCtl">' +
+              '<button type="button" class="btn amber sm" id="vtCoursePlay">▶ 코스 시작</button>' +
+              '<button type="button" class="btn ghost sm" id="vtCourseReset">↺ 처음부터</button>' +
+              '<button type="button" class="btn ghost sm" id="vtStepNext">다음 단계 ›</button>' +
+            '</div>' +
+            '<div class="vtToday" id="vtToday"></div>' +
+          '</div>' +
+          '<div class="vtCard vtSaved">' +
+            '<div class="vtCardHd">🧰 내 무기 창고 <span class="sp"></span><span class="n" id="vtSavedN"></span></div>' +
+            '<div id="vtSavedList" class="vtSavedList"></div>' +
+          '</div>' +
+        '</aside>' +
+      '</div>' +
+    '</div>';
+  }
+  function vtSavedHtml() {
+    var a = TVS.theaterSaved();
+    if (!a.length) return '<div class="vtEmpty">아직 저장한 표현이 없어요.<br>문장 옆 <b>☆</b> 를 누르면 여기 무기 창고에 쌓입니다.</div>';
+    return a.map(function (s, i) {
+      return '<div class="vtSavedItem" data-saved="' + i + '">' +
+        '<div class="tx"><div class="en">' + esc(s.en) + '</div><div class="ko">' + esc(s.ko) + '</div>' +
+        '<div class="from">' + esc(s.videoTitle || '') + ' · ≈' + vtFmt(s.t) + '</div></div>' +
+        '<div class="acts"><button type="button" data-sv-say="' + i + '" title="듣기">🔊</button>' +
+        '<button type="button" data-sv-go="' + i + '" title="그 문장 따라 말하기">🎤</button>' +
+        '<button type="button" data-sv-del="' + i + '" title="무기 창고에서 빼기">✕</button></div></div>';
+    }).join('');
+  }
+
+  /* ---------------- 렌더 ---------------- */
+  function vtRenderSteps() {
+    if (!vt) return;
+    var box = $('vtSteps'); if (!box) return;
+    var steps = vtSteps(), prog = vt.prog;
+    box.innerHTML = steps.map(function (s, i) {
+      var done = !!prog.steps[i], cur = i === vt.step;
+      var cls = done ? 'done' : (cur ? 'now' : 'todo');
+      var stTxt = done && !cur ? '✓ 완료' : (cur ? (vt.running ? '진행 중' : vtFmt(vt.remaining)) : (s.minutes + '분'));
+      return '<button type="button" class="vtStep ' + cls + '" data-step="' + i + '">' +
+        '<span class="n">' + (done && !cur ? '✓' : s.n) + '</span>' +
+        '<span class="tx"><b>' + s.emoji + ' ' + esc(s.title) + '</b><small>' + s.minutes + '분 · ' + esc(vtSubLabel(s.subMode)) + '</small></span>' +
+        '<span class="st"' + (cur ? ' id="vtStepRem"' : '') + '>' + stTxt + '</span></button>';
+    }).join('');
+    box.querySelectorAll('.vtStep').forEach(function (b) {
+      b.onclick = function () { vtGoStep(+b.getAttribute('data-step')); };
+    });
+  }
+  function vtRenderTimer() {
+    if (!vt) return;
+    var steps = vtSteps();
+    if ($('vtTmr')) $('vtTmr').textContent = vtFmt(vt.remaining);
+    if ($('vtStepRem')) $('vtStepRem').textContent = vt.running ? '진행 중 ' + vtFmt(vt.remaining) : vtFmt(vt.remaining);
+    var segs = shBody.querySelectorAll('#vtProg i');
+    var fills = shBody.querySelectorAll('#vtProg b');
+    for (var i = 0; i < segs.length; i++) {
+      var s = steps[i], total = s ? s.minutes * 60 : 0;
+      var pct = vt.prog.steps[i] ? 100 : (i === vt.step && total ? Math.round((1 - vt.remaining / total) * 100) : 0);
+      if (fills[i]) fills[i].style.width = Math.max(0, Math.min(100, pct)) + '%';
+      segs[i].classList.toggle('done', !!vt.prog.steps[i]);
+      segs[i].classList.toggle('now', i === vt.step);
+    }
+    if ($('vtCoursePlay')) $('vtCoursePlay').innerHTML = vt.running ? '⏸ 일시정지' : (vt.step > 0 && vt.prog.steps[vt.step] ? '↻ 다시 보기' : '▶ 코스 시작');
+    if ($('vtToday')) {
+      var mins = Math.floor((vt.prog.sec || 0) / 60);
+      var doneN = vt.prog.steps.filter(function (x) { return x; }).length;
+      $('vtToday').innerHTML = '오늘 학습 <b>' + mins + '분</b> / 30분 · 단계 <b>' + doneN + '/4</b> 완료 · 단계가 바뀌면 자막 모드가 자동으로 바뀝니다';
+    }
+    var bd = $('vtBadge');
+    if (bd) bd.textContent = 'STEP ' + (vt.step + 1) + ' / ' + steps.length + ' · ' + vtSubLabel(vt.subMode);
+  }
+  function vtRenderLines() {
+    if (!vt) return;
+    var v = vt.video, box = $('vtLineList'); if (!box) return;
+    if ($('vtLinesLabel')) $('vtLinesLabel').textContent = (v.transcript && v.transcript.label) || '핵심 따라 말하기 표현 · 학습 스크립트';
+    if ($('vtNote')) {
+      $('vtNote').innerHTML = esc((v.transcript && v.transcript.note) || '') +
+        ' <span class="vtNoteLim">※ YouTube 원문 자막(caption)은 내려받을 수 없어 공식 제목·설명을 근거로 정리한 교육용 스크립트입니다.</span>';
+    }
+    var savedMap = {};
+    TVS.theaterSaved().forEach(function (s) { savedMap[s.id] = 1; });
+    box.innerHTML = (v.lines || []).map(function (ln, i) {
+      var sid = vtLineId(v, i), on = !!savedMap[sid];
+      return '<div class="vtLine' + (i === vt.activeLine ? ' on' : '') + '" data-line="' + i + '">' +
+        '<button type="button" class="vtLineTime" data-line-play="' + i + '" title="이 문장 위치로 이동">≈' + vtFmt(ln.t) + '</button>' +
+        '<div class="vtLineTx"><div class="en">' + esc(ln.en) + (ln.src === 'desc' ? ' <span class="vtDescTag">공식 설명 인용</span>' : '') + '</div>' +
+          '<div class="ko">' + esc(ln.ko) + '</div>' +
+          (ln.tip ? '<div class="tip">💡 ' + esc(ln.tip) + '</div>' : '') + '</div>' +
+        '<div class="vtLineActs">' +
+          '<button type="button" class="vtAct vtLinePlay" data-line-play="' + i + '" title="이 구간 재생">▶</button>' +
+          '<button type="button" class="vtAct vtLineStar' + (on ? ' on' : '') + '" data-line-star="' + i + '" title="무기 창고에 저장">' + (on ? '★' : '☆') + '</button>' +
+          '<button type="button" class="vtAct vtLineShadow" data-line-shadow="' + i + '" title="따라 말하기">🎤</button>' +
+        '</div></div>';
+    }).join('');
+    if ($('vtLineCount')) {
+      var nSaved = (v.lines || []).filter(function (ln, i) { return savedMap[vtLineId(v, i)]; }).length;
+      $('vtLineCount').textContent = (v.lines || []).length + '문장 · 저장 ' + nSaved + '개';
+    }
+    vtBindLines();
+  }
+  function vtBindLines() {
+    if (!vt) return;
+    shBody.querySelectorAll('[data-line-play]').forEach(function (b) {
+      b.onclick = function (e) { if (e) e.stopPropagation(); vtPlayLine(+b.getAttribute('data-line-play')); };
+    });
+    shBody.querySelectorAll('[data-line-star]').forEach(function (b) {
+      b.onclick = function (e) { if (e) e.stopPropagation(); vtToggleSave(+b.getAttribute('data-line-star')); };
+    });
+    shBody.querySelectorAll('[data-line-shadow]').forEach(function (b) {
+      b.onclick = function (e) { if (e) e.stopPropagation(); openShadow(+b.getAttribute('data-line-shadow')); };
+    });
+  }
+  function vtRenderSaved() {
+    if (!vt) return;
+    var list = $('vtSavedList'); if (!list) return;
+    var a = TVS.theaterSaved();
+    if ($('vtSavedN')) $('vtSavedN').textContent = a.length + '개';
+    list.innerHTML = vtSavedHtml();
+    list.querySelectorAll('[data-sv-say]').forEach(function (b) {
+      b.onclick = function () { var s = TVS.theaterSaved()[+b.getAttribute('data-sv-say')]; if (s) { TVOICE.say(s.en); toast('🔊 ' + esc(s.en), '🔊'); } };
+    });
+    list.querySelectorAll('[data-sv-del]').forEach(function (b) {
+      b.onclick = function () { var s = TVS.theaterSaved()[+b.getAttribute('data-sv-del')]; if (s) { TVS.theaterBookmark({ id: s.id }); vtRenderSaved(); vtRenderLines(); } };
+    });
+    list.querySelectorAll('[data-sv-go]').forEach(function (b) {
+      b.onclick = function () {
+        var s = TVS.theaterSaved()[+b.getAttribute('data-sv-go')]; if (!s) return;
+        var v = vtVideoById(s.videoId); if (!v) return;
+        var idx = -1;
+        (v.lines || []).forEach(function (ln, i) { if (ln.en === s.en) idx = i; });
+        if (v.id !== vt.video.id) vtSelectVideo(v.id);
+        if (idx >= 0) openShadow(idx);
+      };
+    });
+  }
+  function vtUpdateSub() {
+    if (!vt) return;
+    var el = $('vtSub');
+    var mode = vt.subMode || 'none';
+    if (el) {
+      el.setAttribute('data-mode', mode);
+      el.setAttribute('data-line', String(vt.activeLine));
+      if (mode === 'none') { el.innerHTML = ''; el.classList.remove('on'); }
+      else {
+        var ln = vt.video.lines[vt.activeLine];
+        if (!ln) { el.innerHTML = ''; el.classList.remove('on'); }
+        else {
+          var html = '<div class="vtSubTag">≈' + vtFmt(ln.t) + ' · 학습 스크립트</div>';
+          if (mode !== 'ko') html += '<div class="en">' + esc(ln.en) + '</div>';
+          if (mode !== 'en') html += '<div class="ko">' + esc(ln.ko) + '</div>';
+          el.innerHTML = html; el.classList.add('on');
+        }
+      }
+    }
+    var cue = $('vtCue');
+    if (cue) {
+      var l2 = vt.video.lines[vt.activeLine];
+      cue.textContent = l2 ? ('지금 문장 · “' + l2.en + '” — ▶ 로 이동, 🎤 로 따라 말하기') : '▶ 문장을 누르면 그 구간으로 이동해 반복·따라 말하기를 할 수 있어요';
+    }
+    var bd = $('vtBadge');
+    if (bd) bd.textContent = 'STEP ' + (vt.step + 1) + ' / ' + vtSteps().length + ' · ' + vtSubLabel(vt.subMode);
+  }
+  function vtHighlightLine() {
+    if (!vt) return;
+    shBody.querySelectorAll('.vtLine').forEach(function (el) {
+      el.classList.toggle('on', +el.getAttribute('data-line') === vt.activeLine);
+    });
+    if (vt.shadowIdx != null) return;
+    var cur = shBody.querySelector('.vtLine.on');
+    if (cur && cur.scrollIntoView) {
+      try {
+        var r = cur.getBoundingClientRect(), br = shBody.getBoundingClientRect();
+        if (r.top < br.top + 46 || r.bottom > br.bottom - 16) cur.scrollIntoView({ block: 'nearest' });
+      } catch (e) { }
+    }
+  }
+  function vtApplyRate() {
+    if (!vt) return;
+    shBody.querySelectorAll('.vtRateBtn').forEach(function (b) { b.classList.toggle('on', parseFloat(b.getAttribute('data-rate')) === vt.rate); });
+    try { if (vt.ready && vt.player && vt.player.setPlaybackRate) vt.player.setPlaybackRate(vt.rate); } catch (e) { }
+  }
+  function vtApplyLoop() {
+    if (!vt) return;
+    var b = $('vtLoopBtn');
+    if (b) { b.classList.toggle('on', !!vt.loop); var bb = b.querySelector('b'); if (bb) bb.textContent = vt.loop ? 'ON' : 'OFF'; }
+  }
+
+  /* ---------------- 조작 ---------------- */
+  function vtSetSub(mode) {
+    if (!vt) return;
+    if (['none', 'en', 'both', 'ko'].indexOf(mode) < 0) mode = 'none';
+    vt.subMode = mode; vt.st.subMode = mode; TVS.save();
+    shBody.querySelectorAll('.vtSubBtn').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-sub') === mode); });
+    vtUpdateSub();
+  }
+  function vtSetRate(r) {
+    if (!vt) return;
+    r = (r === 0.75 || r === 1.25) ? r : 1;
+    vt.rate = r; vt.st.rate = r; TVS.save();
+    vtApplyRate();
+    toast('재생 속도 ' + r + 'x', '⏩');
+  }
+  function vtToggleLoop() {
+    if (!vt) return;
+    vt.loop = !vt.loop; vt.st.loop = vt.loop; TVS.save();
+    if (vt.loop && vt.activeLine >= 0) {
+      var ln = vt.video.lines[vt.activeLine];
+      vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(vt.video, vt.activeLine);
+    }
+    vtApplyLoop();
+    toast(vt.loop ? '🔁 문장 반복 ON — 지금 문장 구간을 계속 반복합니다' : '문장 반복 OFF', '🔁');
+  }
+  function vtSeek(t, play) {
+    if (!vt) return;
+    t = Math.max(0, Math.min((vt.video.durationSec || 3600) - 1, t));
+    vt.ct = t;
+    if (vt.ready && vt.player) {
+      try { vt.player.seekTo(t, true); if (play) vt.player.playVideo(); } catch (e) { }
+    } else {
+      vt.pendingSeek = { t: t, play: !!play };
+    }
+  }
+  function vtPlayLine(i) {
+    if (!vt) return;
+    var v = vt.video, ln = v.lines[i]; if (!ln) return;
+    vt.activeLine = i;
+    vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(v, i);
+    vtSeek(ln.t, true);
+    vtUpdateSub(); vtHighlightLine();
+  }
+  function vtOnPlayerState(s) {
+    if (!vt || !vt.player) return;
+    if (s === 0 && vt.loop && vt.loopEnd != null) {
+      try { vt.player.seekTo(vt.loopStart, true); vt.player.playVideo(); } catch (e) { }
+    }
+  }
+  function vtOnError(code) {
+    if (!vt) return;
+    var fb = $('vtFallback');
+    if (fb) {
+      fb.classList.add('err');
+      fb.style.display = 'flex';
+      fb.innerHTML = '<div class="fbBox">⚠️ 이 영상은 지금 임베드 재생이 막혀 있어요 (' + esc(String(code)) + ').<br><a href="' + esc(vt.video.url) + '" target="_blank" rel="noopener">YouTube에서 열기 ›</a><br><span class="sm">학습 스크립트·타이머·따라 말하기는 그대로 쓸 수 있어요.</span></div>';
+    }
+  }
+  function vtLoadYT(cb) {
+    if (window.YT && window.YT.Player) { cb(); return; }
+    vtYTCbs.push(cb);
+    if (vtYTLoading) return;
+    vtYTLoading = true;
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () {
+      vtYTLoading = false;
+      try { if (typeof prev === 'function') prev(); } catch (e) { }
+      var cbs = vtYTCbs.slice(); vtYTCbs = [];
+      cbs.forEach(function (f) { try { f(); } catch (e) { } });
+    };
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.async = true;
+    tag.onerror = function () { vtYTLoading = false; if (vt) vtOnError('api'); };
+    document.head.appendChild(tag);
+  }
+  function vtPlayerVars() {
+    var pv = { enablejsapi: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 1, cc_load_policy: 0 };
+    try { if (/^https?:$/.test(location.protocol)) pv.origin = location.origin; } catch (e) { }
+    return pv;
+  }
+  function vtMountPlayer() {
+    if (!vt || sheetView !== 'theater') return;
+    var host = $('vtPlayerHost'); if (!host) return;
+    if (!(window.YT && window.YT.Player)) return;
+    try {
+      vt.player = new YT.Player(host, {
+        width: '100%', height: '100%',
+        videoId: vt.video.youtubeId,
+        playerVars: vtPlayerVars(),
+        events: {
+          onReady: function (e) {
+            if (!vt) return;
+            vt.ready = true;
+            var fb = $('vtFallback'); if (fb && !fb.classList.contains('err')) fb.style.display = 'none';
+            try { if (vt.rate !== 1) e.target.setPlaybackRate(vt.rate); } catch (err) { }
+            if (vt.pendingSeek) {
+              var p = vt.pendingSeek; vt.pendingSeek = null;
+              try { e.target.seekTo(p.t, true); if (p.play) e.target.playVideo(); } catch (err) { }
+            }
+            vtUpdateSub();
+          },
+          onStateChange: function (e) { vtOnPlayerState(e.data); },
+          onError: function (e) { vtOnError(e.data); }
+        }
+      });
+    } catch (err) { vtOnError('init'); }
+    setTimeout(function () { if (vt && !vt.ready) vtOnError('timeout'); }, 9000);
+  }
+  function vtSelectVideo(id) {
+    if (!vt) return;
+    var v = vtVideoById(id); if (!v || v.id === vt.video.id) return;
+    vtSyncState();
+    vt.st.videoId = v.id; TVS.save();
+    vtStopTicker();
+    try { if (vt.player && vt.player.destroy) vt.player.destroy(); } catch (e) { }
+    try { var d = $('vtDrawer'); if (d) d.parentNode.removeChild(d); } catch (e) { }
+    vt.player = null; vt.ready = false; vt.activeLine = -1; vt.ct = 0; vt.loopStart = null; vt.loopEnd = null; vt.pendingSeek = null; vt.shadowIdx = null;
+    vt.video = v;
+    shBody.innerHTML = vtHtml();
+    vtAfterShow();
+    toast('🎬 ' + v.emoji + ' ' + v.slot + ' · ' + v.title + ' (' + v.durationLabel + ')', '🎬');
+  }
+
+  /* ---------------- 30분 코스 ---------------- */
+  function vtCourseToggle() {
+    if (!vt) return;
+    vt.running = !vt.running;
+    vt.lastTs = vtNowMs();
+    if (vt.running && vt.remaining <= 0) vt.remaining = vtSteps()[vt.step].minutes * 60;
+    vtRenderSteps(); vtRenderTimer();
+    if (vt.running) {
+      var s = vtSteps()[vt.step];
+      toast('▶ ' + (vt.step + 1) + '단계 시작 · ' + s.title + ' (' + vtFmt(vt.remaining) + ')', '⏱');
+    } else toast('⏸ 코스 일시정지', '⏱');
+  }
+  function vtCourseReset() {
+    if (!vt) return;
+    vt.running = false; vt.step = 0; vt.remaining = vtSteps()[0].minutes * 60;
+    var p = TVS.theaterProgress();
+    p.steps = [false, false, false, false]; p.sec = 0;
+    vt.prog = p; TVS.theaterSaveProgress(p);
+    vt.st.step = 0; TVS.save();
+    vtSetSub(vtSteps()[0].subMode);
+    vtRenderSteps(); vtRenderTimer();
+    toast('↺ 30분 코스를 처음부터 다시 시작합니다', '⏱');
+  }
+  function vtGoStep(i) {
+    if (!vt) return;
+    var steps = vtSteps();
+    i = Math.max(0, Math.min(steps.length - 1, i));
+    vt.step = i; vt.remaining = steps[i].minutes * 60;
+    vt.st.step = i; TVS.save();
+    vtSetSub(steps[i].subMode);
+    vtRenderSteps(); vtRenderTimer();
+    toast((i + 1) + '단계 · ' + steps[i].title + ' (' + steps[i].minutes + '분) · 자막 모드 ' + vtSubLabel(steps[i].subMode), '🎬');
+  }
+  function vtNextStep() {
+    if (!vt) return;
+    var p = vt.prog, i = vt.step, steps = vtSteps();
+    if (!p.steps[i]) { p.steps[i] = true; TVS.theaterSaveProgress(p); }
+    if (i >= steps.length - 1) {
+      vt.running = false; vt.remaining = 0;
+      vtRenderSteps(); vtRenderTimer();
+      toast('🎉 오늘의 30분 영상 코스 완료! 내일 또 만나요', '🎉');
+      return;
+    }
+    vtGoStep(i + 1);
+  }
+  function vtFinishStep() {
+    var p = vt.prog, steps = vtSteps(), i = vt.step;
+    p.steps[i] = true; TVS.theaterSaveProgress(p);
+    sfx('ok');
+    if (i >= steps.length - 1) {
+      vt.running = false; vt.remaining = 0;
+      vtRenderSteps(); vtRenderTimer();
+      toast('🎉 30분 코스 완료! 오늘도 해냈어요', '🎉');
+      return;
+    }
+    vt.step = i + 1; vt.remaining = steps[vt.step].minutes * 60;
+    vt.st.step = vt.step; TVS.save();
+    vtSetSub(steps[vt.step].subMode);
+    vtRenderSteps(); vtRenderTimer();
+    toast('✅ ' + (i + 1) + '단계 완료 → ' + (vt.step + 1) + '단계 ' + steps[vt.step].title + ' · 자막 ' + vtSubLabel(steps[vt.step].subMode), '⏱');
+  }
+  function vtTick() {
+    if (!vt) return;
+    if (sheetView !== 'theater' || !$('vtPlayerHost') && !$('vtSub')) { vtTeardown(); return; }
+    var now = vtNowMs();
+    if (vt.running) {
+      var dt = Math.max(0, Math.min(2, (now - vt.lastTs) / 1000));
+      vt.lastTs = now;
+      vt.remaining -= dt;
+      vt.spentAcc = (vt.spentAcc || 0) + dt;
+      if (vt.spentAcc >= 5) {
+        vt.prog.sec = (vt.prog.sec || 0) + Math.round(vt.spentAcc);
+        vt.spentAcc = 0;
+        TVS.theaterSaveProgress(vt.prog);
+      }
+      if (vt.remaining <= 0) { vt.remaining = 0; vtFinishStep(); }
+      else vtRenderTimer();
+    }
+    if (vt.ready && vt.player && vt.player.getCurrentTime) {
+      var stt = -1, ct = 0;
+      try { stt = vt.player.getPlayerState(); ct = vt.player.getCurrentTime() || 0; } catch (e) { }
+      vt.ct = ct;
+      if (vt.loop && vt.loopEnd != null && stt === 1 && ct >= vt.loopEnd - 0.08) {
+        try { vt.player.seekTo(vt.loopStart, true); } catch (e) { }
+      }
+      var ni = vtLineAt(vt.video, ct);
+      if (ni !== vt.activeLine) { vt.activeLine = ni; vtUpdateSub(); vtHighlightLine(); }
+    }
+  }
+
+  /* ---------------- 무기 창고 저장 ---------------- */
+  function vtToggleSave(i) {
+    if (!vt) return false;
+    var v = vt.video, ln = v.lines[i]; if (!ln) return false;
+    var on = TVS.theaterBookmark({ id: vtLineId(v, i), videoId: v.id, videoTitle: v.title, en: ln.en, ko: ln.ko, t: ln.t, tip: ln.tip || '' });
+    toast(on ? '⭐ 무기 창고에 저장했습니다 — 말문이 막힐 때 바로 꺼내 쓰세요' : '무기 창고에서 뺐습니다', on ? '⭐' : '📤');
+    if (on) sfx('ok');
+    vtRenderLines(); vtRenderSaved();
+    return on;
+  }
+
+  /* ---------------- 따라 말하기 드로어 ---------------- */
+  function vtDrawerHtml(v, i) {
+    var ln = v.lines[i], total = v.lines.length;
+    var saved = TVS.theaterIsSaved(vtLineId(v, i));
+    return '<div class="vtDrHead">' +
+        '<div class="tt"><div class="k">SHADOWING · ' + esc(v.title) + '</div>' +
+        '<div class="t">🎤 따라 말하기 <span class="n">' + (i + 1) + ' / ' + total + '</span></div></div>' +
+        '<button type="button" class="sh-close" id="vtShadowClose" aria-label="닫기">✕</button></div>' +
+      '<div class="vtDrBody">' +
+        '<div class="vtDrCard">' +
+          '<div class="vtDrTime">≈ ' + vtFmt(ln.t) + ' · 핵심 표현 <b>' + esc(ln.key || '') + '</b>' + (ln.src === 'desc' ? ' <span class="vtDescTag">공식 설명 인용</span>' : '') + '</div>' +
+          '<div class="vtDrEn">' + esc(ln.en) + '</div>' +
+          '<div class="vtDrKo">' + esc(ln.ko) + '</div>' +
+          (ln.tip ? '<div class="vtDrTip">💡 ' + esc(ln.tip) + '</div>' : '') +
+        '</div>' +
+        '<div class="vtDrPlayRow">' +
+          '<button type="button" class="btn amber sm" id="vtDrPlay">▶ 이 문장 듣기</button>' +
+          '<button type="button" class="btn ghost sm' + (vt.loop ? ' on' : '') + '" id="vtDrLoop">🔁 구간 반복</button>' +
+          '<button type="button" class="btn ghost sm" id="vtDrTts">🔊 천천히 듣기</button>' +
+        '</div>' +
+        '<div class="vtDrAsk">영상을 듣고 그대로 따라 말해 보세요. 🎤 마이크를 누르거나 직접 입력해도 됩니다.</div>' +
+        '<div class="vtDrInput ftextWrap">' +
+          '<textarea id="vtShadowInput" class="ftext" rows="2" placeholder="' + esc(ln.en) + '" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>' +
+          micHtml('en-US') +
+        '</div>' +
+        '<div class="vtDrBtns">' +
+          '<button type="button" class="btn green" id="vtShadowGrade">✅ 채점하기</button>' +
+          '<button type="button" class="btn ghost" id="vtShadowSave">' + (saved ? '⭐ 저장됨' : '☆ 무기 창고 저장') + '</button>' +
+        '</div>' +
+        '<div id="vtShadowRes" class="vtDrRes"></div>' +
+      '</div>' +
+      '<div class="vtDrFoot">' +
+        '<button type="button" class="btn ghost sm" id="vtDrPrev"' + (i <= 0 ? ' disabled' : '') + '>‹ 이전 문장</button>' +
+        '<button type="button" class="btn ghost sm" id="vtDrNext"' + (i >= total - 1 ? ' disabled' : '') + '>다음 문장 ›</button>' +
+      '</div>';
+  }
+  function openShadow(i) {
+    if (!vt) return;
+    if (vt.shadowIdx === i && $('vtDrawer')) return;
+    var v = vt.video, ln = (v.lines || [])[i]; if (!ln) return;
+    vt.shadowIdx = i;
+    vt.activeLine = i;
+    vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(v, i);
+    vtSeek(ln.t, true);
+    vtUpdateSub(); vtHighlightLine();
+    var old = $('vtDrawer'); if (old) old.parentNode.removeChild(old);
+    var d = document.createElement('div');
+    d.id = 'vtDrawer'; d.className = 'vtDrawer';
+    d.innerHTML = vtDrawerHtml(v, i);
+    sheet.appendChild(d);
+    bindMics(d);
+    var closeBtn = $('vtShadowClose'); if (closeBtn) closeBtn.onclick = closeShadow;
+    var pb = $('vtDrPlay'); if (pb) pb.onclick = function () { vt.loopStart = ln.t; vt.loopEnd = ln.t + vtLineDur(v, i); vtSeek(ln.t, true); };
+    var lb = $('vtDrLoop'); if (lb) lb.onclick = function () { vtToggleLoop(); lb.classList.toggle('on', !!vt.loop); };
+    var tb = $('vtDrTts'); if (tb) tb.onclick = function () { TVOICE.say(ln.en, { rate: 0.8 }); toast('🔊 천천히 읽어 드립니다 — 입 모양을 따라 해 보세요', '🔊'); };
+    var gb = $('vtShadowGrade'); if (gb) gb.onclick = function () { vtGradeShadow(i); };
+    var sb = $('vtShadowSave'); if (sb) sb.onclick = function () { vtToggleSave(i); sb.textContent = TVS.theaterIsSaved(vtLineId(v, i)) ? '⭐ 저장됨' : '☆ 무기 창고 저장'; };
+    var pv = $('vtDrPrev'); if (pv) pv.onclick = function () { if (i > 0) openShadow(i - 1); };
+    var nx = $('vtDrNext'); if (nx) nx.onclick = function () { if (i < v.lines.length - 1) openShadow(i + 1); };
+    try { var inp = $('vtShadowInput'); if (inp) inp.focus(); } catch (e) { }
+  }
+  function closeShadow() {
+    var d = $('vtDrawer'); if (d) d.parentNode.removeChild(d);
+    if (vt) { vt.shadowIdx = null; vtRenderLines(); }
+  }
+  function vtGradeShadow(i) {
+    if (!vt) return null;
+    var v = vt.video, ln = v.lines[i]; if (!ln) return null;
+    var inp = $('vtShadowInput'), resBox = $('vtShadowRes');
+    var raw = inp ? String(inp.value || '').trim() : '';
+    if (!raw) { toast('따라 말한 문장을 입력하거나 🎤 마이크로 말해 주세요', '🎤'); if (inp) { try { inp.focus(); } catch (e) { } } return null; }
+    var minW = Math.max(2, Math.min(10, vtWords(ln.en)));
+    var res = TVS.grade(raw, { level: v.gradeLevel || 'A2', minWords: minW, keys: ln.keys || null, mode: 'drill', intent: ln.en });
+    res.model = ln.en;
+    var sim = 0;
+    try { sim = (typeof TCOACH !== 'undefined' && TCOACH.similarity) ? TCOACH.similarity(raw, ln.en) : 0; } catch (e) { sim = 0; }
+    var onlyPunct = res.corrected && sameSentence(res.corrected, raw);
+    var html = '<div class="fbCard strict vtStrict">' + strictCardHtml(res, null, { title: 'SHADOWING FEEDBACK · 엄격 채점', raw: raw, maxIssues: 3 }) + '</div>' +
+      '<div class="vtSim">🎯 원문과 일치도 <b>' + Math.round(sim * 100) + '%</b>' +
+      (onlyPunct ? ' · <span class="ok">마침표만 다르면 교정으로 보지 않아요</span>' : '') + '</div>';
+    if (resBox) resBox.innerHTML = html;
+    sfx(res.score >= 70 ? 'ok' : 'blip');
+    return res;
+  }
+
+  /* ---------------- 시어터 바인딩 ---------------- */
+  function vtAfterShow() {
+    if (!vt) return;
+    vtStopTicker();
+    shBody.querySelectorAll('.vtVid').forEach(function (b) {
+      b.onclick = function () { vtSelectVideo(b.getAttribute('data-vid')); };
+    });
+    shBody.querySelectorAll('.vtSubBtn').forEach(function (b) {
+      b.onclick = function () { vtSetSub(b.getAttribute('data-sub')); };
+    });
+    shBody.querySelectorAll('.vtRateBtn').forEach(function (b) {
+      b.onclick = function () { vtSetRate(parseFloat(b.getAttribute('data-rate'))); };
+    });
+    var lb = $('vtLoopBtn'); if (lb) lb.onclick = vtToggleLoop;
+    var cp = $('vtCoursePlay'); if (cp) cp.onclick = vtCourseToggle;
+    var cr = $('vtCourseReset'); if (cr) cr.onclick = vtCourseReset;
+    var sn = $('vtStepNext'); if (sn) sn.onclick = vtNextStep;
+    vtApplyRate(); vtApplyLoop();
+    vtRenderSteps(); vtRenderTimer(); vtRenderLines(); vtRenderSaved(); vtUpdateSub();
+    vtLoadYT(function () { vtMountPlayer(); });
+    vt.timerId = setInterval(vtTick, 250);
+  }
+
+  /* ============================================================
      MOBILE SHEETS
      ============================================================ */
   function openBoothList() {
@@ -2803,6 +3481,14 @@
     try { TCOACH.syncProfile(); } catch (e) { }
     window.TVEOPEN = { room: openRoom, booth: openBooth, staff: openStaff, plan: openPlan, guide: openGuide,
       dayPattern: openDayPattern,
+      theater: openTheater,
+      theaterState: function () { return vtState(); },
+      theaterRuntime: function () { return vt ? { videoId: vt.video.id, step: vt.step, stepIndex: vt.step, remaining: vt.remaining, running: vt.running, subMode: vt.subMode, rate: vt.rate, loop: !!vt.loop, activeLine: vt.activeLine, ready: vt.ready, ct: vt.ct, loopStart: vt.loopStart, loopEnd: vt.loopEnd, playbackRate: (vt.ready && vt.player && vt.player.getPlaybackRate) ? vt.player.getPlaybackRate() : null } : null; },
+      theaterSelect: vtSelectVideo, theaterSub: vtSetSub, theaterRate: vtSetRate, theaterLoop: vtToggleLoop,
+      theaterPlayLine: vtPlayLine, theaterStep: vtGoStep, theaterToggle: vtCourseToggle, theaterReset: vtCourseReset,
+      theaterNext: vtNextStep, theaterShadow: openShadow, theaterCloseShadow: closeShadow, theaterGrade: vtGradeShadow,
+      theaterSave: vtToggleSave, theaterFast: function (sec) { if (vt) { vt.remaining = Math.max(0.3, vt.remaining - (sec || 0)); vt.lastTs = vtNowMs(); } },
+      videos: (typeof VIDEO_THEATER !== 'undefined' ? VIDEO_THEATER : null),
       grammar: openGrammar, drill: function (k, id) { openDrill(k || 'say', id); },
       assemble: openAssemble, recap: openRecap, armory: armoryHtml, hud: renderHud, coach: (typeof TCOACH !== 'undefined' ? TCOACH : null),
       test: openTest, allHands: startAllHands, allHandsReport: openAllHandsReport,
@@ -2813,6 +3499,7 @@
     TVE.onLog = pushTalk;
     TVE.onAllHands = onAllHands;
     if ($('topMeetBtn')) $('topMeetBtn').onclick = startAllHands;
+    if ($('topTheaterBtn')) $('topTheaterBtn').onclick = function () { openTheater(); };
     if ($('skGo')) $('skGo').onclick = function () {
       var b = TVS.getBooths()[0];
       openAssemble(b.scenario.id, b.booth.id);
@@ -2857,6 +3544,7 @@
         else if (a === 'assemble') openAssemble(TVS.getBooths()[0].scenario.id, TVS.getBooths()[0].booth.id);
         else if (a === 'allhands') startAllHands();
         else if (a === 'phone') startCall(TVS.getBooths()[0].scenario.id, TVS.getBooths()[0].booth.id, { mode: 'free' });
+        else if (a === 'theater') openTheater();
       };
     });
     $('boothList').addEventListener('click', function (e) {
@@ -2872,8 +3560,9 @@
         document.querySelectorAll('.mtab').forEach(function (x) { x.classList.remove('on'); });
         t.classList.add('on');
         var tab = t.getAttribute('data-tab');
-        if (tab === 'office') { close(); TVE.resetView(); }
+        if (tab === 'office') { vtSyncTab(false); close(); TVE.resetView(); }
         else if (tab === 'booths') openBoothList();
+        else if (tab === 'theater') openTheater();
         else if (tab === 'staff') openStaffList();
         else if (tab === 'report') openReport();
         else if (tab === 'plan') openPlan();

@@ -44,6 +44,11 @@ var TVS = (function () {
       pendingProposal: null,
       placement: null,
       allHands: null,
+      /* 🎬 영상 쉐도잉 시어터 — 선택 영상·코스 단계·자막모드·속도·반복·무기 창고 저장·오늘 진행 */
+      theater: {
+        videoId: null, step: 0, subMode: 'none', rate: 1, loop: false,
+        saved: [], progress: null
+      },
       lastReaction: { text: '삿포로 여행 · 식당 비중 상향 반영 완료 (+20%p)', at: '2026-11-27', by: '윤아 원장' }
     };
   }
@@ -57,6 +62,14 @@ var TVS = (function () {
   if (!S.curriculum) S.curriculum = { version: 'v1.0', applied: [], updatedAt: '2026-11-26' };
   if (S.pendingProposal === undefined) S.pendingProposal = null;
   if (!S.practice) S.practice = { word: null, call: null, free: null, phone: null };
+  /* 🎬 시어터 상태 마이그레이션 (기존 사용자 localStorage에도 자동 추가) */
+  if (!S.theater) S.theater = { videoId: null, step: 0, subMode: 'none', rate: 1, loop: false, saved: [], progress: null };
+  if (!S.theater.saved) S.theater.saved = [];
+  if (S.theater.progress === undefined) S.theater.progress = null;
+  if (typeof S.theater.step !== 'number') S.theater.step = 0;
+  if (!S.theater.subMode) S.theater.subMode = 'none';
+  if (!S.theater.rate) S.theater.rate = 1;
+  if (typeof S.theater.loop !== 'boolean') S.theater.loop = false;
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
@@ -934,6 +947,39 @@ var TVS = (function () {
     return L.join('\n');
   }
 
+  /* ---------------- 🎬 영상 쉐도잉 시어터 저장소 ---------------- */
+  function theaterState() { return S.theater; }
+  function theaterSaved() { return S.theater.saved || []; }
+  function theaterIsSaved(id) {
+    var a = S.theater.saved || [];
+    for (var i = 0; i < a.length; i++) if (a[i].id === id) return true;
+    return false;
+  }
+  /* 저장 → 이미 있으면 해제. 반환: true(저장됨) / false(해제됨) */
+  function theaterBookmark(b) {
+    if (!b) return false;
+    var id = String(b.id || '');
+    var a = S.theater.saved || (S.theater.saved = []);
+    for (var i = 0; i < a.length; i++) {
+      if (a[i].id === id) { a.splice(i, 1); save(); return false; }
+    }
+    a.unshift({ id: id, videoId: b.videoId || '', videoTitle: b.videoTitle || '', en: b.en || '', ko: b.ko || '', t: b.t || 0, tip: b.tip || '', addedAt: dstr(today()) });
+    if (a.length > 60) a.length = 60;
+    save(); return true;
+  }
+  /* 오늘의 시어터 진행(단계 완료·누적 초) — 날짜가 바뀌면 새로 시작 */
+  function theaterProgress(dateStr) {
+    var d = dateStr || dstr(today());
+    var p = S.theater.progress;
+    if (!p || p.date !== d) {
+      p = S.theater.progress = { date: d, steps: [false, false, false, false], sec: 0 };
+    }
+    if (!p.steps || p.steps.length !== 4) p.steps = [false, false, false, false];
+    if (typeof p.sec !== 'number') p.sec = 0;
+    return p;
+  }
+  function theaterSaveProgress(p) { S.theater.progress = p; save(); }
+
   function staffMap() {
     var m = {};
     if (typeof STAFF !== 'undefined') STAFF.forEach(function (s) { m[s.id] = s; });
@@ -951,6 +997,8 @@ var TVS = (function () {
     practiceToday: practiceToday, guideSteps: guideSteps, markPhoneTest: markPhoneTest,
     curVersion: curVersion, queueProposal: queueProposal, applyProposal: applyProposal, makeProposal: makeProposal,
     placement: placement, savePlacement: savePlacement, allHandsPlan: allHandsPlan, applyAllHands: applyAllHands,
-    allHandsText: allHandsText, levelTestText: levelTestText
+    allHandsText: allHandsText, levelTestText: levelTestText,
+    theaterState: theaterState, theaterSaved: theaterSaved, theaterIsSaved: theaterIsSaved,
+    theaterBookmark: theaterBookmark, theaterProgress: theaterProgress, theaterSaveProgress: theaterSaveProgress
   };
 })();
