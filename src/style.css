@@ -1151,7 +1151,7 @@ input,textarea,select{font-family:inherit;color:inherit}
 .vtLoopBtn.on b{background:#2C6047;color:#EFFFF5}
 .vtBadge{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:linear-gradient(180deg,#2B2F35,#20242A);color:#FFF6E7;font-size:9.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
 /* --- 실시간 자막 박스(플레이어 바로 아래 · iframe 밖 · 높이 고정으로 레이아웃 안 흔들림) --- */
-.vtSubBox{margin-top:8px;min-height:116px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 12px 11px;border-radius:16px;border:1px solid rgba(222,138,43,.3);background:linear-gradient(160deg,#FFFDF8,#FFF6E7 70%,#FFF1D9);box-shadow:0 4px 14px rgba(80,50,15,.06)}
+.vtSubBox{margin-top:8px;height:128px;min-height:128px;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 12px 11px;border-radius:16px;border:1px solid rgba(222,138,43,.3);background:linear-gradient(160deg,#FFFDF8,#FFF6E7 70%,#FFF1D9);box-shadow:0 4px 14px rgba(80,50,15,.06)}
 .vtSubTop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px}
 .vtSubTag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:#FFF1D9;color:#8A5A2B;border:1px solid rgba(222,138,43,.28);font-size:8.5px;font-weight:900;white-space:nowrap}
 .vtSubTime{margin-left:auto;font-size:10px;font-weight:900;color:#8A5A2B;font-variant-numeric:tabular-nums}
@@ -1159,6 +1159,13 @@ input,textarea,select{font-family:inherit;color:inherit}
 .vtSubKo{display:none;font-size:13px;font-weight:700;color:#6A5642;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
 .vtSubEmpty{display:block;font-size:12.5px;font-weight:800;color:#8A7660;line-height:1.45}
 .vtSubBox[data-sub="en"] .vtSubEmpty,.vtSubBox[data-sub="both"] .vtSubEmpty,.vtSubBox[data-sub="ko"] .vtSubEmpty{display:none}
+/* 첫 대사 전 인트로·마지막 대사 뒤 안내는 살짝 낮은 대비로 ‘자리표시’ 느낌만 (그래도 읽히는 색) */
+.vtSubBox.vtIntro .vtSubEn{color:#5A4835;font-weight:800}
+.vtSubBox.vtIntro .vtSubKo{color:#6A5642}
+/* 고정 높이 박스에 긴 대사가 넘칠 때만 한 단계 작게 */
+.vtSubBox.tight{gap:2px;padding-top:8px;padding-bottom:8px}
+.vtSubBox.tight .vtSubEn{font-size:15.5px}
+.vtSubBox.tight .vtSubKo{font-size:11.5px}
 .vtSubHint{font-size:9px;font-weight:700;color:#9B8A76;line-height:1.4}
 
 /* --- 학습 스크립트 문장 목록 --- */
@@ -1170,7 +1177,7 @@ input,textarea,select{font-family:inherit;color:inherit}
 .vtLinesHd .n{font-size:9.5px;font-weight:800;color:var(--muted);white-space:nowrap}
 .vtNote{margin-top:6px;font-size:9.5px;line-height:1.5;color:#7A6A58;background:#FBF6EC;border-radius:10px;padding:6px 8px}
 .vtNote .vtNoteLim{color:#9B8A76}
-.vtLineList{margin-top:6px;display:flex;flex-direction:column;gap:5px}
+.vtLineList{margin-top:6px;display:flex;flex-direction:column;gap:5px;position:relative}
 .vtLine{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:11px;border:1px solid transparent;background:#FCF9F2;transition:background .15s,border-color .15s}
 .vtLine.on{background:linear-gradient(120deg,#FFF6E4,#FFFCF4);border-color:rgba(222,138,43,.45)}
 .vtLineTime{flex:0 0 auto;height:24px;padding:0 7px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:9.5px;font-weight:900;color:#8A5A2B;font-variant-numeric:tabular-nums}
@@ -1185,9 +1192,11 @@ input,textarea,select{font-family:inherit;color:inherit}
 .vtAct.prac{background:#FFF3E0;border-color:rgba(222,138,43,.35);color:#8A5A2B}
 .vtLineList{max-height:440px;overflow-y:auto}
 @media (max-width:900px){
-  .vtSubBox{min-height:104px}
+  .vtSubBox{height:132px;min-height:132px}
   .vtSubEn{font-size:16px}
   .vtSubKo{font-size:12px}
+  .vtSubBox.tight .vtSubEn{font-size:14px}
+  .vtSubBox.tight .vtSubKo{font-size:10.5px}
   .vtLineList{max-height:none}
 }
 .vtLineActs{flex:0 0 auto;display:flex;gap:4px;align-items:center}

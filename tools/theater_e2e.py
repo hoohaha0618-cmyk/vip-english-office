@@ -161,6 +161,51 @@ def sim_ct(page, t):
     page.evaluate('window.__simCt = %d' % t)
 
 
+def arm_scroll_guard(page):
+    """앱이 Element.prototype.scrollIntoView 를 실제로 부르는지 감시하는 카운터를 장전한다."""
+    return page.evaluate("""(function(){
+      if (!window.__sivOrig) {
+        window.__sivOrig = Element.prototype.scrollIntoView;
+        Element.prototype.scrollIntoView = function(){ window.__sivCalls = (window.__sivCalls||0) + 1; return window.__sivOrig.apply(this, arguments); };
+      }
+      window.__sivCalls = 0; return true;
+    })()""")
+
+
+def scroll_state(page):
+    return page.evaluate("""(function(){
+      var sh = document.getElementById('shBody'), sheet = document.getElementById('sheet');
+      var l = document.getElementById('vtLineList');
+      return { win: window.scrollY, doc: (document.scrollingElement || document.documentElement).scrollTop,
+               sh: sh ? sh.scrollTop : null, sheet: sheet ? sheet.scrollTop : null, list: l ? l.scrollTop : null,
+               siv: window.__sivCalls || 0 };
+    })()""")
+
+
+def sub_visibility(page):
+    """#vtSubBox 가 화면 안에 있고, 글자가 보이며(display·높이), 충분한 대비인지 읽는다."""
+    return page.evaluate("""(function(){
+      var box = document.getElementById('vtSubBox');
+      if (!box) return { nobox: true };
+      var r = box.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth;
+      var en = document.getElementById('vtSubEn'), ko = document.getElementById('vtSubKo');
+      var cs = getComputedStyle(en);
+      function lum(rgb){ var m = String(rgb).match(/\\d+(\\.\\d+)?/g); if (!m) return 0;
+        var a = m.slice(0,3).map(Number).map(function(v){ v/=255; return v<=0.03928? v/12.92 : Math.pow((v+0.055)/1.055,2.4); });
+        return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]; }
+      /* 배경 그라데이션의 가장 어두운 끝(#FFF1D9, L=0.9069)을 기준으로 최악의 대비를 계산 */
+      var Lb = 0.9069, Lf = lum(cs.color); var ratio = (Math.max(Lb,Lf)+0.05)/(Math.min(Lb,Lf)+0.05);
+      var er = en.getBoundingClientRect(), kr = ko.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, h: r.height, vh: vh, vw: vw,
+               inView: r.top >= -0.5 && r.bottom <= vh + 0.5 && r.left >= -0.5 && r.right <= vw + 0.5,
+               enVis: getComputedStyle(en).display !== 'none' && er.height > 0,
+               koVis: getComputedStyle(ko).display !== 'none' && kr.height > 0,
+               enText: en.textContent, koText: ko.textContent, enColor: cs.color,
+               contrast: Math.round(ratio*10)/10, fontSize: cs.fontSize, boxH: Math.round(r.height),
+               tight: box.classList.contains('tight'), intro: box.classList.contains('vtIntro') };
+    })()""")
+
+
 def ev_click_sub(page, mode):
     """자막 버튼을 페이지 안에서 '클릭'하고 같은 틱에 결과를 읽는다 (즉시성 검증)."""
     return page.evaluate("""(function(mode){
@@ -215,13 +260,18 @@ def run_desktop(browser):
           (page.locator('.vtLine').count(), page.locator('.vtLine.prac').count()))
     check('옛 CC 경고(#vtCapNote) 없음 · "YouTube 자체 CC" 문구 없음', page.locator('#vtCapNote').count() == 0 and 'YouTube 자체 CC' not in page.inner_text('#shBody'))
     page.wait_for_timeout(400)
-    page.screenshot(path=str(SHOTS / 'vip-v3-desktop-theater-none.png'))
+    page.screenshot(path=str(SHOTS / 'vip-v3-desktop-theater-default-both.png'))
 
-    # ---- 무자막 기본 ----
+    # ---- 열자마자 자막 보임 — 기본 영+한(both) · 첫 대사 전 인트로 안내 ----
+    print('\n[열자마자 자막이 보인다 — 기본 both · 첫 대사 전 인트로 · 높이 고정]')
     s0 = sub_state(page)
-    check('기본 무자막: 박스 data-sub=none · 안내 "무자막 모드" 보임 · EN/KO 숨김',
-          s0['boxSub'] == 'none' and s0['emVis'] and '무자막 모드' in s0['em'] and not s0['enVis'] and not s0['koVis'], s0)
-    check('무자막: 자막 박스 높이 고정용 min-height 확보(≥ 100px)', s0['boxH'] >= 100, s0['boxH'])
+    check('열자마자 기본 자막=영+한(both): 박스 data-sub=both · EN/KO 보임 · 무자막 안내 숨김',
+          s0['boxSub'] == 'both' and s0['enVis'] and s0['koVis'] and not s0['emVis'], s0)
+    check('첫 대사 전(재생 전)에도 자막 박스가 비지 않고 인트로 안내',
+          '인트로' in (s0['en'] or '') and len(s0['ko'] or '') > 0 and s0['boxH'] >= 120, (s0['en'], s0['boxH']))
+    vis0 = sub_visibility(page)
+    check('데스크톱: 자막 박스가 화면 안 · 플레이어 바로 아래 · 고대비(≥ 4.5:1)',
+          vis0['inView'] and vis0['enVis'] and vis0['contrast'] >= 4.5 and vis0['top'] > 600, vis0)
 
     # 실제 플레이어 준비 확인은 끝났다. 이 환경은 YouTube 재생이 봇 확인으로 막히므로
     # 지금부터는 플레이어 시계만 흉내 내어(12초 = 4번째 대사) 자막 동기화를 검증한다.
@@ -229,12 +279,14 @@ def run_desktop(browser):
     page.wait_for_timeout(400)
     r = rt(page)
     check('12초 → activeCue 3(and this is Daddy Pig.)', r['activeCue'] == 3, r['activeCue'])
+    check('12초 자막 박스 = 그 대사 EN+KO (기본 both 라 바로 보인다)',
+          sub_state(page)['en'] == 'and this is Daddy Pig.' and sub_state(page)['ko'] == '그리고 이건 아빠 돼지야.', sub_state(page)['en'])
     page.evaluate('window.__iframeLoads = 0')
 
     # ---- 자막 모드 전환: 즉시 · 재마운트 0 · 광고 0 ----
     print('\n[자막 전환 — 탭 즉시 · iframe 재로드 0 · 광고 0]')
     m = ev_click_sub(page, 'en')
-    check('무자막 → 영어: 같은 틱에 즉시 EN 표시 · KO 숨김 · mountCount/mark 그대로 · load 0',
+    check('영+한 → 영어: 같은 틱에 즉시 EN 표시 · KO 숨김 · mountCount/mark 그대로 · load 0',
           m['after']['sub'] == 'en' and m['after']['boxSub'] == 'en' and m['after']['enVis'] and not m['after']['koVis'] and not m['after']['emVis']
           and m['after']['mc'] == m['before']['mc'] and m['after']['seq'] == m['before']['seq'] and m['after']['mark'] == m['before']['mark']
           and m['after']['loads'] == 0 and m['after']['n'] == 1, m['after'])
@@ -274,37 +326,62 @@ def run_desktop(browser):
     check('다회전 뒤 mountCount·mountSeq 1 · iframe load 누적 0', info_c['mc'] == 1 and info_c['seq'] == 1 and info_c['loads'] == 0, (info_c['mc'], info_c['seq'], info_c['loads']))
 
     # ---- 재생이 흐르면 자막이 줄줄이 따라온다 (200ms 티커가 player.getCurrentTime 을 읽는다) ----
-    print('\n[재생 흐름 시뮬레이션 — 시간이 흐르면 대사가 줄줄이 바뀐다 · 재로드 0]')
+    #      ★ 이때 window.scrollY · 시트 modal · #shBody.scrollTop 는 단 1px도 변하면 안 된다.
+    #      (iOS Safari 처럼 바깥 스크롤을 끌고 내려가면 화면이 문장마다 퍽퍽 내려가던 문제의 회귀 검증)
+    print('\n[재생 흐름 시뮬레이션 — 시간이 흐르면 대사가 줄줄이 바뀐다 · 바깥 스크롤 0 · 재로드 0]')
     ev_click_sub(page, 'both')
     check('시뮬레이션 시계 19초로 이동', patch_player(page, 19))
     page.wait_for_timeout(350)
+    page.evaluate("document.getElementById('shBody').scrollTop = 0; window.scrollTo(0, 0);")
+    page.wait_for_timeout(250)
+    arm_scroll_guard(page)
+    base_scroll = scroll_state(page)
     flow_ok = True
     last_ac = None
     last_change_sim = 19
     max_freeze = 0
     changes = 0
     texts = set()
-    for step in range(50):           # 19초 → 69초, 0.25초마다 1초씩 흐르는 재생
+    box_heights = set()
+    list_moved = 0
+    outer_moved = 0
+    for step in range(61):           # 19초 → 79초 (60초), 0.25초마다 1초씩 흐르는 재생
         t = 19 + step
         sim_ct(page, t)
         page.wait_for_timeout(250)
         r = rt(page)
         st = sub_state(page)
+        sc = scroll_state(page)
         exp = expected_cue(page, 'peppa-swim', t)
         if not (r['activeCue'] == exp['idx'] and st['en'] == exp['en'] and st['ko'] == exp['ko']):
             flow_ok = False
             print('  FAIL flow t=%s ac=%s exp=%s en=%r' % (t, r['activeCue'], exp['idx'], (st['en'] or '')[:50]))
             break
+        if sc['win'] != base_scroll['win'] or sc['doc'] != base_scroll['doc'] or sc['sh'] != base_scroll['sh'] or sc['sheet'] != base_scroll['sheet']:
+            outer_moved += 1
+        list_moved = max(list_moved, abs((sc['list'] or 0) - (base_scroll['list'] or 0)))
+        box_heights.add(st['boxH'])
+        if not (st['en'] or '').strip():
+            flow_ok = False
         if r['activeCue'] != last_ac:
             changes += 1
             max_freeze = max(max_freeze, t - last_change_sim)
             last_change_sim = t
             last_ac = r['activeCue']
         texts.add(st['en'])
-    check('재생 50초(19→69초) 동안 매 순간 자막 EN/KO = 그 시각의 실제 대사', flow_ok)
-    check('대사 전환 10번 이상 · 가장 긴 정지 구간 ≤ 15초 (25~30초 멈춤 없음)', changes >= 10 and max_freeze <= 15, (changes, max_freeze))
-    check('실제로 바뀐 자막 문장 10가지 이상', len(texts) >= 10, len(texts))
+    check('재생 60초(19→79초) 동안 매 순간 자막 EN/KO = 그 시각의 실제 대사', flow_ok)
+    check('대사 전환 15번 이상(15개 이상 문장) · 가장 긴 정지 구간 ≤ 15초', changes >= 15 and max_freeze <= 15, (changes, max_freeze))
+    check('실제로 바뀐 자막 문장 15가지 이상', len(texts) >= 15, len(texts))
     check('재생 흐름 내내 mountCount 1 · iframe load 0', rt(page)['mountCount'] == 1 and iframe_info(page)['loads'] == 0)
+    end_scroll = scroll_state(page)
+    check('★ 재생 60초 내내 바깥 스크롤 0px: window.scrollY · 시트 modal · #shBody.scrollTop 불변',
+          outer_moved == 0 and end_scroll['win'] == base_scroll['win'] and end_scroll['sh'] == base_scroll['sh'] and end_scroll['sheet'] == base_scroll['sheet'],
+          (base_scroll, end_scroll, outer_moved))
+    check('★ 대본 자동 따라가기는 #vtLineList 내부 scrollTop 만 움직인다(바깥은 0)', list_moved > 50, list_moved)
+    check('★ 재생 중 Element.prototype.scrollIntoView 호출 0회', end_scroll['siv'] == 0, end_scroll['siv'])
+    check('#vtSubBox 높이는 재생 내내 한 값으로 고정(1줄↔2줄 레이아웃 흔들림 0)', len(box_heights) == 1, sorted(box_heights))
+    vv = sub_visibility(page)
+    check('재생 중 #vtSubBox 화면 안 · 글자 보임 · 고대비(≥ 4.5:1)', vv['inView'] and vv['enVis'] and vv['contrast'] >= 4.5, vv)
     page.evaluate("document.getElementById('shBody').scrollTop = 0")
     page.wait_for_timeout(200)
 
@@ -561,6 +638,17 @@ def run_mobile(browser):
     check('상단 시어터 칩은 모바일에서 숨김', page.evaluate("getComputedStyle(document.getElementById('topTheaterBtn')).display === 'none'"))
     check('모바일 홈 가로 넘침 없음', page.evaluate("document.documentElement.scrollWidth <= 390"))
 
+    # ★ 실제 사용자(아이폰) 재현: 이전 세션에서 '무자막(none)'으로 저장된 localStorage 상태에서 다시 연다.
+    #   (2026-12-31 “이젠 자막이 하나도 나오지 않고” 의심받았던 바로 그 상태)
+    page.evaluate("""(function(){
+      var s = JSON.parse(localStorage.getItem('tve_state_v2') || '{}');
+      s.theater = s.theater || {}; s.theater.subMode = 'none'; s.theater.step = 0; s.theater.videoId = null;
+      localStorage.setItem('tve_state_v2', JSON.stringify(s)); return s.theater.subMode;
+    })()""")
+    page.reload()
+    page.wait_for_selector('#mobileTabs .mtab', timeout=20000)
+    page.wait_for_timeout(600)
+
     page.tap('.mtab[data-tab="theater"]')
     page.wait_for_selector('#sheetRoot.on #vtPlayer', timeout=8000)
     check('모바일 🎬 시어터 탭 → 시트 열림', '영상 쉐도잉 시어터' in page.inner_text('#shTitle'))
@@ -570,9 +658,25 @@ def run_mobile(browser):
     ft_m = yt_frame_text(page)
     check('모바일 YouTube 임베드 ready · ID 일치 · cc_load_policy=0', ok_m and info_m['vid'] == VID_PEPPA and info_m['cc'] == '0' and 'unavailable' not in ft_m.lower(), (info_m['vid'], info_m['cc'], ft_m[:50]))
     page.wait_for_timeout(500)
-    page.screenshot(path=str(SHOTS / 'vip-v3-mobile-theater-none.png'))
+    page.screenshot(path=str(SHOTS / 'vip-v3-mobile-theater-default-both.png'))
+
+    # ---- 열자마자 자막이 보인다 (저장값 none 을 열기에서 both 로 승격) ----
+    print('\n[모바일 — 저장값이 무자막이어도 열자마자 영+한 자막 · 화면 안에 다 보인다]')
+    s0 = sub_state(page)
+    check('모바일: 저장값 none(무자막)이어도 연 순간 both(영+한)로 켜져 EN/KO 가 보인다',
+          s0['boxSub'] == 'both' and s0['enVis'] and s0['koVis'] and not s0['emVis'], s0)
+    check('모바일: 첫 대사 전 인트로 안내(빈칸 아님)', '인트로' in (s0['en'] or '') and len(s0['ko'] or '') > 0, s0['en'])
+    vis0 = sub_visibility(page)
+    check('모바일: 열자마자 #vtSubBox 화면 안 · 글자 보임 · 고대비(≥4.5:1)',
+          vis0['inView'] and vis0['enVis'] and vis0['contrast'] >= 4.5 and vis0['top'] > 450, vis0)
+
     check('모바일: 플레이어 시계 시뮬레이션(16초 = 4번째 대사) 설치', patch_player(page, 16))
     page.wait_for_timeout(400)
+    st16 = sub_state(page)
+    check('모바일: 16초 → 4번째 대사(Peppa Pig. Swimming.) EN+KO 가 자막 박스에 보인다',
+          st16['ac'] == 4 and st16['en'] == 'Peppa Pig. Swimming.' and st16['ko'] == '페파 피그 — 수영 편.' and st16['enVis'] and st16['koVis'] and not st16['emVis'],
+          (st16['ac'], st16['en'], st16['ko']))
+    check('모바일: 재생이 시작돼도 시트 스크롤 0 (첫 화면 유지)', page.evaluate("document.getElementById('shBody').scrollTop") == 0, page.evaluate("document.getElementById('shBody').scrollTop"))
     page.evaluate('window.__iframeLoads = 0')
 
     m = sheet_metrics(page)
@@ -582,6 +686,10 @@ def run_mobile(browser):
     check('모바일: 플레이어 → 자막 박스 → 컨트롤 → 대본 겹침 없음',
           m['player']['bottom'] <= m['sub']['top'] + 1.5 and m['sub']['bottom'] <= m['ctl']['top'] + 1.5 and m['ctl']['bottom'] <= m['lines']['top'] + 1.5,
           (m['player']['bottom'], m['sub']['top'], m['sub']['bottom'], m['ctl']['top'], m['ctl']['bottom'], m['lines']['top']))
+    check('모바일: 스크롤 없이(첫 화면) 플레이어·자막 박스·자막 모드 버튼이 모두 844px 화면 안',
+          m['player']['top'] >= 0 and m['sub']['top'] >= 0 and m['sub']['bottom'] <= 844 and m['ctl']['bottom'] <= 844,
+          (m['player']['top'], m['sub']['top'], m['sub']['bottom'], m['ctl']['bottom']))
+    check('모바일: 자막 박스 높이 고정 132px', abs((m['sub']['h'] or 0) - 132) < 1, m['sub']['h'])
 
     # 모바일 자막 전환: 즉시 · 재마운트 0
     page.evaluate("document.querySelector('.vtLine[data-line=\"4\"] [data-line-play=\"4\"]').scrollIntoView({block:'center'})")
@@ -590,9 +698,9 @@ def run_mobile(browser):
     page.wait_for_timeout(600)
     r = rt(page)
     st = sub_state(page)
-    check('모바일: 4번째 줄 탭 → activeCue 4(16초) · 무자막 안내 유지', r['activeCue'] == 4 and st['boxSub'] == 'none' and st['emVis'] and not st['enVis'] and abs(r['ct'] - 16) < 0.01, (r['activeCue'], round(r['ct'], 1), st['boxSub']))
+    check('모바일: 4번째 줄 탭 → activeCue 4(16초) · 영+한 자막 유지', r['activeCue'] == 4 and st['boxSub'] == 'both' and st['enVis'] and st['koVis'] and not st['emVis'] and abs(r['ct'] - 16) < 0.01, (r['activeCue'], round(r['ct'], 1), st['boxSub']))
     m1 = ev_click_sub(page, 'en')
-    check('모바일 무자막 → 영어: 즉시 EN · 재마운트 0', m1['after']['sub'] == 'en' and m1['after']['enVis'] and not m1['after']['koVis'] and m1['after']['mc'] == m1['before']['mc'] and m1['after']['loads'] == 0, m1['after'])
+    check('모바일 영+한 → 영어: 즉시 EN · 재마운트 0', m1['after']['sub'] == 'en' and m1['after']['enVis'] and not m1['after']['koVis'] and m1['after']['mc'] == m1['before']['mc'] and m1['after']['loads'] == 0, m1['after'])
     m2 = ev_click_sub(page, 'both')
     check('모바일 영어 → 영+한: 즉시 EN+KO · 재마운트 0', m2['after']['sub'] == 'both' and m2['after']['enVis'] and m2['after']['koVis'] and m2['after']['mc'] == m2['before']['mc'] and m2['after']['loads'] == 0, m2['after'])
     st = sub_state(page)
@@ -615,6 +723,43 @@ def run_mobile(browser):
     page.evaluate("document.getElementById('shBody').scrollTop = 0")
     page.wait_for_timeout(250)
     page.screenshot(path=str(SHOTS / 'vip-v3-mobile-theater-both.png'))
+
+    # ★ 15개 연속 대사 · 약 60초(39초→100초) 재생 — 바깥 스크롤 0px · 자막 박스는 화면 안에 늘 보인다
+    print('\n[모바일 390×844: 15개 연속 대사(39→100초) 재생 — 바깥 스크롤 0px · 자막 늘 화면 안]')
+    ev_click_sub(page, 'both')
+    page.evaluate("document.getElementById('shBody').scrollTop = 0; window.scrollTo(0, 0);")
+    page.wait_for_timeout(250)
+    sim_ct(page, 39)   # cue 12
+    page.wait_for_timeout(400)
+    arm_scroll_guard(page)
+    base_scroll = scroll_state(page)
+    cues = page.evaluate("VIDEO_THEATER.videos[0].cues.slice(12, 27)")   # 15개 연속 대사
+    span = cues[-1]['t'] - cues[0]['t']
+    check('모바일: 15개 연속 대사가 약 60초 구간(39→100초)을 덮는다', len(cues) == 15 and span >= 60, (len(cues), span))
+    flow_ok = True; outer_moved = 0; off_view = 0; heights = set()
+    for i, c in enumerate(cues):
+        sim_ct(page, c['t'] + 0.3)
+        page.wait_for_timeout(260)
+        r = rt(page); st = sub_state(page); sc = scroll_state(page); vv = sub_visibility(page)
+        if not (r['activeCue'] == 12 + i and st['en'] == c['en'] and st['ko'] == c['ko']):
+            flow_ok = False
+            print('  FAIL mobile flow cue=%d ac=%s en=%r' % (12 + i, r['activeCue'], (st['en'] or '')[:40]))
+            break
+        if sc['win'] != base_scroll['win'] or sc['doc'] != base_scroll['doc'] or sc['sh'] != base_scroll['sh'] or sc['sheet'] != base_scroll['sheet']:
+            outer_moved += 1
+        if not vv['inView'] or not vv['enVis'] or vv['contrast'] < 4.5:
+            off_view += 1
+        heights.add(st['boxH'])
+    end_scroll = scroll_state(page)
+    check('모바일: 15개 연속 대사 동안 자막 EN/KO = 각 대사와 정확히 일치', flow_ok)
+    check('★ 모바일: 15개 연속 대사(60초) 내내 window.scrollY · 시트 · #shBody.scrollTop 변화 0px',
+          outer_moved == 0 and end_scroll['win'] == base_scroll['win'] and end_scroll['sh'] == base_scroll['sh'] and end_scroll['sheet'] == base_scroll['sheet'],
+          (base_scroll, end_scroll, outer_moved))
+    check('★ 모바일: 재생 중 Element.prototype.scrollIntoView 호출 0회', end_scroll['siv'] == 0, end_scroll['siv'])
+    check('★ 모바일: 15개 연속 대사 동안 #vtSubBox 가 늘 화면 안 · 글자 보임 · 고대비(≥4.5:1)', off_view == 0, off_view)
+    check('모바일: 자막 박스 높이 고정(1줄↔2줄 대사가 섞여도 한 값)', len(heights) == 1, sorted(heights))
+    page.wait_for_timeout(150)
+    page.screenshot(path=str(SHOTS / 'vip-v3-mobile-theater-flow.png'))
 
     # 따라 말하기 드로어 (모바일)
     page.evaluate("document.querySelector('[data-line-shadow=\"4\"]').scrollIntoView({block:'center'})")

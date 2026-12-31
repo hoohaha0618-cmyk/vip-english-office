@@ -137,6 +137,19 @@ ck('ui.js playerVars 는 늘 cc_load_policy: 0', "vtPlayerVars ? true : true", T
 ck('ui.js 에 옛 CC 경고 문구("확인하지 못했어요") 0', '확인하지 못했어요' not in raw_ui)
 ck('ui.js 에 #vtCapNote·#vtCueRow 없음', ('vtCapNote' not in raw_ui) and ('vtCueRow' not in raw_ui))
 ck('ui.js 자막 박스 #vtSubBox · 실시간 대본 #vtSubEn/#vtSubKo 존재', ('vtSubBox' in raw_ui) and ('vtSubEn' in raw_ui) and ('vtSubKo' in raw_ui))
+# 2026-12-31 수정: (1) iOS scrollIntoView 로 화면이 퍽퍽 내려가던 문제 — 시어터 코드에서 scrollIntoView 호출 0
+#                 (2) 기본 무자막이라 자막이 하나도 안 보이던 문제 — 새 상태 기본은 'both', 여는 순간에도 'both' 로 승격
+_a = raw_ui.index('🎬 영상 쉐도잉 시어터 (30분 코스)')
+_b = raw_ui.index('MOBILE SHEETS')
+_theater_ui = raw_ui[_a:_b]
+ck('ui.js 시어터 코드에 scrollIntoView 호출 0 (바깥 스크롤 튐 근본 제거)', ('scrollIntoView(' not in _theater_ui) and ('scrollIntoView' in _theater_ui), ('scrollIntoView(' not in _theater_ui))
+ck('ui.js 시어터 대본 자동 따라가기 = #vtLineList 내부 scrollTop 계산만 (vtFollowLine)', ('function vtFollowLine' in _theater_ui) and ('vtLineList' in _theater_ui) and ('list.scrollTop' in _theater_ui))
+ck('ui.js openTheater: 저장값이 none(무자막)이어도 여는 순간 both(영+한)로 켠다', ("sub0 !== 'en' && sub0 !== 'both' && sub0 !== 'ko'" in _theater_ui) and ("sub0 = 'both'" in _theater_ui))
+ck('state.js 새 시어터 기본 subMode = both · 무효값 보정 both',
+   ("subMode: 'both'" in (SRC / 'state.js').read_text(encoding='utf-8')) and ("S.theater.subMode = 'both'" in (SRC / 'state.js').read_text(encoding='utf-8')))
+ck('ui.js vtTick: ready 플래그로 막지 않고 getCurrentTime 숫자로 동기화', ("typeof p.getCurrentTime === 'function'" in _theater_ui) and ('isFinite(ct) && ct >= 0' in _theater_ui) and ('vt.ready && vt.player && vt.player.getCurrentTime' not in _theater_ui))
+ck('ui.js 첫 대사 전 인트로 안내(빈 자막 박스 방지)', ('vtSubFallback' in _theater_ui) and ('인트로' in _theater_ui))
+check('새 상태 기본 자막 모드 = both(영+한)', "TVS.theaterState().subMode", 'both')
 
 print('\n[4) 30분 4단계 코스]')
 check('단계 4개', "VIDEO_THEATER.steps.length", 4)

@@ -46,7 +46,7 @@ var TVS = (function () {
       allHands: null,
       /* 🎬 영상 쉐도잉 시어터 — 선택 영상·코스 단계·자막모드·속도·반복·무기 창고 저장·오늘 진행 */
       theater: {
-        videoId: null, step: 0, subMode: 'none', rate: 1, loop: false,
+        videoId: null, step: 0, subMode: 'both', rate: 1, loop: false,
         saved: [], progress: null
       },
       lastReaction: { text: '삿포로 여행 · 식당 비중 상향 반영 완료 (+20%p)', at: '2026-11-27', by: '윤아 원장' }
@@ -63,11 +63,13 @@ var TVS = (function () {
   if (S.pendingProposal === undefined) S.pendingProposal = null;
   if (!S.practice) S.practice = { word: null, call: null, free: null, phone: null };
   /* 🎬 시어터 상태 마이그레이션 (기존 사용자 localStorage에도 자동 추가) */
-  if (!S.theater) S.theater = { videoId: null, step: 0, subMode: 'none', rate: 1, loop: false, saved: [], progress: null };
+  /* 기본 자막 모드는 'both'(영+한) — 열자마자 자막이 보이게. 저장값이 이상하면 'both' 로 보정하고,
+     'none'(무자막)은 사용자가 직접 고른 세션 안에서만 유효하다(여는 순간엔 openTheater 가 다시 'both' 로 켠다). */
+  if (!S.theater) S.theater = { videoId: null, step: 0, subMode: 'both', rate: 1, loop: false, saved: [], progress: null };
   if (!S.theater.saved) S.theater.saved = [];
   if (S.theater.progress === undefined) S.theater.progress = null;
   if (typeof S.theater.step !== 'number') S.theater.step = 0;
-  if (!S.theater.subMode) S.theater.subMode = 'none';
+  if (['none', 'en', 'both', 'ko'].indexOf(S.theater.subMode) < 0) S.theater.subMode = 'both';
   if (!S.theater.rate) S.theater.rate = 1;
   if (typeof S.theater.loop !== 'boolean') S.theater.loop = false;
 

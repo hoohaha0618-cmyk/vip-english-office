@@ -2817,8 +2817,11 @@
     var steps = vtSteps();
     var prog = TVS.theaterProgress();
     var step0 = Math.max(0, Math.min(steps.length - 1, st.step || 0));
+    /* 여는 순간은 항상 자막이 보이게 — 저장된 값이 'none'(무자막)이거나 이상해도 'both'(영+한)로 켠다.
+       (2026-12-31: 기본값이 무자막이라 시어터를 열고 재생만 하면 자막이 하나도 안 보이던 문제) */
     var sub0 = st.subMode;
-    if (['none', 'en', 'both', 'ko'].indexOf(sub0) < 0) sub0 = steps[step0].subMode;
+    if (sub0 !== 'en' && sub0 !== 'both' && sub0 !== 'ko') sub0 = 'both';
+    st.subMode = sub0; TVS.save();
     vt = {
       video: v, st: st, prog: prog,
       player: null, ready: false, ct: 0, activeCue: -1, pstate: -1, duration: 0,
@@ -2826,7 +2829,8 @@
       loop: !!st.loop, loopStart: null, loopEnd: null,
       subMode: sub0, rate: (st.rate === 0.75 || st.rate === 1.25) ? st.rate : 1,
       mountSeq: 0, mountCount: 0, mountedId: null,
-      shadowIdx: null, pendingSeek: null, timerId: null
+      shadowIdx: null, pendingSeek: null, timerId: null,
+      lastCt: null, advancing: false
     };
     show({
       view: 'theater', cls: 'wide vtSheet', bodyClass: 'vtBody',
@@ -3064,6 +3068,13 @@
   /* ---- 실시간 자막 박스(플레이어 바로 아래, iframe 밖) ----
      자막 모드(none/en/both/ko)는 이 박스의 data-sub 과 표시만 바꾼다.
      플레이어·iframe 은 절대 건드리지 않는다. */
+  /* 대사가 없는 순간(첫 대사 전 인트로 · 마지막 대사 뒤)에도 박스를 비우지 않는 안내 문구 */
+  function vtSubFallback() {
+    var cues = vtCues(vt.video);
+    if (!cues.length) return { en: '♪ 이 영상은 대본 준비 중 — 자막 없이 편하게 들어 보세요', ko: '대본이 준비되면 여기에 실시간으로 흐릅니다' };
+    if (vt.ct + 0.12 < cues[0].t) return { en: '♪ 인트로 — 잠시 후 첫 대사가 시작돼요', ko: '첫 대사는 ' + vtFmt(cues[0].t) + '부터 — 플레이를 누르면 바로 흘러요' };
+    return { en: '♪ 마지막 대사까지 끝났어요', ko: '다시 보려면 아래 대본에서 아무 줄이나 누르세요' };
+  }
   function vtRenderSub() {
     if (!vt) return;
     var box = $('vtSubBox'); if (!box) return;
@@ -3077,14 +3088,32 @@
       if (ko) ko.style.display = 'none';
       if (em) { em.style.display = 'block'; em.textContent = '🔇 무자막 모드 — 귀로 먼저 들어보세요'; }
       if (tm) tm.textContent = '';
+      box.classList.remove('vtIntro', 'tight');
     } else {
+      var fb = c ? null : vtSubFallback();
       if (em) em.style.display = 'none';
-      if (en) { en.style.display = showEn ? 'block' : 'none'; en.textContent = c ? c.en : '♪ …'; }
-      if (ko) { ko.style.display = showKo ? 'block' : 'none'; ko.textContent = c ? c.ko : '♪ …'; }
-      if (tm) tm.textContent = c ? vtFmt(c.t) : '';
+      if (en) { en.style.display = showEn ? 'block' : 'none'; en.textContent = c ? c.en : fb.en; }
+      if (ko) { ko.style.display = showKo ? 'block' : 'none'; ko.textContent = c ? c.ko : fb.ko; }
+      if (tm) tm.textContent = c ? vtFmt(c.t) : vtFmt(vt.ct || 0);
+      box.classList.toggle('vtIntro', !c);
+      /* 높이 고정 박스 — 폰트가 큰 기기에서도 긴 대사가 넘치지 않게 한 단계만 살짝 줄인다 */
+      box.classList.remove('tight');
+      if (box.scrollHeight > box.clientHeight + 1) box.classList.add('tight');
     }
     var bd = $('vtBadge');
     if (bd) bd.textContent = 'STEP ' + (vt.step + 1) + ' / ' + vtSteps().length + ' · ' + vtSubLabel(mode);
+  }
+  /* 대본 목록 안에서만 조용히 따라간다 — window·시트 본문 등 바깥 스크롤은 절대 건드리지 않는다.
+     (iOS Safari 의 scrollIntoView 는 조상 스크롤 컨테이너를 통째로 끌어내려 문장이 바뀔 때마다 화면이 퍽퍽 내려갔다) */
+  function vtFollowLine(el) {
+    var list = $('vtLineList');
+    if (!list || !el) return;
+    var max = list.scrollHeight - list.clientHeight;
+    if (max <= 1) return;   /* 목록 자체가 스크롤되지 않는 레이아웃(모바일)이면 아무것도 안 함 */
+    var lr = list.getBoundingClientRect(), er = el.getBoundingClientRect();
+    var topInList = (er.top - lr.top) + list.scrollTop;
+    var target = topInList - (list.clientHeight - er.height) / 2;
+    list.scrollTop = Math.max(0, Math.min(max, target));
   }
   function vtHighlightLine() {
     if (!vt) return;
@@ -3092,14 +3121,9 @@
       el.classList.toggle('on', +el.getAttribute('data-line') === vt.activeCue);
     });
     if (vt.shadowIdx != null) return;
-    if (vt.pstate !== 1) return;   /* 재생 중일 때만 부드럽게 따라 내려간다 */
+    if (vt.pstate !== 1 && !vt.advancing) return;   /* 재생 중일 때만 조용히 따라간다 */
     var cur = shBody.querySelector('.vtLine.on');
-    if (cur && cur.scrollIntoView) {
-      try {
-        var r = cur.getBoundingClientRect(), br = shBody.getBoundingClientRect();
-        if (r.top < br.top + 46 || r.bottom > br.bottom - 16) cur.scrollIntoView({ block: 'nearest' });
-      } catch (e) { }
-    }
+    if (cur) vtFollowLine(cur);
   }
   function vtApplyRate() {
     if (!vt) return;
@@ -3235,7 +3259,13 @@
         }
       });
     } catch (err) { vtOnError('init'); }
-    setTimeout(function () { if (vt === self && seq === self.mountSeq && !self.ready) vtOnError('timeout'); }, 9000);
+    setTimeout(function () {
+      if (vt === self && seq === self.mountSeq && !self.ready) {
+        /* onReady 는 늦었지만 시계가 이미 흐르고 있으면(재생 중) 오류로 덮지 않는다 */
+        if (self.pstate === 1 || self.ct > 0.5) return;
+        vtOnError('timeout');
+      }
+    }, 9000);
   }
   function vtSelectVideo(id) {
     if (!vt) return;
@@ -3259,11 +3289,13 @@
     vt.running = !vt.running;
     vt.lastTs = vtNowMs();
     if (vt.running && vt.remaining <= 0) vt.remaining = vtSteps()[vt.step].minutes * 60;
-    vtRenderSteps(); vtRenderTimer();
     if (vt.running) {
       var s = vtSteps()[vt.step];
-      toast('▶ ' + (vt.step + 1) + '단계 시작 · ' + s.title + ' (' + vtFmt(vt.remaining) + ')', '⏱');
+      /* 코스를 시작하면 그 단계의 자막 모드를 따른다 (1단계 무자막 보기 → 2단계 영어 …) — 열기 기본은 both */
+      vtSetSub(s.subMode);
+      toast('▶ ' + (vt.step + 1) + '단계 시작 · ' + s.title + ' (' + vtFmt(vt.remaining) + ') · 자막 ' + vtSubLabel(s.subMode), '⏱');
     } else toast('⏸ 코스 일시정지', '⏱');
+    vtRenderSteps(); vtRenderTimer();
   }
   function vtCourseReset() {
     if (!vt) return;
@@ -3331,16 +3363,29 @@
       if (vt.remaining <= 0) { vt.remaining = 0; vtFinishStep(); }
       else vtRenderTimer();
     }
-    if (vt.ready && vt.player && vt.player.getCurrentTime) {
-      var stt = -1, ct = 0;
-      try { stt = vt.player.getPlayerState(); ct = vt.player.getCurrentTime() || 0; } catch (e) { }
-      vt.pstate = stt;
-      vt.ct = ct;
-      if (vt.loop && vt.loopEnd != null && stt === 1 && ct >= vt.loopEnd - 0.08) {
-        try { vt.player.seekTo(vt.loopStart, true); } catch (e) { }
+    /* iPhone Safari 는 onReady(onStateChange) 이벤트 순서가 달라 ready 가 늦게(혹은 끝내) 안 올 수 있다.
+       ready 플래그로 막지 말고, player.getCurrentTime() 이 유한한 숫자(≥ 0)를 주면 자막을 바로 맞춘다. */
+    var p = vt.player;
+    if (p && typeof p.getCurrentTime === 'function') {
+      var ct = NaN, stt = -1;
+      try { ct = Number(p.getCurrentTime()); } catch (e) { ct = NaN; }
+      try {
+        if (typeof p.getPlayerState === 'function') {
+          var s0 = p.getPlayerState();
+          if (typeof s0 === 'number' && s0 >= -1) stt = s0;
+        }
+      } catch (e) { stt = -1; }
+      if (isFinite(ct) && ct >= 0) {
+        if (stt >= 0) vt.pstate = stt;
+        vt.advancing = (vt.lastCt != null && Math.abs(ct - vt.lastCt) > 0.01);
+        vt.lastCt = ct;
+        vt.ct = ct;
+        if (vt.loop && vt.loopEnd != null && stt === 1 && ct >= vt.loopEnd - 0.08) {
+          try { vt.player.seekTo(vt.loopStart, true); vt.lastCt = null; } catch (e) { }
+        }
+        var ni = vtCueAt(vt.video, ct);
+        if (ni !== vt.activeCue) { vt.activeCue = ni; vtRenderSub(); vtHighlightLine(); }
       }
-      var ni = vtCueAt(vt.video, ct);
-      if (ni !== vt.activeCue) { vt.activeCue = ni; vtRenderSub(); vtHighlightLine(); }
     }
   }
 
@@ -3546,6 +3591,8 @@
           mountCount: vt.mountCount || 0, mountSeq: vt.mountSeq || 0, mountedId: vt.mountedId || null, playerState: vt.pstate };
       },
       theaterPlayer: function () { return vt ? vt.player : null; },
+      /* 테스트·점검용: onReady 가 늦게 오는 iOS 상황을 흉내 낼 때 ready 플래그를 직접 바꾼다 */
+      theaterSetReady: function (v) { if (!vt) return null; vt.ready = (v === undefined) ? vt.ready : !!v; return vt.ready; },
       theaterSeek: vtSeek, theaterTick: vtTick,
       theaterSelect: vtSelectVideo, theaterSub: vtSetSub, theaterRate: vtSetRate, theaterLoop: vtToggleLoop,
       theaterPlayLine: vtPlayLine, theaterStep: vtGoStep, theaterToggle: vtCourseToggle, theaterReset: vtCourseReset,

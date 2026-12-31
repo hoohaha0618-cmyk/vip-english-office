@@ -176,25 +176,36 @@ function __pvBrief() {
 }
 """)
 
-step('theater:open', "TVEOPEN.theater('peppa-swim'); __flush(4); __ytTime=12; TVEOPEN.theaterTick(); JSON.stringify({sub: TVEOPEN.theaterRuntime().subMode, ready: TVEOPEN.theaterRuntime().ready, mc: TVEOPEN.theaterRuntime().mountCount, cueCount: TVEOPEN.theaterRuntime().cueCount, ac: TVEOPEN.theaterRuntime().activeCue, err: window.__flushErr || null})")
+step('theater:open', "TVEOPEN.theater('peppa-swim'); __flush(4); JSON.stringify({sub: TVEOPEN.theaterRuntime().subMode, ready: TVEOPEN.theaterRuntime().ready, mc: TVEOPEN.theaterRuntime().mountCount, cueCount: TVEOPEN.theaterRuntime().cueCount, ac: TVEOPEN.theaterRuntime().activeCue, err: window.__flushErr || null})")
+
+# ---- 2026-12-31 수정: 열자마자 자막이 보인다 (기본 both · 첫 대사 전 인트로 안내) ----
+print('\n[열자마자 자막 보임 — 기본 영+한 · 첫 대사 전 인트로 안내]')
+check('열자마자 기본 자막은 영+한(both) — 무자막이 아니다', "JSON.stringify({sub:TVEOPEN.theaterRuntime().subMode, boxSub:document.getElementById('vtSubBox').getAttribute('data-sub'), enD:document.getElementById('vtSubEn').style.display, koD:document.getElementById('vtSubKo').style.display, emD:document.getElementById('vtSubEmpty').style.display})", '{"sub":"both","boxSub":"both","enD":"block","koD":"block","emD":"none"}')
+check('첫 대사 전(ct=0 · activeCue=-1)에도 자막 박스가 비지 않고 인트로 안내', "JSON.stringify({ac:TVEOPEN.theaterRuntime().activeCue, intro:document.getElementById('vtSubBox').classList.contains('vtIntro'), en:document.getElementById('vtSubEn').textContent.indexOf('인트로')>=0, ko:document.getElementById('vtSubKo').textContent.length>0})", '{"ac":-1,"intro":true,"en":true,"ko":true}')
+step('theater:tick12', "__ytTime=12; TVEOPEN.theaterTick(); TVEOPEN.theaterRuntime().activeCue")
 
 check('플레이어는 #vtPlayer 안에 호스트·폴백만(자막 박스는 플레이어 밖)', "(function(){var h=document.getElementById('shBody').innerHTML; var a=h.indexOf('id=\"vtPlayer\"'); var b=h.indexOf('class=\"vtSubBox\"'); var seg=h.slice(a,b); return seg.indexOf('vtFallback')>0 && seg.indexOf('vtHost')>0 && seg.indexOf('vtSubBox')<0 && seg.indexOf('vtSubEn')<0;})()", True)
 check('실시간 자막 박스 #vtSubBox · #vtSubEn · #vtSubKo · #vtSubEmpty 존재', "(function(){var h=document.getElementById('shBody').innerHTML; return h.indexOf('id=\"vtSubBox\"')>0 && h.indexOf('id=\"vtSubEn\"')>0 && h.indexOf('id=\"vtSubKo\"')>0 && h.indexOf('id=\"vtSubEmpty\"')>0;})()", True)
 check('옛 YouTube CC 안내(#vtCapNote · #vtCue · vtCueRow) 완전 제거', "(function(){var h=document.getElementById('shBody').innerHTML; return h.indexOf('vtCapNote')<0 && h.indexOf('id=\"vtCue\"')<0 && h.indexOf('vtCueRow')<0 && h.indexOf('YouTube 자체 CC')<0 && h.indexOf('cc_load_policy=1')<0;})()", True)
-check('무자막 기본 playerVars: cc_load_policy=0 · cc_lang_pref 없음 · hl=ko · start 없음', "JSON.stringify(__pvBrief())", '{"cc":0,"pref":null,"hl":"ko","start":null}')
+check('playerVars: cc_load_policy=0 · cc_lang_pref 없음 · hl=ko · start 없음', "JSON.stringify(__pvBrief())", '{"cc":0,"pref":null,"hl":"ko","start":null}')
 check('영상당 1번만 마운트: mountCount 1 · ready · activeCue 3(12초) · YouTube CC 모듈/옵션 0회', "JSON.stringify({mc: TVEOPEN.theaterRuntime().mountCount, seq: TVEOPEN.theaterRuntime().mountSeq, ready: TVEOPEN.theaterRuntime().ready, ac: TVEOPEN.theaterRuntime().activeCue, cc: __ccCalls.length, opt: __ytOptsList.length})", '{"mc":1,"seq":1,"ready":true,"ac":3,"cc":0,"opt":1}')
-check('무자막 표시: #vtSubEmpty 보임(귀로 먼저 들어보세요) · EN/KO 숨김 · data-sub=none', "JSON.stringify({sub: document.getElementById('vtSubBox').getAttribute('data-sub'), emDisp: document.getElementById('vtSubEmpty').style.display, emTxt: document.getElementById('vtSubEmpty').textContent.indexOf('무자막 모드')>=0, enDisp: document.getElementById('vtSubEn').style.display, koDisp: document.getElementById('vtSubKo').style.display})", '{"sub":"none","emDisp":"block","emTxt":true,"enDisp":"none","koDisp":"none"}')
-check('무자막에선 대사 스포일러 없음(#vtSubEn 비어 있음)', "document.getElementById('vtSubEn').textContent", '')
+check('기본 영+한 표시(12초): EN·KO 보임 · 무자막 안내 숨김 · data-sub=both', "JSON.stringify({sub: document.getElementById('vtSubBox').getAttribute('data-sub'), emDisp: document.getElementById('vtSubEmpty').style.display, enDisp: document.getElementById('vtSubEn').style.display, koDisp: document.getElementById('vtSubKo').style.display, en: document.getElementById('vtSubEn').textContent, ko: document.getElementById('vtSubKo').textContent})", '{"sub":"both","emDisp":"none","enDisp":"block","koDisp":"block","en":"and this is Daddy Pig.","ko":"그리고 이건 아빠 돼지야."}')
+check('인트로 클래스는 대사가 나오면 해제된다(vtIntro 없음)', "document.getElementById('vtSubBox').classList.contains('vtIntro')", False)
 
 # ---- 자막 모드 전환: 즉시 · 재마운트 0 · 광고 0 ----
-check('무자막 → 영어: 즉시 EN 표시 · KO 숨김 · iframe 재마운트 0 · destroy 0', "(function(){ var r0=TVEOPEN.theaterRuntime(); var mc0=r0.mountCount, seq0=r0.mountSeq, d0=__destroyed; TVEOPEN.theaterSub('en'); var r=TVEOPEN.theaterRuntime(); return JSON.stringify({mc: r.mountCount-mc0, seq: r.mountSeq-seq0, destroyed: __destroyed-d0, sub: r.subMode, boxSub: document.getElementById('vtSubBox').getAttribute('data-sub'), enDisp: document.getElementById('vtSubEn').style.display, koDisp: document.getElementById('vtSubKo').style.display, emDisp: document.getElementById('vtSubEmpty').style.display, en: document.getElementById('vtSubEn').textContent, ko: document.getElementById('vtSubKo').textContent}); })()",
+check('영+한 → 영어: 즉시 EN 표시 · KO 숨김 · iframe 재마운트 0 · destroy 0', "(function(){ var r0=TVEOPEN.theaterRuntime(); var mc0=r0.mountCount, seq0=r0.mountSeq, d0=__destroyed; TVEOPEN.theaterSub('en'); var r=TVEOPEN.theaterRuntime(); return JSON.stringify({mc: r.mountCount-mc0, seq: r.mountSeq-seq0, destroyed: __destroyed-d0, sub: r.subMode, boxSub: document.getElementById('vtSubBox').getAttribute('data-sub'), enDisp: document.getElementById('vtSubEn').style.display, koDisp: document.getElementById('vtSubKo').style.display, emDisp: document.getElementById('vtSubEmpty').style.display, en: document.getElementById('vtSubEn').textContent, ko: document.getElementById('vtSubKo').textContent}); })()",
       '{"mc":0,"seq":0,"destroyed":0,"sub":"en","boxSub":"en","enDisp":"block","koDisp":"none","emDisp":"none","en":"and this is Daddy Pig.","ko":"그리고 이건 아빠 돼지야."}')
 check('영어 → 영+한: 즉시 KO 추가 표시(EN+KO) · 재마운트 0', "(function(){ var mc0=TVEOPEN.theaterRuntime().mountCount, d0=__destroyed; TVEOPEN.theaterSub('both'); return JSON.stringify({mc: TVEOPEN.theaterRuntime().mountCount-mc0, destroyed: __destroyed-d0, enDisp: document.getElementById('vtSubEn').style.display, koDisp: document.getElementById('vtSubKo').style.display, en: document.getElementById('vtSubEn').textContent, ko: document.getElementById('vtSubKo').textContent}); })()",
       '{"mc":0,"destroyed":0,"enDisp":"block","koDisp":"block","en":"and this is Daddy Pig.","ko":"그리고 이건 아빠 돼지야."}')
 check('영+한 → 한국어: EN 숨기고 KO만 · 재마운트 0', "(function(){ var mc0=TVEOPEN.theaterRuntime().mountCount; TVEOPEN.theaterSub('ko'); return JSON.stringify({mc: TVEOPEN.theaterRuntime().mountCount-mc0, sub: TVEOPEN.theaterRuntime().subMode, enDisp: document.getElementById('vtSubEn').style.display, koDisp: document.getElementById('vtSubKo').style.display, ko: document.getElementById('vtSubKo').textContent}); })()",
       '{"mc":0,"sub":"ko","enDisp":"none","koDisp":"block","ko":"그리고 이건 아빠 돼지야."}')
-check('한국어 → 무자막: 다시 무자막 안내 · 재마운트 0', "(function(){ var mc0=TVEOPEN.theaterRuntime().mountCount; TVEOPEN.theaterSub('none'); return JSON.stringify({mc: TVEOPEN.theaterRuntime().mountCount-mc0, sub: TVEOPEN.theaterRuntime().subMode, emDisp: document.getElementById('vtSubEmpty').style.display, enDisp: document.getElementById('vtSubEn').style.display, koDisp: document.getElementById('vtSubKo').style.display}); })()",
+check('한국어 → 무자막(직접 누를 때만): 무자막 안내 · 재마운트 0', "(function(){ var mc0=TVEOPEN.theaterRuntime().mountCount; TVEOPEN.theaterSub('none'); return JSON.stringify({mc: TVEOPEN.theaterRuntime().mountCount-mc0, sub: TVEOPEN.theaterRuntime().subMode, emDisp: document.getElementById('vtSubEmpty').style.display, enDisp: document.getElementById('vtSubEn').style.display, koDisp: document.getElementById('vtSubKo').style.display}); })()",
       '{"mc":0,"sub":"none","emDisp":"block","enDisp":"none","koDisp":"none"}')
+
+# ---- iOS 처럼 onReady(ready) 가 늦게 와도 getCurrentTime 숫자가 오면 자막은 즉시 흐른다 ----
+print('\n[ready=false(onReady 지연) 여도 getCurrentTime 숫자로 자막이 즉시 흐른다]')
+check('ready=false 여도 19초 → activeCue 5 · 자막 박스에 그 대사 EN/KO', "(function(){ TVEOPEN.theaterSub('both'); __ytTime=12; TVEOPEN.theaterTick(); TVEOPEN.theaterSetReady(false); __ytTime=19; TVEOPEN.theaterTick(); var r=TVEOPEN.theaterRuntime(); return JSON.stringify({ready:r.ready, ac:r.activeCue, en:document.getElementById('vtSubEn').textContent, ko:document.getElementById('vtSubKo').textContent}); })()", '{"ready":false,"ac":5,"en":"Peppa and her family are at the swimming pool.","ko":"페파와 가족이 수영장에 왔어요."}')
+check('ready 복구', "TVEOPEN.theaterSetReady(true)", True)
 
 # ---- 다회전: none → en → both → ko → en → none → both → ko (매번 즉시, 마운트 그대로) ----
 print('\n[자막 다회전 none → en → both → ko → en → none → both → ko]')
@@ -271,6 +282,10 @@ check('같은 영상을 다시 고르면 아무 일도 없음', "(function(){ va
 # ---- teardown ----
 check('theater 닫기(teardown) → 런타임 해제 · destroy 1회 · 늦은 콜백도 무시', "(function(){ __timers=[]; var d0=__destroyed; TVEOPEN.room('lounge'); __flush(40); return JSON.stringify({rt:TVEOPEN.theaterRuntime() === null, destroyed:__destroyed-d0, err:window.__flushErr||null}); })()",
       '{"rt":true,"destroyed":1,"err":null}')
+
+# ---- 저장값이 무자막(none)이어도 다시 열면 자막이 보이는 both 로 열린다 ----
+check('무자막으로 닫고 다시 열어도 자막이 보이는 both(영+한)로 열린다', "(function(){ TVEOPEN.theater('peppa-swim'); __flush(4); TVEOPEN.theaterSub('none'); TVEOPEN.room('lounge'); TVEOPEN.theater('peppa-swim'); __flush(4); var r=TVEOPEN.theaterRuntime(); return JSON.stringify({reopen:r.subMode, boxSub:document.getElementById('vtSubBox').getAttribute('data-sub'), enD:document.getElementById('vtSubEn').style.display, koD:document.getElementById('vtSubKo').style.display}); })()",
+      '{"reopen":"both","boxSub":"both","enD":"block","koD":"block"}')
 
 print()
 if fails:
