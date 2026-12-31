@@ -8,7 +8,8 @@ var TVOICE = (function () {
   var SR = null;
   try { SR = window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { SR = null; }
 
-  var voices = [], rate = 0.92, unlocked = false, currentUtt = null;
+  /* 초중급 리스너용: 느리고 또렷한 말속도(0.80) + 밝고 생기 있는 높은 톤(1.18) */
+  var voices = [], rate = 0.80, pitch = 1.18, unlocked = false, currentUtt = null;
 
   function ttsOk() {
     try { return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function'); }
@@ -33,16 +34,22 @@ var TVOICE = (function () {
     setTimeout(loadVoices, 1200);
   }
 
+  /* 밝고 또렷한 여성/고음 계열 en-US 음성 우선 (어둡고 낮은 남성 음성은 뒤로) */
   var PREFER = ['Samantha', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Ava', 'Allison', 'Karen', 'Moira', 'Serena', 'Daniel', 'Alex'];
+  var DEEP_VOICE = /(daniel|alex|fred|tom|david|mark|guy|rishi|aaron|arthur|george|oliver|james|male)/i;
   function pickVoice() {
     if (!voices.length) loadVoices();
     if (!voices.length) return null;
     var en = voices.filter(function (v) { return /^en([-_](US|GB|AU|CA))?/i.test(v.lang || ''); });
     if (!en.length) en = voices;
     for (var p = 0; p < PREFER.length; p++) {
+      if (DEEP_VOICE.test(PREFER[p])) continue;
       for (var i = 0; i < en.length; i++) {
         if ((en[i].name || '').toLowerCase().indexOf(PREFER[p].toLowerCase()) >= 0) return en[i];
       }
+    }
+    for (var j0 = 0; j0 < en.length; j0++) {
+      if (/^en[-_]US/i.test(en[j0].lang || '') && !DEEP_VOICE.test(en[j0].name || '')) return en[j0];
     }
     for (var j = 0; j < en.length; j++) if (/^en[-_]US/i.test(en[j].lang || '')) return en[j];
     return en[0];
@@ -59,7 +66,7 @@ var TVOICE = (function () {
     } catch (e) { }
   }
 
-  function setRate(r) { rate = Math.max(0.6, Math.min(1.15, Number(r) || 0.92)); }
+  function setRate(r) { rate = Math.max(0.6, Math.min(1.15, Number(r) || 0.80)); }
   function getRate() { return rate; }
 
   function stop() {
@@ -87,7 +94,7 @@ var TVOICE = (function () {
     try { u = new SpeechSynthesisUtterance(text); } catch (e) { fire('error'); return false; }
     u.lang = o.lang || 'en-US';
     u.rate = Math.max(0.6, Math.min(1.15, o.rate || rate));
-    u.pitch = 1; u.volume = 1;
+    u.pitch = (typeof o.pitch === 'number') ? o.pitch : pitch; u.volume = 1;
     var v = pickVoice(); if (v) { try { u.voice = v; } catch (e) { } }
     u.onstart = function () { if (o.onstart) o.onstart(); };
     u.onend = function () { fire('end'); };

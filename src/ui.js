@@ -777,7 +777,7 @@
      CALL / VOICE — 롤플레잉 전화 · 프리토킹 전화
      버튼은 처음부터 모두 살아 있습니다. (음성 미지원 → 텍스트로 계속)
      ============================================================ */
-  var callTimer = null, callRateKey = 'tve_rate_v1';
+  var callTimer = null, callRateKey = 'tve_rate_v2';
   function isIOS() {
     try {
       return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -823,7 +823,7 @@
         '<button class="cbtn" id="callText" title="키보드로 답하기">⌨️</button>' +
         '<button class="cbtn red" id="callEnd" title="통화 종료">✕</button></div>' +
         '<div class="rateRow" id="rateRow"><span class="rl">속도</span>' +
-        '<button class="rb" data-rate="0.72">느리게</button><button class="rb" data-rate="0.92">보통</button><button class="rb" data-rate="1.06">빠르게</button></div>' +
+        '<button class="rb" data-rate="0.65">느리게</button><button class="rb" data-rate="0.80">보통</button><button class="rb" data-rate="1.00">빠르게</button></div>' +
         '<div class="callLog" id="callLog"></div>' +
         '</div>' +
         armoryHtml(sc) +
