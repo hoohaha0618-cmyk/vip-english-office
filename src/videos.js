@@ -37,7 +37,7 @@
    ============================================================ */
 var VIDEO_THEATER = {
   version: 'v2.0',
-  updatedAt: '2027-01-01',
+  updatedAt: '2027-01-02',
   courseTitle: '30분 코스',
   steps: [
     { n: 1, id: 'watch',  title: '무자막 보기',               short: '무자막',    minutes: 5,  subMode: 'none', emoji: '👀', desc: '자막을 끄고 귀로만 — 표정과 상황으로 전체 흐름을 먼저 잡습니다.' },

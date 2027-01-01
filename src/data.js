@@ -16,8 +16,8 @@ var STAFF = [
     quote: '“주 1회, 제가 직접 이투니님의 한 주를 돌아봅니다.”',
     stats: [['리더십', '스쿼드 총괄'], ['담당', 'VIP 1:1']],
     todo: [
-      ['지난주 진단 리포트 검토', '완료 · 12/31'],
-      ['금요일 2027년 새해 첫날 새해 목표·동네 카페·직장 스몰토크·신년 첫 식사 로드맵 점검', '오늘 08:00'],
+      ['지난주 진단 리포트 검토', '완료 · 1/1'],
+      ['토요일 2027년 새해 첫 주말 동네 카페·주말 점심 식당·주말 외출 택시 로드맵 점검', '오늘 08:00'],
       ['이투니님 주간 피드백 반영', '오늘 중']
     ]
   },
@@ -29,9 +29,9 @@ var STAFF = [
     quote: '“실제로 겪을 상황만 만듭니다. 나머지는 시간 낭비니까요.”',
     stats: [['제작 케이스', '48개'], ['이번 주', '3개']],
     todo: [
-      ['동네 카페·직장 스몰토크·신년 첫 식사 대본 v20', '오늘 10:30'],
-      ['동네 카페·직장 스몰토크·신년 첫 식사 케이스 검수', '오늘 15:00'],
-      ['“I’m hoping to ~”·“Let’s try to ~” 대본 반영', '완료']
+      ['동네 카페·주말 점심 식당·주말 외출 택시 대본 v21', '오늘 10:30'],
+      ['동네 카페·주말 점심 식당·주말 외출 택시 케이스 검수', '오늘 15:00'],
+      ['“I feel like ~ing”·“Make sure to ~” 대본 반영', '완료']
     ]
   },
   {
@@ -43,7 +43,7 @@ var STAFF = [
     stats: [['전문 분야', '발음·리듬'], ['오늘 세션', '2건']],
     todo: [
       ['오늘 부스 3곳 대본 최종 확인', '진행 중'],
-      ['“I’m hoping to ~” 바람 말하기 리듬 카드', '완료'],
+      ['“I feel like ~ing” 기분 말하기 리듬 카드', '완료'],
       ['취약 표현 3개 복습 카드', '완료']
     ]
   },
@@ -55,8 +55,8 @@ var STAFF = [
     quote: '“느낌이 아니라 숫자로 보여 드립니다.”',
     stats: [['분석 문장', '1,284'], ['주간 리포트', '6주']],
     todo: [
-      ['1/1 금요일 레벨 진단 채점', '테스트 후'],
-      ['“I’m hoping to ~”·“Let’s try to ~” 추적', '진행 중'],
+      ['1/2 토요일 레벨 진단 채점', '테스트 후'],
+      ['“I feel like ~ing”·“Make sure to ~” 추적', '진행 중'],
       ['주간 성장 곡선 업데이트', '오늘 저녁']
     ]
   },
@@ -66,11 +66,11 @@ var STAFF = [
     tag: '밤 9시 전화 테스트 · 주제 세팅 · 사후 피드백',
     bio: '매일 밤 9시, 다니와의 전화 스피킹 테스트를 준비합니다. 그날 배운 패턴이 실제 통화에서 나오는지 확인합니다.',
     quote: '“전화는 도망갈 곳이 없어서 제일 좋습니다.”',
-    stats: [['전화 테스트', '48회'], ['오늘 주제', '새해 첫날·새해 목표']],
+    stats: [['전화 테스트', '48회'], ['오늘 주제', '새해 첫 주말·주말 계획']],
     todo: [
       ['21:00 전화 테스트 주제 발송', '예약됨'],
       ['어제 통화 피드백 정리', '완료'],
-      ['금요일 통화 스크립트 준비', '17:00']
+      ['토요일 통화 스크립트 준비', '17:00']
     ]
   },
   {
@@ -83,7 +83,7 @@ var STAFF = [
     quote: '“오늘 순서는 제가 정리해 둘게요. 이투니님은 1단계만 누르세요.”',
     stats: [['담당 VIP', '1명'], ['안내 단계', '3단계']],
     todo: [
-      ['금요일 학습 순서 3단계 갱신', '08:10 완료'],
+      ['토요일 학습 순서 3단계 갱신', '08:10 완료'],
       ['레벨 체크 후 동네 카페 부스 배정', '레벨 체크 직후'],
       ['주간 상담 아젠다 원장님께 전달', '완료']
     ]
@@ -127,40 +127,40 @@ var TRIP = {
   }
 };
 
-/* ---------- 🌅 오늘의 브리핑 (2027-01-01 금 · Day 36 · 2027년 새해 첫날) ----------
-   아침 영어 패턴 2개와 금요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
+/* ---------- 🌅 오늘의 브리핑 (2027-01-02 토 · Day 37 · 2027년 새해 첫 주말) ----------
+   아침 영어 패턴 2개와 토요일 추천 부스 3곳. plan[날짜]가 있으면 그날은
    날짜 로테이션 대신 지정 부스를 쓰고, 다른 날에는 기존 로테이션이 그대로 돈다. */
 var DAILY = {
-  date: '2027-01-01', weekday: '금', dayNo: 36, tripLabel: '2027년 새해 첫날',
-  tripChip: '2027년 새해 첫날·새해 목표·동네 카페·신년 직장 스몰토크·건강한 신년 첫 식사',
-  theme: '금요일 2027년 새해 첫날 — ~하길 바란다고 말하고, 같이 ~해 보자고 제안하기',
-  note: '금요일은 2027년 새해 첫날 10분만. 동네 카페에서 “I’m hoping to get more rest this year.”와 “Let’s try to eat healthier this year.”, 직장 스몰토크에서 “I’m hoping to travel to Japan again.”와 “Let’s try to leave a bit earlier tomorrow.” 네 장면을 또렷하게.',
+  date: '2027-01-02', weekday: '토', dayNo: 37, tripLabel: '2027년 새해 첫 주말',
+  tripChip: '2027년 새해 첫 주말·동네 카페 따뜻한 한 잔·주말 점심 식당·주말 외출 택시',
+  theme: '토요일 2027년 새해 첫 주말 — ~하고 싶은 기분을 말하고, 꼭 챙기라고 당부하기',
+  note: '토요일은 2027년 새해 첫 주말 10분만. 동네 카페에서 “I feel like having something warm.”와 “Make sure to dress warmly today.”, 주말 점심 식당에서 “I feel like staying home today.”와 “Make sure to lock the door before leaving.” 네 장면을 또렷하게.',
   patterns: [
-    { n: 1, en: 'I’m hoping to ~', ko: '~하길 바라고 있어요 / ~하려고 해요',
+    { n: 1, en: 'I feel like ~ing', ko: '~하고 싶은 기분이에요 / ~이 땡겨요',
       ex: [
-        { en: 'I’m hoping to get more rest this year.', ko: '올해는 좀 더 푹 쉬고 싶어요.' },
-        { en: 'I’m hoping to travel to Japan again.', ko: '일본에 다시 여행 가고 싶어요.' }
+        { en: 'I feel like staying home today.', ko: '오늘은 집에 있고 싶은 기분이에요.' },
+        { en: 'I feel like having something warm.', ko: '따뜻한 게 땡겨요.' }
       ],
-      tip: '올해 바라는 일·계획을 부드럽게 말할 때는 I’m hoping to + 동사원형입니다. want to보다 여유 있고 정중한 느낌이라 “아임 호핑 투”를 한 호흡으로 붙여 말한 뒤, 동작(get more rest, travel to Japan)을 이어 붙이세요.' },
-    { n: 2, en: 'Let’s try to ~', ko: '~하도록 해 봐요 / 같이 ~해 보자',
+      tip: '하고 싶은 기분을 부드럽게 말할 때는 I feel like + 동명사(~ing)입니다. stay → staying, have → having처럼 -ing를 붙이고 “아이 필 라이크”를 한 호흡으로 말한 뒤 동작을 이어 붙이세요.' },
+    { n: 2, en: 'Make sure to ~', ko: '꼭 ~하세요 / 잊지 말고 ~해',
       ex: [
-        { en: 'Let’s try to eat healthier this year.', ko: '올해는 더 건강하게 먹어 보자.' },
-        { en: 'Let’s try to leave a bit earlier tomorrow.', ko: '내일은 조금 더 일찍 나서 보자.' }
+        { en: 'Make sure to dress warmly today.', ko: '오늘은 꼭 따뜻하게 입으세요.' },
+        { en: 'Make sure to lock the door before leaving.', ko: '나가기 전에 꼭 문을 잠그세요.' }
       ],
-      tip: '함께 해 보자는 제안은 Let’s try to + 동사원형입니다. try 뒤에 to를 꼭 넣어 “~하도록 노력해 보자”는 뜻을 살리고, “렛츠 트라이 투”를 한 호흡으로 말한 뒤 동작을 붙이세요.' }
+      tip: '상대에게 꼭 챙기라고 당부할 때는 Make sure to + 동사원형입니다. “메이크 슈어 투”를 한 호흡으로 붙여 말하고, dress warmly(따뜻하게 입다)·lock the door(문을 잠그다)처럼 동작을 그대로 붙이세요. before leaving은 before + 동명사(~ing)입니다.' }
   ],
   points: [
-    '두 패턴 모두 “올해 바라는 일(I’m hoping to ~) → 같이 해 보자는 다짐(Let’s try to ~)”이라는 2027년 새해 첫날 목표·습관 표현이라 오늘 카페·직장·식당 세 곳에서 그대로 나옵니다.',
-    '동네 카페에서는 I’m hoping to get more rest this year. / Let’s try to meet once a month.로 새해 다짐을 나누고, 직장 스몰토크에서는 I’m hoping to travel to Japan again. / Let’s try to leave a bit earlier tomorrow.로 신년 인사를 하고, 신년 첫 식사에서는 Let’s try to eat healthier this year. / I’m hoping to eat more vegetables this year.로 첫 점심 메뉴를 고릅니다.'
+    '두 패턴 모두 “하고 싶은 기분(I feel like ~ing) → 꼭 챙기라는 당부(Make sure to ~)”라는 2027년 새해 첫 주말 일상 표현이라 오늘 카페·식당·택시 세 곳에서 그대로 나옵니다.',
+    '동네 카페에서는 I feel like having something warm. / Make sure to dress warmly today.로 따뜻한 한 잔을 고르고, 주말 점심 식당에서는 I feel like staying home today. / Make sure to lock the door before leaving.로 주말 외출을 이야기하고, 주말 외출 택시에서는 Make sure to lock the door before leaving. / I feel like having something warm.로 나서기 전 챙길 것을 말합니다.'
   ],
   plan: {
-    '2027-01-01': {
-      theme: '금요일 2027년 새해 첫날 — 동네 카페 새해 목표·신년 직장 스몰토크·건강한 신년 첫 식사',
-      booths: ['cafe', 'business', 'restaurant'],
+    '2027-01-02': {
+      theme: '토요일 2027년 새해 첫 주말 — 동네 카페 따뜻한 한 잔·주말 점심 식당·주말 외출 택시',
+      booths: ['cafe', 'restaurant', 'taxi'],
       why: {
-        cafe: '동네 카페·새해 첫날 새해 목표 — I’m hoping to get more rest this year. · Let’s try to meet once a month.',
-        business: '직장 스몰토크·신년 목표 — I’m hoping to travel to Japan again. · Let’s try to leave a bit earlier tomorrow.',
-        restaurant: '신년 첫 식사·건강한 메뉴 — Let’s try to eat healthier this year. · I’m hoping to eat more vegetables this year.'
+        cafe: '동네 카페·주말 따뜻한 한 잔 — I feel like having something warm. · Make sure to dress warmly today.',
+        restaurant: '주말 점심 식당·따뜻한 국물 — I feel like staying home today. · Make sure to lock the door before leaving.',
+        taxi: '주말 외출 택시·문단속 — Make sure to lock the door before leaving. · I feel like having something warm.'
       }
     }
   }
@@ -194,10 +194,10 @@ var PHRASE_KITS = {
     { en: 'How do I use this ticket machine?', ko: '이 발권기는 어떻게 사용하나요?' },
     { en: 'Excuse me, how do I get to Sapporo Station?', ko: '실례합니다, 삿포로역까지 어떻게 가나요?' }
   ] },
-  cafe: { label: '카페 · 새해 첫날 새해 목표', emoji: '☕', chips: [
-    { en: 'I’m hoping to get more rest this year.', ko: '올해는 좀 더 푹 쉬고 싶어요.' },
-    { en: 'Let’s try to eat healthier this year.', ko: '올해는 더 건강하게 먹어 보자.' },
-    { en: 'Do you have any resolutions this year?', ko: '올해 새해 목표 있어요?' }
+  cafe: { label: '카페 · 주말 따뜻한 한 잔', emoji: '☕', chips: [
+    { en: 'I feel like having something warm.', ko: '따뜻한 게 땡겨요.' },
+    { en: 'Make sure to dress warmly today.', ko: '오늘은 꼭 따뜻하게 입으세요.' },
+    { en: 'What do you feel like having?', ko: '뭐가 땡기세요?' }
   ] },
   dutyfree: { label: '면세점 · 쇼핑 시간 확인', emoji: '🛍️', chips: [
     { en: 'Do I have time to buy some duty-free snacks?', ko: '면세 과자 좀 살 시간이 될까요?' },
@@ -209,14 +209,14 @@ var PHRASE_KITS = {
     { en: 'Do you happen to have a towel I can rent?', ko: '혹시 빌릴 수 있는 수건이 있나요?' },
     { en: 'Do I need to take off my shoes here?', ko: '여기서 신발을 벗어야 하나요?' }
   ] },
-  food: { label: '식당 · 신년 첫 식사·건강 메뉴', emoji: '🍽️', chips: [
-    { en: 'Let’s try to eat healthier this year.', ko: '올해는 더 건강하게 먹어 보자.' },
-    { en: 'I’m hoping to eat more vegetables this year.', ko: '올해는 채소를 더 많이 먹고 싶어요.' },
-    { en: 'Could you recommend something light?', ko: '가벼운 걸로 추천해 주시겠어요?' }
+  food: { label: '식당 · 주말 점심·따뜻한 국물', emoji: '🍽️', chips: [
+    { en: 'I feel like having something warm.', ko: '따뜻한 게 땡겨요.' },
+    { en: 'I feel like staying home today.', ko: '오늘은 집에 있고 싶은 기분이에요.' },
+    { en: 'Could you recommend something warm?', ko: '따뜻한 걸로 추천해 주시겠어요?' }
   ] },
-  taxi: { label: '택시 · 연말 밤 귀가', emoji: '🚕', chips: [
-    { en: 'It turns out the last train has already gone.', ko: '알고 보니 막차가 이미 끊겼어요.' },
-    { en: 'I can’t believe how crowded it is tonight.', ko: '오늘 밤 이렇게 붐빌 줄이라니 믿기지 않아요.' },
+  taxi: { label: '택시 · 주말 외출', emoji: '🚕', chips: [
+    { en: 'Make sure to lock the door before leaving.', ko: '나가기 전에 꼭 문을 잠그세요.' },
+    { en: 'Make sure to dress warmly today.', ko: '오늘은 꼭 따뜻하게 입으세요.' },
     { en: 'Could you take me to this address, please?', ko: '이 주소로 가 주시겠어요?' }
   ] },
   business: { label: '직장 · 신년 스몰토크', emoji: '💼', chips: [
@@ -234,10 +234,10 @@ var PHRASE_KITS = {
     { en: 'How far is the station from here?', ko: '역까지 얼마나 먼가요?' },
     { en: 'Is one parking space included?', ko: '주차 한 대 포함인가요?' }
   ] },
-  daily: { label: '일상 · 새해 목표 스몰토크', emoji: '☕', chips: [
-    { en: 'I’m hoping to get more rest this year.', ko: '올해는 좀 더 푹 쉬고 싶어요.' },
-    { en: 'Let’s try to eat healthier this year.', ko: '올해는 더 건강하게 먹어 보자.' },
-    { en: 'What are you hoping to do this year?', ko: '올해는 뭘 하고 싶으세요?' }
+  daily: { label: '일상 · 주말 스몰토크', emoji: '☕', chips: [
+    { en: 'I feel like staying home today.', ko: '오늘은 집에 있고 싶은 기분이에요.' },
+    { en: 'I feel like having something warm.', ko: '따뜻한 게 땡겨요.' },
+    { en: 'Do you have any plans for the weekend?', ko: '주말에 계획 있어요?' }
   ] },
   default: { label: '말문이 막힐 때', emoji: '🧰', chips: [
     { en: 'Could you say that again, please?', ko: '다시 한 번 말씀해 주시겠어요?' },
@@ -487,7 +487,19 @@ var DRILL_SENTENCES = [
   { id: 'tryhealthier', sc: 'restaurant', tag: '제안', ko: '올해는 더 건강하게 먹어 보자.',
     en: 'Let’s try to eat healthier this year.', hint: 'Let’s try to + 동사원형. eat healthier = 더 건강하게 먹다 — 비교급 healthier를 씁니다.' },
   { id: 'hopingveggies', sc: 'restaurant', tag: '희망', ko: '올해는 채소를 더 많이 먹고 싶어요.',
-    en: 'I’m hoping to eat more vegetables this year.', hint: 'I’m hoping to + 동사원형. more vegetables = 더 많은 채소(복수). this year = 올해.' }
+    en: 'I’m hoping to eat more vegetables this year.', hint: 'I’m hoping to + 동사원형. more vegetables = 더 많은 채소(복수). this year = 올해.' },
+  { id: 'feelwarm', sc: 'cafe', tag: '기분', ko: '따뜻한 게 땡겨요.',
+    en: 'I feel like having something warm.', hint: '하고 싶은 기분은 I feel like + 동명사(~ing). have → having. something warm = 따뜻한 것.' },
+  { id: 'makesurewarm', sc: 'cafe', tag: '당부', ko: '오늘은 꼭 따뜻하게 입으세요.',
+    en: 'Make sure to dress warmly today.', hint: '꼭 챙기라는 당부는 Make sure to + 동사원형. dress warmly = 따뜻하게 입다, today = 오늘.' },
+  { id: 'feelhome', sc: 'restaurant', tag: '기분', ko: '오늘은 집에 있고 싶은 기분이에요.',
+    en: 'I feel like staying home today.', hint: 'I feel like + 동명사(~ing). stay → staying. home = 집에.' },
+  { id: 'makesuretext', sc: 'restaurant', tag: '당부', ko: '도착하면 꼭 문자해.',
+    en: 'Make sure to text me when you get home.', hint: 'Make sure to + 동사원형. text me = 내게 문자하다. when you get home = 집에 도착하면.' },
+  { id: 'makesurelock', sc: 'taxi', tag: '당부', ko: '나가기 전에 꼭 문을 잠그세요.',
+    en: 'Make sure to lock the door before leaving.', hint: 'Make sure to + 동사원형. lock the door = 문을 잠그다. before leaving = 나가기 전에(before + 동명사).' },
+  { id: 'feelwalk', sc: 'taxi', tag: '기분', ko: '점심 먹고 산책하고 싶은 기분이에요.',
+    en: 'I feel like taking a walk after lunch.', hint: 'I feel like + 동명사(~ing). take → taking. after lunch = 점심 후에.' }
 ];
 
 /* ---------- scenario pool : 4 days x 3 ---------- */
@@ -552,33 +564,33 @@ var SCENARIOS = [
     ]
   },
   {
-    id: 'restaurant', emoji: '🍽️', ko: '신년 첫 식사·건강한 메뉴 고르기', en: 'New Year’s Day Lunch & Healthy Choices', tag: 'food', group: 'food',
-    level: 'B1', minutes: 7,
-    blurb: '2027년 새해 첫날 점심. 새해 첫 식사를 하러 들어간 식당에서 더 건강하게 먹어 보자는 다짐(Let’s try to ~)과 올해 바라는 일(I’m hoping to ~)을 이야기하며 메뉴를 고르는 상황.',
+    id: 'restaurant', emoji: '🍽️', ko: '주말 점심 식당·따뜻한 국물 한 그릇', en: 'Weekend Lunch & Something Warm', tag: 'food', group: 'food',
+    level: 'B1+', minutes: 7,
+    blurb: '2027년 새해 첫 주말 토요일 점심. 동네 식당에서 따뜻한 게 땡긴다는 기분(I feel like ~ing)과 나서기 전 꼭 챙겨야 할 것(Make sure to ~)을 이야기하며 메뉴를 고르는 상황.',
     patterns: [
-      { en: 'Let’s try to eat healthier this year.', ko: '올해는 더 건강하게 먹어 보자.' },
-      { en: 'I’m hoping to eat more vegetables this year.', ko: '올해는 채소를 더 많이 먹고 싶어요.' },
-      { en: 'Could you recommend something light?', ko: '가벼운 걸로 추천해 주시겠어요?' },
-      { en: 'Do you have a table for two?', ko: '두 명 자리 있나요?' }
+      { en: 'I feel like having something warm.', ko: '따뜻한 게 땡겨요.' },
+      { en: 'I feel like staying home today.', ko: '오늘은 집에 있고 싶은 기분이에요.' },
+      { en: 'Make sure to lock the door before leaving.', ko: '나가기 전에 꼭 문을 잠그세요.' },
+      { en: 'Could we get a table by the window?', ko: '창가 자리로 앉을 수 있을까요?' }
     ],
     qa: [
-      ['Good afternoon! Happy New Year! How many in your party?', 'Happy New Year! Do you have a table for two?'],
-      ['Right this way. Here’s the menu — do you have any questions?', 'Yes — could you recommend something light?'],
-      ['Our grilled fish set is light and healthy. What do you think?', 'Sounds good. Let’s try to eat healthier this year.'],
-      ['I love that. Would you like more vegetables with it?', 'Yes, please. I’m hoping to eat more vegetables this year.'],
-      ['Great choice. I’ll bring some water first.', 'Thank you.']
+      ['Good afternoon! How many in your party?', 'Two, please. Could we get a table by the window?'],
+      ['Sure, right this way. What are you in the mood for today?', 'I feel like having something warm.'],
+      ['Our hot soup sets are perfect for this cold weather. It’s freezing outside, isn’t it?', 'Yes. Actually, I feel like staying home today, but I’m glad we came out.'],
+      ['Haha, I know the feeling. Did you lock the door before leaving home?', 'Yes — make sure to lock the door before leaving. I always check twice.'],
+      ['Good habit. I’ll bring your hot soup right away.', 'Thank you.']
     ],
-    keywords: ['try', 'eat', 'healthier', 'year', 'hoping', 'vegetables', 'recommend', 'light', 'table', 'two', 'menu'],
+    keywords: ['feel', 'like', 'warm', 'staying', 'home', 'make', 'sure', 'lock', 'door', 'before', 'leaving', 'table', 'window', 'soup'],
     script: [
-      { ai: 'Good afternoon! Happy New Year! How many in your party?', ko: '안녕하세요! 새해 복 많이 받으세요! 몇 분이세요?', k: ['table', 'two', 'please', 'have', 'people'] },
-      { ai: 'Right this way. Here’s the menu. Can I get you anything to drink?', ko: '이쪽으로 오세요. 메뉴 여기 있습니다. 마실 것 먼저 드릴까요?', k: ['recommend', 'light', 'something', 'menu', 'water', 'please'] },
-      { ai: 'Our grilled fish set is light and healthy. It comes with lots of vegetables.', ko: '저희 구운 생선 정식은 가볍고 건강합니다. 채소도 많이 나와요.', k: ['try', 'eat', 'healthier', 'year', 'let', 'us'] },
-      { ai: 'Great. Since it’s New Year’s Day, a lot of people order it. Anything else?', ko: '좋아요. 새해 첫날이라 많이들 주문하세요. 더 필요하신 건 없나요?', k: ['hoping', 'vegetables', 'year', 'more', 'please'] }
+      { ai: 'Good afternoon! How many in your party?', ko: '안녕하세요! 몇 분이세요?', k: ['table', 'two', 'window', 'please', 'party'] },
+      { ai: 'Right this way. What are you in the mood for today?', ko: '이쪽으로 오세요. 오늘은 뭐가 땡기세요?', k: ['feel', 'like', 'warm', 'soup', 'something'] },
+      { ai: 'Our hot soup sets are perfect for this cold weather. It’s freezing outside, isn’t it?', ko: '이 추운 날씨에 따뜻한 국물 정식이 딱이에요. 밖이 정말 춥죠?', k: ['feel', 'like', 'staying', 'home', 'today', 'yes'] },
+      { ai: 'By the way, did you lock the door before leaving home?', ko: '그런데 집에서 나오기 전에 문 잠그셨어요?', k: ['make', 'sure', 'lock', 'door', 'before', 'leaving', 'yes'] }
     ],
     freeTalk: [
-      'What did you eat on New Year’s Day this year?',
-      'What is one food habit you are hoping to change this year?',
-      'Do you try to eat healthier when you eat out? How?'
+      'What do you feel like eating on a cold Saturday?',
+      'What is one thing you always make sure to do before leaving home?',
+      'How do you spend the first weekend of the new year?'
     ]
   },
   {
@@ -611,34 +623,34 @@ var SCENARIOS = [
     ]
   },
   {
-    id: 'cafe', emoji: '☕', ko: '동네 카페·새해 첫날 새해 목표 스몰토크', en: 'New Year’s Day Café & Resolutions', tag: 'daily', group: 'daily',
+    id: 'cafe', emoji: '☕', ko: '동네 카페·주말 따뜻한 한 잔이 땡기는 날', en: 'Cozy Saturday Café', tag: 'daily', group: 'daily',
     level: 'B1', minutes: 6,
-    blurb: '2027년 새해 첫날. 동네 카페에서 친구와 새해 목표를 나누는 상황. 올해 바라는 일은 I’m hoping to ~로, 함께 해 보자는 다짐은 Let’s try to ~로 말한다.',
+    blurb: '2027년 새해 첫 주말 토요일. 동네 카페에서 친구와 주말 계획을 나누는 상황. 따뜻한 게 땡긴다는 기분(I feel like ~ing)과 추운 날 꼭 챙겨 입으라는 당부(Make sure to ~)를 주고받는다.',
     patterns: [
-      { en: 'I’m hoping to get more rest this year.', ko: '올해는 좀 더 푹 쉬고 싶어요.' },
-      { en: 'Let’s try to eat healthier this year.', ko: '올해는 더 건강하게 먹어 보자.' },
-      { en: 'I’m hoping to travel to Japan again.', ko: '일본에 다시 여행 가고 싶어요.' },
-      { en: 'Let’s try to meet once a month.', ko: '한 달에 한 번은 만나 보자.' }
+      { en: 'I feel like having something warm.', ko: '따뜻한 게 땡겨요.' },
+      { en: 'Make sure to dress warmly today.', ko: '오늘은 꼭 따뜻하게 입으세요.' },
+      { en: 'I feel like staying home today.', ko: '오늘은 집에 있고 싶은 기분이에요.' },
+      { en: 'What do you feel like having?', ko: '뭐가 땡기세요?' }
     ],
     qa: [
-      ['Happy New Year! Do you have any resolutions this year?', 'Happy New Year! I’m hoping to get more rest this year.'],
-      ['That sounds healthy. I’m hoping to travel to Japan again.', 'Nice! Then let’s try to save a little every month.'],
-      ['Good idea. What about food? Any new habits?', 'Yes — let’s try to eat healthier this year.'],
-      ['I’m in. Should we check in with each other every month?', 'Deal. Let’s try to meet once a month and talk in English.'],
-      ['Perfect. See you same time next month!', 'See you! Happy New Year!']
+      ['Good morning! It’s freezing today. What do you feel like having?', 'I feel like having something warm. A hot latte, please.'],
+      ['Coming right up. Are you staying in today?', 'I feel like staying home today. But I promised to go out tonight.'],
+      ['I’m going out later, too. My sister says I always forget my scarf.', 'Listen to her — make sure to dress warmly today.'],
+      ['Haha, I will. And I always check the door twice before I leave.', 'Good habit. Make sure to lock the door before leaving. Keep it up!'],
+      ['Thanks! Here’s your hot latte. Enjoy your Saturday.', 'Thank you!']
     ],
-    keywords: ['hoping', 'rest', 'year', 'travel', 'japan', 'again', 'try', 'eat', 'healthier', 'meet', 'month'],
+    keywords: ['feel', 'like', 'warm', 'having', 'staying', 'home', 'make', 'sure', 'dress', 'warmly', 'lock', 'door', 'leaving', 'latte', 'weekend'],
     script: [
-      { ai: 'Happy New Year! Do you have any resolutions for this year?', ko: '새해 복 많이 받아! 올해 새해 목표 있어?', k: ['hoping', 'rest', 'year', 'travel', 'japan', 'again'] },
-      { ai: 'That sounds nice. I want to travel more this year, too.', ko: '좋다. 나도 올해는 여행을 더 가고 싶어.', k: ['hoping', 'travel', 'japan', 'again', 'yes', 'nice'] },
-      { ai: 'And what about your health? Any new habits?', ko: '건강은? 새로 생긴 습관 있어?', k: ['try', 'eat', 'healthier', 'year', 'let', 'us'] },
-      { ai: 'Good idea. Let’s make a promise to check in every month.', ko: '좋아. 매달 서로 근황을 확인하기로 약속하자.', k: ['try', 'meet', 'once', 'month', 'let', 'us'] },
-      { ai: 'Perfect. Happy New Year again!', ko: '좋아. 다시 한 번 새해 복 많이 받아!', k: ['happy', 'new', 'year', 'thank', 'you', 'same'] }
+      { ai: 'Good morning! It’s freezing today. What do you feel like having?', ko: '좋은 아침이에요! 오늘 정말 춥네요. 뭐가 땡기세요?', k: ['feel', 'like', 'warm', 'something', 'latte', 'hot'] },
+      { ai: 'Great choice. It’s the perfect day for something hot.', ko: '좋은 선택이에요. 뜨거운 게 딱인 날이죠.', k: ['feel', 'like', 'staying', 'home', 'today', 'yes'] },
+      { ai: 'I’m going out later, too. It’s really windy outside.', ko: '나도 이따 나가요. 밖에 바람이 정말 세요.', k: ['make', 'sure', 'dress', 'warmly', 'today', 'scarf'] },
+      { ai: 'My mom always says: check the door before you leave.', ko: '엄마가 항상 그러세요. 나가기 전에 문 확인하라고요.', k: ['make', 'sure', 'lock', 'door', 'before', 'leaving'] },
+      { ai: 'Here’s your hot latte. Enjoy your weekend!', ko: '따뜻한 라떼 나왔습니다. 주말 잘 보내세요!', k: ['thank', 'you', 'weekend', 'happy', 'same'] }
     ],
     freeTalk: [
-      'What is one thing you are hoping to do this year?',
-      'Do you make New Year’s resolutions? Do they usually work?',
-      'What habit would you like to try to change this year?'
+      'What do you feel like eating or drinking today?',
+      'What is one thing you always make sure to do before leaving home?',
+      'What does your perfect cozy Saturday look like?'
     ]
   },
   {
@@ -753,32 +765,34 @@ var SCENARIOS = [
     ]
   },
   {
-    id: 'taxi', emoji: '🚕', ko: '연말 밤 택시·막차 놓친 귀가', en: 'New Year’s Eve Taxi Ride', tag: 'travel', group: 'sapporo',
+    id: 'taxi', emoji: '🚕', ko: '주말 외출 택시·나서기 전 문단속', en: 'Weekend Outing Taxi', tag: 'travel', group: 'daily',
     level: 'B1', minutes: 6,
-    blurb: '2026년 마지막 날 밤. 연말이라 막차가 이미 끊겨 택시를 잡아탄다. 알고 보니 막차가 일찍 끊긴 사실(It turns out ~)과 오늘 밤 이렇게 붐비는 거리(I can’t believe ~)를 말하며 목적지를 전달하는 상황.',
+    blurb: '2027년 새해 첫 주말 토요일 저녁. 약속 장소로 가려고 잡아탄 택시 안에서 나서기 전 문단속(Make sure to ~)과 따뜻한 게 땡긴다는 기분(I feel like ~ing)을 기사님과 이야기하는 상황.',
     patterns: [
-      { en: 'It turns out the last train has already gone.', ko: '알고 보니 막차가 이미 끊겼어요.' },
-      { en: 'I can’t believe how crowded it is tonight.', ko: '오늘 밤 이렇게 붐빌 줄이라니 믿기지 않아요.' },
-      { en: 'Could you take me to this address, please?', ko: '이 주소로 가 주시겠어요?' },
-      { en: 'Do you accept credit cards?', ko: '카드 결제도 되나요?' }
+      { en: 'Make sure to lock the door before leaving.', ko: '나가기 전에 꼭 문을 잠그세요.' },
+      { en: 'Make sure to dress warmly today.', ko: '오늘은 꼭 따뜻하게 입으세요.' },
+      { en: 'I feel like having something warm.', ko: '따뜻한 게 땡겨요.' },
+      { en: 'I feel like staying home today.', ko: '오늘은 집에 있고 싶은 기분이에요.' }
     ],
     qa: [
-      ['Where to? It’s crazy out here tonight.', 'Could you take me to this address, please? It turns out the last train has already gone.'],
-      ['Ah, yes — the trains stop early on New Year’s Eve.', 'I can’t believe how crowded it is tonight.'],
-      ['It’s always like this on December 31st. It should take about twenty minutes.', 'That’s fine. Do you accept credit cards?'],
-      ['Yes, we do. Here we are.', 'Thank you. Could I get a receipt?']
+      ['Good evening! Where would you like to go?', 'Could you take me to this address, please?'],
+      ['Sure. It’s really cold tonight. Did you lock the door before leaving?', 'Yes, I checked twice. Make sure to lock the door before leaving — that’s my rule.'],
+      ['Good habit. My wife always tells me to dress warmly on days like this.', 'She’s right. Make sure to dress warmly today — I almost forgot my scarf.'],
+      ['You’re right — it’s freezing. Have you had dinner yet?', 'Not yet. I feel like having something warm after this.'],
+      ['Then the soup place near the station is great. We’re here — 8,000 won.', 'Thank you. Can I pay by card?']
     ],
-    keywords: ['turns', 'out', 'last', 'train', 'already', 'gone', 'believe', 'crowded', 'tonight', 'address', 'card', 'receipt'],
+    keywords: ['make', 'sure', 'lock', 'door', 'before', 'leaving', 'dress', 'warmly', 'today', 'feel', 'like', 'warm', 'staying', 'home', 'address', 'card'],
     script: [
-      { ai: 'Good evening. Where would you like to go?', ko: '안녕하세요. 어디로 모실까요?', k: ['address', 'please', 'turns', 'out', 'last', 'train'] },
-      { ai: 'Ah, the trains stop early tonight. You’re lucky you caught a taxi.', ko: '아, 오늘 밤은 열차가 일찍 끊겨요. 택시를 잡으셨으니 다행이네요.', k: ['turns', 'out', 'believe', 'crowded', 'tonight', 'busy'] },
-      { ai: 'Traffic is heavy — it’s New Year’s Eve. It should take about twenty minutes.', ko: '연말이라 차가 많이 막힙니다. 20분 정도 걸려요.', k: ['believe', 'crowded', 'how long', 'ok', 'fine', 'minutes'] },
-      { ai: 'Here we are. That’s 2,300 yen. Card or cash?', ko: '도착했습니다. 2,300엔입니다. 카드인가요, 현금인가요?', k: ['card', 'cash', 'receipt', 'please', 'thank'] }
+      { ai: 'Good evening! Where would you like to go?', ko: '안녕하세요! 어디로 모실까요?', k: ['address', 'please', 'take', 'go', 'station'] },
+      { ai: 'Sure. It’s really cold tonight. Did you lock the door before leaving?', ko: '네. 오늘 밤 정말 춥네요. 나오기 전에 문 잠그셨어요?', k: ['make', 'sure', 'lock', 'door', 'before', 'leaving', 'yes'] },
+      { ai: 'My wife always tells me to dress warmly on days like this.', ko: '제 아내는 이런 날엔 꼭 따뜻하게 입으라고 해요.', k: ['make', 'sure', 'dress', 'warmly', 'today', 'scarf'] },
+      { ai: 'Have you had dinner yet? There’s a good soup place near the station.', ko: '저녁 드셨어요? 역 근처에 좋은 국물집이 있어요.', k: ['feel', 'like', 'warm', 'something', 'staying', 'home'] },
+      { ai: 'Here we are. That’s 8,000 won. Card or cash?', ko: '도착했습니다. 8,000원입니다. 카드인가요, 현금인가요?', k: ['card', 'cash', 'receipt', 'please', 'thank'] }
     ],
     freeTalk: [
-      'How do you get home late at night?',
-      'What is the busiest place you have been to on New Year’s Eve?',
-      'Do you prefer a quiet night at home or a busy night out on December 31st?'
+      'What do you always make sure to check before leaving home?',
+      'Do you prefer staying home or going out on a cold Saturday? Why?',
+      'Where do you usually go when you feel like having something warm?'
     ]
   },
   {
@@ -1005,11 +1019,11 @@ var TALK_GROUPS = [
     ids: ['principal', 'scenario'],
     spots: [[14.2, 9.6], [17.4, 10.8]],
     lines: [
-      ['principal', '모카 씨, 오늘 금요일 부스는 동네 카페·직장 스몰토크·신년 첫 식사로 갑시다. 2027년 새해 첫날이에요!'],
-      ['scenario', '네 원장님. 동네 카페 케이스에 “I’m hoping to get more rest this year.”과 “Let’s try to eat healthier this year.”를 첫 줄로 넣었습니다 ㅎㅎ'],
-      ['principal', '좋아요. 직장 스몰토크에서는 “I’m hoping to travel to Japan again.”과 “Let’s try to leave a bit earlier tomorrow.”로 신년 인사를 나누게 하죠.'],
-      ['scenario', '신년 첫 식사 케이스에는 “Let’s try to eat healthier this year.”와 “I’m hoping to eat more vegetables this year.”를 넣었어요.'],
-      ['principal', '바라는 일 → 같이 해 보자는 다짐, 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
+      ['principal', '모카 씨, 오늘 토요일 부스는 동네 카페·주말 점심 식당·주말 외출 택시로 갑시다. 2027년 새해 첫 주말이에요!'],
+      ['scenario', '네 원장님. 동네 카페 케이스에 “I feel like having something warm.”과 “Make sure to dress warmly today.”를 첫 줄로 넣었습니다 ㅎㅎ'],
+      ['principal', '좋아요. 주말 점심 식당에서는 “I feel like staying home today.”과 “Make sure to lock the door before leaving.”로 주말 이야기를 나누게 하죠.'],
+      ['scenario', '주말 외출 택시 케이스에는 “Make sure to lock the door before leaving.”와 “I feel like having something warm.”를 넣었어요.'],
+      ['principal', '하고 싶은 기분 → 꼭 챙기라는 당부, 흐름이 한 줄로 이어지네요. 오늘 부스 3곳에 그대로 반영하세요.']
     ]
   },
   {
@@ -1017,9 +1031,9 @@ var TALK_GROUPS = [
     ids: ['tutor', 'phone'],
     spots: [[27.3, 21.5], [30.4, 21.5]],
     lines: [
-      ['tutor', '이로하 님, 오늘 밤 전화는 “I’m hoping to ~”로 시작해 볼까요?'],
-      ['phone', '좋아요! 2027년 새해 첫날, 동네 카페·직장 스몰토크·신년 첫 식사 상황으로 10분 맞춰 가시죠!'],
-      ['tutor', '중간에 “Let’s try to ~”도 한 번 꺼내 보게 해요.'],
+      ['tutor', '이로하 님, 오늘 밤 전화는 “I feel like ~ing”로 시작해 볼까요?'],
+      ['phone', '좋아요! 2027년 새해 첫 주말, 동네 카페·주말 점심 식당·주말 외출 택시 상황으로 10분 맞춰 가시죠!'],
+      ['tutor', '중간에 “Make sure to ~”도 한 번 꺼내 보게 해요.'],
       ['phone', 'ㅋㅋ 그거 좋네요. 통화 끝나고 피드백 카드 바로 돌릴게요.'],
       ['tutor', '커피값은 제가 내죠. 대신 대본은 이로하 님이 정리요.']
     ]
@@ -1030,8 +1044,8 @@ var TALK_GROUPS = [
     spots: [[3.2, 23.6], [6.4, 23.6]],
     lines: [
       ['analyst', '실장님, 이투니님 최근 6회 평균 74점까지 올라오셨어요!'],
-      ['concierge', '오, 오늘 금요일 로드맵 때 원장님께 바로 말씀드려야겠네요!'],
-      ['analyst', '“I’m hoping to get more rest this year.”처럼 바라는 일을 말하는 문장도 이제 매끄럽습니다.'],
+      ['concierge', '오, 오늘 토요일 로드맵 때 원장님께 바로 말씀드려야겠네요!'],
+      ['analyst', '“I feel like having something warm.”처럼 하고 싶은 기분을 말하는 문장도 이제 매끄럽습니다.'],
       ['concierge', '네, 오늘 로드맵 맨 위로 올려 둘게요.']
     ]
   },
@@ -1040,11 +1054,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'phone'],
     spots: [[26.8, 21.9], [30.6, 21.9], [28.7, 24.5]],
     lines: [
-      ['phone', '커피 한 잔 하실래요? 금요일이자 새해 첫날이라 원두 바뀌었어요.'],
-      ['tutor', '플랫화이트요. 아, 오늘 “I’m hoping to ~” 패턴은 동네 카페에서 꼭 나오게 해 주세요.'],
+      ['phone', '커피 한 잔 하실래요? 토요일이라 주말 한정 원두 바뀌었어요.'],
+      ['tutor', '플랫화이트요. 아, 오늘 “I feel like ~ing” 패턴은 동네 카페에서 꼭 나오게 해 주세요.'],
       ['scenario', '저는 아이스 아메리카노. 대본 쓰다 보면 잠이 와서요 ㅋㅋ'],
       ['phone', '그럼 오늘 부스 끝나고 여기서 5분 리뷰하죠.'],
-      ['tutor', '좋아요. “Let’s try to ~”가 실제 대화에서 나오는지 체크해요.'],
+      ['tutor', '좋아요. “Make sure to ~”가 실제 대화에서 나오는지 체크해요.'],
       ['scenario', '제가 실시간으로 받아 적을게요 ㅋㅋ']
     ]
   },
@@ -1054,9 +1068,9 @@ var TALK_GROUPS = [
     spots: [[14.8, 17.3], [17.8, 17.3]],
     lines: [
       ['tutor', '부스 3번 마이크 게인이 좀 낮은 것 같아요.'],
-      ['scenario', '신년 첫 식사 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
-      ['tutor', '네, 금요일 오전 세션 전에 한 번만 봐 주세요.'],
-      ['scenario', '그리고 직장 스몰토크 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
+      ['scenario', '주말 점심 식당 케이스 넣으면서 같이 봤는데… 다시 볼까요?'],
+      ['tutor', '네, 토요일 오전 세션 전에 한 번만 봐 주세요.'],
+      ['scenario', '그리고 주말 외출 택시 대본 3번 줄이 너무 길어서 잘라 뒀어요.']
     ]
   },
   {
@@ -1064,9 +1078,9 @@ var TALK_GROUPS = [
     ids: ['principal', 'concierge'],
     spots: [[27.3, 5.9], [30.5, 5.9]],
     lines: [
-      ['concierge', '원장님, 오늘 금요일 로드맵 아젠다 정리했습니다.'],
-      ['principal', '고마워요. “Let’s try to ~”로 새해 다짐을 제안하는 흐름부터 보고 싶네요.'],
-      ['concierge', '첫 항목으로 올리고, 2027년 새해 첫날 새해 목표 케이스는 두 번째로 뒀습니다.'],
+      ['concierge', '원장님, 오늘 토요일 로드맵 아젠다 정리했습니다.'],
+      ['principal', '고마워요. “Make sure to ~”로 꼭 챙기라고 당부하는 흐름부터 보고 싶네요.'],
+      ['concierge', '첫 항목으로 올리고, 2027년 새해 첫 주말 주말 계획 케이스는 두 번째로 뒀습니다.'],
       ['principal', '좋아요. 새해 첫날부터 꾸준히 이어 가는 게 목표니까요.']
     ]
   },
@@ -1075,11 +1089,11 @@ var TALK_GROUPS = [
     ids: ['scenario', 'tutor', 'analyst'],
     spots: [[17.9, 9.2], [21.4, 9.3], [19.4, 12.5]],
     lines: [
-      ['scenario', '동네 카페·직장 스몰토크·신년 첫 식사 케이스 다듬었는데, 한번 봐 주실래요?'],
-      ['tutor', '네. “I’m hoping to get more rest this year.” 뒤에 “Let’s try to eat healthier this year.”까지 붙였네요. 좋아요.'],
-      ['analyst', '지난주 테스트에서 바라는 일·제안하기 같은 표현이 약했어요. 오늘 꼭 반영하죠.'],
+      ['scenario', '동네 카페·주말 점심 식당·주말 외출 택시 케이스 다듬었는데, 한번 봐 주실래요?'],
+      ['tutor', '네. “I feel like having something warm.” 뒤에 “Make sure to dress warmly today.”까지 붙였네요. 좋아요.'],
+      ['analyst', '지난주 테스트에서 하고 싶은 기분·당부하기 같은 표현이 약했어요. 오늘 꼭 반영하죠.'],
       ['scenario', '그럼 오늘 부스 1번 동네 카페에 먼저 넣을게요.'],
-      ['tutor', '좋아요, 그리고 “I’m hoping to travel to Japan again.”도 직장 스몰토크에 같이요.']
+      ['tutor', '좋아요, 그리고 “Make sure to lock the door before leaving.”도 주말 점심 식당에 같이요.']
     ]
   },
   {
@@ -1089,19 +1103,19 @@ var TALK_GROUPS = [
     lines: [
       ['principal', '원희 씨, 이번 주 곡선 한번 보여 줄래요?'],
       ['analyst', '네, 최근 6회 평균 74점이고 상승폭은 +9점입니다.'],
-      ['principal', 'B2-까지 1점이네요. 금요일 부스 난이도를 조금 올립시다.'],
-      ['analyst', '동네 카페·신년 첫 식사는 B1, 직장 스몰토크는 B2로 맞춰 뒀습니다.']
+      ['principal', 'B2-까지 1점이네요. 토요일 부스 난이도를 조금 올립시다.'],
+      ['analyst', '동네 카페는 B1, 주말 점심 식당은 B1+, 주말 외출 택시는 B1로 맞춰 뒀습니다.']
     ]
   }
 ];
 
 /* 혼자 자리에서 일어나 오피스 곳곳을 도는 동선 */
 var SOLO_TRIPS = [
-  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: '2027년 새해 첫날. 금요일은 두 패턴만 확실히 가져가자.' },
-  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '동네 카페, “I’m hoping to get more rest this year.”로 바꿨어.' },
+  { id: 'principal', spot: [8.3, 4.7], place: '👑 원장실 화이트보드', dur: 10, say: '2027년 새해 첫 주말. 토요일은 두 패턴만 확실히 가져가자.' },
+  { id: 'scenario', spot: [5.2, 13.6], place: '📚 미니 라이브러리', dur: 11, say: '동네 카페, “I feel like having something warm.”로 바꿨어.' },
   { id: 'tutor', spot: [23.0, 18.55], place: '🎙️ 부스 3번 앞', dur: 9, say: '마이크 게인 확인하고 올게요.' },
-  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '바라는 일·제안하기 같은 표현이 또 걸렸네. 오늘 부스에서 잡자.' },
-  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 2027년 새해 첫날 동네 카페부터. 또박또박 열 번.' },
+  { id: 'analyst', spot: [6.6, 23.6], place: '📈 분석 스크린', dur: 12, say: '하고 싶은 기분·당부하기 같은 표현이 또 걸렸네. 오늘 부스에서 잡자.' },
+  { id: 'phone', spot: [28.2, 11.95], place: '☎️ 콰이엇 포드', dur: 10, say: '오늘 밤 통화, 2027년 새해 첫 주말 동네 카페부터. 또박또박 열 번.' },
   { id: 'concierge', spot: [15.4, 3.4], place: '🛎️ 입구 로비', dur: 9, say: '이투니님 오시면 오늘 부스 3곳부터 안내해야지.' }
 ];
 
@@ -1111,10 +1125,10 @@ var SOLO_TRIPS = [
 var VIP_STROLL = [
   { place: '🌳 아트리움', spot: [13.6, 9.6], say: '오늘 부스는 뭐부터 들어가 볼까?' },
   { place: '☕ 아메리칸 커피바', spot: [29.4, 21.9], say: '커피 한 잔 마시고 시작하자.' },
-  { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '동네 카페는 “I’m hoping to get more rest this year.”로. 짧게, 또렷하게.' },
+  { place: '🎙️ 부스 1 앞', spot: [12.8, 18.75], say: '동네 카페는 “I feel like having something warm.”로. 짧게, 또렷하게.' },
   { place: '🤝 VIP 접견실', spot: [31.4, 5.4], say: '지젤 실장님께 오늘 순서 물어볼까.' },
   { place: '🌳 아트리움 북측', spot: [17.0, 9.2], say: '잠깐 서서 표현 하나만 외워 보자.' },
-  { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '여기서 “Let’s try to leave a bit earlier tomorrow.” 한 번만 더.' },
+  { place: '🎙️ 부스 2 앞', spot: [18.1, 18.75], say: '여기서 “Make sure to lock the door before leaving.” 한 번만 더.' },
   { place: '👑 VIP 원장실', spot: [7.4, 4.6], say: '원장님 말대로 반복이 답이지.' },
   { place: '🎙️ 부스 3 앞', spot: [23.4, 18.75], say: '3번 부스 마이크 게인은 괜찮나.' },
   { place: '🛋️ 라운지 빈백', spot: [31.2, 23.9], say: '여기 앉아서 한 문장만 더 다듬을까.' },
@@ -1132,9 +1146,9 @@ var VIP_SOCIAL = [
     vipSpot: [29.2, 23.4], staffSpot: [29.2, 21.7],
     lines: [
       ['vip', 'Kazuha, 커피 한 잔 하고 오늘 부스 가죠!'],
-      ['tutor', 'Perfect! 오늘은 “I’m hoping to ~”부터 시작해요.'],
-      ['vip', '좋아요. 동네 카페에서 “I’m hoping to get more rest this year.”으로 바로 말할게요.'],
-      ['tutor', 'That’s the spirit. 동네 카페·직장 스몰토크·신년 첫 식사에서 그대로 써 먹으면 됩니다.'],
+      ['tutor', 'Perfect! 오늘은 “I feel like ~ing”부터 시작해요.'],
+      ['vip', '좋아요. 동네 카페에서 “I feel like having something warm.”으로 바로 말할게요.'],
+      ['tutor', 'That’s the spirit. 동네 카페·주말 점심 식당·주말 외출 택시에서 그대로 써 먹으면 됩니다.'],
       ['vip', '커피값은 제가 낼게요 ㅎㅎ'],
       ['tutor', 'Deal. 오늘 패턴 두 개만 확실히 가져가요.']
     ]
@@ -1144,10 +1158,10 @@ var VIP_SOCIAL = [
     vipSpot: [14.6, 10.0], staffSpot: [16.2, 10.0],
     lines: [
       ['vip', '지젤 실장님, 오늘 추천 부스 뭐예요?'],
-      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 동네 카페예요. 2027년 새해 첫날이라 새해 목표 회화로 골랐어요.'],
-      ['vip', '올해는 더 쉬고 싶다거나, 같이 건강하게 먹어 보자는 이야기하는 거죠? 새해 첫날에 딱이네요.'],
-      ['concierge', '네, 신년 직장 스몰토크와 건강한 신년 첫 식사 케이스까지 이어집니다.'],
-      ['vip', '금요일인데 10분씩만 해도 되죠?'],
+      ['concierge', '오늘은 ① 레벨 체크 다음에 부스 1번 동네 카페예요. 2027년 새해 첫 주말이라 주말 계획 회화로 골랐어요.'],
+      ['vip', '주말에 뭐가 땡긴다거나, 나가기 전에 문 잘 잠그라는 이야기하는 거죠? 주말에 딱이네요.'],
+      ['concierge', '네, 주말 점심 식당과 주말 외출 택시 케이스까지 이어집니다.'],
+      ['vip', '토요일인데 10분씩만 해도 되죠?'],
       ['concierge', '1단계만 누르시면 나머지는 제가 옆에서 안내할게요.']
     ]
   },
@@ -1157,8 +1171,8 @@ var VIP_SOCIAL = [
     lines: [
       ['vip', '원장님, 오늘 로드맵에서 B2- 이야기 해 주세요.'],
       ['principal', '물론이죠. 원희 씨 곡선 보니 1점만 더 오르면 B2-예요.'],
-      ['vip', '2027년 새해 첫날인데, 그 얘기 들으면 자신감 생길 것 같아요.'],
-      ['principal', '그럼 이번 주는 동네 카페·신년 직장 스몰토크·신년 첫 식사 케이스로만 갑시다.'],
+      ['vip', '2027년 새해 첫 주말인데, 그 얘기 들으면 자신감 생길 것 같아요.'],
+      ['principal', '그럼 이번 주는 동네 카페·주말 점심 식당·주말 외출 택시 케이스로만 갑시다.'],
       ['vip', '좋아요. 무리하지 않고 매일 10분씩 할게요.'],
       ['principal', '그게 제일 빠른 길입니다.']
     ]
@@ -1167,10 +1181,10 @@ var VIP_SOCIAL = [
     id: 'moka-atrium', place: '🌳 바이오필릭 아트리움', coffee: false, partner: 'scenario',
     vipSpot: [12.6, 10.6], staffSpot: [13.4, 12.0],
     lines: [
-      ['vip', '모카 님, 동네 카페 새해 목표 대본 잘 봤어요.'],
-      ['scenario', '감사해요! “I’m hoping to get more rest this year.”을 첫 줄로 넣었어요.'],
-      ['vip', '2027년 새해 첫날이라 진짜 써먹을 것 같아요 ㅎㅎ'],
-      ['scenario', '직장 스몰토크, 신년 첫 식사까지 같은 난이도로 맞춰 뒀습니다.'],
+      ['vip', '모카 님, 동네 카페 주말 대본 잘 봤어요.'],
+      ['scenario', '감사해요! “I feel like having something warm.”을 첫 줄로 넣었어요.'],
+      ['vip', '2027년 새해 첫 주말이라 진짜 써먹을 것 같아요 ㅎㅎ'],
+      ['scenario', '주말 점심 식당, 주말 외출 택시까지 같은 난이도로 맞춰 뒀습니다.'],
       ['vip', '좋아요, 욕심내지 말고 하루 한 케이스만요.'],
       ['scenario', '그게 제일 오래 남더라고요.']
     ]
@@ -1181,10 +1195,10 @@ var VIP_SOCIAL = [
     lines: [
       ['vip', '원희 님, 요즘 제 레벨 곡선 어때요?'],
       ['analyst', '최근 6회 평균 74점, 상승폭 +9점입니다. B2-까지 1점이에요.'],
-      ['vip', '오, 금요일 새해 첫 커피 맛이 좋아서 그런가요 ㅋㅋ'],
+      ['vip', '오, 토요일 주말 첫 커피 맛이 좋아서 그런가요 ㅋㅋ'],
       ['analyst', 'ㅋㅋ 그럼 오늘도 한 잔 더 하시죠. 저는 숫자로 증명할게요.'],
-      ['vip', '바라는 일·제안하기 같은 표현만 매끄러워지면 되죠?'],
-      ['analyst', '네, “I’m hoping to ~”와 “Let’s try to ~”만 잡으면 바로 올라갑니다.']
+      ['vip', '하고 싶은 기분·당부하기 같은 표현만 매끄러워지면 되죠?'],
+      ['analyst', '네, “I feel like ~ing”와 “Make sure to ~”만 잡으면 바로 올라갑니다.']
     ]
   },
   {
@@ -1192,7 +1206,7 @@ var VIP_SOCIAL = [
     vipSpot: [28.4, 23.4], staffSpot: [28.4, 21.8],
     lines: [
       ['vip', '이로하 님, 오늘 밤 전화 테스트 준비됐죠?'],
-      ['phone', '네! 오늘 주제는 2027년 새해 첫날 동네 카페·직장 스몰토크·신년 첫 식사예요. 천천히 또박또박 10분이면 돼요.'],
+      ['phone', '네! 오늘 주제는 2027년 새해 첫 주말 동네 카페·주말 점심 식당·주말 외출 택시예요. 천천히 또박또박 10분이면 돼요.'],
       ['vip', '못 알아들으면 한국어로 풀어 달라고 해도 되죠?'],
       ['phone', '물론이죠. 그 한마디가 오히려 실전에 도움이 돼요.'],
       ['vip', '좋아요. 커피 한 잔 하고 저녁에 통화해요.'],
@@ -1204,14 +1218,14 @@ var VIP_SOCIAL = [
 /* ---------- 지젤 실장의 '오늘의 학습 순서' 3단계 ---------- */
 var GUIDE_STEPS = [
   { id: 'test', n: 1, emoji: '📊', title: '오늘의 레벨 체크', short: '레벨 체크', sub: '일일 레벨 테스트 · 3문제 약 3분' },
-  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 금요일 동네 카페' },
+  { id: 'booth', n: 2, emoji: '🎙️', title: '오늘의 추천 부스 1곳', short: '추천 부스', sub: '워딩 또는 음성 롤플레잉 1회 · 토요일 동네 카페' },
   { id: 'extend', n: 3, emoji: '🗣️', title: '실전 확장', short: '실전 확장', sub: '라운지·직장 스몰토크 케이스 또는 프리토킹 전화' }
 ];
 
 /* 지젤 실장이 이투니님 옆에서 띄우는 가이드 말풍선 */
 var GUIDE_NUDGES = [
-  '이투니님, 오늘은 “I’m hoping to get more rest this year.”부터 가실까요?',
+  '이투니님, 오늘은 “I feel like having something warm.”부터 가실까요?',
   '오늘 순서는 ① 레벨 체크 ② 동네 카페 부스 1곳이에요. 제가 옆에 있을게요.',
-  '부스 들어가실 때 저 불러 주세요. 신년 직장 스몰토크·건강한 첫 식사 장면까지 세팅해 둘게요.',
-  '2027년 새해 첫날이에요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
+  '부스 들어가실 때 저 불러 주세요. 주말 점심 식당·주말 외출 택시 장면까지 세팅해 둘게요.',
+  '2027년 새해 첫 주말이에요. 오늘 패턴 두 개만 입에 붙이면 됩니다.'
 ];

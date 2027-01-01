@@ -77,22 +77,22 @@ def check(name, js, want=True, detail=None):
 
 print('신규 4대 UX 검증')
 
-# ---------------- ④ 여행 실전 부스 → 새해 첫날 새해 목표 일상 배치 ----------------
-print('\n[삿포로 여행 종료 → 2027년 새해 첫날 새해 목표 배치]')
+# ---------------- ④ 여행 실전 부스 → 새해 첫 주말 일상 배치 ----------------
+print('\n[삿포로 여행 종료 → 2027년 새해 첫 주말 일상 배치]')
 check('tripInfo 여행 종료', "TVS.tripInfo().active", False)
 check('tripInfo 라벨', "TVS.tripInfo().label", '여행 완료')
 check('입국심사 시나리오', "!!TVS.scenarioById('immigration')", True)
-check('오늘 지정 부스 3곳', "TVS.getBooths().map(function(b){return b.scenario.id;}).join(',')", 'cafe,business,restaurant')
+check('오늘 지정 부스 3곳', "TVS.getBooths().map(function(b){return b.scenario.id;}).join(',')", 'cafe,restaurant,taxi')
 check('오늘 여행 배지 없음', "TVS.getBooths().filter(function(b){return b.trip;}).length", 0)
 check('추천 부스 1곳', "TVS.getBooths().filter(function(b){return b.rec;}).length", 1)
-check('오늘 아침 패턴 Day 36', "DAILY.dayNo + ':' + DAILY.date", '36:2027-01-01')
-check('오늘 패턴 1', "DAILY.patterns[0].en", 'I’m hoping to ~')
-check('오늘 패턴 2', "DAILY.patterns[1].en", 'Let’s try to ~')
-check('패턴 인식(hoping to)', "TPAT.match('I’m hoping to get more rest this year.').indexOf('im_hoping_to') >= 0", True)
-check('패턴 인식(let’s try to)', "TPAT.match('Let’s try to eat healthier this year.').indexOf('lets_try_to') >= 0", True)
+check('오늘 아침 패턴 Day 37', "DAILY.dayNo + ':' + DAILY.date", '37:2027-01-02')
+check('오늘 패턴 1', "DAILY.patterns[0].en", 'I feel like ~ing')
+check('오늘 패턴 2', "DAILY.patterns[1].en", 'Make sure to ~')
+check('패턴 인식(feel like)', "TPAT.match('I feel like having something warm.').indexOf('feel_like_ing') >= 0", True)
+check('패턴 인식(make sure to)', "TPAT.match('Make sure to dress warmly today.').indexOf('make_sure_to') >= 0", True)
 check('오늘 부스 드릴(cafe)', "TCOACH.drillQueue(TVS.scenarioById('cafe'),3).every(function(d){return d.sc==='cafe'||d.sc==='daily';})", True)
-check('오늘 부스 드릴(business)', "TCOACH.drillQueue(TVS.scenarioById('business'),3).every(function(d){return d.sc==='business';})", True)
 check('오늘 부스 드릴(restaurant)', "TCOACH.drillQueue(TVS.scenarioById('restaurant'),3).every(function(d){return d.sc==='restaurant'||d.sc==='food';})", True)
+check('오늘 부스 드릴(taxi)', "TCOACH.drillQueue(TVS.scenarioById('taxi'),3).every(function(d){return d.sc==='taxi'||d.sc==='daily';})", True)
 
 # ---------------- ② 무기 창고 ----------------
 print('\n[무기 창고 — 상황별 3개]')
